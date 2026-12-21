@@ -1,0 +1,35 @@
+# Intellve Solutions website: Cursor rules
+(Mirror of CLAUDE.md. Keep the two in sync.)
+
+## Stack
+Next.js App Router, Payload CMS 3.x (Postgres/Neon), Tailwind CSS v4, shadcn/ui, Vercel Blob for media. TypeScript strict.
+
+## Hybrid architecture
+- Core pages (home, platform, industries, roles, about, contact, legal) are HAND-CODED in Next.js under src/app/(frontend). Copy lives in code, not the CMS. Do not create Payload collections for them.
+- The Resources hub (articles, guides, case studies, downloads) is powered by Payload CMS and rendered by Next.js routes under /resources. Fetch with the Payload Local API in Server Components. Never hard-code resource content.
+- Payload admin is in src/app/(payload). Do not import Tailwind/shadcn styles there; globals.css is imported only by the (frontend) layout.
+- All uploads use the `media` collection (stored in Vercel Blob).
+
+## Commands
+npm run dev | build | lint | generate:types | generate:importmap
+After changing collections: npm run generate:types. Add UI: npx shadcn@latest add <component>.
+
+## Secrets and git
+- Never commit or print .env values (DATABASE_URI, DATABASE_URL, BLOB_READ_WRITE_TOKEN, PAYLOAD_SECRET). Keep .env in .gitignore.
+- Branches: main = production, staging = preview. Use feature branches.
+
+## Anti-AI-slop design standards
+- No generic purple/blue gradients, glow blobs, or decorative glassmorphism.
+- No emoji as icons; one consistent icon set, used sparingly.
+- No filler copy ("Unlock the power of", "Seamlessly", "Elevate", "Revolutionize", "cutting-edge", "game-changer", "In today's fast-paced world"). Be specific. No lorem ipsum. No invented stats, testimonials, logos or clients.
+- Don't default to identical three-up rounded icon cards. Vary layout with purpose.
+- Typography leads: one deliberate type pairing, clear scale, 60-75ch body measure.
+- Neutral base plus one meaningful accent. WCAG AA contrast minimum.
+- Consistent Tailwind spacing scale, grid alignment, generous whitespace.
+- Motion is subtle, functional, respects prefers-reduced-motion. No scroll-jacking.
+- Real imagery/diagrams/product UI, or none. No stock-photo clichés.
+- Accessible: semantic HTML, focus states, alt text, keyboard support, responsive from 360px.
+- Performance: next/image, next/font, Server Components by default, "use client" only when needed.
+
+## Code style
+Small, well-named components. Use cn() from @/lib/utils. Extend shadcn components rather than forking. No new dependencies or abstractions without a reason.
