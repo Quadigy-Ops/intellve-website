@@ -57,6 +57,7 @@ Neon Postgres. Dev uses Payload's schema push; before production use real migrat
 The site must look designed by a person with a point of view, not generated.
 
 - **No generic gradients.** No purple-to-blue hero gradients, glowing blobs, or glassmorphism cards for decoration.
+  - Approved exception (client design system, see `DESIGN.md`): soft cyan/violet background glows (max 2 per viewport, behind content) and a cyan-to-violet 1px border. Nothing beyond what `DESIGN.md` allows.
 - **No emoji as icons**, no sparkle/rocket/lightbulb iconography. Use a single consistent icon set (lucide) sparingly, or none.
 - **No filler copy.** Banned: "Unlock the power of", "Seamlessly", "Elevate your", "Revolutionize", "In today's fast-paced world", "cutting-edge", "game-changer", "leverage" as a verb. Say what the thing does, for whom, with specifics. No lorem ipsum, no invented stats, testimonials, logos or client names.
 - **No card-grid default.** Don't reflexively wrap every section in identical three-up rounded cards with icon + heading + blurb. Vary layout and density with purpose.

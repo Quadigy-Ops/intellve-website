@@ -1,0 +1,101 @@
+# Product
+
+<!-- impeccable:product-schema 1 -->
+
+## Platform
+
+web
+
+## Users
+
+Three roles at multi-site organisations, **weighted equally** (confirmed 2026-12-22):
+
+- **Security Head:** "Which alerts are real, and who is responding?"
+- **CFO / COO:** "What does monitoring cost us, and can we prove compliance?"
+- **IT / Facilities Lead:** "What is offline right now, and will new systems work with what we own?"
+
+Sectors: Banking & Financial Services; Manufacturing; Energy, Oil & Utilities; Transport & Infrastructure; Smart City & Real Estate; Warehousing & Logistics; Data Centres & Critical Facilities; Healthcare; Education; Hospitality & Retail.
+
+Secondary: OEMs and technology partners, channel partners and distributors, system integrators and consultants.
+
+## Product Purpose
+
+Intellve builds Unified Operational Intelligence. Its platform, Intellve MonitoringHub, brings cameras, alarms, access control and sensors from any brand and every site into one place, so teams see what matters, act in time and can prove it.
+
+The website succeeds when a visitor requests a demo. Partner applications and integration requests are secondary conversions.
+
+## Positioning
+
+- Sits above the systems a customer already runs: any brand, no rip-and-replace.
+- More than a video management system: alarms, access events, device health, notifications and reporting across sites.
+- Modular: separately licensed Hubs, from one to the full platform, with no software limit on sites or cameras.
+- Evolved from Intellve ICCC, command-centre software delivered for smart cities and critical infrastructure.
+- Built in India.
+
+## Operating Context
+
+Buyers evaluate against their own site count, installed brands and alert volume. Deployment is on-premises, private cloud, SaaS or hybrid, on Windows or Linux, in the browser with mobile access.
+
+## Capabilities and Constraints
+
+- Hubs: WatchHub, AlarmHub, ControlHub, BroadcastHub, VaultHub, InsightHub, PulseHub, AssetHub.
+- **IntellveAI is "coming soon".** Do not describe it as shipping.
+- Control commands work only on supported devices.
+- Core pages are hand-coded; the Resources hub at `intellve.com/resources` runs on Payload CMS (see `CLAUDE.md`).
+
+## Brand Commitments
+
+- Company: Intellve Solutions. Tagline on the logo: "Intelligence Around You".
+- Logo: minimum digital width 150px, clear space around it, no effects, rotation, blur or altered proportions.
+- Terms: "Unified Operational Intelligence", "MonitoringHub", "Hub", "no rip-and-replace".
+- Primary call to action: "Request a Demo".
+- British/Indian English spelling, as in the copy drafts.
+- Visual system: see `DESIGN.md`.
+
+## Evidence on Hand
+
+Sources for claims: `docs/client-brief/MonitoringHub Brochure 2026.pdf` (official contact details and product specs) and the copy drafts in `docs/client-brief/content/`. Do not add numbers, customers or capabilities that are not in them.
+
+- 600,000+ devices, 20,000+ sites, 70+ enterprise customers, 120+ integrations, 10+ years.
+- NBFC, 3,500+ branches: alert response 1 hour to 60 seconds; 200,000 daily events to 2,000 actionable; insurance premiums down 40%; savings around ₹100 crore; five security systems to one.
+- Bisleri: 16 plants, 400 cameras. Lighthouse Learning: 20+ campuses, 5,000+ cameras. A 75,000-camera railway network (RDSO-approved platform).
+- Named customers: Kotak, IndianOil, Vedanta, ITC, Bisleri, Dholera Smart City, Manappuram Finance. Keep cleared names away from the anonymised NBFC case study.
+- Varanasi Smart City ICCC (commissioned August 2020); also Thane Safe City, Aligarh and Dholera Smart City.
+- Certifications: ISO 9001:2015, ISO 27001, CMMI ML3, STQC, OWASP, RDSO.
+- Contact details live in one place: `src/lib/site-config.ts`.
+- Downloadable brochure: `public/downloads/`.
+- Assets: logos in `public/brand/`; current-site screenshots in `docs/client-brief/existing-work/`.
+
+Not on hand: customer logo files, integration brand logos, certification badge files, product UI screenshots, case-study documents, compatibility sheet, leader bios, testimonials.
+
+## Product Principles
+
+1. Lead with the customer's existing estate: what they own keeps working.
+2. State a result with its context (who, how many sites), never a bare superlative.
+3. Speak to all three roles; no page assumes only a security reader.
+4. Claim only what is in the copy, and mark what is not yet available.
+5. Every page ends in a clear next step.
+
+## Accessibility & Inclusion
+
+WCAG 2.1 AA. Keyboard navigable, visible focus, reduced motion honoured, responsive from 360px.
+
+## Product Specs (brochure 2026)
+
+- Nine Hubs: the eight above plus IntellveAI (coming soon). Each is licensed separately.
+- Systems: video/VMS, access control, intrusion, fire alarm, sensors/IoT, RTUs, video analytics, BMS/SCADA.
+- H.264/H.265 in the browser; browser and mobile apps; PDF and CSV reports; email, SMS and WhatsApp.
+- On-premises, private cloud, SaaS or hybrid; Windows and Linux.
+- Configurable hierarchy, role-based access, device access groups, immutable audit logs.
+
+## Decisions
+
+- 2026-12-22: `/request-a-demo` is its own page, separate from `/contact`.
+- 2026-12-22: no standalone IntellveAI page yet. Feature it with a "Coming soon" badge on the home and MonitoringHub pages.
+- 2026-12-22: Why Intellve and About stay out of navigation until the client sends content.
+
+## Open Decisions
+
+- Fire panels: the brochure and ControlHub copy say they can be armed and disarmed; internal copy guidance says they only send events.
+- Copy not yet supplied for Why Intellve, About Us and Resources.
+- Whether customers named only in the design mockup (SBI, ICICI Bank, HDFC Bank, ONGC MRPL, NHAI, DRDO, GMR) may be published.

@@ -1,0 +1,126 @@
+---
+name: Intellve System B
+description: Two signals on an indigo night. Cyan acts, violet is IntellveAI.
+colors:
+  bg-0: "#070a1f"
+  bg-alt: "#0a0e27"
+  bg-1: "#0e1330"
+  line-subtle: "#1a2048"
+  line: "#252c5c"
+  line-strong: "#303868"
+  input-line: "#5f689c"
+  text-1: "#eceefb"
+  text-2: "#a7adcb"
+  text-3: "#8a91b4"
+  navy: "#093977"
+  navy-deep: "#121a52"
+  cyan: "#1ba9d6"
+  cyan-300: "#5cc6e8"
+  on-cyan: "#04121f"
+  violet-500: "#6d4aff"
+  violet-300: "#a78bfa"
+  violet-glow: "#7c5cff"
+  critical: "#f2545b"
+  warning: "#f5a623"
+  success: "#2fcb8a"
+typography:
+  display: { fontFamily: "Sora, sans-serif", fontSize: "clamp(2.5rem, 1.6rem + 3.6vw, 3.75rem)", fontWeight: 700, lineHeight: 1.08, letterSpacing: "-0.03em" }
+  h2: { fontFamily: "Sora, sans-serif", fontSize: "clamp(1.875rem, 1.3rem + 2.3vw, 2.75rem)", fontWeight: 700, lineHeight: 1.12, letterSpacing: "-0.02em" }
+  h3: { fontFamily: "Sora, sans-serif", fontSize: "1.375rem", fontWeight: 600, lineHeight: 1.3 }
+  eyebrow: { fontFamily: "Sora, sans-serif", fontSize: "0.8125rem", fontWeight: 500, lineHeight: 1.4, letterSpacing: "0.1em" }
+  body-lg: { fontFamily: "Manrope, sans-serif", fontSize: "1.1875rem", fontWeight: 400, lineHeight: 1.6 }
+  body: { fontFamily: "Manrope, sans-serif", fontSize: "1.0625rem", fontWeight: 400, lineHeight: 1.65 }
+rounded:
+  sm: "8px"
+  md: "14px"
+  lg: "22px"
+  xl: "30px"
+  pill: "999px"
+components:
+  button-primary: { backgroundColor: "{colors.cyan}", textColor: "{colors.on-cyan}", rounded: "{rounded.pill}", height: "48px", padding: "0 28px" }
+  button-primary-hover: { backgroundColor: "{colors.cyan-300}" }
+  button-secondary: { textColor: "{colors.text-1}", rounded: "{rounded.pill}", height: "48px", padding: "0 28px" }
+  button-ai: { backgroundColor: "{colors.violet-500}", textColor: "#ffffff", rounded: "{rounded.pill}", height: "48px" }
+  card: { backgroundColor: "{colors.bg-1}", rounded: "{rounded.lg}", padding: "32px" }
+  input: { backgroundColor: "{colors.bg-0}", textColor: "{colors.text-1}", rounded: "{rounded.pill}", height: "48px" }
+---
+
+# Design System: Intellve System B
+
+## Overview
+
+**Creative North Star: "Two signals on an indigo night"**
+
+A product-led, dark-only system from the client's approved design document (`docs/client-brief/Intellve_Design_System.pdf`, mockup in `Intellve_Design_System_B.html`). Indigo-tinted darkness, cyan for action, violet for IntellveAI. Soft shapes and luminous edges, so Intellve reads as building a new category rather than as another VMS vendor.
+
+The mockup is a reference for look, **not for copy**. Its headlines, customer names and IntellveAI claims are not approved content.
+
+- Tokens live in `src/app/(frontend)/globals.css`; fonts load in the `(frontend)` layout.
+- System B supersedes the fonts in the logo guideline (Tajawal) and the MonitoringHub sheet (Avant Garde). Those remain inside the logo artwork only.
+
+## Colors
+
+### Primary
+- **Cyan** `#1ba9d6` (`primary`): every primary action, links, eyebrows, focus ring. **Cyan 300** `#5cc6e8` for hover and tags.
+
+### Secondary
+- **Violet 500** `#6d4aff` (`ai`): IntellveAI fills. **Violet 300** `#a78bfa` (`ai-text`): IntellveAI text and icons.
+
+### Neutral
+- `bg-0` page, `bg-alt` alternate bands (`surface-alt`), `bg-1` cards.
+- `line-subtle` band dividers, `line` borders, `line-strong` secondary-button outlines.
+- `text-1` headings and body (15.8:1 on cards), `text-2` supporting copy (8.2:1, `muted-foreground`), `text-3` captions (5.9:1, `subtle-foreground`).
+- **Navy** `#093977` to `#121a52`: brand tiles for hero stats and lead bento cells only.
+
+Status: critical, warning, success. Always paired with a word, never colour alone.
+
+**Deviation from the PDF:** form fields use `#5f689c` (`input`) instead of `line-strong`, which is only 1.8:1 and fails the 3:1 boundary requirement.
+
+### Named Rules
+**The Two Signals Rule.** Cyan means "act". Violet means "AI". Violet is never a CTA colour or decoration.
+
+**The No White On Cyan Rule.** White on cyan is 2.7:1. Use `on-cyan`.
+
+## Typography
+
+**Display:** Sora 500/600/700. **Body:** Manrope 400/500/600.
+
+Utilities: `text-display`, `text-h2`, `text-h3`, `text-eyebrow` (add `font-heading uppercase`), `text-body-lg`, `text-body`. Headings get Sora by default. No weight below 400 on dark. Body measure 60 to 75ch.
+
+Eyebrows are part of the approved system; use one only where it names the product area or section topic, not above every heading.
+
+## Layout
+
+Container `max-w-site` (1240px), side padding 16px on phones and 40px on desktop. Section rhythm 112 to 128px on desktop, about 64 to 80px on phones. Alternate `bg-0` and `surface-alt` bands to separate sections. Bento grids lead with the strongest proof and collapse to one column below 900px. Vary section structure; not every section is a card grid.
+
+## Elevation & Depth
+
+Flat and tonal: depth comes from the three surfaces and 1px lines. Light is the only decoration:
+
+- `glow-cyan`, `glow-violet`: soft radial light behind content, **at most 2 per viewport**, never both stacked behind text.
+- `edge-gradient`: cyan-to-violet 1px border for a hero product frame or closing CTA panel.
+- `edge-ai`: violet-to-line 1px border, only where IntellveAI is doing the work.
+- One shadow, `0 24px 60px rgb(0 0 0 / 0.45)`, for a panel floating over another.
+
+The gradient never fills text or a surface behind text.
+
+## Shapes
+
+Pills for buttons, fields and badges. 22px (`rounded-lg`) for cards, 14px (`rounded-md`) for media inside cards, 30px (`rounded-xl`) for the closing CTA panel.
+
+## Components
+
+- **Primary button:** cyan pill, 48px, Sora 600 15px. **Secondary:** translucent pill with `line-strong` border. **AI button:** violet pill, only for IntellveAI.
+- **Field:** pill, visible label above, `input` border, cyan focus ring.
+- **Card:** `bg-1`, 1px `line`, 22px.
+- The shadcn button ships at 32px; extend its variants and sizes to the above before building pages.
+
+## Do's and Don'ts
+
+- **Do** use cyan for every primary action, and keep violet for IntellveAI.
+- **Do** use real product UI, diagrams or typography; label any illustrative UI as a sample.
+- **Do** use lucide icons sparingly.
+- **Don't** fill headlines or body text with the gradient.
+- **Don't** exceed two glows per viewport or place them over content.
+- **Don't** add glassmorphism, stock photography, emoji or sparkle iconography.
+- **Don't** add effects to the logo, or render it under 150px wide.

@@ -5,8 +5,8 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-    --font-heading: var(--font-sans);
-    --font-sans: var(--font-sans);
+    --font-heading: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
+    --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
     --color-sidebar-ring: var(--sidebar-ring);
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -38,92 +38,164 @@
     --color-card: var(--card);
     --color-foreground: var(--foreground);
     --color-background: var(--background);
-    --radius-sm: calc(var(--radius) * 0.6);
-    --radius-md: calc(var(--radius) * 0.8);
-    --radius-lg: var(--radius);
-    --radius-xl: calc(var(--radius) * 1.4);
-    --radius-2xl: calc(var(--radius) * 1.8);
-    --radius-3xl: calc(var(--radius) * 2.2);
-    --radius-4xl: calc(var(--radius) * 2.6);
+        --radius-sm: 0.5rem;
+    --radius-md: 0.875rem;
+    --radius-lg: 1.375rem;
+    --radius-xl: 1.875rem;
+    --radius-2xl: 2.25rem;
+    --radius-3xl: 2.75rem;
+    --radius-4xl: 3.25rem;
+
+    /* Intellve System B. See DESIGN.md for usage rules. */
+    --color-surface-alt: var(--surface-alt);
+    --color-line-subtle: var(--line-subtle);
+    --color-line-strong: var(--line-strong);
+    --color-subtle-foreground: var(--subtle-foreground);
+    --color-brand: var(--brand);
+    --color-brand-deep: var(--brand-deep);
+    --color-brand-foreground: var(--brand-foreground);
+    --color-primary-hover: var(--primary-hover);
+    --color-ai: var(--ai);
+    --color-ai-foreground: var(--ai-foreground);
+    --color-ai-text: var(--ai-text);
+    --color-critical: var(--destructive);
+    --color-warning: var(--warning);
+    --color-success: var(--success);
+
+    /* Type scale. Display and H2 shrink fluidly to 40px and 30px on phones. */
+    --text-display: clamp(2.5rem, 1.6rem + 3.6vw, 3.75rem);
+    --text-display--line-height: 1.08;
+    --text-display--letter-spacing: -0.03em;
+    --text-display--font-weight: 700;
+    --text-h2: clamp(1.875rem, 1.3rem + 2.3vw, 2.75rem);
+    --text-h2--line-height: 1.12;
+    --text-h2--letter-spacing: -0.02em;
+    --text-h2--font-weight: 700;
+    --text-h3: 1.375rem;
+    --text-h3--line-height: 1.3;
+    --text-h3--font-weight: 600;
+    --text-eyebrow: 0.8125rem;
+    --text-eyebrow--line-height: 1.4;
+    --text-eyebrow--letter-spacing: 0.1em;
+    --text-eyebrow--font-weight: 500;
+    --text-body-lg: 1.1875rem;
+    --text-body-lg--line-height: 1.6;
+    --text-body: 1.0625rem;
+    --text-body--line-height: 1.65;
+
+    --container-site: 77.5rem;
 }
 
+/* System B is a dark-only system: there is no light theme. */
 :root {
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
-    --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
-    --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.708 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --radius: 0.625rem;
-    --sidebar: oklch(0.985 0 0);
-    --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.205 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.97 0 0);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.708 0 0);
+    color-scheme: dark;
+
+    /* Surfaces and lines */
+    --background: #070a1f;
+    --surface-alt: #0a0e27;
+    --card: #0e1330;
+    --popover: #0e1330;
+    --secondary: #0e1330;
+    --muted: #0a0e27;
+    --accent: #1a2048; /* shadcn hover surface, not a brand accent */
+    --line-subtle: #1a2048;
+    --border: #252c5c;
+    --line-strong: #303868;
+    /* Lighter than line-strong so field outlines reach 3:1 (WCAG 1.4.11). */
+    --input: #5f689c;
+
+    /* Text */
+    --foreground: #eceefb;
+    --card-foreground: #eceefb;
+    --popover-foreground: #eceefb;
+    --secondary-foreground: #eceefb;
+    --accent-foreground: #eceefb;
+    --muted-foreground: #a7adcb;
+    --subtle-foreground: #8a91b4;
+
+    /* Cyan means "act". Never white text on it. */
+    --primary: #1ba9d6;
+    --primary-hover: #5cc6e8;
+    --primary-foreground: #04121f;
+    --ring: #1ba9d6;
+
+    /* Violet means IntellveAI, and nothing else. */
+    --ai: #6d4aff;
+    --ai-foreground: #ffffff;
+    --ai-text: #a78bfa;
+
+    /* Brand tiles */
+    --brand: #093977;
+    --brand-deep: #121a52;
+    --brand-foreground: #ffffff;
+
+    /* Status */
+    --destructive: #f2545b;
+    --warning: #f5a623;
+    --success: #2fcb8a;
+
+    --chart-1: #1ba9d6;
+    --chart-2: #a78bfa;
+    --chart-3: #5cc6e8;
+    --chart-4: #8a91b4;
+    --chart-5: #093977;
+
+    --radius: 1.375rem;
+
+    --sidebar: #0a0e27;
+    --sidebar-foreground: #eceefb;
+    --sidebar-primary: #1ba9d6;
+    --sidebar-primary-foreground: #04121f;
+    --sidebar-accent: #1a2048;
+    --sidebar-accent-foreground: #eceefb;
+    --sidebar-border: #252c5c;
+    --sidebar-ring: #1ba9d6;
 }
 
-.dark {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.205 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.205 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.922 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
-    --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.556 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.488 0.243 264.376);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.556 0 0);
+/* Cyan-to-violet gradient: 1px edges only, never a fill behind text. */
+@utility edge-gradient {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--card), var(--card)) padding-box,
+    linear-gradient(135deg, rgb(27 169 214 / 0.7), rgb(124 92 255 / 0.7) 60%, rgb(37 44 92 / 0.6)) border-box;
+}
+
+/* Marks a surface where IntellveAI is doing the work. */
+@utility edge-ai {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--card), var(--card)) padding-box,
+    linear-gradient(160deg, rgb(167 139 250 / 0.55), rgb(37 44 92 / 0.5) 55%) border-box;
+}
+
+@utility bg-brand-tile {
+  background-image: linear-gradient(135deg, var(--brand), var(--brand-deep));
+}
+
+/* Background glows: at most two per viewport, behind content, never stacked
+   behind text. Apply to an aria-hidden, pointer-events-none element. */
+@utility glow-cyan {
+  background-image: radial-gradient(closest-side, rgb(27 169 214 / 0.22), transparent);
+}
+
+@utility glow-violet {
+  background-image: radial-gradient(closest-side, rgb(124 92 255 / 0.28), transparent);
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
-    }
-  body {
-    @apply bg-background text-foreground;
-    }
+  }
   html {
     @apply font-sans;
-    }
+  }
+  body {
+    @apply bg-background text-body text-foreground antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply font-heading text-balance;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
 }
