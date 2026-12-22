@@ -14,7 +14,7 @@ const art = {
 const devices = [[10, 20], [34, 8], [36, 38], [14, 56], [62, 24], [60, 60], [88, 10], [90, 44], [116, 26], [114, 62]]
 const links = [[0, 1], [0, 2], [1, 4], [2, 3], [2, 4], [2, 5], [4, 6], [4, 7], [5, 7], [6, 8], [7, 8], [7, 9]]
 
-function DeviceNetwork() {
+export function DeviceNetwork() {
   return (
     <svg {...art}>
       <path d={links.map(([a, b]) => `M${devices[a]} L${devices[b]}`).join(' ')} />
@@ -35,7 +35,7 @@ function DeviceNetwork() {
 
 const sites = [[12, 12], [12, 60], [40, 6], [40, 66], [88, 6], [88, 66], [116, 12], [116, 60]]
 
-function SiteTopology() {
+export function SiteTopology() {
   return (
     <svg {...art}>
       <ellipse cx={64} cy={36} rx={34} ry={19} strokeDasharray="2 4" />

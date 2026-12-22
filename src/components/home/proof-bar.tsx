@@ -40,6 +40,11 @@ function Ticks({ total, lit, className }: { total: number; lit: (index: number) 
   )
 }
 
+/** One event in a hundred reaches an operator. */
+export function EventTicks() {
+  return <Ticks total={100} lit={(index) => index === 0} />
+}
+
 const figure = 'mt-3 block font-heading text-[2rem] leading-none font-bold tracking-tight whitespace-nowrap xl:text-[2.5rem]'
 const before = 'flex items-center gap-3 font-heading text-lg font-semibold whitespace-nowrap text-subtle-foreground'
 const cell =

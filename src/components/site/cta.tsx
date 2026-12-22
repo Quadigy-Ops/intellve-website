@@ -1,4 +1,4 @@
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, type LucideIcon } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 
@@ -49,6 +49,34 @@ export function ArrowLabel({ children }: { children: React.ReactNode }) {
         />
       </span>
     </>
+  )
+}
+
+/** An outlined pill with its arrow in a disc. `stretched` makes the whole `group relative` card its target. */
+export function MicroPill({
+  icon: Icon = ArrowUpRight,
+  stretched,
+  className,
+  children,
+  ...props
+}: { href: string; icon?: LucideIcon; stretched?: boolean } & React.ComponentProps<'a'>) {
+  // Plain anchor for files: the router has no page to load.
+  const Tag = props.download === undefined ? Link : 'a'
+  return (
+    <Tag
+      {...props}
+      className={cn(
+        'group inline-flex min-h-11 items-center gap-2 rounded-full border border-line-strong py-1.5 pr-1.5 pl-4 font-heading text-sm font-semibold transition-colors duration-300 group-hover:border-primary hover:border-primary',
+        stretched &&
+          'after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-ring focus-visible:after:ring-inset',
+        className,
+      )}
+    >
+      {children}
+      <span className="grid size-8 shrink-0 place-items-center rounded-full bg-accent text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-primary-foreground">
+        <Icon aria-hidden className="size-4" />
+      </span>
+    </Tag>
   )
 }
 
@@ -123,7 +151,7 @@ export function CtaStrip({ title, text, children }: { title: string; text: strin
 const towers = [[150, 120, 90, 7, 4], [262, 40, 110, 11, 5], [394, 86, 84, 9, 3], [500, 150, 112, 5, 6]]
 
 /** The one filled-cyan panel on a page: midnight type, white button. */
-export function CtaBanner({ title, text, className }: { title: string; text: string; className?: string }) {
+export function CtaBanner({ title, text, className }: { title: string; text?: string; className?: string }) {
   return (
     <div className={cn('relative isolate overflow-hidden rounded-lg bg-primary px-7 py-8 text-background sm:px-10 lg:px-14 lg:py-10', className)}>
       <svg
@@ -153,7 +181,7 @@ export function CtaBanner({ title, text, className }: { title: string; text: str
       <div className="flex flex-col items-start gap-8 lg:flex-row lg:items-center lg:justify-between lg:gap-16">
         <div>
           <h2 className="max-w-[20ch] text-h2">{title}</h2>
-          <p className="mt-4 max-w-[46ch] text-body-lg font-medium">{text}</p>
+          {text && <p className="mt-4 max-w-[46ch] text-body-lg font-medium">{text}</p>}
         </div>
         <Button
           asChild

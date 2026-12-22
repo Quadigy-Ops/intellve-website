@@ -1,26 +1,32 @@
-import { ArrowRight, Clock, Download, Mail, MapPin, Minus, Plus, User } from 'lucide-react'
+import { Download } from 'lucide-react'
 import type { Metadata } from 'next'
 import Image from 'next/image'
-import Link from 'next/link'
 
 import { CertificationStrip } from '@/components/home/certification-strip'
-import { DemoButton } from '@/components/site/cta'
-import { Section } from '@/components/site/section'
-import { Button } from '@/components/ui/button'
+import { ClientLogos } from '@/components/home/client-marquee'
+import { Counter } from '@/components/home/counter'
+import { ChainArt, DeployArt } from '@/components/home/enterprise-art'
+import { DeviceNetwork, SiteTopology } from '@/components/home/hero-stats'
+import { HubArt } from '@/components/home/hub-art'
+import { IntellveAiCard } from '@/components/home/intellve-ai-card'
+import { EventTicks } from '@/components/home/proof-bar'
+import { ResultsArt } from '@/components/home/results-art'
+import { Reveal } from '@/components/home/reveal'
+import { CtaBanner, DemoButton, MicroPill } from '@/components/site/cta'
+import { Faqs } from '@/components/site/faqs'
+import { band, Section, SectionHeading } from '@/components/site/section'
 import { siteConfig } from '@/lib/site-config'
 import { cn } from '@/lib/utils'
 
 import { CompatibilityTabs } from './compatibility-tabs'
-import { CountUp } from './count-up'
-import { ArchitectureDiagram, HeroDiagram, IntegrationFlow, PartnerDiagram } from './diagrams'
-import * as Icon from './icons'
-import { Marquee } from './marquee'
+import { ArchitectureDiagram, IntegrationFlow, PartnerDiagram } from './diagrams'
+import { GlideItem, GlideList } from './glide'
+import { HeroDiagram } from './hero-diagram'
+import { LineIcon, type IconName } from './icons'
 import { QuickDemoForm } from './quick-demo-form'
 
-import './mh.css'
-
-// Layout, wording, assets and motion follow the client's live page, intellve.com/monitoringhub,
-// drawn with System B colours and type.
+// Section order and wording follow the client's live page, intellve.com/monitoringhub. The visuals are
+// System B, shared with the homepage.
 export const metadata: Metadata = {
   title: 'MonitoringHub: Unified Operational Intelligence',
   description:
@@ -28,58 +34,54 @@ export const metadata: Metadata = {
   alternates: { canonical: '/platform/monitoringhub' },
 }
 
-const scale = [
-  [Icon.ScaleIcon, 'Scales from one site to thousands, without adding headcount.'],
-  [Icon.UnifiedIcon, 'One platform handling cameras, access control and more, across every site.'],
-  [Icon.ProvenIcon, 'Proven in the most complex, highest-stakes environments in the country'],
-  [Icon.ModularIcon, "Start with one Hub and add more when you're ready."],
-] as const
+const scale: [IconName, string][] = [
+  ['scale', 'Scales from one site to thousands, without adding headcount.'],
+  ['unified', 'One platform handling cameras, access control and more, across every site.'],
+  ['proven', 'Proven in the most complex, highest-stakes environments in the country'],
+  ['modular', "Start with one Hub and add more when you're ready."],
+]
 
-const customers = [
-  ['icici', 'ICICI Bank'], ['indusind', 'IndusInd Bank'], ['manappuram', 'Manappuram Finance Limited'],
-  ['itc', 'ITC Limited'], ['dholera', 'Dholera Smart City'], ['indian-oil', 'IndianOil'], ['kotak', 'Kotak'],
-].map(([file, alt]) => ({ src: `/monitoringhub/customers/${file}.webp`, alt }))
+const broken: [IconName, React.ReactNode][] = [
+  ['silo', <>Every system runs in its <b>own silo</b>, watched by different teams, on different screens.</>],
+  ['unrelated', <>Alarms from every system arrive separately, with <b>no way to tell which ones are related</b>.</>],
+  ['failed', <>No one knows a device has failed <b>until the moment it’s needed</b>.</>],
+  ['lockIn', <>Every new system means another vendor, another contract, <b>another lock-in</b>.</>],
+]
 
-const broken = [
-  [Icon.SiloIcon, <>Every system runs in its <b>own silo</b>, watched by different teams, on different screens.</>],
-  [Icon.UnrelatedIcon, <>Alarms from every system arrive separately, with <b>no way to tell which ones are related</b>.</>],
-  [Icon.FailedIcon, <>No one knows a device has failed <b>until the moment it’s needed</b>.</>],
-  [Icon.LockInIcon, <>Every new system means another vendor, another contract, <b>another lock-in</b>.</>],
-] as const
+const consequences: [IconName, React.ReactNode][] = [
+  ['clock', <>Response times still stuck at <b>an hour</b> instead of real time.</>],
+  ['operator', <><b>One operator per system</b>, instead of one team covering all of them.</>],
+  ['overload', <><b>Alarm overload</b>: thousands of events a day, with the few that matter buried in noise.</>],
+  ['remote', <>Remote and unmanned sites left <b>effectively unwatched</b>, because deploying people there isn’t practical.</>],
+  ['uncorrelated', <><b>Uncorrelated incidents</b>: one event shows up as many unrelated alerts, each handled separately.</>],
+]
 
-const consequences = [
-  [Clock, <>Response times still stuck at <b>an hour</b> instead of real time.</>],
-  [User, <><b>One operator per system</b>, instead of one team covering all of them.</>],
-  [Icon.OverloadIcon, <><b>Alarm overload</b>: thousands of events a day, with the few that matter buried in noise.</>],
-  [MapPin, <>Remote and unmanned sites left <b>effectively unwatched</b>, because deploying people there isn’t practical.</>],
-  [Icon.UncorrelatedIcon, <><b>Uncorrelated incidents</b>: one event shows up as many unrelated alerts, each handled separately.</>],
-] as const
-
-// Order and column spans reproduce the three rows of the live page.
+// Same order as the homepage and the Platform menu.
 const hubs = [
-  ['watch', 'WatchHub', Icon.WatchHubIcon, 'lg:col-span-5', 'Live feeds, synchronized playback and quality checks across every camera on every site — one interface, no switching between apps.'],
-  ['alarm', 'AlarmHub', Icon.AlarmHubIcon, 'lg:col-span-4', 'Every alert triaged, correlated and routed automatically, so your team acts on what matters instead of sorting through what doesn’t.'],
-  ['vault', 'VaultHub', Icon.VaultHubIcon, 'lg:col-span-3', 'Footage backed up and retrievable on your terms, even if a camera or recorder is damaged, offline or stolen.'],
-  ['pulse', 'PulseHub', Icon.PulseHubIcon, 'lg:col-span-4', 'Continuous health tracking across every device — so a failing camera or sensor gets serviced before it becomes a blind spot.'],
-  ['control', 'ControlHub', Icon.ControlHubIcon, 'lg:col-span-3', 'Manual control over every connected device, with full configuration and service logs, when your team needs to step in.'],
-  ['asset', 'AssetHub', Icon.AssetHubIcon, 'lg:col-span-5', 'Every asset’s warranty, service history and maintenance schedule tracked in one place, so nothing gets missed until it’s too late.'],
-  ['broadcast', 'BroadcastHub', Icon.BroadcastHubIcon, 'lg:col-span-5', 'Reach the right people the moment something happens, with pre-built templates and instant broadcast across your teams.'],
-  ['insight', 'InsightHub', Icon.InsightHubIcon, 'lg:col-span-4', 'Every module’s numbers in one executive dashboard, so leadership sees headcount, response time and audit-readiness at a glance.'],
-] as const
+  ['WatchHub', 'Live feeds, synchronized playback and quality checks across every camera on every site — one interface, no switching between apps.'],
+  ['AlarmHub', 'Every alert triaged, correlated and routed automatically, so your team acts on what matters instead of sorting through what doesn’t.'],
+  ['ControlHub', 'Manual control over every connected device, with full configuration and service logs, when your team needs to step in.'],
+  ['BroadcastHub', 'Reach the right people the moment something happens, with pre-built templates and instant broadcast across your teams.'],
+  ['VaultHub', 'Footage backed up and retrievable on your terms, even if a camera or recorder is damaged, offline or stolen.'],
+  ['InsightHub', 'Every module’s numbers in one executive dashboard, so leadership sees headcount, response time and audit-readiness at a glance.'],
+  ['PulseHub', 'Continuous health tracking across every device — so a failing camera or sensor gets serviced before it becomes a blind spot.'],
+  ['AssetHub', 'Every asset’s warranty, service history and maintenance schedule tracked in one place, so nothing gets missed until it’s too late.'],
+]
 
-const scenarios = [
-  [Icon.BfsiIcon, 'BFSI', 'Bank vaults monitored 24/7 with instant unauthorized access alerts.'],
-  [Icon.LogisticsIcon, 'Warehouse & Logistics', 'Loading bays tracked in real time to stop stock pilferage and dispatch errors.'],
-  [Icon.HospitalityIcon, 'Hospitality', 'Hotel housekeeping and common area hygiene verified via live camera feeds instead of trust.'],
-  [Icon.ManufacturingIcon, 'Manufacturing', 'Factory assembly lines and worker safety gear compliance monitored automatically via AI.'],
-  [Icon.RefineryIcon, 'Oil & Refinery', 'Massive refinery perimeters monitored for intrusions and fuel pilferage across remote sites.'],
-  [Icon.SmartCityIcon, 'Smart City', 'City cameras, junctions and public spaces monitored from one integrated command view.'],
-] as const
+const scenarios: [IconName, string, string][] = [
+  ['bank', 'BFSI', 'Bank vaults monitored 24/7 with instant unauthorized access alerts.'],
+  ['truck', 'Warehouse & Logistics', 'Loading bays tracked in real time to stop stock pilferage and dispatch errors.'],
+  ['hotel', 'Hospitality', 'Hotel housekeeping and common area hygiene verified via live camera feeds instead of trust.'],
+  ['factory', 'Manufacturing', 'Factory assembly lines and worker safety gear compliance monitored automatically via AI.'],
+  ['refinery', 'Oil & Refinery', 'Massive refinery perimeters monitored for intrusions and fuel pilferage across remote sites.'],
+  ['city', 'Smart City', 'City cameras, junctions and public spaces monitored from one integrated command view.'],
+]
 
+// Button text and links: the homepage role cards.
 const roles = [
-  ['Security Head', 'security-head', 'One screen instead of four apps when something goes wrong.'],
-  ['CFO/COO', 'cfo-coo', 'Lower OPEX through smaller headcount, longer asset life, and audit reports produced in minutes, not just a smaller camera bill.'],
-  ['IT / Facilities Lead', 'it-facilities-lead', 'Brand-agnostic and browser-based, with no hardware refresh and no vendor lock-in to plan around.'],
+  { role: 'Security Head', slug: 'security-head', position: 'object-[50%_18%]', text: 'One screen instead of four apps when something goes wrong.', cta: 'See Solutions for Security Heads' },
+  { role: 'CFO/COO', slug: 'cfo-coo', position: 'object-[40%_15%]', text: 'Lower OPEX through smaller headcount, longer asset life, and audit reports produced in minutes, not just a smaller camera bill.', cta: 'See Solutions for CFOs & COOs' },
+  { role: 'IT / Facilities Lead', slug: 'it-facilities-lead', position: 'object-[50%_12%]', text: 'Brand-agnostic and browser-based, with no hardware refresh and no vendor lock-in to plan around.', cta: 'See Solutions for IT & Facilities Leads' },
 ]
 
 const faqs = [
@@ -88,97 +90,102 @@ const faqs = [
   ['Is there a limit to how many cameras or sites we can add?', 'No, as long as your server capacity and bandwidth can support it.'],
   ['Can we try it before committing?', 'Yes, a free trial is available on the SaaS version.'],
   ['How is it licensed?', 'By individual Hub or as the full platform. Start small and license more as you add sites or capabilities.'],
-]
+] as const
 
 const card = 'rounded-lg border border-border bg-card'
-const eyebrow = 'mb-3 font-heading text-eyebrow text-primary uppercase'
-const centred = 'mx-auto mb-10 max-w-3xl text-center'
+/** A card whose line art lights up with it. Its icons rest a step brighter than the card's edge. */
+const litCard = cn(card, 'glow-edge transition-[border-color] duration-300 lights-up [--rest:var(--input)] hover:border-primary/50')
 
-function Figure({ value, prefix, suffix, label, className }: { value: number; prefix?: string; suffix?: string; label: React.ReactNode; className?: string }) {
+function Heading({ eyebrow, title, children }: { eyebrow?: string; title: string; children?: React.ReactNode }) {
   return (
-    <div className={cn('flex flex-col-reverse justify-end', className)}>
-      <dt className="mt-2 text-sm text-muted-foreground">{label}</dt>
-      <dd className="font-heading text-h2 tabular-nums">
-        {prefix}
-        <CountUp value={value} />
-        <span className="text-primary">{suffix}</span>
-      </dd>
+    <div className="mb-10">
+      {eyebrow && <p className="mb-4 font-heading text-eyebrow text-primary uppercase">{eyebrow}</p>}
+      <SectionHeading title={title} className="mb-0">
+        {children}
+      </SectionHeading>
     </div>
   )
 }
 
-// The Hub pages are not built yet: add each href here as its page ships.
-const hubLinks: Partial<Record<string, string>> = {}
-
-function KnowMore({ name }: { name: string }) {
-  const href = hubLinks[name]
-  const label = (
-    <>
-      Know More<span className="sr-only"> about {name}</span>
-      <ArrowRight aria-hidden className="size-4" />
-    </>
-  )
-  const style = 'inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary'
-  return href ? (
-    <Link href={href} className={cn(style, 'hover:text-primary-hover')}>
-      {label}
-    </Link>
-  ) : (
-    <span className={style}>{label}</span>
-  )
-}
-
-function OverviewButton() {
+function Figure({ value, prefix, suffix, label, large, className }: { value: number; prefix?: string; suffix?: string; label: string; large?: boolean; className?: string }) {
   return (
-    <Button asChild variant="quiet" size="pill">
-      <a href={siteConfig.brochure.href} download>
-        <Download aria-hidden />
-        Download Overview
-        <span className="sr-only">(PDF, {siteConfig.brochure.size})</span>
-      </a>
-    </Button>
+    <div className={cn('flex flex-col', className)}>
+      <p className={cn('font-heading leading-none font-bold tracking-tight', large ? 'text-5xl lg:text-6xl' : 'text-[1.75rem] sm:text-4xl')}>
+        <Counter value={value} prefix={prefix} suffix={suffix} />
+      </p>
+      <p className={cn('opacity-85', large ? 'mt-3' : 'mt-2 text-sm')}>{label}</p>
+    </div>
   )
 }
+
+function OverviewPill({ className }: { className?: string }) {
+  return (
+    <MicroPill href={siteConfig.brochure.href} download icon={Download} className={cn('min-h-12 pl-6 text-[0.9375rem]', className)}>
+      Download Overview
+      <span className="sr-only">(PDF, {siteConfig.brochure.size})</span>
+    </MicroPill>
+  )
+}
+
+/** Ten marks on a rising line, one per year. */
+function YearsArt() {
+  const x = (year: number) => 8 + year * 12.4
+  const y = (year: number) => 60 - year * 5
+  return (
+    <svg aria-hidden viewBox="0 0 128 72" fill="none" strokeWidth={1} className="h-[4.5rem] w-32 shrink-0">
+      <path d={Array.from({ length: 10 }, (_, year) => `M${x(year)} 68V${y(year)}`).join('')} className="stroke-line-strong" />
+      <path d={`M${x(0)} ${y(0)}L${x(9)} ${y(9)}`} className="stroke-primary/60" />
+      {Array.from({ length: 10 }, (_, year) => (
+        <circle key={year} cx={x(year)} cy={y(year)} r={2.5} className={year === 9 ? 'fill-primary stroke-primary' : 'fill-card stroke-subtle-foreground'} />
+      ))}
+    </svg>
+  )
+}
+
+const totals = [
+  { value: 600000, label: 'cameras, sensors and devices', Art: DeviceNetwork },
+  { value: 20000, label: 'sites monitored, including remote and unmanned locations', Art: SiteTopology },
+  { value: 10, label: 'years building integrated intelligence platforms', Art: YearsArt },
+]
 
 export default function MonitoringHubPage() {
   return (
     <>
-      <Section className="relative overflow-hidden pb-10 lg:pt-20 lg:pb-12">
-        <div aria-hidden className="mh-grid-bg pointer-events-none absolute inset-0" />
-        <div className="relative grid items-center gap-10 lg:grid-cols-2">
-          <div>
-            <h1 className="text-display">
-              Unified Operational Intelligence <span className="text-primary-hover">for Every Site.</span>
-            </h1>
-            <p className="mt-7 max-w-[48ch] text-body-lg text-muted-foreground">
-              <strong className="text-foreground">MonitoringHub</strong> brings every camera, alarm and
-              system, on any brand, into one platform. Cut the noise. See what matters. Respond faster.
-            </p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <DemoButton />
-              <OverviewButton />
+      <section className="relative isolate overflow-hidden pt-10 pb-16 lg:pt-16 lg:pb-20">
+        <div aria-hidden className="pointer-events-none absolute -top-40 -right-40 -z-10 size-[56rem] glow-cyan" />
+        <div className="page-grid">
+          <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-12 xl:gap-16">
+            <div>
+              <h1 className="text-display lg:max-xl:text-[2.875rem]">
+                Unified Operational Intelligence for Every Site.
+              </h1>
+              <p className="mt-7 max-w-[48ch] text-body-lg text-muted-foreground">
+                <strong className="font-semibold text-foreground">MonitoringHub</strong> brings every camera, alarm and
+                system, on any brand, into one platform. Cut the noise. See what matters. Respond faster.
+              </p>
+              <div className="mt-9 flex flex-wrap gap-3">
+                <DemoButton />
+                <OverviewPill />
+              </div>
             </div>
+            <HeroDiagram />
           </div>
-          <HeroDiagram />
+          {/* data-paused holds the drawings still: this page has no pause button. */}
+          <div data-paused className={cn(card, 'group/hero mt-14 grid divide-border max-md:divide-y md:grid-cols-3 md:divide-x lg:mt-16')}>
+            {totals.map(({ value, label, Art }) => (
+              <div key={label} className="flex items-center justify-between gap-4 p-6 md:max-xl:flex-col-reverse md:max-xl:items-start xl:px-8">
+                <Figure value={value} suffix="+" label={label} />
+                <Art />
+              </div>
+            ))}
+          </div>
         </div>
-      </Section>
+      </section>
 
-      <div className="page-grid">
-        <dl className="grid divide-y divide-border border-y border-border md:grid-cols-3 md:divide-x md:divide-y-0">
-          {[
-            [600000, 'cameras, sensors and devices'],
-            [20000, 'sites monitored, including remote and unmanned locations'],
-            [10, 'years building integrated intelligence platforms'],
-          ].map(([value, label]) => (
-            <Figure key={label} value={value as number} suffix="+" label={label} className="py-8 md:px-6 md:first:pl-0" />
-          ))}
-        </dl>
-      </div>
-
-      <Section className="lg:py-14">
-        <div className="grid items-center gap-6 lg:grid-cols-2">
+      <Section className={cn(band, 'border-t border-line-subtle')}>
+        <div className="grid items-end gap-6 lg:grid-cols-2 lg:gap-16">
           <h2 className="text-h2">
-            Made in India. <span className="block text-primary-hover">Made for the world.</span>
+            Made in India. <span className="block">Made for the world.</span>
           </h2>
           <p className="max-w-[52ch] text-body-lg text-muted-foreground">
             One of the largest unified security platforms globally, proven at scale, and we’re just
@@ -187,7 +194,7 @@ export default function MonitoringHubPage() {
         </div>
 
         <div className={cn(card, 'mt-10 grid overflow-hidden lg:grid-cols-[1.27fr_1fr]')}>
-          <div className="p-2 lg:self-center">
+          <div className="p-3 lg:self-center">
             <video
               controls
               playsInline
@@ -200,12 +207,12 @@ export default function MonitoringHubPage() {
               <source src="/monitoringhub/monitoringhub-intro.mp4" type="video/mp4" />
             </video>
           </div>
-          <div className="p-7 lg:border-l lg:border-border">
+          <div className="flex flex-col p-7 lg:border-l lg:border-border lg:p-8">
             <h3 className="text-h3">Built for Scale. Proven at Complexity.</h3>
-            <ul className="mt-5">
-              {scale.map(([Glyph, text]) => (
-                <li key={text} className="flex gap-4 border-t border-border py-4 [&>svg]:mt-0.5 [&>svg]:shrink-0">
-                  <Glyph />
+            <ul className="mt-6 grid flex-1">
+              {scale.map(([icon, text]) => (
+                <li key={text} className="flex items-center gap-5 border-t border-border py-4 lights-up [--rest:var(--input)]">
+                  <LineIcon name={icon} />
                   {text}
                 </li>
               ))}
@@ -214,47 +221,43 @@ export default function MonitoringHubPage() {
         </div>
 
         <div className={cn(card, 'mt-4 grid overflow-hidden lg:grid-cols-[1.27fr_1fr]')}>
-          <div className="min-w-0 p-7 lg:border-r lg:border-border">
+          <div className="min-w-0 p-7 lg:border-r lg:border-border lg:p-8">
             <p className="mb-6 max-w-[60ch] text-muted-foreground">
               Trusted by teams running some of India’s most demanding sites to do more than detect:{' '}
-              <strong className="text-foreground">verify faster, decide faster, respond as one.</strong>
+              <strong className="font-semibold text-foreground">verify faster, decide faster, respond as one.</strong>
             </p>
-            <Marquee logos={customers} />
+            <ClientLogos />
           </div>
-          <dl className="grid grid-cols-3 divide-x divide-border border-t border-border lg:border-t-0">
+          <div className="grid grid-cols-3 divide-x divide-border border-t border-border lg:border-t-0">
             <Figure value={7} suffix="M+" label="events handled daily" className="justify-center p-4 sm:p-6" />
             <Figure value={120} suffix="+" label="integrations" className="justify-center p-4 sm:p-6" />
             <Figure value={70} suffix="+" label="Enterprise customers" className="justify-center p-4 sm:p-6" />
-          </dl>
+          </div>
         </div>
       </Section>
 
-      <Section alt>
-        <div className={centred}>
-          <p className={eyebrow}>The Problem</p>
-          <h2 className="text-h2">Disconnected Systems Slow You Down.</h2>
-          <p className="mx-auto mt-5 max-w-[52ch] text-body-lg font-semibold">
+      <Section alt className={band}>
+        <Heading eyebrow="The Problem" title="Disconnected Systems Slow You Down.">
+          <span className="font-medium text-foreground">
             Your systems don’t talk to each other. So alarms pile up, related events stay unlinked, and
             your team responds too late.
-          </p>
-          <p className="mt-5 text-body-lg text-muted-foreground">The MonitoringHub platform connects them, in real time.</p>
-        </div>
-        <div className="relative grid rounded-lg border border-border lg:grid-cols-2">
-          <span aria-hidden className="absolute top-6 left-1/2 hidden size-11 -translate-x-1/2 place-items-center rounded-full border-4 border-foreground bg-primary text-primary-foreground lg:grid">
-            <ArrowRight className="size-5" />
+          </span>{' '}
+          The MonitoringHub platform connects them, in real time.
+        </Heading>
+        <div className="relative grid gap-4 lg:grid-cols-2 lg:gap-14">
+          <span aria-hidden className="absolute top-1/2 left-1/2 hidden h-px w-14 -translate-x-1/2 bg-primary lg:block">
+            <span className="absolute top-1/2 right-0 size-2.5 -translate-y-1/2 rotate-45 border-t border-r border-primary" />
           </span>
           {[
-            { title: 'What’s broken today', items: broken, side: 'bg-card rounded-t-lg lg:rounded-l-lg lg:rounded-tr-none', tile: 'text-primary' },
-            { title: 'What it leads to', items: consequences, side: 'bg-background rounded-b-lg lg:rounded-r-lg lg:rounded-bl-none', tile: 'text-warning' },
-          ].map(({ title, items, side, tile }) => (
-            <div key={title} className={cn('p-6 sm:p-8', side)}>
-              <h3 className="border-b border-border pb-4 text-h3">{title}</h3>
-              <ul className="divide-y divide-border">
-                {items.map(([Glyph, text], i) => (
-                  <li key={i} className="flex items-center gap-4 py-5 [&_b]:font-semibold [&_b]:text-foreground">
-                    <span className={cn('grid size-11 shrink-0 place-items-center rounded-sm border border-border bg-surface-alt [&>svg]:size-6', tile)}>
-                      <Glyph />
-                    </span>
+            { title: 'What’s broken today', items: broken },
+            { title: 'What it leads to', items: consequences },
+          ].map(({ title, items }) => (
+            <div key={title} className={cn(card, 'flex flex-col glow-edge p-6 sm:p-8')}>
+              <h3 className="pb-5 text-h3">{title}</h3>
+              <ul className="grid flex-1">
+                {items.map(([icon, text]) => (
+                  <li key={icon} className="flex items-center gap-5 border-t border-border py-4 lights-up [--rest:var(--input)] [&_b]:font-semibold [&_b]:text-foreground">
+                    <LineIcon name={icon} />
                     <p className="text-muted-foreground">{text}</p>
                   </li>
                 ))}
@@ -264,281 +267,273 @@ export default function MonitoringHubPage() {
         </div>
       </Section>
 
-      <Section className="lg:pb-12">
-        <div className={centred}>
-          <p className={eyebrow}>The Solution</p>
-          <h2 className="text-h2">Every System. Every Brand. One Platform.</h2>
-          <p className="mx-auto mt-5 max-w-[60ch] text-body-lg text-muted-foreground">
-            <strong className="text-primary">MonitoringHub</strong> connects to the cameras, access
-            control and systems you already run, on any brand, with no rip-and-replace and no vendor
-            lock-in.
-          </p>
-        </div>
+      <Section className={band}>
+        <Heading eyebrow="The Solution" title="Every System. Every Brand. One Platform.">
+          <strong className="font-semibold text-foreground">MonitoringHub</strong> connects to the cameras, access
+          control and systems you already run, on any brand, with no rip-and-replace and no vendor
+          lock-in.
+        </Heading>
         <ArchitectureDiagram />
-      </Section>
 
-      <Section className="pt-6 lg:pt-6">
         <h2 className="sr-only">Integrations</h2>
-        <CompatibilityTabs />
-        <p className="mx-auto mt-8 max-w-[55ch] text-center font-semibold">
+        <div className="mt-16 lg:mt-20">
+          <CompatibilityTabs />
+        </div>
+        <p className="mt-8 max-w-[60ch] font-medium">
           Works with the cameras, NVRs and access control you already have installed — any brand, always.
         </p>
       </Section>
 
-      <Section alt>
-        <div className={centred}>
-          <p className={eyebrow}>Key Features</p>
-          <h2 className="text-h2">Any Brand. Any Deployment. Pay Per Module.</h2>
-        </div>
-        <div className="grid gap-4 lg:grid-cols-6">
-          <div className={cn('mh4-close-wb rounded-lg! lg:col-span-6')}>
+      <Section alt className={band}>
+        <Heading eyebrow="Key Features" title="Any Brand. Any Deployment. Pay Per Module." />
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-6">
+          <div className={cn(litCard, 'grid grid-cols-2 gap-x-6 gap-y-8 p-6 sm:p-8 md:col-span-2 lg:col-span-6 lg:gap-x-16 lg:p-10')}>
             {[
               [120, '+', 'integrations'],
               [9, '', 'Modules'],
             ].map(([value, suffix, label]) => (
-              <p key={label} className="font-heading text-display!">
-                <CountUp value={value as number} />
-                <span className="text-primary">{suffix}</span>{' '}
-                <span className="text-lg text-primary-hover">{label}</span>
+              <p key={label} className="flex items-baseline gap-x-3 font-heading text-lg font-medium text-muted-foreground max-sm:flex-col max-sm:gap-y-1.5">
+                <span className="text-[2.75rem] leading-none font-bold tracking-tight text-foreground lg:text-6xl">
+                  <Counter value={value as number} suffix={suffix as string} />
+                </span>
+                {label}
               </p>
             ))}
-            <div className="col-span-2 overflow-x-auto">
+            <div className="col-span-2">
               <IntegrationFlow />
             </div>
-            <p className="text-muted-foreground">
-              <strong className="text-foreground">Brand-agnostic across 120+ integrations:</strong> any
+            <p className="max-w-[48ch] text-muted-foreground max-sm:col-span-2">
+              <strong className="font-semibold text-foreground">Brand-agnostic across 120+ integrations:</strong> any
               camera, any VMS, any access control brand, no exceptions.
             </p>
-            <p className="text-muted-foreground">
-              <strong className="text-foreground">9 modules, each licensed separately,</strong> so you
+            <p className="max-w-[48ch] text-muted-foreground max-sm:col-span-2">
+              <strong className="font-semibold text-foreground">9 modules, each licensed separately,</strong> so you
               scale cost with capability.
             </p>
           </div>
 
-          <div className={cn(card, 'mh-glow mh-alerts p-6 lg:col-span-2')}>
+          <div className={cn(litCard, 'group p-6 lg:col-span-2 lg:p-8')}>
             <p className="text-muted-foreground">
               <span className="text-foreground">Alerts reach your team over email, SMS and WhatsApp,</span>{' '}
               not just inside the platform.
             </p>
-            <ul className="mt-5 grid gap-3">
-              {[
-                ['Email', <Mail key="m" aria-hidden className="size-5" />],
-                ['SMS', <Icon.SmsIcon key="s" />],
-                ['WhatsApp', <Icon.WhatsappIcon key="w" />],
-              ].map(([name, glyph]) => (
-                <li key={name as string} className="flex items-center gap-3 rounded-md border border-border px-4 py-3 text-sm font-semibold">
-                  {glyph}
+            <ul className="mt-6">
+              {([['email', 'Email'], ['sms', 'SMS'], ['whatsapp', 'WhatsApp']] as const).map(([icon, name], index) => (
+                <li key={name} className="flex items-center gap-4 border-t border-border py-3 font-heading text-[0.9375rem] font-semibold last:pb-0">
+                  <LineIcon name={icon} className="size-8" />
                   {name}
-                  <span aria-hidden className="h-1.5 flex-1 rounded-full bg-line-strong" />
-                  <span aria-hidden className="size-2.5 rounded-full bg-warning motion-safe:animate-pulse" />
+                  <span aria-hidden className="relative h-px flex-1 bg-border">
+                    <span
+                      style={{ transitionDelay: `${index * 90}ms` }}
+                      className="absolute inset-0 origin-left scale-x-0 bg-primary transition-transform duration-500 ease-out group-hover:scale-x-100 motion-reduce:transition-none"
+                    />
+                  </span>
+                  <span aria-hidden className="size-2 rounded-full bg-primary" />
                 </li>
               ))}
             </ul>
           </div>
-          <div className={cn(card, 'mh-glow mh-hw flex flex-col p-6 lg:col-span-4 lg:p-8')}>
-            <p>Manage and monitor from the web or your phone,</p>
-            <p className="font-heading text-h3 text-primary">no dedicated hardware needed</p>
-            <p className="text-muted-foreground">to check in</p>
-            <div className="mt-auto flex items-end justify-between gap-6 pt-8 [&>svg]:max-w-[45%]">
-              <span className="mh-icon contents"><Icon.NoHardwareIcon /></span>
-              <span className="mh-icon contents"><Icon.DevicesIcon /></span>
+          <div className={cn(litCard, 'flex flex-col p-6 lg:col-span-4 lg:p-8')}>
+            <p className="text-muted-foreground">
+              Manage and monitor from the web or your phone,
+              <span className="my-1 block font-heading text-h3 text-foreground">no dedicated hardware needed</span>
+              to check in
+            </p>
+            <div className="mt-auto flex items-end justify-between gap-6 pt-8">
+              <LineIcon name="noServer" className="size-24 lg:size-28" />
+              <span aria-hidden className="mb-12 h-px flex-1 border-t border-dashed border-line-strong lg:mb-14" />
+              <LineIcon name="devices" className="size-24 lg:size-28" />
             </div>
           </div>
 
-          <div className={cn(card, 'mh-glow mh-audit p-6 lg:col-span-2')}>
+          <div className={cn(litCard, 'flex flex-col p-6 lg:col-span-2 lg:p-8')}>
             <p className="text-muted-foreground">
               <span className="text-foreground">Full audit trail on every alert,</span> built for compliance review.
             </p>
-            <div className="mt-6 flex justify-center"><Icon.AuditTrailIcon /></div>
+            <div aria-hidden className="mt-auto flex items-center gap-5 pt-7">
+              <ChainArt className="h-[7.125rem] shrink-0" />
+              <span className="grid flex-1 gap-9">
+                {['w-full', 'w-2/3', 'w-5/6'].map((width) => (
+                  <span key={width} className={cn('h-px bg-line-strong', width)} />
+                ))}
+              </span>
+            </div>
           </div>
-          <div className={cn(card, 'mh-glow mh-deploy p-6 lg:col-span-2')}>
+          <div className={cn(litCard, 'flex flex-col p-6 lg:col-span-2 lg:p-8')}>
             <p className="text-muted-foreground">
               <span className="text-foreground">Flexible deployment —</span> on-premises, private cloud, or
               SaaS, whichever fits your IT policy.
             </p>
-            <ul className="mt-6 flex justify-between gap-2 text-center text-xs font-semibold">
-              {[
-                ['On-premises', <Icon.OnPremIcon key="o" />],
-                ['Private cloud', <Icon.PrivateCloudIcon key="p" />],
-                ['SaaS', <Icon.SaasIcon key="s" />],
-              ].map(([name, glyph]) => (
-                <li key={name as string} className="grid justify-items-center gap-2">
-                  <span className="grid size-12 place-items-center rounded-md border border-border">{glyph}</span>
-                  {name}
+            <ul className="mt-auto grid grid-cols-3 gap-4 pt-7 text-sm font-medium">
+              {['On-premises', 'Private cloud', 'SaaS'].map((mode) => (
+                <li key={mode}>
+                  <DeployArt mode={mode} />
+                  <span className="mt-3 block">{mode}</span>
                 </li>
               ))}
             </ul>
           </div>
-          <p className={cn(card, 'mh-glow mh-sync flex items-center gap-4 p-6 font-semibold lg:col-span-2 [&>svg]:shrink-0')}>
-            <Icon.UpgradesIcon />
+          <p className={cn(litCard, 'flex flex-col justify-between gap-7 p-6 font-heading text-h3 md:max-lg:col-span-2 lg:col-span-2 lg:p-8')}>
             Platform upgrades included, always.
+            <LineIcon name="upgrades" className="size-24" />
           </p>
         </div>
       </Section>
 
-      <Section>
-        <div className={centred}>
-          <h2 className="text-h2">Modular by Design. Built to Scale.</h2>
-          <p className="mt-5 text-body-lg">
-            A Hub is a self-contained module of the platform, built for one operational job.{' '}
-            <span className="text-muted-foreground">
-              Start with the one you need today and add more as you grow, with no switching systems and
-              no starting over.
-            </span>
-          </p>
-        </div>
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-12">
-          {hubs.map(([key, name, Glyph, span, text]) => (
-            <li key={key} className={cn('mh-glow flex min-h-60 flex-col rounded-lg border border-border bg-background p-6', `mh-hub-${key}`, span)}>
-              <h3 className="text-h3">{name}</h3>
-              <p className="mt-3 text-sm text-muted-foreground">{text}</p>
-              <div className="mt-auto flex items-end justify-between gap-4 pt-4">
-                <KnowMore name={name} />
-                <span className="mh-icon [&>svg]:size-8"><Glyph /></span>
-              </div>
-            </li>
+      <Section className={cn(band, 'overflow-x-clip')}>
+        <Heading title="Modular by Design. Built to Scale.">
+          <span className="text-foreground">
+            A Hub is a self-contained module of the platform, built for one operational job.
+          </span>{' '}
+          Start with the one you need today and add more as you grow, with no switching systems and
+          no starting over.
+        </Heading>
+        {/* A swipeable track on phones, as on the homepage. */}
+        <GlideList
+          initial={hubs[0][0]}
+          className="relative flex gap-4 max-md:-mx-(--gutter) max-md:snap-x max-md:snap-mandatory max-md:scroll-px-(--gutter) max-md:overflow-x-auto max-md:px-(--gutter) max-md:py-1 max-md:[scrollbar-width:none] md:grid md:grid-cols-2 lg:grid-cols-4"
+        >
+          {hubs.map(([name, text]) => (
+            <GlideItem
+              key={name}
+              name={name}
+              className={cn(card, 'flex flex-col glow-edge p-6 max-md:w-[17.5rem] max-md:shrink-0 max-md:snap-start')}
+              lightClassName="border-primary bg-[radial-gradient(90%_60%_at_50%_0%,rgb(27_169_214/0.2),transparent)]"
+            >
+              <HubArt hub={name} />
+              <h3 className="mt-5 text-h3">{name}</h3>
+              <p className="mt-2 mb-6 text-base text-muted-foreground">{text}</p>
+              <p className="mt-auto">
+                <MicroPill href={`/platform/${name.toLowerCase()}`} stretched>
+                  Know More<span className="sr-only"> about {name}</span>
+                </MicroPill>
+              </p>
+            </GlideItem>
           ))}
-          <li className="mh-glow mh-hub-ai flex min-h-60 flex-col rounded-lg border border-dashed border-ai-text bg-background p-6 lg:col-span-3">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <h3 className="text-h3">IntellveAI</h3>
-              <span className="rounded-full border border-ai-text px-2.5 py-0.5 font-heading text-[0.6875rem] font-semibold text-ai-text uppercase">
-                coming soon
-              </span>
-            </div>
-            <p className="mt-3 text-sm text-muted-foreground">
-              The intelligence engine that correlates events across every module, so your team verifies
-              faster and acts on what matters.
-            </p>
-            <span className="mh-icon mt-auto self-end pt-4 [&>svg]:size-8"><Icon.IntellveAiIcon /></span>
-          </li>
-        </ul>
+        </GlideList>
+        <IntellveAiCard text="The intelligence engine that correlates events across every module, so your team verifies faster and acts on what matters." />
       </Section>
 
-      <Section alt>
-        <h2 className="mb-10 text-center text-h2">Real Scenarios. Real Control.</h2>
-        <ul className="border-b border-border">
-          {scenarios.map(([Glyph, name, text]) => (
-            <li key={name} className="group grid items-center gap-x-10 gap-y-2 border-t border-border py-5 transition-colors hover:bg-card md:grid-cols-2">
-              <h3 className="flex items-center gap-4 text-h3">
-                <span className="grid size-12 shrink-0 place-items-center rounded-sm border border-border bg-card group-hover:border-primary [&>svg]:size-7">
-                  <Glyph />
-                </span>
+      <Section alt className={band}>
+        <Heading title="Real Scenarios. Real Control." />
+        <GlideList initial={scenarios[0][1]} className="border-b border-border">
+          {scenarios.map(([icon, name, text]) => (
+            <GlideItem
+              key={name}
+              name={name}
+              className="grid items-center gap-x-10 gap-y-3 border-t border-border px-4 py-5 [--rest:var(--input)] sm:px-6 md:grid-cols-2"
+              lightClassName="rounded-md bg-card"
+            >
+              <h3 className="flex items-center gap-5 text-h3">
+                <LineIcon name={icon} />
                 {name}
               </h3>
               <p className="text-muted-foreground">{text}</p>
-            </li>
+            </GlideItem>
           ))}
-        </ul>
+        </GlideList>
 
-        <div className="mt-16 mb-10 text-center">
-          <h2 className="text-h2">One Platform. Every Role That Matters.</h2>
-          <p className="mx-auto mt-5 max-w-[60ch] text-muted-foreground">
+        <div className="mt-20 lg:mt-24">
+          <Heading title="One Platform. Every Role That Matters.">
             Whether you’re running one site or one thousand, on a single Hub or the whole platform,
             MonitoringHub scales with you.
-          </p>
+          </Heading>
         </div>
-        <ul className="grid gap-4 md:grid-cols-[1fr_1.32fr_0.8fr]">
-          {roles.map(([role, image, text]) => (
-            <li key={role} className={cn(card, 'group overflow-hidden')}>
-              <div className="relative h-56 overflow-hidden lg:h-72">
-                <Image
-                  src={`/monitoringhub/${image}.webp`}
-                  alt=""
-                  fill
-                  sizes="(min-width: 768px) 42vw, 100vw"
-                  className="object-cover object-top transition-transform duration-500 group-hover:scale-105 motion-reduce:transform-none"
-                />
-                <h3 className="absolute bottom-4 left-4 rounded-full bg-foreground px-5 py-1.5 font-heading text-sm font-semibold text-background">
-                  {role}
-                </h3>
-              </div>
-              <p className="p-6 font-semibold">{text}</p>
+        <ul className="grid gap-4 lg:grid-cols-3">
+          {roles.map(({ role, slug, position, text, cta }, index) => (
+            <li key={role} className="flex">
+              <Reveal
+                order={index}
+                className={cn(card, 'group relative isolate flex w-full flex-col overflow-hidden transition-[border-color] duration-300 hover:border-primary/50 has-focus-visible:border-primary/50 md:max-lg:grid md:max-lg:grid-cols-[1fr_1.4fr]')}
+              >
+                <div className="relative h-64 overflow-hidden md:max-lg:h-full lg:h-72">
+                  <Image
+                    src={`/monitoringhub/${slug}.webp`}
+                    alt=""
+                    fill
+                    sizes="(min-width: 1024px) 33vw, (min-width: 768px) 42vw, 100vw"
+                    className={cn('object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none max-md:mask-b-from-45% md:max-lg:mask-r-from-60% lg:mask-b-from-45%', position)}
+                  />
+                  <div aria-hidden className="absolute inset-0 glow-edge" />
+                </div>
+                <div className="relative flex flex-1 flex-col p-7 max-md:-mt-14 lg:-mt-14">
+                  <h3 className="text-h3">{role}</h3>
+                  <p className="mt-2 mb-7 text-muted-foreground">{text}</p>
+                  <p className="mt-auto">
+                    <MicroPill href={`/solutions/roles/${slug}`} stretched>
+                      {cta}
+                    </MicroPill>
+                  </p>
+                </div>
+              </Reveal>
             </li>
           ))}
         </ul>
 
-        <div className={cn(card, 'mh-cta relative mt-4 flex flex-col items-start justify-between gap-8 overflow-hidden p-8 lg:flex-row lg:items-center lg:px-12')}>
-          <div aria-hidden className="mh-grid-bg pointer-events-none absolute inset-0" />
-          <span className="relative hidden lg:block [&>svg]:h-auto [&>svg]:w-32"><Icon.CtaFlowIcon /></span>
-          <h2 className="relative max-w-md text-h3">See MonitoringHub working on your systems.</h2>
-          <Button asChild variant="cta" size="pill" className="relative">
-            <Link href="/request-a-demo">
-              Request a Demo
-              <ArrowRight aria-hidden />
-            </Link>
-          </Button>
-        </div>
+        <CtaBanner className="mt-16 lg:mt-20" title="See MonitoringHub working on your systems." />
       </Section>
 
-      <Section>
-        <h2 className="mb-6 text-h3">FAQ</h2>
-        {faqs.map(([question, answer], i) => (
-          <details key={question} name="mh-faq" open={i === 0} className="mh-faq group border-t border-border last:border-b">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 font-heading text-lg font-semibold [&::-webkit-details-marker]:hidden">
-              {question}
-              <Plus aria-hidden className="size-5 shrink-0 text-primary group-open:hidden" />
-              <Minus aria-hidden className="hidden size-5 shrink-0 text-primary group-open:block" />
-            </summary>
-            <p className="max-w-[75ch] pb-6 text-muted-foreground">{answer}</p>
-          </details>
-        ))}
+      <Section className={band}>
+        <Faqs title="FAQ" items={faqs} />
       </Section>
 
-      <Section alt>
-        <div className={centred}>
-          <h2 className="text-h2">Real results, already delivered, not projections.</h2>
-          <p className="mx-auto mt-5 max-w-[60ch] text-muted-foreground">
-            This is what the team behind the MonitoringHub platform already delivers for an NBFC
-            (Non-Banking Financial Company) client running 3,500+ branches.
-          </p>
-        </div>
-        <p className="flex flex-wrap items-center gap-4 border-b-2 border-foreground pb-5 font-heading font-semibold">
-          <span className="rounded-full bg-brand px-5 py-2 text-xs uppercase">Case study</span>
+      <Section alt className={band}>
+        <Heading title="Real results, already delivered, not projections.">
+          This is what the team behind the MonitoringHub platform already delivers for an NBFC
+          (Non-Banking Financial Company) client running 3,500+ branches.
+        </Heading>
+        <p className="mb-6 flex flex-wrap items-center gap-4 font-heading font-semibold">
+          <span className="rounded-full border border-primary/50 px-3.5 py-1.5 text-eyebrow text-primary uppercase">Case study</span>
           NBFC client · 3,500+ branches
         </p>
-        <dl className="grid border-b border-border md:grid-cols-2 [&>div]:border-b [&>div]:border-border [&>div]:py-10 md:[&>div]:px-8 md:[&>div:nth-child(odd)]:border-r md:[&>div:nth-child(odd)]:pl-0 md:[&>div:nth-child(n+3)]:border-b-0 [&_dd]:text-display [&_dd]:text-primary-hover [&_dt]:text-body-lg">
-          <Figure value={12} prefix="$" suffix="M" label="in cost savings" />
-          <Figure value={40} suffix="%" label="lower insurance premiums" />
-          <Figure
-            value={2000}
-            label={
-              <>
-                200,000 events reduced to 2,000 actionable alerts a day
-                <span aria-hidden className="mt-4 block h-2 overflow-hidden rounded-full bg-line-strong">
-                  <span className="block h-full w-[1%] min-w-2 bg-primary" />
-                </span>
-                <span className="mt-2 flex justify-between gap-4 text-xs">
-                  <span>2,000 actionable alerts</span>
-                  <span>200,000 events</span>
-                </span>
-              </>
-            }
-          />
-          <Figure value={25} suffix="+" label="leading banks already on the platform" />
-        </dl>
+        <div className="grid gap-4 lg:grid-cols-[1.35fr_1fr]">
+          <Reveal className="rounded-lg bg-brand-tile p-7 text-brand-foreground lg:p-9">
+            <Figure large value={12} prefix="$" suffix="M" label="in cost savings" />
+          </Reveal>
+          <Reveal order={1} className={cn(card, 'p-7 lg:p-9')}>
+            <Figure large value={40} suffix="%" label="lower insurance premiums" />
+          </Reveal>
+          <Reveal className={cn(card, 'p-7 lg:p-9')}>
+            <Figure large value={2000} label="200,000 events reduced to 2,000 actionable alerts a day" />
+            <div className="group mt-7">
+              <EventTicks />
+              <div className="mt-3 flex justify-between gap-4 text-sm text-muted-foreground">
+                <span>2,000 actionable alerts</span>
+                <span>200,000 events</span>
+              </div>
+            </div>
+          </Reveal>
+          <Reveal order={1} className={cn(card, 'p-7 lg:p-9')}>
+            <Figure large value={25} suffix="+" label="leading banks already on the platform" />
+          </Reveal>
+        </div>
 
-        <p className="mt-12 border-b border-line-strong pb-4 font-heading text-eyebrow text-primary uppercase">Case Studies</p>
-        <ul className="grid gap-x-4 gap-y-10 md:grid-cols-2">
+        <p className="mt-16 mb-6 font-heading text-eyebrow text-primary uppercase lg:mt-20">Case Studies</p>
+        <ul className="grid gap-4 md:grid-cols-2">
           {[
-            ['Lighthouse Learning', <Icon.CaseFlowIcon key="a" />, 'Every campus on one screen, with real-time alerts instead of after-the-fact review.'],
-            ['Bisleri', <Icon.CaseFlow2Icon key="b" />, 'One platform for every plant, replacing site-by-site visits with centralized oversight.'],
-          ].map(([name, glyph, text]) => (
-            <li key={name as string} className="pt-5">
-              {glyph}
-              <h3 className="mt-5 text-h3">MonitoringHub × {name}</h3>
-              <p className="mt-3 max-w-[55ch] text-muted-foreground">{text}</p>
-              <Button asChild variant="quiet" size="pill" className="mt-5">
-                <Link href="/resources/case-studies">
-                  Read the case study<span className="sr-only">: {name}</span>
-                </Link>
-              </Button>
+            ['Lighthouse Learning', 'Education', 'Every campus on one screen, with real-time alerts instead of after-the-fact review.'],
+            ['Bisleri', 'Manufacturing', 'One platform for every plant, replacing site-by-site visits with centralized oversight.'],
+          ].map(([name, sector, text]) => (
+            <li key={name} className={cn(card, 'group relative flex flex-col overflow-hidden glow-edge transition-colors duration-300 hover:border-primary/50 has-focus-visible:border-primary/50 xl:flex-row-reverse')}>
+              <div aria-hidden className="h-56 shrink-0 p-5 [--line-strong:var(--input)] max-xl:pb-0 xl:h-auto xl:w-[42%] xl:pl-0">
+                <ResultsArt sector={sector} />
+              </div>
+              <div className="flex flex-1 flex-col p-7 lg:p-8">
+                <h3 className="text-h3">MonitoringHub × {name}</h3>
+                <p className="mt-3 mb-7 max-w-[55ch] text-muted-foreground">{text}</p>
+                <p className="mt-auto">
+                  <MicroPill href="/resources/case-studies" stretched>
+                    Read the case study<span className="sr-only">: {name}</span>
+                  </MicroPill>
+                </p>
+              </div>
             </li>
           ))}
         </ul>
 
-        <CertificationStrip className="mt-16" />
+        <CertificationStrip className="mt-16 lg:mt-20" />
 
-        <div className={cn(card, 'mt-5 grid items-center gap-10 p-7 lg:grid-cols-2 lg:p-12')}>
+        <div className={cn(card, 'mt-5 grid items-center gap-12 glow-edge p-7 lg:grid-cols-2 lg:gap-20 lg:p-12')}>
           <div>
             <h2 className="text-h2">Building the Ecosystem Around MonitoringHub?</h2>
             <p className="mt-5 max-w-[55ch] text-muted-foreground">
@@ -546,29 +541,26 @@ export default function MonitoringHubPage() {
               video management (RVM) companies to bring the MonitoringHub platform into more sites,
               faster. If you’re building on top of security, video and operational systems, let’s talk.
             </p>
-            <Button asChild variant="cta" size="pill" className="mt-8">
-              <Link href="/partners">Explore Partnership</Link>
-            </Button>
+            <MicroPill href="/partners" className="mt-8">
+              Explore Partnership
+            </MicroPill>
           </div>
           <PartnerDiagram />
         </div>
       </Section>
 
-      <Section>
-        <div className="relative grid items-center gap-10 overflow-hidden rounded-xl border border-line-strong bg-card p-6 lg:grid-cols-2 lg:p-12">
-          <div aria-hidden className="pointer-events-none absolute -bottom-80 left-1/4 size-[40rem] glow-cyan" />
-          <div className="relative">
+      <Section className={band}>
+        <div className="grid items-center gap-10 rounded-xl edge-gradient p-6 sm:p-8 lg:grid-cols-2 lg:gap-16 lg:p-12">
+          <div>
             <h2 className="text-h2">
-              Stop juggling multiple systems. <span className="block text-primary-hover">Start with one.</span>
+              Stop juggling multiple systems. <span className="block">Start with one.</span>
             </h2>
             <p className="mt-5 max-w-[46ch] text-body-lg text-muted-foreground">
               Not ready for the full platform yet? Start with a single Hub and grow from there.
             </p>
-            <div className="mt-8">
-              <OverviewButton />
-            </div>
+            <OverviewPill className="mt-8" />
           </div>
-          <div className="relative rounded-lg border border-border bg-surface-alt p-6">
+          <div className="rounded-lg border border-border bg-background p-6 sm:p-8">
             <QuickDemoForm />
           </div>
         </div>

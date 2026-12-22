@@ -1,12 +1,11 @@
 'use client'
 
-import { ArrowUpRight } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
 import Image from 'next/image'
-import Link from 'next/link'
 import { useState } from 'react'
 
 import { FilterPills } from '@/components/home/filter-pills'
+import { MicroPill } from '@/components/site/cta'
 import { industryGroups, industryList } from '@/lib/industries'
 import { cn } from '@/lib/utils'
 
@@ -104,15 +103,9 @@ function IndustryCard({ industry }: { industry: (typeof industryList)[number] })
               </li>
             ))}
           </ul>
-          <Link
-            href={href}
-            className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full border border-line-strong py-1.5 pr-1.5 pl-4 font-heading text-sm font-semibold transition-colors duration-300 group-hover:border-primary after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-ring focus-visible:after:ring-inset"
-          >
+          <MicroPill href={href} stretched className="mt-6">
             Explore {short}
-            <span className="grid size-8 place-items-center rounded-full bg-accent text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-primary-foreground">
-              <ArrowUpRight aria-hidden className="size-4" />
-            </span>
-          </Link>
+          </MicroPill>
         </div>
       </div>
     </article>

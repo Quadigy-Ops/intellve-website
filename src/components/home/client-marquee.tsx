@@ -36,10 +36,38 @@ function ClientBadge({ name, file, art: [x, y, width, height] }: (typeof clients
 }
 
 /**
- * The trust bar under the hero. The track holds the set four times and moves by half its width, so
- * the loop has no gap on wide screens. It pauses on hover, and on focus for keyboard and touch.
- * With reduced motion it is a plain wrapped row.
+ * The approved client logos on a loop. The track holds the set four times and moves by half its
+ * width, so there is no gap on wide screens. It pauses on hover, and on focus for keyboard and
+ * touch. With reduced motion it is a plain wrapped row.
  */
+export function ClientLogos() {
+  return (
+    <div
+      role="group"
+      aria-label="Client logos. Scrolling pauses while focused."
+      tabIndex={0}
+      className="group/marquee overflow-hidden rounded-[16px] mask-x-from-92% motion-reduce:mask-none"
+    >
+      <div className="flex w-max animate-marquee group-hover/marquee:[animation-play-state:paused] group-focus/marquee:[animation-play-state:paused] motion-reduce:w-auto motion-reduce:animate-none">
+        {[0, 1, 2, 3].map((copy) => (
+          <ul
+            key={copy}
+            aria-hidden={copy > 0 || undefined}
+            className={cn('flex gap-3 pr-3 motion-reduce:flex-wrap motion-reduce:pr-0', copy > 0 && 'motion-reduce:hidden')}
+          >
+            {clients.map((client) => (
+              <li key={client.file} className="shrink-0">
+                <ClientBadge {...client} />
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+/** The trust bar under the hero. */
 export function ClientMarquee() {
   return (
     <section aria-labelledby="clients-heading" className="pb-16 lg:pb-20">
@@ -49,27 +77,8 @@ export function ClientMarquee() {
             Trusted by teams running some of India’s most demanding sites to do more than detect:{' '}
             <span className="text-foreground">verify faster, decide faster, respond as one.</span>
           </h2>
-          <div
-            role="group"
-            aria-label="Client logos. Scrolling pauses while focused."
-            tabIndex={0}
-            className="group/marquee mt-6 overflow-hidden rounded-[16px] mask-x-from-92% motion-reduce:mask-none"
-          >
-            <div className="flex w-max animate-marquee group-hover/marquee:[animation-play-state:paused] group-focus/marquee:[animation-play-state:paused] motion-reduce:w-auto motion-reduce:animate-none">
-              {[0, 1, 2, 3].map((copy) => (
-                <ul
-                  key={copy}
-                  aria-hidden={copy > 0 || undefined}
-                  className={cn('flex gap-3 pr-3 motion-reduce:flex-wrap motion-reduce:pr-0', copy > 0 && 'motion-reduce:hidden')}
-                >
-                  {clients.map((client) => (
-                    <li key={client.file} className="shrink-0">
-                      <ClientBadge {...client} />
-                    </li>
-                  ))}
-                </ul>
-              ))}
-            </div>
+          <div className="mt-6">
+            <ClientLogos />
           </div>
         </div>
       </div>

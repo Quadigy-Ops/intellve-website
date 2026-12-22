@@ -5,7 +5,11 @@ import { motion } from 'motion/react'
 const inputs = Array.from({ length: 8 }, (_, index) => 12 + index * 18)
 
 /** Eight Hubs, one engine. IntellveAI is not shipping yet, so this card has no action. */
-export function IntellveAiCard() {
+export function IntellveAiCard({
+  text = 'An engine that will connect events across every Hub to surface patterns and early warnings.',
+}: {
+  text?: string
+}) {
   return (
     <div className="mt-4 flex items-center justify-between gap-10 overflow-hidden rounded-lg edge-gradient p-5">
       <div>
@@ -15,9 +19,7 @@ export function IntellveAiCard() {
             Coming soon
           </span>
         </div>
-        <p className="mt-2 text-base text-muted-foreground">
-          An engine that will connect events across every Hub to surface patterns and early warnings.
-        </p>
+        <p className="mt-2 max-w-[80ch] text-base text-muted-foreground">{text}</p>
       </div>
       <motion.svg
         aria-hidden
