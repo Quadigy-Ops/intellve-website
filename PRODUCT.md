@@ -64,9 +64,10 @@ Sources for claims: `docs/client-brief/MonitoringHub Brochure 2026.pdf` (officia
 - Certifications: ISO 9001:2015, ISO 27001, CMMI ML3, STQC, OWASP, RDSO.
 - Contact details live in one place: `src/lib/site-config.ts`.
 - Downloadable brochure: `public/downloads/`.
+- Certification marks: official files in `public/brand/certifications/`.
 - Assets: logos in `public/brand/`; current-site screenshots in `docs/client-brief/existing-work/`.
 
-Not on hand: customer logo files, integration brand logos, certification badge files, product UI screenshots, case-study documents, compatibility sheet, leader bios, testimonials.
+Not on hand: customer logo files, integration brand logos, product UI screenshots, case-study documents, compatibility sheet, leader bios, testimonials.
 
 ## Product Principles
 
@@ -97,5 +98,6 @@ WCAG 2.1 AA. Keyboard navigable, visible focus, reduced motion honoured, respons
 ## Open Decisions
 
 - Fire panels: the brochure and ControlHub copy say they can be armed and disarmed; internal copy guidance says they only send events.
+- **[VERIFY WITH CLIENT]** Modbus, BACnet and OSDP support. No client document confirms them, so pages list ONVIF, RTSP, SIA and REST API only. OSDP still labels the sample access console in the homepage 4-step section (`src/components/home/response-preview.tsx`).
 - Copy not yet supplied for Why Intellve, About Us and Resources.
 - Whether customers named only in the design mockup (SBI, ICICI Bank, HDFC Bank, ONGC MRPL, NHAI, DRDO, GMR) may be published.

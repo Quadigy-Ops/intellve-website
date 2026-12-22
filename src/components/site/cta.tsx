@@ -1,20 +1,42 @@
 import { ArrowRight } from 'lucide-react'
+import Image from 'next/image'
 import Link from 'next/link'
 
 import { Button } from '@/components/ui/button'
 import { siteConfig } from '@/lib/site-config'
+import { cn } from '@/lib/utils'
 
-export function ArrowLink({ href, children }: { href: string; children: React.ReactNode }) {
+/** The site's inline call to action. Inside a `group` card it also responds to the card's hover. */
+export function ArrowLink({
+  href,
+  className,
+  children,
+}: {
+  href: string
+  className?: string
+  children: React.ReactNode
+}) {
   return (
     <Link
       href={href}
-      className="group inline-flex items-center gap-2 py-2.5 font-semibold text-primary hover:text-primary-hover"
+      className={cn(
+        'group inline-flex min-h-11 items-center gap-3 font-heading text-[0.9375rem] font-medium tracking-tight text-foreground transition-colors hover:text-primary group-hover:text-primary',
+        className,
+      )}
     >
-      {children}
-      <ArrowRight
-        aria-hidden
-        className="size-4 transition-transform group-hover:translate-x-1 motion-reduce:transition-none"
-      />
+      <span className="relative py-1">
+        {children}
+        <span
+          aria-hidden
+          className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-primary transition-transform duration-300 ease-out group-hover:scale-x-100 group-focus-visible:scale-x-100 motion-reduce:transition-none"
+        />
+      </span>
+      <span className="grid size-6 shrink-0 place-items-center rounded-full border border-border transition-colors duration-300 group-hover:border-primary group-hover:bg-primary/15">
+        <ArrowRight
+          aria-hidden
+          className="size-3.5 transition-transform duration-300 ease-out group-hover:translate-x-[3px] motion-reduce:transition-none"
+        />
+      </span>
     </Link>
   )
 }
@@ -27,37 +49,29 @@ export function DemoButton() {
   )
 }
 
-export function MidCta({ title, text }: { title: string; text: string }) {
+export function ClosingCta({ title, text, className }: { title: string; text: string; className?: string }) {
   return (
-    <section className="bg-brand-tile px-4 py-14 text-brand-foreground lg:px-10">
-      <div className="mx-auto flex max-w-site flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
-        <div className="max-w-2xl">
-          <h2 className="text-h3">{title}</h2>
-          <p className="mt-3 text-brand-foreground/85">{text}</p>
-        </div>
-        <DemoButton />
-      </div>
-    </section>
-  )
-}
-
-export function ClosingCta({ title, text }: { title: string; text: string }) {
-  return (
-    <section className="px-4 py-16 lg:px-10 lg:py-28">
-      <div className="relative mx-auto max-w-site overflow-hidden rounded-xl edge-gradient px-6 py-14 lg:px-16 lg:py-20">
+    <section className={cn('px-4 py-16 lg:px-10 lg:py-28', className)}>
+      <div className="relative isolate mx-auto max-w-site overflow-hidden rounded-xl edge-gradient px-6 py-16 sm:px-10 lg:px-16 lg:py-28">
+        {/* The hero skyline again, darkened: the page ends where it began. */}
+        <Image
+          src="/home/connected-operations.webp"
+          alt=""
+          fill
+          sizes="(min-width: 1240px) 1240px, 100vw"
+          className="-z-10 object-cover object-[70%_30%]"
+        />
         <div
           aria-hidden
-          className="pointer-events-none absolute -top-60 -right-48 size-[36rem] glow-violet"
+          className="absolute inset-0 -z-10 bg-linear-to-t from-background via-background/85 to-background/45 lg:bg-linear-to-r lg:via-background/80 lg:to-background/25"
         />
-        <div className="relative">
-          <h2 className="max-w-3xl text-h2">{title}</h2>
-          <p className="mt-5 max-w-[60ch] text-body-lg text-muted-foreground">{text}</p>
-          <div className="mt-9 flex flex-wrap gap-3">
-            <DemoButton />
-            <Button asChild variant="quiet" size="pill">
-              <a href={`mailto:${siteConfig.email}`}>Talk to Our Experts</a>
-            </Button>
-          </div>
+        <h2 className="max-w-[16ch] text-display">{title}</h2>
+        <p className="mt-6 max-w-[44ch] text-body-lg text-foreground/90">{text}</p>
+        <div className="mt-9 flex flex-wrap gap-3">
+          <DemoButton />
+          <Button asChild variant="quiet" size="pill" className="bg-background">
+            <a href={`mailto:${siteConfig.email}`}>Talk to Our Experts</a>
+          </Button>
         </div>
       </div>
     </section>

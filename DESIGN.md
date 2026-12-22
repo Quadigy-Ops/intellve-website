@@ -91,7 +91,7 @@ Eyebrows are part of the approved system; use one only where it names the produc
 
 ## Layout
 
-Container `max-w-site` (1240px), side padding 16px on phones and 40px on desktop. Section rhythm 112 to 128px on desktop, about 64 to 80px on phones. Alternate `bg-0` and `surface-alt` bands to separate sections. Bento grids lead with the strongest proof and collapse to one column below 900px. Vary section structure; not every section is a card grid.
+Container `max-w-site` (1240px), side padding 16px on phones and 40px on desktop. Section rhythm 112 to 128px on desktop, about 64 to 80px on phones; the homepage uses 96px and 80px (`py-20 lg:py-24`). Alternate `bg-0` and `surface-alt` bands to separate sections. Bento grids lead with the strongest proof and collapse to one column below 900px. Vary section structure; not every section is a card grid.
 
 ## Elevation & Depth
 

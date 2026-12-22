@@ -78,7 +78,7 @@ Each listing also needs a detail template at `…/[slug]` (not counted in the 44
 
 ## Navigation
 
-Platform · Solutions · Resources · Partners · Contact Us · **Request a Demo**. Why Intellve and Company join when their pages are built. Platform and Solutions are menus, not pages. `/platform` and `/solutions` redirect to `/platform/monitoringhub` and `/solutions/industries`.
+Platform · Industries · Roles · Resources · Partners · Contact Us · **Request a Demo**. Why Intellve and Company join when their pages are built. Platform, Industries and Roles are menus, not pages. `/platform` and `/solutions` redirect to `/platform/monitoringhub` and `/solutions/industries`.
 
 ## Build shape
 

@@ -4,6 +4,7 @@ import React from 'react'
 
 import { SiteFooter } from '@/components/site/footer'
 import { SiteHeader } from '@/components/site/header'
+import { MotionProvider } from '@/components/site/motion-provider'
 import { siteConfig } from '@/lib/site-config'
 
 import './globals.css'
@@ -32,9 +33,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to content
         </a>
-        <SiteHeader />
-        <main id="main">{children}</main>
-        <SiteFooter />
+        <noscript>
+          {/* Scroll reveals start hidden; without JavaScript nothing would show them. */}
+          <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
+        <MotionProvider>
+          <SiteHeader />
+          <main id="main">{children}</main>
+          <SiteFooter />
+        </MotionProvider>
       </body>
     </html>
   )

@@ -1,0 +1,35 @@
+import {
+  Archive,
+  BellRing,
+  Building2,
+  Cctv,
+  ChartNoAxesColumn,
+  ClipboardList,
+  Factory,
+  Flame,
+  HeartPulse,
+  Landmark,
+  Send,
+  SlidersHorizontal,
+  TrainFront,
+  Warehouse,
+  type LucideIcon,
+} from 'lucide-react'
+
+/** One icon per Hub and industry, shared by the menu and the homepage. Keyed by navigation label. */
+export const icons: Record<string, LucideIcon> = {
+  WatchHub: Cctv,
+  AlarmHub: BellRing,
+  ControlHub: SlidersHorizontal,
+  BroadcastHub: Send,
+  VaultHub: Archive,
+  InsightHub: ChartNoAxesColumn,
+  PulseHub: HeartPulse,
+  AssetHub: ClipboardList,
+  'Banking & Financial Services': Landmark,
+  Manufacturing: Factory,
+  'Energy, Oil & Utilities': Flame,
+  'Transport & Infrastructure': TrainFront,
+  'Smart City & Real Estate': Building2,
+  'Warehousing & Logistics': Warehouse,
+}

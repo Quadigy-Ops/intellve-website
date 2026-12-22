@@ -14,7 +14,7 @@ const groups: { title: string; links: NavLink[] }[] = [
       ...navLinks,
     ],
   },
-  ...navGroups.flatMap((group) => group.columns),
+  ...navGroups,
   { title: 'Legal', links: legalLinks },
 ]
 

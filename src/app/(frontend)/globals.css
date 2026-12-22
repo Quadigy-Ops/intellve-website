@@ -3,6 +3,8 @@
 @import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));
+/* Viewports with room for the pinned homepage stepper. Keep in step with STAGE in response-stepper.tsx. */
+@custom-variant stage (@media (min-width: 80rem) and (min-height: 43rem));
 
 @theme inline {
     --font-heading: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
@@ -84,6 +86,21 @@
     --text-body--line-height: 1.65;
 
     --container-site: 77.5rem;
+
+    --animate-node-pulse: node-pulse 2.8s ease-out infinite;
+    --animate-lane-flow: lane-flow 2.4s linear infinite;
+    --animate-tick-wave: tick-wave 0.5s ease-in-out;
+    @keyframes tick-wave {
+        50% { scale: 1 2.6; background-color: var(--primary); }
+    }
+    @keyframes node-pulse {
+        from { transform: scale(0.35); opacity: 0.9; }
+        70%, to { transform: scale(1); opacity: 0; }
+    }
+    @keyframes lane-flow {
+        from { stroke-dashoffset: 66; }
+        to { stroke-dashoffset: 0; }
+    }
 }
 
 /* System B is a dark-only system: there is no light theme. */
@@ -170,6 +187,70 @@
 
 @utility bg-brand-tile {
   background-image: linear-gradient(135deg, var(--brand), var(--brand-deep));
+}
+
+/* Fades a photograph into the canvas on every side. Beside the hero copy the left fade is long, so
+   the arcs pass behind the text; a mask, not an overlay, so the glow underneath still shows. */
+@utility mask-canvas {
+  mask-image:
+    linear-gradient(to right, var(--mask-feather, transparent, black 18%), black 88%, transparent),
+    linear-gradient(to bottom, transparent, black 16%, black 74%, transparent 98%);
+  mask-composite: intersect;
+  @media (min-width: 64rem) {
+    --mask-feather: transparent, rgb(0 0 0 / 0.2) 23%, black 46%;
+  }
+}
+
+/* Faint 1px drafting grid behind the hero copy. */
+@utility blueprint-grid {
+  opacity: 0.3;
+  background-image:
+    linear-gradient(to right, var(--line-strong) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line-strong) 1px, transparent 1px);
+  background-size: 4rem 4rem;
+  mask-image: radial-gradient(closest-side, black, transparent);
+}
+
+/* Line art inside this element takes `--trace`: the border colour at rest, cyan when it is active.
+   Touch screens have no hover, so they rest halfway. */
+@utility lights-up {
+  --trace: var(--rest, var(--border));
+  @media (hover: none) {
+    --trace: color-mix(in srgb, var(--primary) 45%, var(--border));
+  }
+  &:hover,
+  &:active,
+  &:focus-within {
+    --trace: var(--primary);
+  }
+}
+
+/* Raycast-style light along a card's top edge: a 1px highlight and a soft cyan fall-off. */
+@utility glow-edge {
+  background-image:
+    linear-gradient(to right, transparent, rgb(27 169 214 / 0.55), transparent),
+    radial-gradient(70% 45% at 50% 0%, rgb(27 169 214 / 0.15), transparent);
+  background-repeat: no-repeat;
+  background-size: 100% 1px, 100% 100%;
+}
+
+/* Brushed-metal edge for the certification seal: light, dark, light, then cyan. */
+@utility edge-seal {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--background), var(--background)) padding-box,
+    linear-gradient(120deg, var(--foreground), var(--input) 30%, var(--muted-foreground) 55%, var(--primary)) border-box;
+}
+
+/* A horizontal track that runs to both screen edges while its first card stays on the page grid.
+   The section around it clips the overflow. */
+@utility track-bleed {
+  margin-inline: calc(50% - 50vw);
+  padding-inline: calc(50vw - 50%);
+  scroll-padding-inline: max(1rem, 50vw - 38.75rem);
+  @media (min-width: 64rem) {
+    scroll-padding-inline: max(2.5rem, 50vw - 38.75rem);
+  }
 }
 
 /* Background glows: at most two per viewport, behind content, never stacked
