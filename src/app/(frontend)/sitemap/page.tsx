@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
 
+import { TextLink } from '@/components/ui/intellve-ui'
 import { legalLinks, liveRoutes, navGroups, navLinks, type NavLink } from '@/lib/navigation'
 
 export const metadata: Metadata = { title: 'Sitemap', alternates: { canonical: '/sitemap' } }
@@ -34,9 +34,9 @@ export default function SitemapPage() {
               <ul className="mt-4 space-y-2">
                 {links.map((link) => (
                   <li key={link.href}>
-                    <Link href={link.href} className="text-muted-foreground hover:text-foreground">
+                    <TextLink tone="quiet" href={link.href}>
                       {link.label}
-                    </Link>
+                    </TextLink>
                   </li>
                 ))}
               </ul>

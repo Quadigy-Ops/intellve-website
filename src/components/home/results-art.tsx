@@ -2,6 +2,8 @@
 
 import { motion } from 'motion/react'
 
+import { draw } from '@/lib/motion-presets'
+
 // 1px architectural drawings, one per sector tab. They draw in, then a signal runs the lines a few
 // times and stops. Decorative: the metrics beside them carry the facts.
 const base = 'stroke-line-strong'
@@ -17,7 +19,7 @@ function Draw({ d, order = 0, className = base }: { d: string; order?: number; c
       initial={{ pathLength: 0 }}
       whileInView={{ pathLength: 1 }}
       viewport={{ once: true }}
-      transition={{ duration: 1, delay: order * 0.07, ease: [0.16, 1, 0.3, 1] }}
+      transition={draw(order)}
     />
   )
 }

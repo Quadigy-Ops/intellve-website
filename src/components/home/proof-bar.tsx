@@ -4,6 +4,7 @@ import { ArrowRight } from 'lucide-react'
 import { motion } from 'motion/react'
 
 import { Counter } from '@/components/home/counter'
+import { enter, spring } from '@/lib/motion-presets'
 import { cn } from '@/lib/utils'
 
 /**
@@ -28,10 +29,10 @@ function Ticks({ total, lit, className }: { total: number; lit: (index: number) 
           }}
           // On hover a wave runs along the row once, passing through the lit ticks.
           style={{ animationDelay: `${(index / total) * 0.5}s` }}
-          transition={{ duration: 0.6, delay: 0.25 + (index / total) * 0.7, ease: [0.16, 1, 0.3, 1] }}
+          transition={enter(0.25 + (index / total) * 0.7)}
           className={cn('h-full flex-1 origin-bottom rounded-[1px] transition-[background-color,box-shadow,scale] duration-300',
             lit(index)
-              ? 'bg-primary-hover group-hover:scale-y-[1.18] group-hover:bg-primary group-hover:shadow-[0_0_14px_rgb(27_169_214/0.75)]'
+              ? 'bg-primary group-hover:scale-y-[1.18] group-hover:shadow-[0_0_14px_rgb(27_169_214/0.75)]'
               : 'bg-input group-hover:animate-tick-wave motion-reduce:animate-none',
           )}
         />
@@ -63,7 +64,7 @@ function Figures({ children }: { children: React.ReactNode }) {
   return (
     <motion.p
       variants={{ rest: { y: 0, scale: 1 }, hover: { y: -2, scale: 1.04 } }}
-      transition={{ type: 'spring', bounce: 0.2, visualDuration: 0.25 }}
+      transition={spring}
       className="origin-left"
     >
       {children}

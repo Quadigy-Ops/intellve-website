@@ -1,12 +1,11 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
 
 import { CertificationStrip } from '@/components/home/certification-strip'
 import { EstateExplorer } from '@/components/industries/estate-explorer'
 import { IndustryFinder } from '@/components/industries/industry-finder'
 import { CtaBanner } from '@/components/site/cta'
 import { band, Section } from '@/components/site/section'
-import { Button } from '@/components/ui/button'
+import { PrimaryCta, SecondaryCta } from '@/components/ui/intellve-ui'
 
 // Copy: docs/client-brief/content/updated_Industries_Overview_Copy.docx. Card details: src/lib/industries.ts.
 export const metadata: Metadata = {
@@ -29,12 +28,8 @@ export default function IndustriesPage() {
                 operational systems from any brand into one place, shaped around the risks and workflows of your sector.
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
-                <Button asChild variant="cta" size="pill">
-                  <a href="#find">Find Your Industry</a>
-                </Button>
-                <Button asChild variant="quiet" size="pill">
-                  <Link href="/request-a-demo">Request a Demo</Link>
-                </Button>
+                <PrimaryCta href="#find">Find Your Industry</PrimaryCta>
+                <SecondaryCta href="/request-a-demo">Request a Demo</SecondaryCta>
               </div>
             </div>
           </div>

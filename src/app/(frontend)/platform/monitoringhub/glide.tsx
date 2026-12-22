@@ -3,6 +3,7 @@
 import { motion } from 'motion/react'
 import { createContext, use, useId, useState } from 'react'
 
+import { spring } from '@/lib/motion-presets'
 import { cn } from '@/lib/utils'
 
 const GlideContext = createContext<{ id: string; active: string; setActive: (name: string) => void } | null>(null)
@@ -35,7 +36,7 @@ export function GlideItem({ name, className, lightClassName, children }: { name:
         <motion.span
           layoutId={id}
           aria-hidden
-          transition={{ type: 'spring', bounce: 0.14, visualDuration: 0.4 }}
+          transition={spring}
           className={cn('pointer-events-none absolute -inset-px -z-10 rounded-[inherit] border border-primary/60 glow-edge', lightClassName)}
         />
       )}

@@ -5,6 +5,7 @@ import { motion } from 'motion/react'
 import Image from 'next/image'
 import { useEffect, useState } from 'react'
 
+import { enter, spring } from '@/lib/motion-presets'
 import { cn } from '@/lib/utils'
 
 import { LineIcon, type IconName } from './icons'
@@ -71,7 +72,7 @@ export function HeroDiagram() {
                 vectorEffect="non-scaling-stroke"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                transition={{ duration: 0.5, delay: 0.1 + index * 0.06 }}
+                transition={enter(0.1 + index * 0.06)}
                 className={cn('transition-[stroke] duration-300', index === active ? 'stroke-primary' : 'stroke-line-strong')}
               />
             ))}
@@ -100,7 +101,7 @@ export function HeroDiagram() {
                   {on && (
                     <motion.span
                       layoutId="mh-hero-stage"
-                      transition={{ type: 'spring', bounce: 0.14, visualDuration: 0.4 }}
+                      transition={spring}
                       className="absolute -inset-px rounded-md border border-primary bg-primary/10"
                     />
                   )}
@@ -114,7 +115,7 @@ export function HeroDiagram() {
       </div>
       <div className="relative mx-[18%] h-14">
         <span className="absolute inset-0 rounded-b-md border border-t-0 border-dashed border-primary/60" />
-        <ArrowUp aria-hidden strokeWidth={1.25} className="absolute -top-1 left-0 size-4 -translate-x-1/2 text-primary" />
+        <ArrowUp aria-hidden className="absolute -top-1 left-0 size-4 -translate-x-1/2 text-primary" />
         <p className="relative grid h-full place-items-center px-3 text-center text-xs text-muted-foreground sm:text-sm">Commands flow back to every system</p>
       </div>
     </div>

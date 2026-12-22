@@ -3,14 +3,14 @@
 import { motion } from 'motion/react'
 import Image from 'next/image'
 
+import { enter } from '@/lib/motion-presets'
+
 // The three verbs of the hero copy: connect your devices, sell it, design it in.
 const routes = [
   ['Connect', 'OEMs and technology partners', 'Your devices'],
   ['Sell', 'Channel partners and distributors', 'Your customers'],
   ['Design', 'System integrators and consultants', 'Your projects'],
 ] as const
-
-const ease = [0.16, 1, 0.3, 1] as const
 
 /** Three kinds of partner, one platform between them and the customer's sites. */
 export function PartnerRoutes() {
@@ -32,7 +32,7 @@ export function PartnerRoutes() {
                 aria-hidden
                 initial={{ scaleX: 0 }}
                 animate={{ scaleX: 1 }}
-                transition={{ duration: 0.8, delay: 0.2 + index * 0.15, ease }}
+                transition={enter(0.2 + index * 0.15)}
                 className="absolute inset-x-0 bottom-5 h-px origin-left bg-primary sm:bottom-6"
               />
             </div>
@@ -43,14 +43,14 @@ export function PartnerRoutes() {
                 aria-hidden
                 initial={{ scaleX: 0 }}
                 animate={{ scaleX: 1 }}
-                transition={{ duration: 0.8, delay: 0.7 + index * 0.15, ease }}
+                transition={enter(0.7 + index * 0.15)}
                 className="absolute inset-x-0 bottom-5 h-px origin-left bg-primary sm:bottom-6"
               />
               <motion.span
                 aria-hidden
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}
-                transition={{ duration: 0.3, delay: 1.35 + index * 0.15, ease }}
+                transition={enter(1.35 + index * 0.15)}
                 className="absolute right-0 bottom-[1.0625rem] size-2 rounded-full bg-primary sm:bottom-[1.3125rem]"
               />
             </div>

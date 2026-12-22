@@ -1,10 +1,9 @@
 import Image from 'next/image'
-import Link from 'next/link'
 
 import { BridgeArt, DeploymentArt, DirectoryArt } from '@/components/home/enterprise-art'
 import { Reveal } from '@/components/home/reveal'
 import { logos, logoSrc } from '@/components/integrations/brands'
-import { ArrowLabel, ArrowLink } from '@/components/site/cta'
+import { ActionPillCta } from '@/components/ui/intellve-ui'
 import { cn } from '@/lib/utils'
 
 const systems = ['Cameras and recorders', 'Video management software', 'Access control', 'Intrusion and fire alarms', 'Remote terminal units', 'Video analytics']
@@ -48,9 +47,9 @@ export function Integrations() {
           <p className="mt-5 text-muted-foreground">
             Not listed? Tell us your system, and our engineers will assess it.
           </p>
-          <p className="mt-6 flex flex-wrap gap-x-8">
-            <ArrowLink href="/platform/integrations">Check Compatibility</ArrowLink>
-            <ArrowLink href="/platform/integrations#request">Request an Integration</ArrowLink>
+          <p className="mt-6 flex flex-wrap gap-3">
+            <ActionPillCta href="/platform/integrations">Check Compatibility</ActionPillCta>
+            <ActionPillCta href="/platform/integrations#request">Request an Integration</ActionPillCta>
           </p>
         </div>
 
@@ -76,29 +75,26 @@ export function Integrations() {
         </Reveal>
       </div>
 
-      <Link
-        href="/platform/integrations"
-        className="group mt-12 block rounded-lg border border-[#343E7A] bg-card p-6 transition-colors hover:border-primary/50 lg:mt-16 lg:p-8"
-      >
-        <span className="flex flex-col items-start gap-5 md:flex-row md:items-center md:justify-between md:gap-8">
-          <span>
-            <span className="block font-heading text-eyebrow text-primary uppercase">Supported ecosystem</span>
-            <span className="mt-2 block font-heading text-lg leading-snug font-medium">
+      <div className="group relative mt-12 rounded-lg border border-line-strong bg-card p-6 card-link lg:mt-16 lg:p-8">
+        <div className="flex flex-col items-start gap-5 md:flex-row md:items-center md:justify-between md:gap-8">
+          <div>
+            <p className="font-heading text-eyebrow text-primary uppercase">Supported ecosystem</p>
+            <p className="mt-2 font-heading text-lg leading-snug font-medium">
               Works natively with 120+ cameras, access controllers, and alarm panels
-            </span>
-          </span>
-          <span className="inline-flex min-h-11 shrink-0 items-center gap-3 rounded-full border border-line-strong py-1.5 pr-2.5 pl-5 font-heading text-[0.9375rem] font-medium tracking-tight transition-colors group-hover:border-primary/50 group-hover:text-primary">
-            <ArrowLabel>+ 110 more integrations</ArrowLabel>
-          </span>
-        </span>
+            </p>
+          </div>
+          <ActionPillCta href="/platform/integrations" stretched className="shrink-0">
+            + 110 more integrations
+          </ActionPillCta>
+        </div>
         {/* One row needs 1190px of card, so narrower screens get an even grid instead of a ragged wrap. */}
-        <span className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4 min-[1400px]:flex lg:mt-7">
+        <ul className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4 min-[1400px]:flex lg:mt-7">
           {brands.map((name) => {
             const logo = logos[name]
             return (
-              <span
+              <li
                 key={name}
-                className="flex h-16 items-center justify-center rounded-[12px] bg-white/95 px-4 transition-transform duration-300 ease-out hover:-translate-y-1 motion-reduce:transform-none sm:min-w-[130px] sm:px-6 min-[1400px]:flex-auto"
+                className="flex h-16 items-center justify-center rounded-[12px] bg-white/95 px-4 sm:min-w-[130px] sm:px-6 min-[1400px]:flex-auto"
               >
                 <Image
                   src={logoSrc(logo)}
@@ -108,11 +104,11 @@ export function Integrations() {
                   // Milestone is all lettering, so at full height it would outweigh the rest.
                   className={cn('h-10 w-auto max-w-full object-contain mix-blend-multiply', name === 'Milestone' && 'h-6')}
                 />
-              </span>
+              </li>
             )
           })}
-        </span>
-      </Link>
+        </ul>
+      </div>
 
       <div className="mt-16 grid gap-6 lg:mt-20 lg:grid-cols-[0.8fr_1fr_1fr] lg:gap-8">
         <div className="max-lg:mb-4">
@@ -121,20 +117,20 @@ export function Integrations() {
             Manufacturers, technology companies and system integrators work with Intellve to bring more systems
             into one view.
           </p>
-          <ArrowLink href="/partners">Become a Partner</ArrowLink>
+          <ActionPillCta href="/partners">Become a Partner</ActionPillCta>
         </div>
         {tracks.map(({ title, text, cta, href, Art }) => (
           <article
             key={title}
-            className="group relative flex lights-up flex-col rounded-lg border border-border bg-card p-6 transition-colors [--rest:var(--input)] hover:border-primary/50 has-focus-visible:border-primary/50"
+            className="group relative flex lights-up flex-col rounded-lg border border-border bg-card p-6 [--rest:var(--input)] card-link"
           >
             <Art className="mb-6 h-auto w-full border-b border-border pb-6" />
             <h4 className="font-heading text-lg leading-snug font-semibold">{title}</h4>
             <p className="mt-2 mb-4 text-base text-muted-foreground">{text}</p>
             <p className="mt-auto">
-              <ArrowLink href={href} className="after:absolute after:inset-0 after:rounded-lg">
+              <ActionPillCta href={href} stretched>
                 {cta}
-              </ArrowLink>
+              </ActionPillCta>
             </p>
           </article>
         ))}

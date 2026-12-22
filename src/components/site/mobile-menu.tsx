@@ -2,9 +2,10 @@
 
 import { ChevronDown } from 'lucide-react'
 import { motion } from 'motion/react'
-import Link from 'next/link'
 import { useEffect, useId, useState } from 'react'
 
+import { TextLink } from '@/components/ui/intellve-ui'
+import { leave, swap } from '@/lib/motion-presets'
 import { industries, hubs, navLinks, platformLinks, roles, type NavLink } from '@/lib/navigation'
 import { siteConfig } from '@/lib/site-config'
 import { cn } from '@/lib/utils'
@@ -43,9 +44,9 @@ function Accordion({ label, links }: { label: string; links: NavLink[] }) {
         <ul className="overflow-hidden">
           {links.map((link) => (
             <li key={link.href} className="last:pb-4">
-              <Link href={link.href} className="block py-2.5 text-muted-foreground hover:text-foreground">
+              <TextLink tone="quiet" href={link.href} className="block py-2.5">
                 {link.label}
-              </Link>
+              </TextLink>
             </li>
           ))}
         </ul>
@@ -71,29 +72,30 @@ export function MobileMenu() {
       id="mobile-menu"
       initial={{ opacity: 0, y: -12 }}
       animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -12, transition: { duration: 0.18 } }}
-      transition={{ duration: 0.3 }}
+      exit={{ opacity: 0, y: -12, transition: leave }}
+      transition={swap}
       className="absolute inset-x-0 top-full h-[calc(100dvh-5rem)] overflow-y-auto border-t border-line-subtle bg-background px-(--gutter) pt-4 pb-10 lg:hidden"
     >
       {groups.map((group) => (
         <Accordion key={group.label} {...group} />
       ))}
       {navLinks.map((link) => (
-        <Link
+        <TextLink
+          tone="quiet"
           key={link.href}
           href={link.href}
-          className="block border-b border-border py-4 font-heading text-xl font-semibold"
+          className="block border-b border-border py-4 font-heading text-xl font-semibold text-foreground"
         >
           {link.label}
-        </Link>
+        </TextLink>
       ))}
       <p className="mt-8 flex flex-col text-muted-foreground">
-        <a href={siteConfig.phoneHref} className="py-2.5 hover:text-foreground">
+        <TextLink tone="quiet" href={siteConfig.phoneHref} className="py-2.5">
           {siteConfig.phone}
-        </a>
-        <a href={`mailto:${siteConfig.email}`} className="py-2.5 hover:text-foreground">
+        </TextLink>
+        <TextLink tone="quiet" href={`mailto:${siteConfig.email}`} className="py-2.5">
           {siteConfig.email}
-        </a>
+        </TextLink>
       </p>
     </motion.div>
   )

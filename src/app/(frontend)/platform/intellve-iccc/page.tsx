@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
 
 import { Counter } from '@/components/home/counter'
 import { HubArt } from '@/components/home/hub-art'
@@ -9,10 +8,10 @@ import { CertificationStrip } from '@/components/home/certification-strip'
 import { CommandWall } from '@/components/iccc/command-wall'
 import { PerimeterArt, PipelineArt } from '@/components/iccc/delivery-art'
 import { UseExplorer } from '@/components/iccc/use-explorer'
-import { ArrowLink, ClosingCta, CtaStrip, DemoButton } from '@/components/site/cta'
+import { ClosingCta, CtaStrip, DemoButton } from '@/components/site/cta'
 import { Faqs } from '@/components/site/faqs'
 import { band, Section, SectionHeading } from '@/components/site/section'
-import { Button } from '@/components/ui/button'
+import { ActionPillCta, PrimaryCta, SecondaryCta, TitleLink } from '@/components/ui/intellve-ui'
 import { cn } from '@/lib/utils'
 
 // Copy: docs/client-brief/content/Intellve_ICCC_Website_Copy_Draft.docx. The refinery comes from
@@ -64,12 +63,8 @@ export default function IcccPage() {
                 Operational Intelligence platform for every city, campus and enterprise.
               </p>
               <div className="mt-9 flex flex-wrap gap-3">
-                <Button asChild variant="cta" size="pill">
-                  <Link href="/platform/monitoringhub">Explore MonitoringHub</Link>
-                </Button>
-                <Button asChild variant="quiet" size="pill">
-                  <Link href="/contact">Discuss Your ICCC Requirement</Link>
-                </Button>
+                <PrimaryCta href="/platform/monitoringhub">Explore MonitoringHub</PrimaryCta>
+                <SecondaryCta href="/contact">Discuss Your ICCC Requirement</SecondaryCta>
               </div>
             </div>
             <CommandWall />
@@ -148,7 +143,7 @@ export default function IcccPage() {
           <p className="text-muted-foreground">
             Also trusted by: Thane Safe City, Aligarh Smart City and Dholera Smart City.
           </p>
-          <ArrowLink href="/resources/case-studies">Read the Case Study</ArrowLink>
+          <ActionPillCta href="/resources/case-studies">Read the Case Study</ActionPillCta>
         </div>
       </Section>
 
@@ -164,9 +159,7 @@ export default function IcccPage() {
               Add BroadcastHub for alerts by email, SMS or WhatsApp, and AssetHub for warranties and service history.
               MonitoringHub offers 120+ integrations, with no software limit on sites or cameras.
             </p>
-            <Button asChild variant="cta" size="pill" className="mt-8">
-              <Link href="/platform/monitoringhub">Explore MonitoringHub</Link>
-            </Button>
+            <PrimaryCta href="/platform/monitoringhub" className="mt-8">Explore MonitoringHub</PrimaryCta>
           </div>
           <ul>
             {lessons.map(([hub, title, text]) => (
@@ -178,9 +171,9 @@ export default function IcccPage() {
                 <div>
                   <h3 className="text-h3">{title}</h3>
                   <p className="mt-2 text-muted-foreground">{text}</p>
-                  <ArrowLink href={`/platform/${hub.toLowerCase()}`} className="mt-1 after:absolute after:inset-0">
+                  <ActionPillCta href={`/platform/${hub.toLowerCase()}`} stretched className="mt-3">
                     Powered by {hub}
-                  </ArrowLink>
+                  </ActionPillCta>
                 </div>
               </li>
             ))}
@@ -206,16 +199,14 @@ export default function IcccPage() {
         <div className="mt-20 grid gap-10 lg:mt-24 lg:grid-cols-[1fr_1.45fr] lg:gap-20">
           <div>
             <h2 className="text-h2">Explore MonitoringHub and More.</h2>
-            <Button asChild variant="quiet" size="pill" className="mt-8">
-              <Link href="/platform/integrations">See Integrations</Link>
-            </Button>
+            <SecondaryCta href="/platform/integrations" className="mt-8">See Integrations</SecondaryCta>
           </div>
           <ul>
             {related.map(([title, text, href]) => (
               <li key={href} className="group relative border-t border-border py-4 last:border-b">
-                <ArrowLink href={href} className="text-h3 after:absolute after:inset-0">
+                <TitleLink href={href}>
                   {title}
-                </ArrowLink>
+                </TitleLink>
                 <p className="text-muted-foreground first-letter:uppercase">{text}</p>
               </li>
             ))}
@@ -234,9 +225,7 @@ export default function IcccPage() {
         actions={
           <>
             <DemoButton />
-            <Button asChild variant="quiet" size="pill" className="bg-background">
-              <Link href="/contact">Contact Us About ICCC</Link>
-            </Button>
+            <SecondaryCta href="/contact">Contact Us About ICCC</SecondaryCta>
           </>
         }
       />

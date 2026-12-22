@@ -1,12 +1,12 @@
 import { Mail, MapPin, Phone } from 'lucide-react'
 import type { Metadata } from 'next'
 
-import { ArrowLink, DemoButton } from '@/components/site/cta'
+import { DemoButton } from '@/components/site/cta'
 import { EnquiryForm } from '@/components/site/enquiry-form'
 import { Faqs } from '@/components/site/faqs'
 import { band, Section, SectionHeading } from '@/components/site/section'
 import { StepLine } from '@/components/site/step-line'
-import { Button } from '@/components/ui/button'
+import { ActionPillCta, SecondaryCta, TextLink } from '@/components/ui/intellve-ui'
 import { siteConfig } from '@/lib/site-config'
 
 // Copy: docs/client-brief/content/Contact_Us_Website_Copy_Draft.docx, with the form moved up beside
@@ -48,9 +48,7 @@ export default function ContactPage() {
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <DemoButton />
-              <Button asChild variant="quiet" size="pill">
-                <a href={siteConfig.phoneHref}>Call Us</a>
-              </Button>
+              <SecondaryCta href={siteConfig.phoneHref}>Call Us</SecondaryCta>
             </div>
 
             <h2 className="mt-14 text-h3">Reach Us Directly.</h2>
@@ -60,9 +58,9 @@ export default function ContactPage() {
                   <Mail aria-hidden className="size-4 text-primary" /> Email
                 </dt>
                 <dd>
-                  <a href={`mailto:${siteConfig.email}`} className="-my-2 inline-block py-2 font-heading font-semibold transition-colors hover:text-primary">
+                  <TextLink tone="quiet" href={`mailto:${siteConfig.email}`} className="-my-2 inline-block py-2 font-heading font-semibold text-foreground">
                     {siteConfig.email}
-                  </a>
+                  </TextLink>
                 </dd>
               </div>
               <div className="flex gap-5 border-t border-border py-4">
@@ -70,9 +68,9 @@ export default function ContactPage() {
                   <Phone aria-hidden className="size-4 text-primary" /> Phone
                 </dt>
                 <dd>
-                  <a href={siteConfig.phoneHref} className="-my-2 inline-block py-2 font-heading font-semibold tabular-nums transition-colors hover:text-primary">
+                  <TextLink tone="quiet" href={siteConfig.phoneHref} className="-my-2 inline-block py-2 font-heading font-semibold text-foreground tabular-nums">
                     {siteConfig.phone}
-                  </a>
+                  </TextLink>
                 </dd>
               </div>
               <div className="flex gap-5 border-t border-border py-4">
@@ -91,7 +89,7 @@ export default function ContactPage() {
             <p className="border-t border-border pt-5 text-muted-foreground">
               Partners: OEMs, resellers and integrators can apply through the Partner Program.
             </p>
-            <ArrowLink href="/partners">See Partner Program</ArrowLink>
+            <ActionPillCta href="/partners" className="mt-4">See Partner Program</ActionPillCta>
           </div>
 
           <div className="self-start rounded-lg edge-gradient p-6 sm:p-10">

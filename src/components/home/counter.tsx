@@ -3,6 +3,8 @@
 import { animate, useInView, useReducedMotion } from 'motion/react'
 import { useEffect, useRef } from 'react'
 
+import { ease } from '@/lib/motion-presets'
+
 const format = (n: number) => Math.round(n).toLocaleString('en-US')
 
 /** Rolls to `value` when it scrolls into view, and again each time `active` turns on. The server renders the real figure. */
@@ -30,7 +32,7 @@ export function Counter({
     if (!node || !inView || !active || reduceMotion) return
     const controls = animate(from, value, {
       duration,
-      ease: [0.16, 1, 0.3, 1],
+      ease,
       onUpdate: (latest) => {
         node.textContent = format(latest)
       },

@@ -7,7 +7,8 @@ import { useState } from 'react'
 import { FilterPills } from '@/components/home/filter-pills'
 import { BrandTile } from '@/components/integrations/brand-tile'
 import { categories } from '@/components/integrations/categories'
-import { Button } from '@/components/ui/button'
+import { IconButton, PrimaryCta, SecondaryCta } from '@/components/ui/intellve-ui'
+import { leave, swap } from '@/lib/motion-presets'
 import { useHash } from '@/lib/use-hash'
 import { cn } from '@/lib/utils'
 
@@ -76,17 +77,17 @@ export function BrandDirectory() {
             className="h-12 w-full rounded-full border border-input bg-background pr-12 pl-13 text-base outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
           />
           {query && (
-            <button
-              type="button"
+            <IconButton
+              bare
               aria-label="Clear search"
               onClick={(event) => {
                 setQuery('')
                 event.currentTarget.parentElement?.querySelector('input')?.focus()
               }}
-              className="absolute top-0.5 right-0.5 grid size-11 cursor-pointer place-items-center rounded-full text-muted-foreground hover:text-foreground"
+              className="absolute top-0.5 right-0.5"
             >
               <X aria-hidden className="size-4" />
-            </button>
+            </IconButton>
           )}
         </div>
         <FilterPills
@@ -116,13 +117,13 @@ export function BrandDirectory() {
                 aria-labelledby={`${id}-name`}
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, transition: { duration: 0.12 } }}
-                transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                exit={{ opacity: 0, transition: leave }}
+                transition={swap}
                 className="grid gap-x-16 gap-y-6 border-t border-border py-9 lg:grid-cols-[1fr_2.4fr]"
               >
                 <div>
                   <h3 id={`${id}-name`} className="flex items-center gap-3 text-h3">
-                    <Icon aria-hidden className="size-6 shrink-0 text-primary" strokeWidth={1.5} />
+                    <Icon aria-hidden className="size-6 shrink-0 text-primary" />
                     {name}
                   </h3>
                   <p className="mt-3 max-w-[52ch] text-base text-muted-foreground">{text}</p>
@@ -131,14 +132,14 @@ export function BrandDirectory() {
                   <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
                     {brands.map((brand, index) => (
                       <li key={brand} className={cn(!all && index >= PHONE_LIMIT && 'max-sm:hidden')}>
-                        <BrandTile name={brand} className="h-full min-h-28 transition-colors duration-300 hover:border-primary/60" />
+                        <BrandTile name={brand} className="h-full min-h-28 card-link" />
                       </li>
                     ))}
                   </ul>
                   {!all && brands.length > PHONE_LIMIT && (
-                    <Button type="button" variant="quiet" size="pill" className="mt-4 w-full sm:hidden" onClick={() => setExpanded([...expanded, id])}>
+                    <SecondaryCta className="mt-4 w-full sm:hidden" onClick={() => setExpanded([...expanded, id])}>
                       Show all {brands.length} brands
-                    </Button>
+                    </SecondaryCta>
                   )}
                 </div>
               </motion.section>
@@ -151,9 +152,7 @@ export function BrandDirectory() {
             <p className="mt-3 max-w-[56ch] text-muted-foreground">
               It may still work. Send us the brand and model, and our engineers will assess it.
             </p>
-            <Button asChild variant="cta" size="pill" className="mt-7">
-              <a href="#request">Request an Integration</a>
-            </Button>
+            <PrimaryCta href="#request" className="mt-7">Request an Integration</PrimaryCta>
           </div>
         )}
       </div>

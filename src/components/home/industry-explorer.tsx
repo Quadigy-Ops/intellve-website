@@ -6,8 +6,9 @@ import Image from 'next/image'
 import { useEffect, useRef, useState } from 'react'
 
 import { FilterPills } from '@/components/home/filter-pills'
-import { ArrowLink } from '@/components/site/cta'
+import { ActionPillCta, IconButton } from '@/components/ui/intellve-ui'
 import { industryList as industries } from '@/lib/industries'
+import { filtered } from '@/lib/motion-presets'
 import { cn } from '@/lib/utils'
 
 const GAP = 20 // gap-5
@@ -75,8 +76,6 @@ export function IndustryExplorer() {
   }
 
   const [first, last] = range
-  const arrow =
-    'grid size-11 cursor-pointer place-items-center rounded-full border border-line-strong text-foreground transition-colors hover:border-primary hover:bg-primary/15 hover:text-primary aria-disabled:pointer-events-none aria-disabled:border-border aria-disabled:text-line-strong'
 
   return (
     <div>
@@ -102,19 +101,17 @@ export function IndustryExplorer() {
               <motion.li
                 key={industry.href}
                 layout
-                initial={{ opacity: 0, scale: 0.97 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.97, transition: { duration: 0.15 } }}
+                {...filtered}
                 className="flex w-[min(82vw,24.5rem)] shrink-0 snap-start"
               >
-                <article className="group relative isolate flex min-h-[31rem] lights-up w-full flex-col overflow-hidden rounded-lg border border-border bg-card transition-colors duration-300 hover:border-primary/50 has-focus-visible:border-primary/50">
+                <article className="group relative isolate flex min-h-[31rem] lights-up w-full flex-col overflow-hidden rounded-lg border border-border bg-card card-link">
                   <Image
                     src={industry.image}
                     alt=""
                     width={512}
                     height={512}
                     sizes="(min-width: 480px) 392px, 82vw"
-                    className="absolute inset-x-0 top-0 -z-10 h-[21rem] w-full object-cover sepia-[0.18] saturate-[1.2] transition duration-700 ease-out group-focus-within:scale-[1.06] group-hover:scale-[1.06] motion-reduce:scale-100! motion-reduce:transition-none"
+                    className="absolute inset-x-0 top-0 -z-10 h-[21rem] w-full object-cover sepia-[0.18] saturate-[1.2] transition duration-700 ease-out group-focus-within:scale-105 group-hover:scale-105 motion-reduce:scale-100! motion-reduce:transition-none"
                   />
                   {/* The panel is solid behind the text and clear above it, so the photo keeps its own colour. */}
                   <div className="flex flex-1 flex-col bg-linear-to-t from-card from-54% to-transparent to-80% p-6 pt-58">
@@ -125,9 +122,9 @@ export function IndustryExplorer() {
                     <p className="mt-2 line-clamp-2 min-h-[2lh] font-heading text-xl leading-snug font-semibold sm:text-h3">{industry.headline}</p>
                     <p className="mt-3 mb-4 line-clamp-3 min-h-[3lh] text-base text-muted-foreground sm:line-clamp-2 sm:min-h-[2lh]">{industry.text}</p>
                     <p className="mt-auto">
-                      <ArrowLink href={industry.href} className="after:absolute after:inset-0 after:rounded-lg">
+                      <ActionPillCta href={industry.href} stretched>
                         {cta}
-                      </ArrowLink>
+                      </ActionPillCta>
                     </p>
                   </div>
                 </article>
@@ -138,14 +135,14 @@ export function IndustryExplorer() {
       </motion.ul>
 
       <div className="mt-6 flex items-center justify-between gap-4">
-        <ArrowLink href="/solutions/industries">Find Your Industry</ArrowLink>
+        <ActionPillCta href="/solutions/industries">Find Your Industry</ActionPillCta>
         <div className={cn('flex gap-2', first === 0 && last === shown.length - 1 && 'invisible')}>
-          <button type="button" aria-label="Previous industry" aria-disabled={first === 0} onClick={() => show(first - 1)} className={arrow}>
+          <IconButton aria-label="Previous industry" aria-disabled={first === 0} onClick={() => show(first - 1)}>
             <ArrowLeft aria-hidden className="size-5" />
-          </button>
-          <button type="button" aria-label="Next industry" aria-disabled={last === shown.length - 1} onClick={() => show(first + 1)} className={arrow}>
+          </IconButton>
+          <IconButton aria-label="Next industry" aria-disabled={last === shown.length - 1} onClick={() => show(first + 1)}>
             <ArrowRight aria-hidden className="size-5" />
-          </button>
+          </IconButton>
         </div>
       </div>
     </div>

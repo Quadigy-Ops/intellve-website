@@ -2,6 +2,8 @@
 
 import { motion } from 'motion/react'
 
+import { draw } from '@/lib/motion-presets'
+
 const stations = Array.from({ length: 45 }, (_, index) => [28 + (index % 9) * 47, 25 + Math.floor(index / 9) * 43 + (index % 2) * 12])
 
 const fence = 'M40 150 L70 60 L190 26 L330 40 L392 92 L364 172 L236 196 L104 190 Z'
@@ -18,7 +20,7 @@ export function PerimeterArt({ className }: { className?: string }) {
         initial={{ pathLength: 0 }}
         whileInView={{ pathLength: 1 }}
         viewport={{ once: true }}
-        transition={{ duration: 1.8, ease: [0.16, 1, 0.3, 1] }}
+        transition={draw()}
       />
       {posts.map(([x, y]) => (
         <circle key={x} cx={x} cy={y} r={3} className="fill-card stroke-primary" />
@@ -46,7 +48,7 @@ export function PipelineArt({ className }: { className?: string }) {
           initial={{ pathLength: 0 }}
           whileInView={{ pathLength: 1 }}
           viewport={{ once: true }}
-          transition={{ duration: 1.4, delay: row * 0.1, ease: [0.16, 1, 0.3, 1] }}
+          transition={draw(row)}
         />
       ))}
       <path d={`M${[4, 13, 22, 31, 40].map((index) => stations[index]).join(' L')}`} className="stroke-primary" />

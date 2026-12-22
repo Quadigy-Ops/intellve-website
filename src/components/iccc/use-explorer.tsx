@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import Image from 'next/image'
 import { useState } from 'react'
 
+import { enter } from '@/lib/motion-presets'
 import { cn } from '@/lib/utils'
 
 const uses = [
@@ -56,7 +57,7 @@ export function UseExplorer() {
             initial={{ opacity: 0, scale: 1.05 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            transition={enter()}
             className="absolute inset-0"
           >
             <Image src={`/home/${image}.webp`} alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" className={cn('object-cover', image === 'connected-operations' && 'object-[72%_50%]')} />

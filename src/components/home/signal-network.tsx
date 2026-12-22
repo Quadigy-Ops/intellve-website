@@ -7,7 +7,7 @@ export type Point = { x: number; y: number }
 type Site = Point & { straight?: boolean }
 
 // Tokens --primary-hover and --foreground, as canvas needs raw channels.
-const CYAN = '92, 198, 232'
+const CYAN = '56, 189, 248'
 const WHITE = '236, 238, 251'
 const COUNT = 88
 

@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 
-import { Button } from '@/components/ui/button'
+import { PrimaryCta, TextLink } from '@/components/ui/intellve-ui'
 import { hubs, legalLinks, liveRoutes, platformLinks, type NavLink } from '@/lib/navigation'
 import { siteConfig } from '@/lib/site-config'
 import { cn } from '@/lib/utils'
@@ -20,16 +20,16 @@ const resources = live([{ label: 'Resources Hub', href: '/resources' }])
 
 const headingClass = 'mb-3 font-heading text-[0.9375rem] font-semibold tracking-tight text-foreground sm:text-base'
 // Full 44px targets on touch layouts, tighter rows beside a pointer.
-const linkClass = 'inline-flex min-h-11 items-center text-muted-foreground transition-colors hover:text-primary-hover lg:min-h-9'
+const linkClass = 'inline-flex min-h-11 items-center lg:min-h-9'
 
 function Links({ links, label, className }: { links: NavLink[]; label?: string; className?: string }) {
   return (
     <ul aria-label={label} className={className}>
       {links.map((link) => (
         <li key={link.href}>
-          <Link href={link.href} className={linkClass}>
+          <TextLink tone="quiet" href={link.href} className={linkClass}>
             {link.label}
-          </Link>
+          </TextLink>
         </li>
       ))}
     </ul>
@@ -69,12 +69,12 @@ export function SiteFooter() {
         <div>
           <h2 className={headingClass}>Get in Touch</h2>
           <address className="not-italic">
-            <a href={siteConfig.phoneHref} className={cn(linkClass, 'flex w-fit font-medium text-foreground')}>
+            <TextLink tone="quiet" href={siteConfig.phoneHref} className={cn(linkClass, 'flex w-fit font-medium text-foreground')}>
               {siteConfig.phone}
-            </a>
-            <a href={`mailto:${siteConfig.email}`} className={cn(linkClass, 'flex w-fit font-medium text-foreground')}>
+            </TextLink>
+            <TextLink tone="quiet" href={`mailto:${siteConfig.email}`} className={cn(linkClass, 'flex w-fit font-medium text-foreground')}>
               {siteConfig.email}
-            </a>
+            </TextLink>
             <p className="mt-2 text-sm leading-relaxed text-subtle-foreground">
               {siteConfig.address.map((line) => (
                 <span key={line} className="block">
@@ -84,12 +84,10 @@ export function SiteFooter() {
             </p>
           </address>
           <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
-            <Button asChild variant="cta" size="pill" className="min-h-11 px-5 py-2 text-sm">
-              <Link href="/request-a-demo">Book a Demo</Link>
-            </Button>
-            <Link href="/contact" className={linkClass}>
+            <PrimaryCta href="/request-a-demo">Book a Demo</PrimaryCta>
+            <TextLink tone="quiet" href="/contact" className={linkClass}>
               Contact Us
-            </Link>
+            </TextLink>
           </div>
         </div>
       </div>
@@ -113,7 +111,7 @@ export function SiteFooter() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Intellve on LinkedIn (opens in a new tab)"
-            className="justify-self-end rounded-[12px] border border-border p-2.5 text-foreground transition-colors hover:border-primary hover:bg-primary/15"
+            className="justify-self-end rounded-[12px] border border-border p-2.5 text-foreground transition-colors duration-200 hover:border-primary/60 hover:text-primary"
           >
             {/* lucide no longer ships brand marks. */}
             <svg aria-hidden viewBox="0 0 24 24" fill="currentColor" className="size-6 p-0.5">

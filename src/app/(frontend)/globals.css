@@ -50,6 +50,7 @@
 
     /* Intellve System B. See DESIGN.md for usage rules. */
     --color-surface-alt: var(--surface-alt);
+    --color-raised: var(--raised);
     --color-line-subtle: var(--line-subtle);
     --color-line-strong: var(--line-strong);
     --color-subtle-foreground: var(--subtle-foreground);
@@ -124,13 +125,14 @@
     --background: #070a1f;
     --surface-alt: #0a0e27;
     --card: #0e1330;
+    --raised: #141a3e; /* pills on a card, and hovered secondary buttons */
     --popover: #0e1330;
     --secondary: #0e1330;
     --muted: #0a0e27;
     --accent: #1a2048; /* shadcn hover surface, not a brand accent */
     --line-subtle: #1a2048;
     --border: #252c5c;
-    --line-strong: #303868;
+    --line-strong: #343e7a;
     /* Lighter than line-strong so field outlines reach 3:1 (WCAG 1.4.11). */
     --input: #5f689c;
 
@@ -145,8 +147,8 @@
 
     /* Cyan means "act". Never white text on it. */
     --primary: #1ba9d6;
-    --primary-hover: #5cc6e8;
-    --primary-foreground: #04121f;
+    --primary-hover: #38bdf8;
+    --primary-foreground: #070a1f;
     --ring: #1ba9d6;
 
     /* Violet means IntellveAI, and nothing else. */
@@ -166,7 +168,7 @@
 
     --chart-1: #1ba9d6;
     --chart-2: #a78bfa;
-    --chart-3: #5cc6e8;
+    --chart-3: #38bdf8;
     --chart-4: #8a91b4;
     --chart-5: #093977;
 
@@ -175,7 +177,7 @@
     --sidebar: #0a0e27;
     --sidebar-foreground: #eceefb;
     --sidebar-primary: #1ba9d6;
-    --sidebar-primary-foreground: #04121f;
+    --sidebar-primary-foreground: #070a1f;
     --sidebar-accent: #1a2048;
     --sidebar-accent-foreground: #eceefb;
     --sidebar-border: #252c5c;
@@ -246,6 +248,15 @@
   }
 }
 
+/* A card that answers the pointer: its border turns cyan when it is hovered or its link has focus. */
+@utility card-link {
+  transition: border-color 0.3s;
+  &:hover,
+  &:has(:focus-visible) {
+    border-color: rgb(27 169 214 / 0.5);
+  }
+}
+
 /* Raycast-style light along a card's top edge: a 1px highlight and a soft cyan fall-off. */
 @utility glow-edge {
   background-image:
@@ -309,6 +320,10 @@
     scroll-padding-top: 6rem;
     caret-color: var(--primary);
     scrollbar-color: var(--line-strong) var(--background);
+  }
+  /* One line weight for every Lucide icon, whatever its size. */
+  .lucide {
+    stroke-width: 1.75;
   }
   ::selection {
     background: var(--primary);

@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { Counter } from '@/components/home/counter'
 import { ExplorerTabs } from '@/components/home/explorer-tabs'
 import { ResultsArt } from '@/components/home/results-art'
+import { swap } from '@/lib/motion-presets'
 import { cn } from '@/lib/utils'
 
 type Metric = { value: number; from?: number; prefix?: string; suffix?: string; label: string }
@@ -74,7 +75,7 @@ export function ResultsExplorer() {
               initial={{ opacity: 0, scale: 0.98 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 1.02 }}
-              transition={{ duration: 0.5 }}
+              transition={swap}
               className="absolute inset-0 p-4 sm:p-6"
             >
               <ResultsArt sector={sector} />

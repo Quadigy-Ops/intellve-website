@@ -6,6 +6,7 @@ import Image from 'next/image'
 import { Fragment } from 'react'
 
 import { AccessActivity, AlarmZones, CameraFeeds } from '@/components/home/console-previews'
+import { enter, leave, spring, swap } from '@/lib/motion-presets'
 import { cn } from '@/lib/utils'
 
 const events = [
@@ -30,11 +31,10 @@ const log = [
   ['02:31:10', 'Closure approved', 'Supervisor'],
 ]
 
-const spring = { type: 'spring', bounce: 0.12, visualDuration: 0.38 } as const
 const row = (index: number) => ({
   initial: { opacity: 0, x: 12 },
   animate: { opacity: 1, x: 0 },
-  transition: { duration: 0.3, delay: 0.12 + index * 0.09 },
+  transition: enter(0.12 + index * 0.09),
 })
 
 type ConsoleEvent = (typeof events)[number]
@@ -43,7 +43,7 @@ function Console({ event }: { event: ConsoleEvent }) {
   return (
     <>
       <p className="flex items-center gap-2 border-b border-border bg-card px-3 py-2 text-xs font-medium sm:px-4">
-        <event.icon className="size-4 shrink-0 text-primary-hover" />
+        <event.icon className="size-4 shrink-0 text-primary" />
         <span className="flex-1 truncate">
           <span className="sm:max-lg:hidden xl:hidden">{event.source}</span>
           <span className="max-sm:hidden lg:max-xl:hidden">{event.console}</span>
@@ -109,17 +109,17 @@ function Procedure() {
               <motion.span
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}
-                transition={{ ...spring, visualDuration: 0.25, delay: 0.2 + index * 0.2 }}
+                transition={{ ...spring, delay: 0.2 + index * 0.2 }}
                 className="grid size-5 place-items-center rounded-full bg-success text-background"
               >
-                <Check className="size-3.5" strokeWidth={3} />
+                <Check className="size-3.5" />
               </motion.span>
             </span>
             <span className="flex-1">{task}</span>
             <motion.span
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ delay: 0.25 + index * 0.2, duration: 0.25 }}
+              transition={enter(0.25 + index * 0.2)}
               className="text-xs text-success"
             >
               {state}
@@ -135,7 +135,7 @@ function AuditLog() {
   return (
     <div>
       <p className="flex items-center gap-2 font-heading text-sm font-semibold">
-        <LockKeyhole className="size-4 text-primary-hover" />
+        <LockKeyhole className="size-4 text-primary" />
         Audit log
       </p>
       <ol className="mt-3">
@@ -215,7 +215,7 @@ export function ResponsePreview({ step }: { step: number }) {
                     {unified ? (
                       <>
                         <p className="flex items-center gap-2 text-xs text-subtle-foreground">
-                          <event.icon className="size-4 shrink-0 text-primary-hover" />
+                          <event.icon className="size-4 shrink-0 text-primary" />
                           {event.source}
                         </p>
                         <p className="mt-2 text-xs font-medium sm:text-sm">{event.text}</p>
@@ -236,7 +236,7 @@ export function ResponsePreview({ step }: { step: number }) {
               </Fragment>
             ))}
             {!unified && (
-              <p className="col-span-3 mt-3 flex items-center gap-3 rounded-md border border-primary/40 bg-primary/10 px-4 py-3 text-sm font-medium text-primary-hover">
+              <p className="col-span-3 mt-3 flex items-center gap-3 rounded-md border border-primary/40 bg-primary/10 px-4 py-3 text-sm font-medium text-primary">
                 <Image src="/monitoringhub/mark.png" alt="" width={34} height={18} />
                 Video, alarms and device data flow into MonitoringHub.
               </p>
@@ -248,8 +248,8 @@ export function ResponsePreview({ step }: { step: number }) {
                 key={step}
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, transition: { duration: 0.12 } }}
-                transition={{ duration: 0.3, delay: step === 1 ? 0.12 : 0.03 }}
+                exit={{ opacity: 0, transition: leave }}
+                transition={{ ...swap, delay: step === 1 ? 0.12 : 0.03 }}
               >
                 <Pane />
               </motion.div>

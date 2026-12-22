@@ -1,91 +1,13 @@
-import { ArrowRight, ArrowUpRight, type LucideIcon } from 'lucide-react'
 import Image from 'next/image'
-import Link from 'next/link'
 
-import { Button } from '@/components/ui/button'
+import { BannerWhiteCta, PrimaryCta, SecondaryCta } from '@/components/ui/intellve-ui'
 import { siteConfig } from '@/lib/site-config'
 import { cn } from '@/lib/utils'
 
-/** The site's inline call to action. Inside a `group` card it also responds to the card's hover. */
-export function ArrowLink({
-  href,
-  className,
-  children,
-}: {
-  href: string
-  className?: string
-  children: React.ReactNode
-}) {
-  // Plain anchors for in-page links: the browser then fires `hashchange`, which `useHash` listens for.
-  const Tag = href.startsWith('#') ? 'a' : Link
-  return (
-    <Tag
-      href={href}
-      className={cn(
-        'group inline-flex min-h-11 items-center gap-3 font-heading text-[0.9375rem] font-medium tracking-tight text-foreground transition-colors hover:text-primary group-hover:text-primary',
-        className,
-      )}
-    >
-      <ArrowLabel>{children}</ArrowLabel>
-    </Tag>
-  )
-}
-
-/** The inside of an ArrowLink, for cards that are one link already. Needs a `group` parent. */
-export function ArrowLabel({ children }: { children: React.ReactNode }) {
-  return (
-    <>
-      <span className="relative py-1">
-        {children}
-        <span
-          aria-hidden
-          className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-primary transition-transform duration-300 ease-out group-hover:scale-x-100 group-focus-visible:scale-x-100 motion-reduce:transition-none"
-        />
-      </span>
-      <span className="grid size-6 shrink-0 place-items-center rounded-full border border-border transition-colors duration-300 group-hover:border-primary group-hover:bg-primary/15">
-        <ArrowRight
-          aria-hidden
-          className="size-3.5 transition-transform duration-300 ease-out group-hover:translate-x-[3px] motion-reduce:transition-none"
-        />
-      </span>
-    </>
-  )
-}
-
-/** An outlined pill with its arrow in a disc. `stretched` makes the whole `group relative` card its target. */
-export function MicroPill({
-  icon: Icon = ArrowUpRight,
-  stretched,
-  className,
-  children,
-  ...props
-}: { href: string; icon?: LucideIcon; stretched?: boolean } & React.ComponentProps<'a'>) {
-  // Plain anchor for files: the router has no page to load.
-  const Tag = props.download === undefined ? Link : 'a'
-  return (
-    <Tag
-      {...props}
-      className={cn(
-        'group inline-flex min-h-11 items-center gap-2 rounded-full border border-line-strong py-1.5 pr-1.5 pl-4 font-heading text-sm font-semibold transition-colors duration-300 group-hover:border-primary hover:border-primary',
-        stretched &&
-          'after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-ring focus-visible:after:ring-inset',
-        className,
-      )}
-    >
-      {children}
-      <span className="grid size-8 shrink-0 place-items-center rounded-full bg-accent text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-primary-foreground">
-        <Icon aria-hidden className="size-4" />
-      </span>
-    </Tag>
-  )
-}
+// The panels that hold calls to action. The buttons themselves live in `components/ui/intellve-ui.tsx`.
 
 export function DemoButton() {
-  return (
-    <Button asChild variant="cta" size="pill">
-      <Link href="/request-a-demo">Request a Demo</Link>
-    </Button>
-  )
+  return <PrimaryCta href="/request-a-demo">Request a Demo</PrimaryCta>
 }
 
 export function ClosingCta({
@@ -122,9 +44,7 @@ export function ClosingCta({
             {actions ?? (
               <>
                 <DemoButton />
-                <Button asChild variant="quiet" size="pill" className="bg-background">
-                  <a href={`mailto:${siteConfig.email}`}>Talk to Our Experts</a>
-                </Button>
+                <SecondaryCta href={`mailto:${siteConfig.email}`}>Talk to Our Experts</SecondaryCta>
               </>
             )}
           </div>
@@ -183,13 +103,7 @@ export function CtaBanner({ title, text, className }: { title: string; text?: st
           <h2 className="max-w-[20ch] text-h2">{title}</h2>
           {text && <p className="mt-4 max-w-[46ch] text-body-lg font-medium">{text}</p>}
         </div>
-        <Button
-          asChild
-          size="pill"
-          className="bg-white font-semibold text-background hover:bg-slate-100 focus-visible:ring-background"
-        >
-          <Link href="/request-a-demo">Request a Demo</Link>
-        </Button>
+        <BannerWhiteCta href="/request-a-demo">Request a Demo</BannerWhiteCta>
       </div>
     </div>
   )

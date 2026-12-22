@@ -9,7 +9,8 @@ import { useEffect, useRef, useState } from 'react'
 
 import { IndustriesPanel, PlatformPanel, RolesPanel } from '@/components/site/mega-menu'
 import { MobileMenu } from '@/components/site/mobile-menu'
-import { Button } from '@/components/ui/button'
+import { IconButton, PrimaryCta, TextLink } from '@/components/ui/intellve-ui'
+import { spring, swap } from '@/lib/motion-presets'
 import { navLinks } from '@/lib/navigation'
 import { siteConfig } from '@/lib/site-config'
 import { cn } from '@/lib/utils'
@@ -21,7 +22,7 @@ const menus = [
 ]
 
 const itemClass =
-  'rounded-full px-2 py-2 text-[0.9375rem] font-medium whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground xl:px-3.5'
+  'rounded-full px-2 py-2 text-[0.9375rem] font-medium whitespace-nowrap text-muted-foreground transition-colors duration-200 hover:text-primary xl:px-3.5'
 
 export function SiteHeader() {
   const pathname = usePathname()
@@ -149,31 +150,28 @@ export function SiteHeader() {
           ))}
           {navLinks.map((link) => (
             <li key={link.href}>
-              <Link href={link.href} className={cn(itemClass, 'block')}>
+              <TextLink tone="quiet" href={link.href} className={cn(itemClass, 'block')}>
                 {link.label}
-              </Link>
+              </TextLink>
             </li>
           ))}
         </ul>
 
         <div className="flex items-center gap-2">
-          <Button asChild variant="cta" size="pill" className="max-sm:px-4 max-sm:text-sm lg:px-5 xl:px-7">
-            <Link href="/request-a-demo">
-              <span>
-                <span className="max-[25rem]:sr-only">Request a </span>Demo
-              </span>
-            </Link>
-          </Button>
-          <button
-            type="button"
-            className="grid size-12 place-items-center rounded-full border border-line-strong lg:hidden"
+          <PrimaryCta href="/request-a-demo">
+            <span>
+              <span className="max-[28rem]:sr-only">Request a </span>Demo
+            </span>
+          </PrimaryCta>
+          <IconButton
+            className="lg:hidden"
             aria-expanded={mobileOpen}
             aria-controls="mobile-menu"
             onClick={() => setMobileOpen(!mobileOpen)}
           >
             {mobileOpen ? <X aria-hidden /> : <Menu aria-hidden />}
             <span className="sr-only">Menu</span>
-          </button>
+          </IconButton>
         </div>
       </nav>
 
@@ -190,10 +188,8 @@ export function SiteHeader() {
               ? { opacity: 0, y: -8, transitionEnd: { visibility: 'hidden' } }
               : { opacity: 1, y: 0, height, visibility: 'visible' }
           }
-          transition={{
-            duration: 0.25,
-            height: reduceMotion ? { duration: 0 } : { type: 'spring', bounce: 0, visualDuration: 0.35 },
-          }}
+          // The panel resizes without overshoot: a bouncing edge would clip its links.
+          transition={{ ...swap, height: reduceMotion ? { duration: 0 } : { ...spring, bounce: 0 } }}
           className="relative overflow-hidden rounded-lg border border-border bg-popover shadow-[0_24px_60px_rgb(0_0_0/0.45)]"
         >
           {menus.map(({ label, Panel }, index) => (
@@ -209,7 +205,7 @@ export function SiteHeader() {
                   ? { opacity: 1, x: 0, visibility: 'visible' }
                   : { opacity: 0, x: index < shown ? -32 : 32, transitionEnd: { visibility: 'hidden' } }
               }
-              transition={{ duration: 0.3 }}
+              transition={swap}
               className="absolute inset-x-0 top-0"
               // Hidden with the wrapper, so the links leave the tab order when it is closed.
               inert={open !== index}

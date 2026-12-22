@@ -2,7 +2,7 @@ import { Check } from 'lucide-react'
 import Image from 'next/image'
 
 import { Reveal } from '@/components/home/reveal'
-import { ArrowLink } from '@/components/site/cta'
+import { ActionPillCta } from '@/components/ui/intellve-ui'
 import { roles } from '@/lib/navigation'
 
 // Outcomes and button text: the role copy drafts in docs/client-brief/content/.
@@ -42,7 +42,7 @@ export function RoleShowcase() {
           <li key={role.href} className="flex">
             <Reveal
               order={index}
-              className="group relative isolate flex w-full flex-col overflow-hidden rounded-lg border border-border bg-card transition-[border-color] duration-300 hover:border-primary/50 has-focus-visible:border-primary/50 md:max-lg:grid md:max-lg:grid-cols-[1fr_1.4fr]"
+              className="group relative isolate flex w-full flex-col overflow-hidden rounded-lg border border-border bg-card card-link md:max-lg:grid md:max-lg:grid-cols-[1fr_1.4fr]"
             >
               <div className="relative h-64 overflow-hidden md:max-lg:h-full lg:h-72">
                 <Image
@@ -50,7 +50,7 @@ export function RoleShowcase() {
                   alt=""
                   fill
                   sizes="(min-width: 1024px) 402px, (min-width: 768px) 300px, 100vw"
-                  className={`object-cover ${position} transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none max-md:mask-b-from-45% lg:mask-b-from-45% md:max-lg:mask-r-from-60%`}
+                  className={`object-cover ${position} transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none max-md:mask-b-from-45% lg:mask-b-from-45% md:max-lg:mask-r-from-60%`}
                 />
                 <div aria-hidden className="absolute inset-0 glow-edge" />
               </div>
@@ -70,9 +70,9 @@ export function RoleShowcase() {
                   ))}
                 </ul>
                 <p className="mt-auto">
-                  <ArrowLink href={role.href} className="after:absolute after:inset-0">
+                  <ActionPillCta href={role.href} stretched>
                     {cta}
-                  </ArrowLink>
+                  </ActionPillCta>
                 </p>
               </div>
             </Reveal>

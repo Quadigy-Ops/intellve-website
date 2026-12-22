@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 
+import { enter, leave, spring, swap } from '@/lib/motion-presets'
 import { cn } from '@/lib/utils'
 
 // All positions are percentages of the card, so the drawing fills it at any width while dots and
@@ -140,8 +141,8 @@ export function EstateDiagram({ estate, captions = [] }: { estate: Estate; /** R
   const still = useReducedMotion()
   const fade = {
     initial: { opacity: 0 },
-    animate: { opacity: 1, transition: { duration: 0.5, delay: still ? 0 : 0.3 } },
-    exit: { opacity: 0, transition: { duration: 0.15 } },
+    animate: { opacity: 1, transition: { ...swap, delay: still ? 0 : 0.3 } },
+    exit: { opacity: 0, transition: leave },
   }
   return (
     <div aria-hidden className="absolute inset-0">
@@ -161,8 +162,7 @@ export function EstateDiagram({ estate, captions = [] }: { estate: Estate; /** R
                 {...ends(line)}
                 initial={{ pathLength: still ? 1 : 0 }}
                 animate={{ pathLength: 1 }}
-                transition={{ duration: still ? 0 : 0.5, delay: still ? 0 : 0.6 + index * 0.35, ease: [0.16, 1, 0.3, 1] }}
-                strokeWidth={2}
+                transition={still ? { duration: 0 } : enter(0.6 + index * 0.35)}
                 className="stroke-primary"
               />
             ))}
@@ -175,9 +175,8 @@ export function EstateDiagram({ estate, captions = [] }: { estate: Estate; /** R
               key={index}
               initial={false}
               animate={{ cx: percent(x), cy: percent(y), r: alerting ? 7 : 5 }}
-              transition={still ? { duration: 0 } : { type: 'spring', bounce: 0.12, visualDuration: 0.7, delay: (index % 6) * 0.025 }}
+              transition={still ? { duration: 0 } : { ...spring, visualDuration: 0.7, delay: (index % 6) * 0.025 }}
               className={alerting ? 'fill-primary' : 'fill-card stroke-input'}
-              strokeWidth={1.5}
             />
           )
         })}

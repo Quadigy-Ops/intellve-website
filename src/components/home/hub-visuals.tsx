@@ -109,7 +109,7 @@ function Broadcast() {
         {channels.map(([Icon, channel, person]) => (
           <div key={channel} className="flex items-center gap-3 py-2.5 text-sm">
             <span className="h-px w-6 bg-primary/50" />
-            <Icon className="size-4 text-primary-hover" />
+            <Icon className="size-4 text-primary" />
             <span className="w-20 font-semibold">{channel}</span>
             <span className="flex-1 text-muted-foreground">{person}</span>
             <Check className="size-4 text-success" />

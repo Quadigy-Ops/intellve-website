@@ -5,8 +5,10 @@ import { AnimatePresence, motion } from 'motion/react'
 import Image from 'next/image'
 import { useState } from 'react'
 
+import { FilterPills } from '@/components/home/filter-pills'
 import { categories, type Category } from '@/components/integrations/categories'
-import { ArrowLink } from '@/components/site/cta'
+import { ActionPillCta } from '@/components/ui/intellve-ui'
+import { enter, leave, swap } from '@/lib/motion-presets'
 import { cn } from '@/lib/utils'
 
 // Row centres on a 100 x 700 drawing, gathered into a narrower band where they meet the platform.
@@ -33,7 +35,7 @@ function Lanes({ side, active }: { side: 'in' | 'back'; active: string }) {
             vectorEffect="non-scaling-stroke"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.5, delay: 0.2 + index * 0.06 }}
+            transition={enter(0.2 + index * 0.06)}
             className={cn('transition-[stroke] duration-300', on ? lit : 'stroke-line-strong')}
           />
         )
@@ -65,7 +67,7 @@ function Chips({ items, back }: { items: string[]; back?: boolean }) {
           key={item}
           initial={{ opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.3, delay: index * 0.05 }}
+          transition={enter(index * 0.05)}
           className={cn(
             'rounded-full border px-3.5 py-1 font-heading text-sm font-medium',
             back ? 'border-primary/50 bg-primary/10' : 'border-line-strong bg-white/[0.04]',
@@ -85,23 +87,23 @@ function Hub({ system, className }: { system: Category; className?: string }) {
         <Image src="/monitoringhub/mark.png" alt="" width={40} height={21} />
         MonitoringHub
       </p>
-      <div aria-live="polite" className="mt-5 border-t border-border pt-5">
+      <div aria-live="polite" className="mt-5 border-t border-border py-5">
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={system.id}
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, transition: { duration: 0.1 } }}
-            transition={{ duration: 0.3 }}
+            exit={{ opacity: 0, transition: leave }}
+            transition={swap}
           >
             <p className="font-heading font-semibold">{system.name}</p>
             <p className="mt-2 text-[0.9375rem] text-muted-foreground">{system.text}</p>
           </motion.div>
         </AnimatePresence>
       </div>
-      <ArrowLink href={`#${system.id}`} className="mt-auto self-start pt-3">
+      <ActionPillCta href={`#${system.id}`} className="mt-auto self-start">
         See the brands
-      </ArrowLink>
+      </ActionPillCta>
     </div>
   )
 }
@@ -136,10 +138,10 @@ export function SignalFlow() {
                   onClick={() => setActive(id)}
                   className={cn(
                     'group flex h-full min-h-[4.25rem] w-full cursor-pointer items-center gap-4 rounded-md border px-4 text-left transition-colors duration-300',
-                    on ? 'border-primary bg-card' : 'border-border hover:border-line-strong hover:bg-card/60',
+                    on ? 'border-primary bg-card' : 'border-border hover:border-primary/60 hover:bg-raised',
                   )}
                 >
-                  <Icon aria-hidden strokeWidth={1.5} className={cn('size-6 shrink-0 transition-colors', on ? 'text-primary' : 'text-muted-foreground group-hover:text-foreground')} />
+                  <Icon aria-hidden className={cn('size-6 shrink-0 transition-colors', on ? 'text-primary' : 'text-muted-foreground group-hover:text-foreground')} />
                   <span>
                     <span className="block font-heading text-[0.9375rem] leading-snug font-semibold">{name}</span>
                     <span className="block text-sm leading-snug text-muted-foreground">{sends ? sends.join(', ') : 'Outgoing only'}</span>
@@ -172,23 +174,12 @@ export function SignalFlow() {
 
       {/* Phones and tablets: one system at a time. */}
       <div className="lg:hidden">
-        <div role="group" aria-label="Choose a system" className="-mx-(--gutter) flex gap-2 overflow-x-auto px-(--gutter) py-1 [scrollbar-width:none]">
-          {categories.map(({ id, name, icon: Icon }) => (
-            <button
-              key={id}
-              type="button"
-              aria-pressed={id === active}
-              onClick={() => setActive(id)}
-              className={cn(
-                'flex min-h-11 shrink-0 cursor-pointer items-center gap-2.5 rounded-full border px-4 text-sm font-semibold whitespace-nowrap transition-colors',
-                id === active ? 'border-primary bg-card text-foreground' : 'border-border text-muted-foreground',
-              )}
-            >
-              <Icon aria-hidden className={cn('size-4', id === active && 'text-primary')} strokeWidth={1.75} />
-              {name}
-            </button>
-          ))}
-        </div>
+        <FilterPills
+          label="Choose a system"
+          options={categories.map(({ name }) => name)}
+          value={system.name}
+          onChange={(next) => setActive(categories.find(({ name }) => name === next)!.id)}
+        />
         <div className="mt-6">
           <h2 className="font-heading text-lg font-semibold">Events in</h2>
           <div className="mt-3 min-h-8" key={`in-${active}`}>

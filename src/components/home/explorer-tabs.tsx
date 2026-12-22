@@ -4,6 +4,7 @@ import { motion } from 'motion/react'
 import { Tabs } from 'radix-ui'
 import { useId, useRef, useState } from 'react'
 
+import { spring, swap } from '@/lib/motion-presets'
 import { cn } from '@/lib/utils'
 
 export type ExplorerTab = { value: string; label: string }
@@ -70,7 +71,7 @@ export function ExplorerTabs({
                 <motion.span
                   layoutId={`${id}-indicator`}
                   aria-hidden
-                  transition={{ type: 'spring', bounce: 0.18, visualDuration: 0.4 }}
+                  transition={spring}
                   className="absolute inset-x-3 bottom-0 h-0.5 rounded-full bg-primary"
                 />
               )}
@@ -93,7 +94,7 @@ export function ExplorerTabs({
             <motion.div
               initial={false}
               animate={value === tab.value ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
-              transition={value === tab.value ? { duration: 0.45 } : { duration: 0 }}
+              transition={value === tab.value ? swap : { duration: 0 }}
               className="h-full"
             >
               {children(tab.value, value === tab.value)}

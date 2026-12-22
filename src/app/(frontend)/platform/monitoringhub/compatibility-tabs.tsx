@@ -2,7 +2,7 @@
 
 import { ExplorerTabs } from '@/components/home/explorer-tabs'
 import { BrandTile } from '@/components/integrations/brand-tile'
-import { MicroPill } from '@/components/site/cta'
+import { ActionPillCta } from '@/components/ui/intellve-ui'
 
 // The five categories and brands on the client's live page.
 const categories = [
@@ -25,9 +25,9 @@ export function CompatibilityTabs() {
           <p className="max-w-[60ch] font-medium">
             Works with the cameras, NVRs and access control you already have installed — any brand, always.
           </p>
-          <MicroPill href="/platform/integrations" className="mt-5">
+          <ActionPillCta href="/platform/integrations" className="mt-5">
             Explore all 120+ integrations
-          </MicroPill>
+          </ActionPillCta>
         </div>
       )}
     >

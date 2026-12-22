@@ -1,26 +1,32 @@
 'use client'
 
-import { ArrowRight } from 'lucide-react'
 import { motion } from 'motion/react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useState } from 'react'
 
-import { MicroPill } from '@/components/site/cta'
 import { icons } from '@/components/site/icons'
-import { featuredIndustries, hubs, otherIndustries, platformLinks, roles } from '@/lib/navigation'
+import { ActionPillCta, TextLink, TitleLink } from '@/components/ui/intellve-ui'
+import { swap } from '@/lib/motion-presets'
+import { featuredIndustries, hubs, otherIndustries, platformLinks, roles, type NavItem } from '@/lib/navigation'
 import { cn } from '@/lib/utils'
 
-const rowClass = 'group/row -mx-3 flex gap-3.5 rounded-md px-3 py-2.5 hover:bg-accent/60'
 const titleClass = 'font-heading text-[0.9375rem] font-semibold'
-const footLink =
-  'group inline-flex items-center gap-2 py-2 text-sm font-semibold text-primary hover:text-primary-hover'
 
-function FootLink({ href, children }: { href: string; children: React.ReactNode }) {
+/** One destination in a menu: icon, name and a line about it. */
+function MenuRow({ link, ...props }: { link: NavItem } & Pick<React.ComponentProps<'a'>, 'onPointerEnter' | 'onFocus'>) {
+  const Icon = icons[link.label]
   return (
-    <Link href={href} className={footLink}>
-      {children}
-      <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1" />
+    <Link
+      {...props}
+      href={link.href}
+      className="group -mx-3 flex gap-3.5 rounded-md px-3 py-2.5 transition-colors duration-200 hover:bg-raised"
+    >
+      {Icon && <Icon aria-hidden className="mt-0.5 size-[1.125rem] shrink-0 text-primary" />}
+      <span>
+        <span className={cn(titleClass, 'block transition-colors duration-200 group-hover:text-primary')}>{link.label}</span>
+        <span className="mt-0.5 block text-[0.8125rem] leading-snug text-muted-foreground">{link.text}</span>
+      </span>
     </Link>
   )
 }
@@ -29,46 +35,26 @@ export function PlatformPanel() {
   const [monitoringHub, ...rest] = platformLinks
   return (
     <div className="grid grid-cols-[17rem_1fr_15rem]">
-      <Link
-        href={monitoringHub.href}
-        className="group flex flex-col justify-between gap-10 bg-brand-tile p-8 text-brand-foreground"
-      >
+      <div className="group relative flex flex-col justify-between gap-10 bg-brand-tile p-8 text-brand-foreground">
         <Image src="/monitoringhub/mark.png" alt="" width={72} height={38} />
-        <span>
-          <span className="block font-heading text-xl font-semibold">{monitoringHub.label}</span>
-          <span className="mt-2 block text-sm leading-relaxed text-brand-foreground/85">
-            {monitoringHub.text}
-          </span>
-          <span className="mt-5 flex items-center gap-2 text-sm font-semibold">
+        <div>
+          <p className="font-heading text-xl font-semibold">{monitoringHub.label}</p>
+          <p className="mt-2 text-sm leading-relaxed text-brand-foreground/85">{monitoringHub.text}</p>
+          <ActionPillCta href={monitoringHub.href} stretched className="mt-5">
             See the platform
-            <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1" />
-          </span>
-        </span>
-      </Link>
+          </ActionPillCta>
+        </div>
+      </div>
       <ul className="grid grid-cols-2 gap-x-8 px-8 py-7">
-        {hubs.map((hub) => {
-          const Icon = icons[hub.label]
-          return (
-            <li key={hub.href}>
-              <Link href={hub.href} className={rowClass}>
-                <Icon aria-hidden className="mt-0.5 size-[1.125rem] shrink-0 text-primary-hover" />
-                <span>
-                  <span className={cn(titleClass, 'block')}>{hub.label}</span>
-                  <span className="mt-0.5 block text-[0.8125rem] leading-snug text-subtle-foreground group-hover/row:text-muted-foreground">
-                    {hub.text}
-                  </span>
-                </span>
-              </Link>
-            </li>
-          )
-        })}
+        {hubs.map((hub) => (
+          <li key={hub.href}>
+            <MenuRow link={hub} />
+          </li>
+        ))}
       </ul>
       <div className="flex flex-col gap-3 border-l border-border px-7 py-7">
         {rest.map((link) => (
-          <Link key={link.href} href={link.href} className={cn(rowClass, 'flex-col gap-1')}>
-            <span className={titleClass}>{link.label}</span>
-            <span className="text-[0.8125rem] leading-snug text-subtle-foreground">{link.text}</span>
-          </Link>
+          <MenuRow key={link.href} link={link} />
         ))}
         <p className="mt-auto border-t border-border pt-5 text-sm text-ai-text">
           <span className="block font-heading font-semibold">IntellveAI</span>
@@ -85,38 +71,22 @@ export function IndustriesPanel() {
     <div className="grid grid-cols-[1fr_22rem]">
       <div className="px-8 py-7">
         <ul className="grid grid-cols-2 gap-x-8">
-          {featuredIndustries.map((industry, index) => {
-            const Icon = icons[industry.label]
-            return (
-              <li key={industry.href}>
-                <Link
-                  href={industry.href}
-                  className={rowClass}
-                  onPointerEnter={() => setPreview(index)}
-                  onFocus={() => setPreview(index)}
-                >
-                  <Icon aria-hidden className="mt-0.5 size-[1.125rem] shrink-0 text-primary-hover" />
-                  <span>
-                    <span className={cn(titleClass, 'block')}>{industry.label}</span>
-                    <span className="mt-0.5 block text-[0.8125rem] leading-snug text-subtle-foreground group-hover/row:text-muted-foreground">
-                      {industry.text}
-                    </span>
-                  </span>
-                </Link>
-              </li>
-            )
-          })}
+          {featuredIndustries.map((industry, index) => (
+            <li key={industry.href}>
+              <MenuRow link={industry} onPointerEnter={() => setPreview(index)} onFocus={() => setPreview(index)} />
+            </li>
+          ))}
         </ul>
         <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-1 border-t border-border pt-4 text-sm">
           {otherIndustries.map((industry) => (
-            <Link key={industry.href} href={industry.href} className="py-1.5 text-muted-foreground hover:text-foreground">
+            <TextLink key={industry.href} tone="quiet" href={industry.href} className="py-1.5">
               {industry.label}
-            </Link>
+            </TextLink>
           ))}
         </div>
-        <MicroPill href="/solutions/industries" className="mt-4">
+        <ActionPillCta href="/solutions/industries" className="mt-4">
           Explore All Industries
-        </MicroPill>
+        </ActionPillCta>
       </div>
       <div aria-hidden className="relative overflow-hidden">
         {featuredIndustries.map((industry, index) => (
@@ -125,6 +95,7 @@ export function IndustriesPanel() {
             className="absolute inset-0"
             initial={false}
             animate={{ opacity: preview === index ? 1 : 0, scale: preview === index ? 1 : 1.05 }}
+            transition={swap}
           >
             <Image src={industry.image} alt="" fill sizes="352px" className="object-cover" />
           </motion.div>
@@ -141,23 +112,17 @@ export function RolesPanel() {
       <ul className="grid grid-cols-3 divide-x divide-border">
         {roles.map((role) => (
           <li key={role.href} className="px-7 first:pl-0 last:pr-0">
-            <Link href={role.href} className="group block py-1">
-              <span className="flex items-center justify-between font-heading text-xl font-semibold">
+            <div className="group relative py-1">
+              <TitleLink href={role.href}>
                 {role.label}
-                <ArrowRight
-                  aria-hidden
-                  className="size-5 text-primary transition-transform group-hover:translate-x-1"
-                />
-              </span>
-              <span className="mt-3 block max-w-[34ch] text-[0.9375rem] leading-relaxed text-muted-foreground">
-                {role.text}
-              </span>
-            </Link>
+              </TitleLink>
+              <p className="mt-3 max-w-[34ch] text-[0.9375rem] leading-relaxed text-muted-foreground">{role.text}</p>
+            </div>
           </li>
         ))}
       </ul>
-      <div className="mt-6 border-t border-border pt-3">
-        <FootLink href="/solutions/roles">See Solutions for Your Role</FootLink>
+      <div className="mt-6 border-t border-border pt-5">
+        <ActionPillCta href="/solutions/roles">See Solutions for Your Role</ActionPillCta>
       </div>
     </div>
   )

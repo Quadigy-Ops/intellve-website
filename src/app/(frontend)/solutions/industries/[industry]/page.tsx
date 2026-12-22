@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
 import { CertificationStrip } from '@/components/home/certification-strip'
@@ -9,11 +8,11 @@ import { HeroPhoto } from '@/components/industries/hero-photo'
 import { HubGrid } from '@/components/industries/hub-grid'
 import { ResponseMap } from '@/components/industries/response-map'
 import { BrandTile } from '@/components/integrations/brand-tile'
-import { ArrowLink, CtaBanner, DemoButton } from '@/components/site/cta'
+import { CtaBanner, DemoButton } from '@/components/site/cta'
 import { Faqs } from '@/components/site/faqs'
 import { band, Section, SectionHeading } from '@/components/site/section'
 import { StepLine } from '@/components/site/step-line'
-import { Button } from '@/components/ui/button'
+import { ActionPillCta, SecondaryCta, TextLink } from '@/components/ui/intellve-ui'
 import { industryPages } from '@/content/industries'
 import { cn } from '@/lib/utils'
 
@@ -43,9 +42,9 @@ export default async function IndustryPage({ params }: Props) {
             <nav aria-label="Breadcrumb">
               <ol className="flex flex-wrap items-center gap-x-3 gap-y-1">
                 <li>
-                  <Link href="/solutions/industries" className="inline-flex min-h-11 items-center text-sm text-muted-foreground transition-colors hover:text-primary">
+                  <TextLink tone="quiet" href="/solutions/industries" className="inline-flex min-h-11 items-center text-sm">
                     Industries
-                  </Link>
+                  </TextLink>
                 </li>
                 <li
                   aria-current="page"
@@ -59,9 +58,7 @@ export default async function IndustryPage({ params }: Props) {
             <p className="mt-6 max-w-[58ch] text-body-lg text-muted-foreground">{hero.text}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <DemoButton />
-              <Button asChild variant="quiet" size="pill" className="bg-background">
-                <Link href="/platform/monitoringhub">Explore Platform</Link>
-              </Button>
+              <SecondaryCta href="/platform/monitoringhub">Explore Platform</SecondaryCta>
             </div>
           </div>
           <ul className="mt-10 flex flex-wrap gap-x-10 gap-y-2 border-t border-border pt-6 font-heading font-semibold lg:mt-12 lg:text-lg">
@@ -120,9 +117,9 @@ export default async function IndustryPage({ params }: Props) {
               </dl>
             )}
             {story.cta && (
-              <ArrowLink href={story.cta.href} className="mt-5">
+              <ActionPillCta href={story.cta.href} className="mt-5">
                 {story.cta.label}
-              </ArrowLink>
+              </ActionPillCta>
             )}
           </div>
           <EstatePanel {...estates} />
@@ -140,9 +137,7 @@ export default async function IndustryPage({ params }: Props) {
           <div className="lg:sticky lg:top-32 lg:self-start">
             <h2 className="text-h2">{compatibility.title}</h2>
             <p className="mt-5 text-body-lg text-muted-foreground">{compatibility.text}</p>
-            <Button asChild variant="quiet" size="pill" className="mt-8">
-              <Link href="/platform/integrations">Check Compatibility</Link>
-            </Button>
+            <SecondaryCta href="/platform/integrations" className="mt-8">Check Compatibility</SecondaryCta>
           </div>
           <ul>
             {compatibility.items.map(({ title, text, brands }) => (

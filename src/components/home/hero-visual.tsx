@@ -7,6 +7,8 @@ import Link from 'next/link'
 import { useState } from 'react'
 
 import { SignalNetwork } from '@/components/home/signal-network'
+import { IconButton } from '@/components/ui/intellve-ui'
+import { enter, settle } from '@/lib/motion-presets'
 import { industries } from '@/lib/navigation'
 import { cn } from '@/lib/utils'
 
@@ -35,7 +37,7 @@ export function HeroVisual() {
       <motion.div
         initial={{ scale: 1.05 }}
         animate={{ scale: 1 }}
-        transition={{ duration: 1.8, ease: [0.16, 1, 0.3, 1] }}
+        transition={settle}
         // From lg this box is what object-cover object-right would crop to, so the markers stay on their
         // buildings. Below 90rem it slides right, under the solid part of the scrim, to clear the copy.
         className="relative aspect-[1672/941] max-lg:left-[36.5%] max-lg:w-[max(150vw,40rem)] max-lg:-translate-x-1/2 lg:absolute lg:top-[calc((100cqh-var(--art)*941/1672)*0.6)] lg:right-(--shift) lg:w-(--art) lg:[--art:max(100cqw,100cqh*1672/941)] lg:[--shift:min(0px,(100cqw-90rem)*0.8)]"
@@ -58,7 +60,7 @@ export function HeroVisual() {
           style={at(hub)}
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.35 }}
+          transition={enter(0.35)}
           className="absolute flex -translate-x-1/2 -translate-y-1/2 items-center gap-2.5 rounded-md border border-primary/60 bg-card/95 px-4 py-2.5 shadow-[0_0_24px_rgb(27_169_214/0.28)] sm:gap-3 sm:px-5 xl:py-3.5"
         >
           <Image src="/monitoringhub/mark.png" alt="" width={48} height={25} className="h-auto w-9 sm:w-10 xl:w-12" />
@@ -76,7 +78,7 @@ export function HeroVisual() {
               style={at(place)}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 0.5, delay: 0.6 + index * 0.09 }}
+              transition={enter(0.6 + index * 0.09)}
               // Below xl this label would sit outside the viewport.
               className={cn('absolute', 'wideOnly' in place && 'max-xl:hidden')}
             >
@@ -86,10 +88,10 @@ export function HeroVisual() {
                 onPointerLeave={() => setActive(null)}
                 onFocus={() => setActive(index)}
                 onBlur={() => setActive(null)}
-                className="group flex min-h-11 -translate-x-[1.125rem] -translate-y-1/2 items-center gap-2.5 rounded-full pr-2 pl-3"
+                className="group flex min-h-11 -translate-x-[1.125rem] -translate-y-1/2 items-center gap-2.5 rounded-md pr-2 pl-3"
               >
-                <span className="size-3 rounded-full border-2 border-primary-hover bg-background transition-transform group-hover:scale-125" />
-                <span className="rounded-full border border-line-strong bg-background px-3 py-1 text-[0.8125rem] font-medium text-foreground transition-colors group-hover:border-primary">
+                <span className="size-3 rounded-full border-2 border-primary bg-background transition-transform group-hover:scale-125" />
+                <span className="rounded-full border border-line-strong bg-background px-3 py-1 text-[0.8125rem] font-medium text-foreground transition-colors duration-200 group-hover:border-primary/60">
                   {place.label}
                 </span>
               </Link>
@@ -101,18 +103,17 @@ export function HeroVisual() {
       {/* The menu sits over the towers. */}
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-36 bg-linear-to-b from-background via-background/75 via-50% to-transparent max-lg:hidden" />
 
-      <button
-        type="button"
+      <IconButton
         onClick={(event) => {
           setPaused(!paused)
           // The stat bar's line art is server-rendered; it reads the state from the section.
           event.currentTarget.closest('section')?.toggleAttribute('data-paused', !paused)
         }}
-        className="absolute right-4 bottom-2 grid size-11 place-items-center rounded-full border border-line-strong bg-background text-muted-foreground hover:text-foreground motion-reduce:hidden lg:right-16 lg:bottom-48 xl:right-20"
+        className="absolute right-4 bottom-2 motion-reduce:hidden lg:right-16 lg:bottom-48 xl:right-20"
       >
         {paused ? <Play aria-hidden className="size-4" /> : <Pause aria-hidden className="size-4" />}
         <span className="sr-only">{paused ? 'Play' : 'Pause'} background animation</span>
-      </button>
+      </IconButton>
     </div>
   )
 }

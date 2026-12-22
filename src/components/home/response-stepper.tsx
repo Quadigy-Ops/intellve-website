@@ -5,7 +5,7 @@ import { animate, motion, useInView, useMotionValue, useMotionValueEvent, useRed
 import { useEffect, useRef, useState } from 'react'
 
 import { ResponsePreview } from '@/components/home/response-preview'
-import { ArrowLink } from '@/components/site/cta'
+import { ActionPillCta } from '@/components/ui/intellve-ui'
 import { cn } from '@/lib/utils'
 
 // Matches the `stage` variant in globals.css.
@@ -141,7 +141,7 @@ export function ResponseStepper() {
               </ol>
             </div>
             <p className="mt-3 pl-4">
-              <ArrowLink href="/platform/monitoringhub">Discover MonitoringHub</ArrowLink>
+              <ActionPillCta href="/platform/monitoringhub">Discover MonitoringHub</ActionPillCta>
             </p>
           </div>
           {/* Fits the tallest screen, so auto-play never moves the page below. */}

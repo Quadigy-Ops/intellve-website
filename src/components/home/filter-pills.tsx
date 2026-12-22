@@ -3,6 +3,7 @@
 import { motion } from 'motion/react'
 import { useId } from 'react'
 
+import { spring } from '@/lib/motion-presets'
 import { cn } from '@/lib/utils'
 
 export function FilterPills({
@@ -28,8 +29,8 @@ export function FilterPills({
             aria-pressed={on}
             onClick={() => onChange(option)}
             className={cn(
-              'relative min-h-11 shrink-0 cursor-pointer whitespace-nowrap rounded-full border border-border px-5 text-sm font-semibold transition-colors',
-              on ? 'text-foreground' : 'text-muted-foreground hover:border-line-strong hover:text-foreground',
+              'relative min-h-11 shrink-0 cursor-pointer whitespace-nowrap rounded-full border border-border px-5 text-sm font-semibold transition-colors duration-200',
+              on ? 'text-foreground' : 'text-muted-foreground hover:border-primary/60 hover:text-foreground',
             )}
           >
             {on && (
@@ -37,7 +38,7 @@ export function FilterPills({
                 layoutId={id}
                 aria-hidden
                 style={{ borderRadius: 999 }}
-                transition={{ type: 'spring', bounce: 0.15, visualDuration: 0.35 }}
+                transition={spring}
                 className="absolute -inset-px border border-primary/60 bg-accent"
               />
             )}

@@ -1,4 +1,3 @@
-import { Download } from 'lucide-react'
 import type { Metadata } from 'next'
 import Image from 'next/image'
 
@@ -12,9 +11,10 @@ import { IntellveAiCard } from '@/components/home/intellve-ai-card'
 import { EventTicks } from '@/components/home/proof-bar'
 import { ResultsArt } from '@/components/home/results-art'
 import { Reveal } from '@/components/home/reveal'
-import { CtaBanner, DemoButton, MicroPill } from '@/components/site/cta'
+import { CtaBanner, DemoButton } from '@/components/site/cta'
 import { Faqs } from '@/components/site/faqs'
 import { band, Section, SectionHeading } from '@/components/site/section'
+import { ActionPillCta, SecondaryCta } from '@/components/ui/intellve-ui'
 import { industryList } from '@/lib/industries'
 import { siteConfig } from '@/lib/site-config'
 import { cn } from '@/lib/utils'
@@ -101,7 +101,7 @@ const faqs = [
 
 const card = 'rounded-lg border border-border bg-card'
 /** A card whose line art lights up with it. Its icons rest a step brighter than the card's edge. */
-const litCard = cn(card, 'glow-edge transition-[border-color] duration-300 lights-up [--rest:var(--input)] hover:border-primary/50')
+const litCard = cn(card, 'glow-edge lights-up card-link [--rest:var(--input)]')
 
 function Heading({ eyebrow, title, children }: { eyebrow?: string; title: string; children?: React.ReactNode }) {
   return (
@@ -125,12 +125,12 @@ function Figure({ value, prefix, suffix, label, large, className }: { value: num
   )
 }
 
-function OverviewPill({ className }: { className?: string }) {
+function OverviewCta({ className }: { className?: string }) {
   return (
-    <MicroPill href={siteConfig.brochure.href} download icon={Download} className={cn('min-h-12 pl-6 text-[0.9375rem]', className)}>
+    <SecondaryCta href={siteConfig.brochure.href} download className={className}>
       Download Overview
       <span className="sr-only">(PDF, {siteConfig.brochure.size})</span>
-    </MicroPill>
+    </SecondaryCta>
   )
 }
 
@@ -172,7 +172,7 @@ export default function MonitoringHubPage() {
               </p>
               <div className="mt-9 flex flex-wrap gap-3">
                 <DemoButton />
-                <OverviewPill />
+                <OverviewCta />
               </div>
             </div>
             <HeroDiagram />
@@ -408,9 +408,9 @@ export default function MonitoringHubPage() {
               <h3 className="mt-5 text-h3">{name}</h3>
               <p className="mt-2 mb-6 text-base text-muted-foreground">{text}</p>
               <p className="mt-auto">
-                <MicroPill href={`/platform/${name.toLowerCase()}`} stretched>
+                <ActionPillCta href={`/platform/${name.toLowerCase()}`} stretched>
                   Know More<span className="sr-only"> about {name}</span>
-                </MicroPill>
+                </ActionPillCta>
               </p>
             </GlideItem>
           ))}
@@ -421,7 +421,7 @@ export default function MonitoringHubPage() {
       <Section alt className={band}>
         <div className="mb-10 flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
           <SectionHeading title="Real Scenarios. Real Control." className="mb-0" />
-          <MicroPill href="/solutions/industries">Explore All Industries</MicroPill>
+          <ActionPillCta href="/solutions/industries">Explore All Industries</ActionPillCta>
         </div>
         <GlideList initial={industryList[0].label} className="border-b border-border">
           {industryList.map(({ label, short, href, text }) => {
@@ -439,9 +439,9 @@ export default function MonitoringHubPage() {
                 </h3>
                 <p className="text-muted-foreground">{scenario}</p>
                 <p className="max-md:mt-1 md:text-right md:max-lg:col-start-2 md:max-lg:row-span-2 md:max-lg:row-start-1">
-                  <MicroPill href={href} stretched>
+                  <ActionPillCta href={href} stretched>
                     Explore {short}
-                  </MicroPill>
+                  </ActionPillCta>
                 </p>
               </GlideItem>
             )
@@ -459,7 +459,7 @@ export default function MonitoringHubPage() {
             <li key={role} className="flex">
               <Reveal
                 order={index}
-                className={cn(card, 'group relative isolate flex w-full flex-col overflow-hidden transition-[border-color] duration-300 hover:border-primary/50 has-focus-visible:border-primary/50 md:max-lg:grid md:max-lg:grid-cols-[1fr_1.4fr]')}
+                className={cn(card, 'group relative isolate flex w-full flex-col overflow-hidden card-link md:max-lg:grid md:max-lg:grid-cols-[1fr_1.4fr]')}
               >
                 <div className="relative h-64 overflow-hidden md:max-lg:h-full lg:h-72">
                   <Image
@@ -467,7 +467,7 @@ export default function MonitoringHubPage() {
                     alt=""
                     fill
                     sizes="(min-width: 1024px) 33vw, (min-width: 768px) 42vw, 100vw"
-                    className={cn('object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none max-md:mask-b-from-45% md:max-lg:mask-r-from-60% lg:mask-b-from-45%', position)}
+                    className={cn('object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none max-md:mask-b-from-45% md:max-lg:mask-r-from-60% lg:mask-b-from-45%', position)}
                   />
                   <div aria-hidden className="absolute inset-0 glow-edge" />
                 </div>
@@ -475,9 +475,9 @@ export default function MonitoringHubPage() {
                   <h3 className="text-h3">{role}</h3>
                   <p className="mt-2 mb-7 text-muted-foreground">{text}</p>
                   <p className="mt-auto">
-                    <MicroPill href={`/solutions/roles/${slug}`} stretched>
+                    <ActionPillCta href={`/solutions/roles/${slug}`} stretched>
                       {cta}
-                    </MicroPill>
+                    </ActionPillCta>
                   </p>
                 </div>
               </Reveal>
@@ -529,7 +529,7 @@ export default function MonitoringHubPage() {
             ['Lighthouse Learning', 'Education', 'Every campus on one screen, with real-time alerts instead of after-the-fact review.'],
             ['Bisleri', 'Manufacturing', 'One platform for every plant, replacing site-by-site visits with centralized oversight.'],
           ].map(([name, sector, text]) => (
-            <li key={name} className={cn(card, 'group relative flex flex-col overflow-hidden glow-edge transition-colors duration-300 hover:border-primary/50 has-focus-visible:border-primary/50 xl:flex-row-reverse')}>
+            <li key={name} className={cn(card, 'group relative flex flex-col overflow-hidden glow-edge card-link xl:flex-row-reverse')}>
               <div aria-hidden className="h-56 shrink-0 p-5 [--line-strong:var(--input)] max-xl:pb-0 xl:h-auto xl:w-[42%] xl:pl-0">
                 <ResultsArt sector={sector} />
               </div>
@@ -537,9 +537,9 @@ export default function MonitoringHubPage() {
                 <h3 className="text-h3">MonitoringHub × {name}</h3>
                 <p className="mt-3 mb-7 max-w-[55ch] text-muted-foreground">{text}</p>
                 <p className="mt-auto">
-                  <MicroPill href="/resources/case-studies" stretched>
+                  <ActionPillCta href="/resources/case-studies" stretched>
                     Read the case study<span className="sr-only">: {name}</span>
-                  </MicroPill>
+                  </ActionPillCta>
                 </p>
               </div>
             </li>
@@ -556,9 +556,9 @@ export default function MonitoringHubPage() {
               video management (RVM) companies to bring the MonitoringHub platform into more sites,
               faster. If you’re building on top of security, video and operational systems, let’s talk.
             </p>
-            <MicroPill href="/partners" className="mt-8">
+            <ActionPillCta href="/partners" className="mt-8">
               Explore Partnership
-            </MicroPill>
+            </ActionPillCta>
           </div>
           <PartnerDiagram />
         </div>
@@ -573,7 +573,7 @@ export default function MonitoringHubPage() {
             <p className="mt-5 max-w-[46ch] text-body-lg text-muted-foreground">
               Not ready for the full platform yet? Start with a single Hub and grow from there.
             </p>
-            <OverviewPill className="mt-8" />
+            <OverviewCta className="mt-8" />
           </div>
           <div className="rounded-lg border border-border bg-background p-6 sm:p-8">
             <QuickDemoForm />

@@ -5,7 +5,8 @@ import { useState } from 'react'
 
 import { FilterPills } from '@/components/home/filter-pills'
 import { HubArt } from '@/components/home/hub-art'
-import { ArrowLink } from '@/components/site/cta'
+import { ActionPillCta } from '@/components/ui/intellve-ui'
+import { filtered } from '@/lib/motion-presets'
 import { hubs } from '@/lib/navigation'
 
 // Four Hubs in each group, so a filtered grid is always one full row.
@@ -33,19 +34,17 @@ export function HubExplorer() {
               <motion.li
                 key={hub.label}
                 layout
-                initial={{ opacity: 0, scale: 0.97 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.97, transition: { duration: 0.15 } }}
+                {...filtered}
                 className="flex max-md:w-[17.5rem] max-md:shrink-0 max-md:snap-start"
               >
-                <article className="group relative flex w-full flex-col overflow-hidden rounded-lg border border-border bg-card glow-edge p-5 transition-colors duration-300 lights-up hover:border-primary/50 has-focus-visible:border-primary/50">
+                <article className="group relative flex w-full flex-col overflow-hidden rounded-lg border border-border bg-card glow-edge p-5 lights-up lg:max-xl:p-3 card-link">
                   <HubArt hub={hub.label} />
                   <h3 className="mt-5 text-h3">{hub.label}</h3>
                   <p className="mt-2 mb-4 text-base text-muted-foreground">{hub.text}</p>
                   <p className="mt-auto">
-                    <ArrowLink href={hub.href} className="after:absolute after:inset-0 after:rounded-lg">
+                    <ActionPillCta href={hub.href} stretched>
                       See {hub.label}
-                    </ArrowLink>
+                    </ActionPillCta>
                   </p>
                 </article>
               </motion.li>

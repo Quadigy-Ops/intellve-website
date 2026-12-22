@@ -1,13 +1,13 @@
 'use client'
 
 import { AnimatePresence, motion } from 'motion/react'
-import Link from 'next/link'
 import { startTransition, useActionState, useEffect, useRef, useState } from 'react'
 
 import { hubOptions, roleOptions } from '@/app/(frontend)/request-a-demo/demo-form'
 import { Field, Honeypot, Select, TextArea } from '@/components/site/form-fields'
-import { Button } from '@/components/ui/button'
+import { PrimaryCta, TextLink } from '@/components/ui/intellve-ui'
 import { enquiryTypes, partnerTypes, systemTypes, type EnquiryKind, type EnquiryState } from '@/lib/enquiries'
+import { swap } from '@/lib/motion-presets'
 import { industries } from '@/lib/navigation'
 import { submitEnquiry } from '@/lib/submit-enquiry'
 import { useHash } from '@/lib/use-hash'
@@ -122,7 +122,7 @@ export function EnquiryForm({ kind }: { kind: EnquiryKind }) {
                 initial={{ height: 0, opacity: 0 }}
                 animate={{ height: 'auto', opacity: 1 }}
                 exit={{ height: 0, opacity: 0 }}
-                transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                transition={swap}
                 className="-mx-1 overflow-hidden px-1 sm:col-span-2"
               >
                 <fieldset>
@@ -158,14 +158,14 @@ export function EnquiryForm({ kind }: { kind: EnquiryKind }) {
             {state.message}
           </p>
         )}
-        <Button type="submit" variant="cta" size="pill" disabled={pending}>
+        <PrimaryCta type="submit" disabled={pending}>
           {pending ? 'Sending…' : submitLabel[kind]}
-        </Button>
+        </PrimaryCta>
         <p className="mt-4 text-sm text-subtle-foreground">
           We use these details to reply to you. See our{' '}
-          <Link href="/privacy-policy" className="text-primary underline underline-offset-4">
+          <TextLink href="/privacy-policy">
             Privacy Policy
-          </Link>
+          </TextLink>
           .
         </p>
       </div>

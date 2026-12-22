@@ -1,16 +1,15 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
 
 import { CertificationStrip } from '@/components/home/certification-strip'
 import { Reveal } from '@/components/home/reveal'
 import { BrandTile } from '@/components/integrations/brand-tile'
 import { PartnerRoutes } from '@/components/partners/partner-routes'
-import { ArrowLink, CtaStrip } from '@/components/site/cta'
+import { CtaStrip } from '@/components/site/cta'
 import { EnquiryForm } from '@/components/site/enquiry-form'
 import { Faqs } from '@/components/site/faqs'
 import { band, Section, SectionHeading } from '@/components/site/section'
 import { StepLine } from '@/components/site/step-line'
-import { Button } from '@/components/ui/button'
+import { ActionPillCta, PrimaryCta, SecondaryCta } from '@/components/ui/intellve-ui'
 import { cn } from '@/lib/utils'
 
 // Copy: docs/client-brief/content/Partners_Website_Copy_Draft.docx.
@@ -83,12 +82,8 @@ export default function PartnersPage() {
               customers already own, so there’s nothing to rip out.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
-              <Button asChild variant="cta" size="pill">
-                <a href="#apply">Become a Partner</a>
-              </Button>
-              <Button asChild variant="quiet" size="pill">
-                <Link href="/platform/integrations">See Our Integrations</Link>
-              </Button>
+              <PrimaryCta href="#apply">Become a Partner</PrimaryCta>
+              <SecondaryCta href="/platform/integrations">See Our Integrations</SecondaryCta>
             </div>
           </div>
           <PartnerRoutes />
@@ -106,9 +101,9 @@ export default function PartnersPage() {
               <h3 className="text-h3">{title}</h3>
               <p className="mt-3 mb-5 text-muted-foreground">{text}</p>
               <p className="mt-auto">
-                <ArrowLink href={href} className="after:absolute after:inset-0">
+                <ActionPillCta href={href} stretched>
                   {cta}
-                </ArrowLink>
+                </ActionPillCta>
               </p>
             </li>
           ))}
@@ -137,9 +132,7 @@ export default function PartnersPage() {
             title="Bring MonitoringHub to Your Customers."
             text="One platform for cameras, alarms, access control and sensors, from any brand, across every site your customers run."
           >
-            <Button asChild variant="cta" size="pill">
-              <a href="#apply">Become a Partner</a>
-            </Button>
+            <PrimaryCta href="#apply">Become a Partner</PrimaryCta>
           </CtaStrip>
         </div>
       </Section>
@@ -161,7 +154,7 @@ export default function PartnersPage() {
           ))}
         </dl>
         <p className="mt-6">
-          <ArrowLink href="/platform/integrations">See All Integrations</ArrowLink>
+          <ActionPillCta href="/platform/integrations">See All Integrations</ActionPillCta>
         </p>
 
         <h2 className="mt-20 text-h2 lg:mt-24">See Partner Integrations at Work.</h2>

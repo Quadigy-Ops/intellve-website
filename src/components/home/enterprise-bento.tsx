@@ -17,7 +17,7 @@ function Cell({
   children?: React.ReactNode
 }) {
   return (
-    <Reveal order={order} className={cn('flex flex-col rounded-lg border border-border bg-card p-7 transition-[border-color] duration-300 lights-up hover:border-primary/40 lg:p-8', className)}>
+    <Reveal order={order} className={cn('flex flex-col rounded-lg border border-border bg-card p-7 lights-up card-link lg:p-8', className)}>
       <h3 className="text-h3">{title}</h3>
       <p className="mt-2.5 text-muted-foreground">{text}</p>
       {children && <div className="mt-auto pt-8">{children}</div>}

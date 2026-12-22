@@ -5,8 +5,9 @@ import Image from 'next/image'
 import { useState } from 'react'
 
 import { FilterPills } from '@/components/home/filter-pills'
-import { MicroPill } from '@/components/site/cta'
+import { ActionPillCta } from '@/components/ui/intellve-ui'
 import { industryGroups, industryList } from '@/lib/industries'
+import { filtered } from '@/lib/motion-presets'
 import { cn } from '@/lib/utils'
 
 const ALL = 'All Sectors'
@@ -55,9 +56,7 @@ export function IndustryFinder() {
             <motion.li
               key={industry.href}
               layout="position"
-              initial={{ opacity: 0, scale: 0.97 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.97, transition: { duration: 0.15 } }}
+              {...filtered}
               className={cn('@container flex min-w-0', span(index, shown.length))}
             >
               <IndustryCard industry={industry} />
@@ -73,7 +72,7 @@ export function IndustryFinder() {
 function IndustryCard({ industry }: { industry: (typeof industryList)[number] }) {
   const { label, href, short, headline, pain, hubs } = industry
   return (
-    <article className="group relative flex w-full flex-col overflow-hidden rounded-lg border border-border bg-card transition-colors duration-300 hover:border-primary/60 has-focus-visible:border-primary/60 @2xl:flex-row-reverse">
+    <article className="group relative flex w-full flex-col overflow-hidden rounded-lg border border-border bg-card card-link @2xl:flex-row-reverse">
       {/* The mask fades the photo into the card, so no tint sits over its own colours. */}
       <div className="h-48 shrink-0 sm:h-60 overflow-hidden mask-b-from-55% @2xl:h-auto @2xl:w-[44%] @2xl:mask-b-from-100% @2xl:mask-l-from-60%">
         <Image
@@ -103,9 +102,9 @@ function IndustryCard({ industry }: { industry: (typeof industryList)[number] })
               </li>
             ))}
           </ul>
-          <MicroPill href={href} stretched className="mt-6">
+          <ActionPillCta href={href} stretched className="mt-6">
             Explore {short}
-          </MicroPill>
+          </ActionPillCta>
         </div>
       </div>
     </article>

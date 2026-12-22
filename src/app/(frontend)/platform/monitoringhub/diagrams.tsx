@@ -32,7 +32,7 @@ const commandsBack = 'M12 32L6 38L12 44'
 /** Points across on desktop and down once the columns stack. */
 function Connector({ twoWay }: { twoWay?: boolean }) {
   return (
-    <svg aria-hidden viewBox="0 0 64 56" fill="none" strokeWidth={1.25} className="mx-auto h-14 w-16 self-center max-lg:rotate-90 lg:max-xl:w-10">
+    <svg aria-hidden viewBox="0 0 64 56" fill="none" strokeWidth={1} className="mx-auto h-14 w-16 self-center max-lg:rotate-90 lg:max-xl:w-10">
       {twoWay ? (
         <>
           <path d={dataIn} className="stroke-primary" />
@@ -54,7 +54,7 @@ export function ArchitectureDiagram() {
           <p className={cn(label, 'text-subtle-foreground')}>Systems you run</p>
           <ul className="grid flex-1 grid-cols-2 gap-3">
             {systems.map(([icon, name]) => (
-              <li key={name} className="flex flex-col justify-between gap-4 rounded-md border border-border bg-card p-4 font-heading text-[0.9375rem] leading-tight font-semibold lg:max-xl:p-3 lg:max-xl:text-sm transition-colors duration-300 lights-up [--rest:var(--input)] hover:border-primary/50">
+              <li key={name} className="flex flex-col justify-between gap-4 rounded-md border border-border bg-card p-4 font-heading text-[0.9375rem] leading-tight font-semibold lg:max-xl:p-3 lg:max-xl:text-sm lights-up card-link [--rest:var(--input)]">
                 <LineIcon name={icon} className="size-8" />
                 {name}
               </li>
@@ -91,7 +91,7 @@ export function ArchitectureDiagram() {
           <p className={cn(label, 'text-subtle-foreground')}>Outcomes</p>
           <ul className="grid flex-1 auto-rows-fr gap-3">
             {outcomes.map(([icon, text]) => (
-              <li key={text} className="flex items-center gap-4 rounded-md border border-border bg-card p-4 font-heading text-[0.9375rem] leading-snug font-semibold lg:max-xl:gap-3 lg:max-xl:p-3 lg:max-xl:text-sm transition-colors duration-300 lights-up [--rest:var(--input)] hover:border-primary/50">
+              <li key={text} className="flex items-center gap-4 rounded-md border border-border bg-card p-4 font-heading text-[0.9375rem] leading-snug font-semibold lg:max-xl:gap-3 lg:max-xl:p-3 lg:max-xl:text-sm lights-up card-link [--rest:var(--input)]">
                 <LineIcon name={icon} className="size-8" />
                 {text}
               </li>
@@ -101,11 +101,11 @@ export function ArchitectureDiagram() {
       </div>
       <ul className="mt-8 flex flex-wrap gap-x-10 gap-y-3 text-sm text-muted-foreground lg:justify-center">
         <li className="flex items-center gap-3">
-          <ArrowRight aria-hidden strokeWidth={1.25} className="size-5 text-primary" />
+          <ArrowRight aria-hidden className="size-5 text-primary" />
           Data flows in from every system to the platform
         </li>
         <li className="flex items-center gap-3">
-          <ArrowRight aria-hidden strokeWidth={1.25} className="size-5 rotate-180 text-foreground" />
+          <ArrowRight aria-hidden className="size-5 rotate-180 text-foreground" />
           Commands flow back down to your systems
         </li>
       </ul>

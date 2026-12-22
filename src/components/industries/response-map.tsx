@@ -1,11 +1,12 @@
 'use client'
 
 import { motion } from 'motion/react'
-import Link from 'next/link'
 import { Fragment, useId, useState } from 'react'
 
 import { HubArt } from '@/components/home/hub-art'
+import { TextLink } from '@/components/ui/intellve-ui'
 import type { Challenge, UseCase } from '@/content/industries'
+import { spring, swap } from '@/lib/motion-presets'
 import { cn } from '@/lib/utils'
 
 /**
@@ -26,7 +27,7 @@ export function ResponseMap({ challenges, useCases }: { challenges: readonly Cha
                 <motion.span
                   layoutId={`${id}-line`}
                   aria-hidden
-                  transition={{ type: 'spring', bounce: 0.12, visualDuration: 0.4 }}
+                  transition={spring}
                   className="absolute inset-x-0 -top-px h-0.5 bg-primary"
                 />
               )}
@@ -57,7 +58,7 @@ export function ResponseMap({ challenges, useCases }: { challenges: readonly Cha
               <motion.div
                 initial={false}
                 animate={on ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
-                transition={on ? { duration: 0.45 } : { duration: 0 }}
+                transition={on ? swap : { duration: 0 }}
                 className="flex w-full flex-col justify-center gap-8"
               >
                 {answers.map((answer, position) => (
@@ -85,9 +86,9 @@ function Response({ useCase, pair, className }: { useCase: UseCase; pair: boolea
           {hubs.map((hub, index) => (
             <Fragment key={hub}>
               {index > 0 && ' and '}
-              <Link href={`/platform/${hub.toLowerCase()}`} className="inline-flex min-h-11 items-center font-semibold text-foreground underline decoration-line-strong underline-offset-4 transition-colors hover:text-primary hover:decoration-primary">
+              <TextLink href={`/platform/${hub.toLowerCase()}`} className="inline-flex min-h-11 items-center font-semibold">
                 {hub}
-              </Link>
+              </TextLink>
             </Fragment>
           ))}
         </p>

@@ -1,3 +1,4 @@
+import { TextLink } from '@/components/ui/intellve-ui'
 import { siteConfig } from '@/lib/site-config'
 
 export type LegalSection = { title: string; body: (string | string[])[] }
@@ -43,13 +44,13 @@ export function LegalPage({
           <br />
           {siteConfig.address.join(', ')}
           <br />
-          <a href={`mailto:${siteConfig.email}`} className="text-primary">
+          <TextLink href={`mailto:${siteConfig.email}`}>
             {siteConfig.email}
-          </a>
+          </TextLink>
           {' · '}
-          <a href={siteConfig.phoneHref} className="text-primary">
+          <TextLink href={siteConfig.phoneHref}>
             {siteConfig.phone}
-          </a>
+          </TextLink>
         </address>
       </section>
     </article>

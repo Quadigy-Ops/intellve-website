@@ -2,6 +2,8 @@
 
 import { motion } from 'motion/react'
 
+import { draw } from '@/lib/motion-presets'
+
 // 1px schematics for the enterprise grid. Lines draw in once, then take their colour from the cell
 // (see `lights-up` in globals.css). Decorative: every cell states its point in text.
 const trace = 'stroke-(--trace) transition-[stroke] duration-300'
@@ -16,7 +18,7 @@ function Draw({ d, order = 0, className = trace }: { d: string; order?: number; 
       initial={{ pathLength: 0 }}
       whileInView={{ pathLength: 1 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.9, delay: 0.25 + order * 0.08, ease: [0.16, 1, 0.3, 1] }}
+      transition={draw(order, 0.25)}
     />
   )
 }

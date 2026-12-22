@@ -1,10 +1,9 @@
 'use client'
 
-import Link from 'next/link'
 import { startTransition, useActionState, useEffect, useRef } from 'react'
 
 import { Field, Select, TextArea, Honeypot } from '@/components/site/form-fields'
-import { Button } from '@/components/ui/button'
+import { PrimaryCta, TextLink } from '@/components/ui/intellve-ui'
 import { industries } from '@/lib/navigation'
 
 import { requestDemo, type DemoState } from './actions'
@@ -93,14 +92,14 @@ export function DemoForm() {
             {state.message}
           </p>
         )}
-        <Button type="submit" variant="cta" size="pill" disabled={pending}>
+        <PrimaryCta type="submit" disabled={pending}>
           {pending ? 'Sending…' : 'Send My Request'}
-        </Button>
+        </PrimaryCta>
         <p className="mt-4 text-sm text-subtle-foreground">
           We use these details to arrange your demo. See our{' '}
-          <Link href="/privacy-policy" className="text-primary underline underline-offset-4">
+          <TextLink href="/privacy-policy">
             Privacy Policy
-          </Link>
+          </TextLink>
           .
         </p>
       </div>

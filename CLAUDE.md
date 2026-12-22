@@ -74,6 +74,9 @@ The site must look designed by a person with a point of view, not generated.
 
 - TypeScript strict; no `any` unless justified.
 - Server Components by default. Fetch Payload data server-side.
+- **No hand-rolled buttons, CTAs or links.** Every interactive trigger on every page, card, menu and dropdown uses a shared primitive from `src/components/ui/intellve-ui.tsx` (`PrimaryCta`, `SecondaryCta`, `BannerWhiteCta`, `ActionPillCta`, `TitleLink`, `TextLink`, `IconButton`) or a shared selector (`FilterPills`, `ExplorerTabs`, `GlideList`). `className` on them is for placement only, never restyling. If none fits, change the primitive and `DESIGN.md`, not the page.
+- **No inline animation settings.** Springs, easings and durations come from `src/lib/motion-presets.ts`. ESLint rejects the shadcn button, hand-rolled pill links, inline springs and inline easing arrays outside `src/components/ui`.
+- Icons are Lucide at the site-wide 1.75 stroke (set once in `globals.css`); don't set `strokeWidth` per icon. Full rules: "Component, CTA, Iconography & Motion System" in `DESIGN.md`.
 - Use shadcn components from `src/components/ui`; extend rather than fork. Use the `cn()` helper from `@/lib/utils`.
 - Keep components small and named for what they are. Don't add abstractions or dependencies without a reason.
 - Don't change `src/app/(payload)` generated files unless necessary.

@@ -2,6 +2,8 @@
 
 import { motion } from 'motion/react'
 
+import { draw } from '@/lib/motion-presets'
+
 const inputs = Array.from({ length: 8 }, (_, index) => 12 + index * 18)
 
 /** Eight Hubs, one engine. IntellveAI is not shipping yet, so this card has no action. */
@@ -26,6 +28,8 @@ export function IntellveAiCard({
         viewBox="0 0 400 150"
         className="h-16 w-[10.75rem] shrink-0 max-md:hidden"
         fill="none"
+        // Drawn at 43% size, so this is 1px on screen.
+        strokeWidth={2.33}
         initial="hidden"
         whileInView="drawn"
         viewport={{ once: true, amount: 0.6 }}
@@ -36,13 +40,13 @@ export function IntellveAiCard({
               d={`M12 ${y} C 150 ${y}, 170 75, 290 75`}
               className="stroke-ai-text/50"
               variants={{ hidden: { pathLength: 0 }, drawn: { pathLength: 1 } }}
-              transition={{ duration: 1, delay: index * 0.06, ease: [0.16, 1, 0.3, 1] }}
+              transition={draw(index)}
             />
-            <circle cx={8} cy={y} r={4} className="fill-primary-hover" />
+            <circle cx={8} cy={y} r={4} className="fill-primary" />
           </g>
         ))}
-        <path d="M290 75 H390" className="stroke-ai-text" strokeWidth={2} />
-        <circle cx={290} cy={75} r={15} className="fill-card stroke-ai-text" strokeWidth={2} />
+        <path d="M290 75 H390" className="stroke-ai-text" />
+        <circle cx={290} cy={75} r={15} className="fill-card stroke-ai-text" />
         <circle cx={290} cy={75} r={6} className="fill-ai-text" />
       </motion.svg>
     </div>

@@ -1,11 +1,10 @@
 'use client'
 
-import Link from 'next/link'
 import { startTransition, useActionState, useEffect, useRef } from 'react'
 
 import { requestDemo, type DemoState } from '@/app/(frontend)/request-a-demo/actions'
 import { Field } from '@/components/site/form-fields'
-import { Button } from '@/components/ui/button'
+import { PrimaryCta, TextLink } from '@/components/ui/intellve-ui'
 
 export function QuickDemoForm() {
   const [state, action, pending] = useActionState<DemoState, FormData>(requestDemo, {
@@ -56,14 +55,14 @@ export function QuickDemoForm() {
             {state.message}
           </p>
         )}
-        <Button type="submit" variant="cta" size="pill" disabled={pending}>
+        <PrimaryCta type="submit" disabled={pending}>
           {pending ? 'Sending…' : 'Request a Demo'}
-        </Button>
+        </PrimaryCta>
         <p className="mt-4 text-sm text-subtle-foreground">
           We use these details to arrange your demo. See our{' '}
-          <Link href="/privacy-policy" className="text-primary underline underline-offset-4">
+          <TextLink href="/privacy-policy">
             Privacy Policy
-          </Link>
+          </TextLink>
           .
         </p>
       </div>

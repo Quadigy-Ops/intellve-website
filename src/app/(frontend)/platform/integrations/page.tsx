@@ -1,16 +1,15 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
-import Link from 'next/link'
 
 import { Reveal } from '@/components/home/reveal'
 import { BrandDirectory } from '@/components/integrations/brand-directory'
 import { SignalFlow } from '@/components/integrations/signal-flow'
-import { ArrowLink, ClosingCta } from '@/components/site/cta'
+import { ClosingCta } from '@/components/site/cta'
 import { EnquiryForm } from '@/components/site/enquiry-form'
 import { Faqs } from '@/components/site/faqs'
 import { band, Section, SectionHeading } from '@/components/site/section'
 import { StepLine } from '@/components/site/step-line'
-import { Button } from '@/components/ui/button'
+import { ActionPillCta, PrimaryCta, SecondaryCta } from '@/components/ui/intellve-ui'
 import { cn } from '@/lib/utils'
 
 // Copy: docs/client-brief/content/Integrations_Website_Copy_Draft_v2.docx.
@@ -86,12 +85,8 @@ export default function IntegrationsPage() {
                 Operational Intelligence platform, brings them all into one place.
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
-                <Button asChild variant="cta" size="pill">
-                  <a href="#categories">See What We Connect To</a>
-                </Button>
-                <Button asChild variant="quiet" size="pill">
-                  <a href="#request">Request an Integration</a>
-                </Button>
+                <PrimaryCta href="#categories">See What We Connect To</PrimaryCta>
+                <SecondaryCta href="#request">Request an Integration</SecondaryCta>
               </div>
             </div>
           </div>
@@ -193,7 +188,7 @@ export default function IntegrationsPage() {
                 </div>
               ))}
             </dl>
-            <ArrowLink href="/partners">Explore the Partner Program</ArrowLink>
+            <ActionPillCta href="/partners">Explore the Partner Program</ActionPillCta>
           </div>
           <Reveal className="self-start rounded-lg bg-brand-tile p-7 text-brand-foreground sm:p-10">
             <div className="flex flex-wrap items-center gap-x-6 gap-y-5">
@@ -213,9 +208,7 @@ export default function IntegrationsPage() {
                 </li>
               ))}
             </ul>
-            <Button asChild variant="cta" size="pill" className="mt-8">
-              <Link href="/partners#apply-oem">Apply for Certification</Link>
-            </Button>
+            <PrimaryCta href="/partners#apply-oem" className="mt-8">Apply for Certification</PrimaryCta>
           </Reveal>
         </div>
       </Section>
@@ -230,12 +223,8 @@ export default function IntegrationsPage() {
         text="Request an integration, or talk to our technical team about connecting your systems to MonitoringHub."
         actions={
           <>
-            <Button asChild variant="cta" size="pill">
-              <a href="#request">Request an Integration</a>
-            </Button>
-            <Button asChild variant="quiet" size="pill" className="bg-background">
-              <Link href="/contact">Book a Technical Discussion</Link>
-            </Button>
+            <PrimaryCta href="#request">Request an Integration</PrimaryCta>
+            <SecondaryCta href="/contact">Book a Technical Discussion</SecondaryCta>
           </>
         }
       />
@@ -248,12 +237,12 @@ function CertifiedBadge() {
   return (
     <span className="relative grid size-28 shrink-0 place-items-center rounded-full bg-background">
       <svg aria-hidden viewBox="0 0 112 112" fill="none" className="absolute inset-0 size-full">
-        <circle cx={56} cy={56} r={53} className="stroke-primary" strokeWidth={1.5} />
+        <circle cx={56} cy={56} r={53} className="stroke-primary" />
         <circle cx={56} cy={56} r={40} className="stroke-line-strong" />
         {Array.from({ length: 24 }, (_, index) => (
-          <path key={index} d="M56 8 V13" transform={`rotate(${index * 15} 56 56)`} className="stroke-primary" strokeWidth={1.5} />
+          <path key={index} d="M56 8 V13" transform={`rotate(${index * 15} 56 56)`} className="stroke-primary" />
         ))}
-        <path d="M48 74 L54 80 L65 69" className="stroke-primary" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M48 74 L54 80 L65 69" className="stroke-primary" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
       <Image src="/monitoringhub/mark.png" alt="" width={46} height={24} className="relative -mt-3" />
     </span>

@@ -9,6 +9,7 @@ import Image from 'next/image'
 import { useState } from 'react'
 
 import { FilterPills } from '@/components/home/filter-pills'
+import { enter } from '@/lib/motion-presets'
 import { cn } from '@/lib/utils'
 
 const ALL = 'Whole city'
@@ -57,11 +58,11 @@ export function CommandWall() {
                   key={name}
                   initial={{ backgroundColor: 'rgb(7 10 31 / 0.98)' }}
                   animate={{ backgroundColor: off ? 'rgb(7 10 31 / 0.93)' : lit ? 'rgb(7 10 31 / 0.6)' : 'rgb(7 10 31 / 0.74)' }}
-                  transition={{ duration: 0.5, delay: view === ALL ? 0.2 + ((index * 5) % 12) * 0.06 : index * 0.025 }}
+                  transition={enter(view === ALL ? 0.2 + ((index * 5) % 12) * 0.06 : index * 0.025)}
                   className="relative flex aspect-[1/1.08] flex-col justify-between p-2 outline outline-4 outline-card sm:aspect-[4/3.4] sm:p-3.5"
                 >
                   <span aria-hidden className={cn('absolute inset-0 border-2 border-primary transition-opacity duration-300', lit ? 'opacity-100' : 'opacity-0')} />
-                  <Icon aria-hidden className={cn('size-5 transition-colors duration-300 xl:size-6', off ? 'text-subtle-foreground' : 'text-primary-hover')} strokeWidth={1.5} />
+                  <Icon aria-hidden className={cn('size-5 transition-colors duration-300 xl:size-6', off ? 'text-subtle-foreground' : 'text-primary')} />
                   <span
                     className={cn(
                       'font-heading text-[0.6875rem] leading-snug font-medium transition-colors duration-300 min-[25rem]:text-xs sm:text-sm',

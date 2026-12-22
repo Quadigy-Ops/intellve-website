@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
-import Link from 'next/link'
 
 import { CertificationSeal } from '@/components/home/certification-seal'
 import { ClientMarquee } from '@/components/home/client-marquee'
@@ -15,9 +14,9 @@ import { ProofBar } from '@/components/home/proof-bar'
 import { ResponseStepper } from '@/components/home/response-stepper'
 import { ResultsExplorer } from '@/components/home/results-explorer'
 import { RoleShowcase } from '@/components/home/role-showcase'
-import { ArrowLink, ClosingCta, CtaBanner, DemoButton } from '@/components/site/cta'
+import { ClosingCta, CtaBanner, DemoButton } from '@/components/site/cta'
 import { band, Section, SectionHeading } from '@/components/site/section'
-import { Button } from '@/components/ui/button'
+import { ActionPillCta, SecondaryCta, TitleLink } from '@/components/ui/intellve-ui'
 import { cn } from '@/lib/utils'
 
 // Copy: docs/client-brief/content/Homepage_Website_Copy_Draft_04.docx, word for word. The roles
@@ -53,9 +52,7 @@ export default function HomePage() {
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <DemoButton />
-              <Button asChild variant="quiet" size="pill" className="bg-background">
-                <Link href="/platform/monitoringhub">Explore MonitoringHub</Link>
-              </Button>
+              <SecondaryCta href="/platform/monitoringhub">Explore MonitoringHub</SecondaryCta>
             </div>
           </div>
           <HeroVisual />
@@ -87,7 +84,7 @@ export default function HomePage() {
         <SectionHeading title="One platform. Tailored to every decision-maker." />
         <RoleShowcase />
         <p className="mt-6">
-          <ArrowLink href="/solutions/roles">See Solutions for Your Role</ArrowLink>
+          <ActionPillCta href="/solutions/roles">See Solutions for Your Role</ActionPillCta>
         </p>
       </Section>
 
@@ -139,9 +136,9 @@ export default function HomePage() {
               </p>
               <p>Also trusted by: Thane Safe City, Aligarh Smart City and Dholera Smart City.</p>
             </div>
-            <p className="mt-6 flex flex-wrap gap-x-8">
-              <ArrowLink href="/platform/monitoringhub">Explore MonitoringHub</ArrowLink>
-              <ArrowLink href="/platform/intellve-iccc">About Intellve ICCC</ArrowLink>
+            <p className="mt-6 flex flex-wrap gap-3">
+              <ActionPillCta href="/platform/monitoringhub">Explore MonitoringHub</ActionPillCta>
+              <ActionPillCta href="/platform/intellve-iccc">About Intellve ICCC</ActionPillCta>
             </p>
           </div>
         </div>
@@ -151,7 +148,7 @@ export default function HomePage() {
         <SectionHeading title="Results You Can Measure." className="mb-8" />
         <ResultsExplorer />
         <p className="mt-10">
-          <ArrowLink href="/resources/case-studies">Read Case Studies</ArrowLink>
+          <ActionPillCta href="/resources/case-studies">Read Case Studies</ActionPillCta>
         </p>
       </Section>
 
@@ -173,20 +170,20 @@ export default function HomePage() {
                   alt=""
                   fill
                   sizes="(min-width: 768px) 30vw, 100vw"
-                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transition-none"
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none"
                 />
               </div>
               <h3 className="mt-5">
-                <ArrowLink href={item.href} className="text-h3 after:absolute after:inset-0">
+                <TitleLink href={item.href}>
                   {item.title}
-                </ArrowLink>
+                </TitleLink>
               </h3>
               <p className="mt-1 max-w-[44ch] text-base text-muted-foreground">{item.text}</p>
             </li>
           ))}
         </ul>
         <p className="mt-10">
-          <ArrowLink href="/resources">Browse Resources</ArrowLink>
+          <ActionPillCta href="/resources">Browse Resources</ActionPillCta>
         </p>
       </Section>
 

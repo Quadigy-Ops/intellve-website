@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 
 import { Section } from '@/components/site/section'
+import { TextLink } from '@/components/ui/intellve-ui'
 import { siteConfig } from '@/lib/site-config'
 
 import { DemoForm } from './demo-form'
@@ -56,13 +57,13 @@ export default function RequestDemoPage() {
 
           <p className="mt-10 border-t border-border pt-5 text-muted-foreground">
             Prefer to talk? Call{' '}
-            <a href={siteConfig.phoneHref} className="text-primary">
+            <TextLink href={siteConfig.phoneHref}>
               {siteConfig.phone}
-            </a>{' '}
+            </TextLink>{' '}
             or email{' '}
-            <a href={`mailto:${siteConfig.email}`} className="text-primary">
+            <TextLink href={`mailto:${siteConfig.email}`}>
               {siteConfig.email}
-            </a>
+            </TextLink>
             .
           </p>
         </div>

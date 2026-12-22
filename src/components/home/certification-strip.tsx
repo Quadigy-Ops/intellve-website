@@ -32,7 +32,7 @@ function Card({
   return (
     <Reveal order={order} className="rounded-lg border border-border bg-card p-6">
       <h3 className="flex items-center gap-2 font-heading text-lg leading-snug font-semibold">
-        <Icon aria-hidden className="size-5 shrink-0 text-primary" strokeWidth={1.75} />
+        <Icon aria-hidden className="size-5 shrink-0 text-primary" />
         {title}
       </h3>
       <ul className={cn('mt-5 grid gap-3', listClassName)}>

@@ -5,6 +5,7 @@ import React from 'react'
 import { SiteFooter } from '@/components/site/footer'
 import { SiteHeader } from '@/components/site/header'
 import { MotionProvider } from '@/components/site/motion-provider'
+import { PrimaryCta } from '@/components/ui/intellve-ui'
 import { siteConfig } from '@/lib/site-config'
 
 import './globals.css'
@@ -27,12 +28,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`dark ${sora.variable} ${manrope.variable}`}>
       <body>
-        <a
-          href="#main"
-          className="sr-only rounded-full bg-primary px-5 py-3 text-primary-foreground focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50"
-        >
+        <PrimaryCta href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-6 focus:py-3">
           Skip to content
-        </a>
+        </PrimaryCta>
         <noscript>
           {/* Scroll reveals start hidden; without JavaScript nothing would show them. */}
           <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
