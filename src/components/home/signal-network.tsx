@@ -4,6 +4,7 @@ import { useReducedMotion } from 'motion/react'
 import { useEffect, useRef } from 'react'
 
 export type Point = { x: number; y: number }
+type Site = Point & { straight?: boolean }
 
 // Tokens --primary-hover and --foreground, as canvas needs raw channels.
 const CYAN = '92, 198, 232'
@@ -16,7 +17,8 @@ const seeded = (n: number) => {
   return v - Math.floor(v)
 }
 
-const lift = (a: Point, b: Point) => ({ x: (a.x + b.x) / 2, y: Math.min(a.y, b.y) - 0.1 })
+/** A route's curve control point: above both ends, or midway between them for a straight run. */
+const lift = (a: Site, b: Point) => ({ x: (a.x + b.x) / 2, y: a.straight ? (a.y + b.y) / 2 : Math.min(a.y, b.y) - 0.1 })
 const along = (a: Point, c: Point, b: Point, t: number) => ({
   x: (1 - t) ** 2 * a.x + 2 * (1 - t) * t * c.x + t ** 2 * b.x,
   y: (1 - t) ** 2 * a.y + 2 * (1 - t) * t * c.y + t ** 2 * b.y,
@@ -32,7 +34,7 @@ export function SignalNetwork({
   active,
   paused,
 }: {
-  sites: Point[]
+  sites: Site[]
   hub: Point
   active: number | null
   paused: boolean
@@ -109,8 +111,9 @@ export function SignalNetwork({
         const control = lift(site, hub)
         const on = activeRef.current === index
         const dim = activeRef.current !== null && !on
-        context.strokeStyle = `rgba(${CYAN}, ${on ? 0.95 : dim ? 0.12 : 0.38})`
-        context.lineWidth = on ? 2 : 1.25
+        context.strokeStyle = `rgba(${CYAN}, ${dim ? 0.12 : on || site.straight ? 1 : 0.7})`
+        // The straight run is short and sits under the hero's scrim, so it is drawn heavier.
+        context.lineWidth = on || site.straight ? 2.5 : 1.5
         context.beginPath()
         context.moveTo(site.x * width, site.y * height)
         context.quadraticCurveTo(control.x * width, control.y * height, hub.x * width, hub.y * height)

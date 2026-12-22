@@ -11,13 +11,14 @@ import { featuredIndustries } from '@/lib/navigation'
 import { cn } from '@/lib/utils'
 
 // Positions are fractions of connected-operations.webp (1672 x 941).
-const hub = { x: 0.65, y: 0.3 }
+const hub = { x: 0.675, y: 0.285 }
 const places = [
   { slug: 'manufacturing', label: 'Manufacturing', x: 0.475, y: 0.63 },
   { slug: 'banking-financial-services', label: 'Banking', x: 0.545, y: 0.43 },
   { slug: 'transport-infrastructure', label: 'Transport', x: 0.645, y: 0.67 },
   { slug: 'warehousing-logistics', label: 'Logistics', x: 0.785, y: 0.66, wideOnly: true },
-  { slug: 'smart-city-real-estate', label: 'Smart City', x: 0.495, y: 0.3 },
+  // Level with the hub, so an arc would pass over both labels: a straight line shows in the gap.
+  { slug: 'smart-city-real-estate', label: 'Smart City', x: 0.49, y: 0.3, straight: true },
 ].map((place) => ({
   ...place,
   href: featuredIndustries.find((industry) => industry.href.endsWith(place.slug))!.href,
@@ -37,7 +38,7 @@ export function HeroVisual() {
         transition={{ duration: 1.8, ease: [0.16, 1, 0.3, 1] }}
         // From lg this box is what object-cover object-right would crop to, so the markers stay on their
         // buildings. Below 90rem it slides right, under the solid part of the scrim, to clear the copy.
-        className="relative aspect-[1672/941] max-lg:left-[41%] max-lg:w-[max(150vw,40rem)] max-lg:-translate-x-1/2 lg:absolute lg:top-[calc((100cqh-var(--art)*941/1672)*0.6)] lg:right-(--shift) lg:w-(--art) lg:[--art:max(100cqw,100cqh*1672/941)] lg:[--shift:min(0px,(100cqw-90rem)*0.8)]"
+        className="relative aspect-[1672/941] max-lg:left-[36.5%] max-lg:w-[max(150vw,40rem)] max-lg:-translate-x-1/2 lg:absolute lg:top-[calc((100cqh-var(--art)*941/1672)*0.6)] lg:right-(--shift) lg:w-(--art) lg:[--art:max(100cqw,100cqh*1672/941)] lg:[--shift:min(0px,(100cqw-90rem)*0.8)]"
       >
         <div className="absolute inset-0 max-lg:mask-canvas">
           <Image
