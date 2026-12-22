@@ -21,34 +21,32 @@ function Card({
   icon: Icon,
   marks,
   order,
-  className,
   listClassName,
 }: {
   title: string
   icon: LucideIcon
   marks: Mark[]
   order: number
-  className?: string
   listClassName?: string
 }) {
   return (
-    <Reveal order={order} className={cn('rounded-lg border border-border bg-card p-6 lg:p-7', className)}>
-      <h3 className="flex items-center gap-3 text-h3">
-        <Icon aria-hidden className="size-6 shrink-0 text-primary lg:max-xl:hidden" strokeWidth={1.75} />
+    <Reveal order={order} className="rounded-lg border border-border bg-card p-6">
+      <h3 className="flex items-center gap-2 font-heading text-lg leading-snug font-semibold">
+        <Icon aria-hidden className="size-5 shrink-0 text-primary" strokeWidth={1.75} />
         {title}
       </h3>
-      <ul className={cn('mt-6 grid gap-3', listClassName)}>
+      <ul className={cn('mt-5 grid gap-3', listClassName)}>
         {marks.map(({ name, file, width, height }) => (
           <li key={name}>
-            <span className="grid h-24 place-items-center rounded-[12px] bg-white/95 px-3.5 py-2.5">
+            <span className="flex aspect-[136/78] w-[min(136px,calc((100vw-110px)/2))] shrink-0 items-center justify-center rounded-[12px] bg-white/95 p-2.5">
               {/* Multiply drops the white box some files carry, so each mark sits straight on the badge. */}
               <Image
                 src={`/brand/certifications/${file}`}
                 alt=""
                 width={width}
                 height={height}
-                sizes="240px"
-                className="h-[4.75rem] w-full object-contain mix-blend-multiply"
+                sizes="136px"
+                className="h-full w-full object-contain mix-blend-multiply"
               />
             </span>
             <span className="mt-2.5 block text-center font-heading text-sm font-medium text-muted-foreground">{name}</span>
@@ -60,15 +58,21 @@ function Card({
 }
 
 /**
- * Two cards: what Intellve is certified for, and what it has been appraised at.
- * On desktop the second column is sized so all six badges are the same width: a sixth of the row,
- * plus 1.75rem to account for the cards' padding, borders and gaps. Update it if those change.
+ * Two cards: what Intellve is certified for, and what it has been appraised at. Each hugs its
+ * badges, which are all 136 x 78px, and both share a row from 768px. Phones too narrow for two such
+ * badges side by side (110px goes on gutters, padding, borders and the gap) scale all six alike.
  */
 export function CertificationStrip({ className }: { className?: string }) {
   return (
-    <div className={cn('grid gap-4 lg:grid-cols-[minmax(0,1fr)_calc(100%/6+1.75rem)]', className)}>
-      <Card order={0} title="Certified" icon={ShieldCheck} marks={certified} listClassName="grid-cols-2 sm:grid-cols-5 max-sm:[&>li:last-child]:col-span-2" />
-      <Card order={1} title="Appraised" icon={Award} marks={appraised} listClassName="grid-cols-2 sm:grid-cols-5 lg:grid-cols-1" />
+    <div className={cn('flex flex-wrap items-stretch gap-5', className)}>
+      <Card
+        order={0}
+        title="Certified"
+        icon={ShieldCheck}
+        marks={certified}
+        listClassName="grid-cols-[repeat(2,auto)] sm:grid-cols-[repeat(3,auto)] min-[70rem]:grid-cols-[repeat(5,auto)]"
+      />
+      <Card order={1} title="Appraised" icon={Award} marks={appraised} />
     </div>
   )
 }

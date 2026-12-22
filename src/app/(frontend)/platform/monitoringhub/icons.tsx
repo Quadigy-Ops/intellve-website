@@ -613,16 +613,3 @@ export function CaseFlow2Icon() {
 </>
   )
 }
-
-export function AppraisedIcon() {
-  return (
-<>
-<svg width={"30"} height={"30"} viewBox={"0 0 24 24"} fill={"none"} stroke={"var(--primary)"} strokeWidth={"1.600"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
-<circle cx={"12"} cy={"9"} r={"6"}>
-</circle>
-<path d={"M8.500 14L7 22l5-3 5 3-1.500-8"}>
-</path>
-</svg>
-</>
-  )
-}

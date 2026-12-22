@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 
+import { CertificationStrip } from '@/components/home/certification-strip'
 import { DemoButton } from '@/components/site/cta'
 import { Section } from '@/components/site/section'
 import { Button } from '@/components/ui/button'
@@ -535,36 +536,9 @@ export default function MonitoringHubPage() {
           ))}
         </ul>
 
-        <div className="mt-16 grid gap-4 lg:grid-cols-[3fr_1fr]">
-          <div className={cn(card, 'p-7')}>
-            <h2 className="flex items-center gap-3 text-h3">
-              <Icon.ProvenIcon />
-              Certified
-            </h2>
-            <ul className="mt-6 flex flex-wrap items-center gap-3">
-              {([
-                ['/monitoringhub/certs/iso-9001.png', 'ISO 9001:2015', 176],
-                ['/brand/certifications/ISO-27001-logo.png', 'ISO 27001', 179],
-                ['/monitoringhub/certs/stqc.png', 'STQC', 177],
-                ['/monitoringhub/certs/owasp.png', 'OWASP', 579],
-                ['/monitoringhub/certs/rdso.png', 'RDSO', 235],
-              ] as const).map(([src, alt, width]) => (
-                <li key={src} className="rounded-[12px] bg-white/95 p-2">
-                  <Image src={src} alt={alt} width={width} height={176} className="h-20 w-auto object-contain mix-blend-multiply" />
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className={cn(card, 'p-7')}>
-            <h2 className="flex items-center gap-3 text-h3">
-              <Icon.AppraisedIcon />
-              Appraised
-            </h2>
-            <Image src="/monitoringhub/certs/cmmi.jpeg" alt="CMMI ML3 appraised, appraisal 73565" width={1024} height={572} className="mt-6 h-auto w-full max-w-64 rounded-md" />
-          </div>
-        </div>
+        <CertificationStrip className="mt-16" />
 
-        <div className={cn(card, 'mt-4 grid items-center gap-10 p-7 lg:grid-cols-2 lg:p-12')}>
+        <div className={cn(card, 'mt-5 grid items-center gap-10 p-7 lg:grid-cols-2 lg:p-12')}>
           <div>
             <h2 className="text-h2">Building the Ecosystem Around MonitoringHub?</h2>
             <p className="mt-5 max-w-[55ch] text-muted-foreground">
