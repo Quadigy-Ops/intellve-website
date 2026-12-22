@@ -73,6 +73,13 @@ export function CertificationStrip({ className }: { className?: string }) {
         listClassName="grid-cols-[repeat(2,auto)] sm:grid-cols-[repeat(3,auto)] min-[70rem]:grid-cols-[repeat(5,auto)]"
       />
       <Card order={1} title="Appraised" icon={Award} marks={appraised} />
+      {/* Beside the cards where there is room (from 88rem), otherwise a line of its own beneath them.
+          Wording: CFO_COO_Website_Copy_Draft.docx. */}
+      <Reveal order={2} className="flex-[1_1_15rem] self-center min-[88rem]:pl-5">
+        <p className="font-heading text-lg leading-snug font-medium text-balance text-muted-foreground min-[88rem]:text-xl">
+          Auditors, regulators and insurers want <span className="text-foreground">records, not paper registers.</span>
+        </p>
+      </Reveal>
     </div>
   )
 }
