@@ -2,16 +2,21 @@ import Image from 'next/image'
 import Link from 'next/link'
 
 import { Button } from '@/components/ui/button'
-import { hubs, legalLinks, platformLinks, type NavLink } from '@/lib/navigation'
+import { hubs, legalLinks, liveRoutes, platformLinks, type NavLink } from '@/lib/navigation'
 import { siteConfig } from '@/lib/site-config'
 import { cn } from '@/lib/utils'
 
-const solutions: NavLink[] = [
+// Only pages that exist are linked: each link appears once its route joins `liveRoutes`.
+const live = (links: NavLink[]) => links.filter((link) => liveRoutes.includes(link.href))
+
+const platform = live(platformLinks)
+const liveHubs = live(hubs)
+const solutions = live([
   { label: 'Industries', href: '/solutions/industries' },
   { label: 'Roles', href: '/solutions/roles' },
   { label: 'Partners', href: '/partners' },
-]
-const resources: NavLink[] = [{ label: 'Resources Hub', href: '/resources' }, ...legalLinks]
+])
+const resources = live([{ label: 'Resources Hub', href: '/resources' }])
 
 const headingClass = 'mb-3 font-heading text-[0.9375rem] font-semibold tracking-tight text-foreground sm:text-base'
 // Full 44px targets on touch layouts, tighter rows beside a pointer.
@@ -37,13 +42,18 @@ export function SiteFooter() {
       <div className="page-grid grid gap-x-10 gap-y-12 lg:grid-cols-[minmax(0,1fr)_18.75rem] xl:gap-x-16">
         <nav
           aria-label="Footer"
-          className="grid grid-cols-2 gap-x-6 gap-y-12 sm:gap-x-8 md:grid-cols-[2.6fr_1fr_1.3fr] lg:max-xl:grid-cols-2 xl:gap-x-14"
+          className={cn(
+            'grid grid-cols-2 gap-x-6 gap-y-12 sm:gap-x-8 xl:gap-x-14',
+            liveHubs.length ? 'md:grid-cols-[2.6fr_1fr_1.3fr] lg:max-xl:grid-cols-2' : 'md:grid-cols-3',
+          )}
         >
-          <div className="max-md:col-span-2 lg:max-xl:col-span-2">
+          <div className={cn('max-md:col-span-2', liveHubs.length > 0 && 'lg:max-xl:col-span-2')}>
             <h2 className={headingClass}>Platform</h2>
-            <div className="grid gap-x-8 sm:grid-cols-3">
-              <Links links={platformLinks} className="max-sm:grid max-sm:grid-cols-2 max-sm:gap-x-6" />
-              <Links links={hubs} label="The Hubs" className="grid grid-cols-2 gap-x-6 sm:col-span-2 sm:gap-x-8 sm:grid-flow-col sm:grid-rows-4" />
+            <div className={cn('grid gap-x-8', liveHubs.length > 0 && 'sm:grid-cols-3')}>
+              <Links links={platform} className="max-sm:grid max-sm:grid-cols-2 max-sm:gap-x-6" />
+              {liveHubs.length > 0 && (
+                <Links links={liveHubs} label="The Hubs" className="grid grid-cols-2 gap-x-6 sm:col-span-2 sm:gap-x-8 sm:grid-flow-col sm:grid-rows-4" />
+              )}
             </div>
           </div>
           <div>
@@ -51,8 +61,8 @@ export function SiteFooter() {
             <Links links={solutions} />
           </div>
           <div>
-            <h2 className={headingClass}>Resources &amp; Legal</h2>
-            <Links links={resources} />
+            <h2 className={headingClass}>{resources.length ? 'Resources & Legal' : 'Legal'}</h2>
+            <Links links={[...resources, ...legalLinks]} />
           </div>
         </nav>
 
