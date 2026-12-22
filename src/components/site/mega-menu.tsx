@@ -6,6 +6,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useState } from 'react'
 
+import { MicroPill } from '@/components/site/cta'
 import { icons } from '@/components/site/icons'
 import { featuredIndustries, hubs, otherIndustries, platformLinks, roles } from '@/lib/navigation'
 import { cn } from '@/lib/utils'
@@ -113,7 +114,9 @@ export function IndustriesPanel() {
             </Link>
           ))}
         </div>
-        <FootLink href="/solutions/industries">Find Your Industry</FootLink>
+        <MicroPill href="/solutions/industries" className="mt-4">
+          Explore All Industries
+        </MicroPill>
       </div>
       <div aria-hidden className="relative overflow-hidden">
         {featuredIndustries.map((industry, index) => (

@@ -15,6 +15,7 @@ import { Reveal } from '@/components/home/reveal'
 import { CtaBanner, DemoButton, MicroPill } from '@/components/site/cta'
 import { Faqs } from '@/components/site/faqs'
 import { band, Section, SectionHeading } from '@/components/site/section'
+import { industryList } from '@/lib/industries'
 import { siteConfig } from '@/lib/site-config'
 import { cn } from '@/lib/utils'
 
@@ -68,14 +69,20 @@ const hubs = [
   ['AssetHub', 'Every asset’s warranty, service history and maintenance schedule tracked in one place, so nothing gets missed until it’s too late.'],
 ]
 
-const scenarios: [IconName, string, string][] = [
-  ['bank', 'BFSI', 'Bank vaults monitored 24/7 with instant unauthorized access alerts.'],
-  ['truck', 'Warehouse & Logistics', 'Loading bays tracked in real time to stop stock pilferage and dispatch errors.'],
-  ['hotel', 'Hospitality', 'Hotel housekeeping and common area hygiene verified via live camera feeds instead of trust.'],
-  ['factory', 'Manufacturing', 'Factory assembly lines and worker safety gear compliance monitored automatically via AI.'],
-  ['refinery', 'Oil & Refinery', 'Massive refinery perimeters monitored for intrusions and fuel pilferage across remote sites.'],
-  ['city', 'Smart City', 'City cameras, junctions and public spaces monitored from one integrated command view.'],
-]
+// Rows, names and links come from the navigation list, so the order always matches the menu.
+// Industries without a scenario of their own use their line from the menu.
+const scenarios: Record<string, [icon: IconName, text?: string]> = {
+  'Banking & Financial Services': ['bank', 'Bank vaults monitored 24/7 with instant unauthorized access alerts.'],
+  Manufacturing: ['factory', 'Factory assembly lines and worker safety gear compliance monitored automatically via AI.'],
+  'Energy, Oil & Utilities': ['refinery', 'Massive refinery perimeters monitored for intrusions and fuel pilferage across remote sites.'],
+  'Transport & Infrastructure': ['train'],
+  'Smart City & Real Estate': ['city', 'City cameras, junctions and public spaces monitored from one integrated command view.'],
+  'Data Centres & Critical Facilities': ['rack'],
+  'Warehousing & Logistics': ['truck', 'Loading bays tracked in real time to stop stock pilferage and dispatch errors.'],
+  Healthcare: ['hospital'],
+  Education: ['campus'],
+  'Hospitality & Retail': ['hotel', 'Hotel housekeeping and common area hygiene verified via live camera feeds instead of trust.'],
+}
 
 // Button text and links: the homepage role cards.
 const roles = [
@@ -412,22 +419,33 @@ export default function MonitoringHubPage() {
       </Section>
 
       <Section alt className={band}>
-        <Heading title="Real Scenarios. Real Control." />
-        <GlideList initial={scenarios[0][1]} className="border-b border-border">
-          {scenarios.map(([icon, name, text]) => (
-            <GlideItem
-              key={name}
-              name={name}
-              className="grid items-center gap-x-10 gap-y-3 border-t border-border px-4 py-5 [--rest:var(--input)] sm:px-6 md:grid-cols-2"
-              lightClassName="rounded-md bg-card"
-            >
-              <h3 className="flex items-center gap-5 text-h3">
-                <LineIcon name={icon} />
-                {name}
-              </h3>
-              <p className="text-muted-foreground">{text}</p>
-            </GlideItem>
-          ))}
+        <div className="mb-10 flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
+          <SectionHeading title="Real Scenarios. Real Control." className="mb-0" />
+          <MicroPill href="/solutions/industries">Explore All Industries</MicroPill>
+        </div>
+        <GlideList initial={industryList[0].label} className="border-b border-border">
+          {industryList.map(({ label, short, href, text }) => {
+            const [icon, scenario = text] = scenarios[label]
+            return (
+              <GlideItem
+                key={href}
+                name={label}
+                className="grid items-center gap-x-10 gap-y-3 border-t border-border px-4 py-4 [--rest:var(--input)] sm:px-6 md:grid-cols-[1fr_16.5rem] lg:grid-cols-[1fr_1.1fr_16.5rem]"
+                lightClassName="rounded-md bg-card"
+              >
+                <h3 className="flex items-center gap-5 text-h3">
+                  <LineIcon name={icon} />
+                  {label}
+                </h3>
+                <p className="text-muted-foreground">{scenario}</p>
+                <p className="max-md:mt-1 md:text-right md:max-lg:col-start-2 md:max-lg:row-span-2 md:max-lg:row-start-1">
+                  <MicroPill href={href} stretched>
+                    Explore {short}
+                  </MicroPill>
+                </p>
+              </GlideItem>
+            )
+          })}
         </GlideList>
 
         <div className="mt-20 lg:mt-24">

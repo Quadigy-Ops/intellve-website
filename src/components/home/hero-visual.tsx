@@ -7,7 +7,7 @@ import Link from 'next/link'
 import { useState } from 'react'
 
 import { SignalNetwork } from '@/components/home/signal-network'
-import { featuredIndustries } from '@/lib/navigation'
+import { industries } from '@/lib/navigation'
 import { cn } from '@/lib/utils'
 
 // Positions are fractions of connected-operations.webp (1672 x 941).
@@ -21,7 +21,7 @@ const places = [
   { slug: 'smart-city-real-estate', label: 'Smart City', x: 0.49, y: 0.3, straight: true },
 ].map((place) => ({
   ...place,
-  href: featuredIndustries.find((industry) => industry.href.endsWith(place.slug))!.href,
+  href: industries.find((industry) => industry.href.endsWith(place.slug))!.href,
 }))
 
 const at = (point: { x: number; y: number }) => ({ left: `${point.x * 100}%`, top: `${point.y * 100}%` })

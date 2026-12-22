@@ -22,17 +22,18 @@ export const hubs: NavItem[] = [
 
 const industryHref = (slug: string) => `/solutions/industries/${slug}`
 
+// The client's order. Every industry list on the site follows it.
 export const featuredIndustries: (NavItem & { image: string })[] = [
   ['Banking & Financial Services', 'banking-financial-services', 'banking', 'Every branch, cash machine and vault, watched centrally.'],
   ['Manufacturing', 'manufacturing', 'manufacturing', 'Every plant in view, from perimeter to production line.'],
   ['Energy, Oil & Utilities', 'energy-oil-utilities', 'energy', 'Remote sites, pipelines and plants, watched in real time.'],
   ['Transport & Infrastructure', 'transport-infrastructure', 'transport', 'Stations and networks monitored from one central view.'],
   ['Smart City & Real Estate', 'smart-city-real-estate', 'city', 'City cameras, public spaces and properties in one command centre.'],
-  ['Warehousing & Logistics', 'warehousing-logistics', 'logistics', 'Loading bays and yards watched to cut pilferage and dispatch errors.'],
+  ['Data Centres & Critical Facilities', 'data-centres', 'data-hall', 'Access control, intrusion alarms and video joined up from day one.'],
 ].map(([label, slug, image, text]) => ({ label, text, href: industryHref(slug), image: `/home/${image}.webp` }))
 
 export const otherIndustries: (NavItem & { image: string })[] = [
-  ['Data Centres & Critical Facilities', 'data-centres', 'data-hall', 'Access control, intrusion alarms and video joined up from day one.'],
+  ['Warehousing & Logistics', 'warehousing-logistics', 'logistics', 'Loading bays and yards watched to cut pilferage and dispatch errors.'],
   ['Healthcare', 'healthcare', 'hospital', 'Entrances, restricted zones and infant-care areas secured across campuses.'],
   ['Education', 'education', 'campus', 'Every campus on one screen, with recording checked centrally.'],
   ['Hospitality & Retail', 'hospitality-retail', 'hospitality', 'Front of house to back-of-house, with hygiene and service checks on live video.'],

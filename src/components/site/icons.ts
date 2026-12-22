@@ -10,6 +10,7 @@ import {
   HeartPulse,
   Landmark,
   Send,
+  Server,
   SlidersHorizontal,
   TrainFront,
   Warehouse,
@@ -31,5 +32,6 @@ export const icons: Record<string, LucideIcon> = {
   'Energy, Oil & Utilities': Flame,
   'Transport & Infrastructure': TrainFront,
   'Smart City & Real Estate': Building2,
+  'Data Centres & Critical Facilities': Server,
   'Warehousing & Logistics': Warehouse,
 }

@@ -38,8 +38,8 @@ Integrations anchors: `#cctv-vms`, `#access-control`, `#fire-alarm`, `#intrusion
 | 17 | Energy, Oil & Utilities | `/solutions/industries/energy-oil-utilities` | ✅ |
 | 18 | Transport & Infrastructure | `/solutions/industries/transport-infrastructure` | ✅ |
 | 19 | Smart City & Real Estate | `/solutions/industries/smart-city-real-estate` | ✅ |
-| 20 | Warehousing & Logistics | `/solutions/industries/warehousing-logistics` | ✅ |
-| 21 | Data Centres & Critical Facilities | `/solutions/industries/data-centres` | ✅ |
+| 20 | Data Centres & Critical Facilities | `/solutions/industries/data-centres` | ✅ |
+| 21 | Warehousing & Logistics | `/solutions/industries/warehousing-logistics` | ✅ |
 | 22 | Healthcare | `/solutions/industries/healthcare` | ✅ |
 | 23 | Education | `/solutions/industries/education` | ✅ |
 | 24 | Hospitality & Retail | `/solutions/industries/hospitality-retail` | ✅ |
