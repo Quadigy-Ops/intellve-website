@@ -2,11 +2,14 @@
 // Verified against docs/client-brief/MonitoringHub Brochure 2026.pdf.
 export const siteConfig = {
   name: 'Intellve Solutions',
+  legalName: 'Intellve Solutions Pvt. Ltd.',
   url: 'https://intellve.com',
   tagline: 'Intelligence Around You',
   email: 'info@intellve.com',
   phone: '+91 91360 55712',
   phoneHref: 'tel:+919136055712',
+  // The company page that intellve.com links to.
+  linkedin: 'https://www.linkedin.com/company/intellve/',
   address: [
     '408, Manratna Business Park Junction',
     'Off Tilak Road, Derasar Lane, Ghatkopar East',

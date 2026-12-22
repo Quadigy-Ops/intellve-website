@@ -1,97 +1,115 @@
-import { ArrowDownToLine } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 
-import { industries, legalLinks, navLinks, platformLinks, hubs, roles, type NavLink } from '@/lib/navigation'
+import { Button } from '@/components/ui/button'
+import { hubs, legalLinks, platformLinks, type NavLink } from '@/lib/navigation'
 import { siteConfig } from '@/lib/site-config'
 import { cn } from '@/lib/utils'
 
-const linkClass = 'inline-block py-1.5 text-muted-foreground transition-colors hover:text-foreground'
+const solutions: NavLink[] = [
+  { label: 'Industries', href: '/solutions/industries' },
+  { label: 'Roles', href: '/solutions/roles' },
+  { label: 'Partners', href: '/partners' },
+]
+const resources: NavLink[] = [{ label: 'Resources Hub', href: '/resources' }, ...legalLinks]
 
-function Column({ title, links }: { title: string; links: NavLink[] }) {
+const headingClass = 'mb-3 font-heading text-[0.9375rem] font-semibold tracking-tight text-foreground sm:text-base'
+// Full 44px targets on touch layouts, tighter rows beside a pointer.
+const linkClass = 'inline-flex min-h-11 items-center text-muted-foreground transition-colors hover:text-primary-hover lg:min-h-9'
+
+function Links({ links, label, className }: { links: NavLink[]; label?: string; className?: string }) {
   return (
-    <div>
-      <h2 className="mb-3 text-sm font-semibold text-foreground">{title}</h2>
-      <ul>
-        {links.map((link) => (
-          <li key={link.href}>
-            <Link href={link.href} className={linkClass}>
-              {link.label}
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </div>
+    <ul aria-label={label} className={className}>
+      {links.map((link) => (
+        <li key={link.href}>
+          <Link href={link.href} className={linkClass}>
+            {link.label}
+          </Link>
+        </li>
+      ))}
+    </ul>
   )
 }
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-line-subtle bg-surface-alt pt-16 pb-8 text-[0.9375rem] lg:pt-20">
-      <div className="page-grid">
-        <div className="grid grid-cols-2 gap-x-8 gap-y-12 lg:grid-cols-[1.9fr_0.9fr_0.9fr_1.6fr_1fr]">
-          <div className="max-lg:col-span-2">
-            <Link href="/" className="inline-block">
-              <Image
-                src="/brand/intellve-logo-white.png"
-                alt={`Intellve, ${siteConfig.tagline}: home`}
-                width={170}
-                height={60}
-              />
-            </Link>
-            <address className="mt-7 not-italic">
-              <span className="text-subtle-foreground">
-                {siteConfig.address.map((line) => (
-                  <span key={line} className="block">
-                    {line}
-                  </span>
-                ))}
-              </span>
-              <a href={siteConfig.phoneHref} className={cn(linkClass, 'mt-4 block w-fit')}>
-                {siteConfig.phone}
-              </a>
-              <a href={`mailto:${siteConfig.email}`} className={cn(linkClass, 'block w-fit')}>
-                {siteConfig.email}
-              </a>
-            </address>
-            <a
-              href={siteConfig.brochure.href}
-              className="mt-5 inline-flex items-center gap-2.5 py-1.5 font-semibold text-primary hover:text-primary-hover"
-            >
-              <ArrowDownToLine aria-hidden className="size-4" />
-              Download brochure (PDF, {siteConfig.brochure.size})
-            </a>
+    <footer className="relative isolate overflow-hidden border-t border-line-subtle bg-background pt-16 pb-6 text-[0.9375rem] lg:pt-20 lg:pb-8">
+      <div className="page-grid grid gap-x-10 gap-y-12 lg:grid-cols-[minmax(0,1fr)_18.75rem] xl:gap-x-16">
+        <nav
+          aria-label="Footer"
+          className="grid grid-cols-2 gap-x-6 gap-y-12 sm:gap-x-8 md:grid-cols-[2.6fr_1fr_1.3fr] lg:max-xl:grid-cols-2 xl:gap-x-14"
+        >
+          <div className="max-md:col-span-2 lg:max-xl:col-span-2">
+            <h2 className={headingClass}>Platform</h2>
+            <div className="grid gap-x-8 sm:grid-cols-3">
+              <Links links={platformLinks} className="max-sm:grid max-sm:grid-cols-2 max-sm:gap-x-6" />
+              <Links links={hubs} label="The Hubs" className="grid grid-cols-2 gap-x-6 sm:col-span-2 sm:gap-x-8 sm:grid-flow-col sm:grid-rows-4" />
+            </div>
           </div>
-          <Column title="Platform" links={platformLinks} />
-          <Column title="The Hubs" links={hubs} />
-          <Column title="Industries" links={industries} />
-          <div className="space-y-9">
-            <Column title="Roles" links={roles} />
-            <Column title="Company" links={navLinks} />
+          <div>
+            <h2 className={headingClass}>Solutions</h2>
+            <Links links={solutions} />
+          </div>
+          <div>
+            <h2 className={headingClass}>Resources &amp; Legal</h2>
+            <Links links={resources} />
+          </div>
+        </nav>
+
+        <div>
+          <h2 className={headingClass}>Get in Touch</h2>
+          <address className="not-italic">
+            <a href={siteConfig.phoneHref} className={cn(linkClass, 'flex w-fit font-medium text-foreground')}>
+              {siteConfig.phone}
+            </a>
+            <a href={`mailto:${siteConfig.email}`} className={cn(linkClass, 'flex w-fit font-medium text-foreground')}>
+              {siteConfig.email}
+            </a>
+            <p className="mt-2 text-sm leading-relaxed text-subtle-foreground">
+              {siteConfig.address.map((line) => (
+                <span key={line} className="block">
+                  {line}
+                </span>
+              ))}
+            </p>
+          </address>
+          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
+            <Button asChild variant="cta" size="pill" className="min-h-11 px-5 py-2 text-sm">
+              <Link href="/request-a-demo">Book a Demo</Link>
+            </Button>
+            <Link href="/contact" className={linkClass}>
+              Contact Us
+            </Link>
           </div>
         </div>
+      </div>
 
-        <ul
-          aria-label="Certifications"
-          className="mt-14 flex flex-wrap gap-x-8 gap-y-2 border-t border-border pt-7 font-heading text-sm font-medium text-muted-foreground"
-        >
-          {siteConfig.certifications.map((name) => (
-            <li key={name}>{name}</li>
-          ))}
-        </ul>
-        <div className="mt-6 flex flex-col gap-2 text-sm text-subtle-foreground md:flex-row md:items-center md:justify-between">
-          <p>
-            © {new Date().getFullYear()} {siteConfig.name}. Built in India.
+      <div aria-hidden className="pointer-events-none relative mt-14 select-none lg:mt-16">
+        <div className="absolute inset-x-[10%] top-0 -z-10 h-[22vw] -translate-y-1/2 opacity-70 glow-cyan" />
+        {/* 22vw spans the page. The nudge evens out the side bearings of the I and the E. */}
+        <p className="-translate-x-[0.9vw] text-center font-heading text-[22vw] leading-[0.78] font-bold tracking-tighter whitespace-nowrap text-white/[0.035]">INTELLVE</p>
+      </div>
+
+      <div className="page-grid">
+        <div className="mt-6 grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-4 rounded-[16px] border border-border bg-card/90 px-6 py-4 md:grid-cols-[auto_1fr_auto] lg:grid-cols-[1fr_auto_1fr]">
+          <Link href="/" className="w-[150px]">
+            <Image src="/brand/intellve-logo-white.png" alt={`Intellve, ${siteConfig.tagline}: home`} width={150} height={53} />
+          </Link>
+          <p className="text-sm text-muted-foreground md:text-center max-md:order-last max-md:col-span-2">
+            © {new Date().getFullYear()} {siteConfig.legalName} All rights reserved.
           </p>
-          <ul className="flex flex-wrap gap-x-6">
-            {legalLinks.map((link) => (
-              <li key={link.href}>
-                <Link href={link.href} className={linkClass}>
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <a
+            href={siteConfig.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Intellve on LinkedIn (opens in a new tab)"
+            className="justify-self-end rounded-[12px] border border-border p-2.5 text-foreground transition-colors hover:border-primary hover:bg-primary/15"
+          >
+            {/* lucide no longer ships brand marks. */}
+            <svg aria-hidden viewBox="0 0 24 24" fill="currentColor" className="size-6 p-0.5">
+              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.128 2.062 2.062 0 0 1 0 4.128zm1.782 13.019H3.555V9h3.564v11.452z" />
+            </svg>
+          </a>
         </div>
       </div>
     </footer>
