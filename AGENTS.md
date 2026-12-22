@@ -51,12 +51,14 @@ Neon Postgres. Dev uses Payload's schema push; before production use real migrat
 
 - `main` = production, `staging` = pre-production preview. Work on feature branches, merge to `staging`, then to `main`.
 - Never commit `.env`, `node_modules`, `.next`.
+- **Local commits only:** Commit completed work locally on your active feature branch, and **never run `git push`** unless explicitly instructed (to prevent unnecessary Vercel preview deployments).
 
 ## Design standards: no AI slop
 
 The site must look designed by a person with a point of view, not generated.
 
 - **No generic gradients.** No purple-to-blue hero gradients, glowing blobs, or glassmorphism cards for decoration.
+  - Approved exception (client design system, see `DESIGN.md`): soft cyan/violet background glows (max 2 per viewport, behind content) and a cyan-to-violet 1px border. Nothing beyond what `DESIGN.md` allows.
 - **No emoji as icons**, no sparkle/rocket/lightbulb iconography. Use a single consistent icon set (lucide) sparingly, or none.
 - **No filler copy.** Banned: "Unlock the power of", "Seamlessly", "Elevate your", "Revolutionize", "In today's fast-paced world", "cutting-edge", "game-changer", "leverage" as a verb. Say what the thing does, for whom, with specifics. No lorem ipsum, no invented stats, testimonials, logos or client names.
 - **No card-grid default.** Don't reflexively wrap every section in identical three-up rounded cards with icon + heading + blurb. Vary layout and density with purpose.
@@ -64,7 +66,7 @@ The site must look designed by a person with a point of view, not generated.
 - **Restrained color.** Neutral base, one accent used for meaning (actions, emphasis), not decoration. Check contrast (WCAG AA minimum).
 - **Real spacing system.** Use Tailwind's scale consistently; generous whitespace; align to a grid. No random one-off margins.
 - **Motion is functional.** Subtle, short, respects `prefers-reduced-motion`. No scroll-jacking or looping decorative animation.
-- **Real imagery or none.** No stock-photo handshakes or generic 3D blobs. Prefer diagrams, product UI, or typography.
+- **Authentic imagery.** Realistic photos are fine when they look natural and authentic. Avoid uncanny-valley AI portraits, cheesy stock-photo handshakes and generic 3D blobs. Diagrams, product UI and typography remain good choices.
 - **Accessible by default.** Semantic HTML, visible focus states, alt text, keyboard navigation, responsive from 360px up.
 - **Performance is design.** Use `next/image`, `next/font`, minimal client JS; Server Components by default, `"use client"` only when needed.
 
@@ -75,21 +77,3 @@ The site must look designed by a person with a point of view, not generated.
 - Use shadcn components from `src/components/ui`; extend rather than fork. Use the `cn()` helper from `@/lib/utils`.
 - Keep components small and named for what they are. Don't add abstractions or dependencies without a reason.
 - Don't change `src/app/(payload)` generated files unless necessary.
-
-<!-- BEGIN:nextjs-agent-rules -->
-
-## This is NOT the Next.js you know
-
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
-
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
-
-<!-- END:nextjs-agent-rules -->
-
-<!-- BEGIN:nextjs-agent-upgrade -->
-
-## Next.js upgrade reminders
-
-Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
-
-<!-- END:nextjs-agent-upgrade -->

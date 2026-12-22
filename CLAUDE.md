@@ -51,6 +51,7 @@ Neon Postgres. Dev uses Payload's schema push; before production use real migrat
 
 - `main` = production, `staging` = pre-production preview. Work on feature branches, merge to `staging`, then to `main`.
 - Never commit `.env`, `node_modules`, `.next`.
+- **Local commits only:** Commit completed work locally on your active feature branch, and **never run `git push`** unless explicitly instructed (to prevent unnecessary Vercel preview deployments).
 
 ## Design standards: no AI slop
 
