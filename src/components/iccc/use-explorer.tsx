@@ -12,7 +12,7 @@ const uses = [
   ['Utilities and city gas', 'Stations and pipelines watched centrally, with real-time safety alerts.', 'energy'],
   ['Townships and industrial parks', 'Security, fire and access control across a planned development.', 'manufacturing'],
   ['Transport hubs', 'Stations, depots and networks under constant watch.', 'transport'],
-  ['Large campuses and enterprises', 'Many buildings and sites, managed as one operation.', 'education'],
+  ['Large campuses and enterprises', 'Many buildings and sites, managed as one operation.', 'campus'],
 ] as const
 
 /** Six places an ICCC applies. All the text is always on the page; choosing one changes the picture. */

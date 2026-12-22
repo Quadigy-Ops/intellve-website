@@ -32,10 +32,10 @@ export const featuredIndustries: (NavItem & { image: string })[] = [
 ].map(([label, slug, image, text]) => ({ label, text, href: industryHref(slug), image: `/home/${image}.webp` }))
 
 export const otherIndustries: (NavItem & { image: string })[] = [
-  ['Data Centres & Critical Facilities', 'data-centres', 'server-hall', 'Access control, intrusion alarms and video joined up from day one.'],
-  ['Healthcare', 'healthcare', 'hospital-corridor', 'Entrances, restricted zones and infant-care areas secured across campuses.'],
-  ['Education', 'education', 'education', 'Every campus on one screen, with recording checked centrally.'],
-  ['Hospitality & Retail', 'hospitality-retail', 'lobby', 'Front of house to back-of-house, with hygiene and service checks on live video.'],
+  ['Data Centres & Critical Facilities', 'data-centres', 'data-hall', 'Access control, intrusion alarms and video joined up from day one.'],
+  ['Healthcare', 'healthcare', 'hospital', 'Entrances, restricted zones and infant-care areas secured across campuses.'],
+  ['Education', 'education', 'campus', 'Every campus on one screen, with recording checked centrally.'],
+  ['Hospitality & Retail', 'hospitality-retail', 'hospitality', 'Front of house to back-of-house, with hygiene and service checks on live video.'],
 ].map(([label, slug, image, text]) => ({ label, text, href: industryHref(slug), image: `/home/${image}.webp` }))
 
 export const industries: NavLink[] = [...featuredIndustries, ...otherIndustries]

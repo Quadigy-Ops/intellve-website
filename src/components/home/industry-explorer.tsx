@@ -117,16 +117,16 @@ export function IndustryExplorer() {
                     width={512}
                     height={512}
                     sizes="(min-width: 480px) 392px, 82vw"
-                    className="absolute inset-x-0 top-0 -z-10 h-[21rem] w-full mask-x-from-85% mask-b-from-25% mask-b-to-90% object-cover opacity-85 transition duration-700 ease-out group-focus-within:scale-[1.06] group-focus-within:opacity-100 group-hover:scale-[1.06] group-hover:opacity-100 motion-reduce:scale-100! motion-reduce:transition-none"
+                    className="absolute inset-x-0 top-0 -z-10 h-[21rem] w-full object-cover sepia-[0.18] saturate-[1.2] transition duration-700 ease-out group-focus-within:scale-[1.06] group-hover:scale-[1.06] motion-reduce:scale-100! motion-reduce:transition-none"
                   />
-                  <div aria-hidden className="absolute inset-0 -z-10 glow-edge" />
-                  <div className="flex flex-1 flex-col bg-linear-to-t from-card from-55% to-transparent p-6 pt-52">
+                  {/* The panel is solid behind the text and clear above it, so the photo keeps its own colour. */}
+                  <div className="flex flex-1 flex-col bg-linear-to-t from-card from-54% to-transparent to-80% p-6 pt-58">
                     {/* Every slot reserves its full height, so all ten cards line up. */}
-                    <p className="line-clamp-2 min-h-[2lh] font-heading text-xl leading-snug font-semibold sm:text-h3">{headline}</p>
-                    <h3 className="mt-5 line-clamp-2 min-h-[2lh] border-t border-border pt-5 font-heading text-lg leading-snug font-semibold box-content sm:line-clamp-1 sm:min-h-[1lh]">
+                    <h3 className="flex min-h-[2lh] items-end font-heading text-lg leading-snug font-semibold text-primary sm:min-h-[1lh]">
                       {industry.label}
                     </h3>
-                    <p className="mt-2 mb-4 line-clamp-3 min-h-[3lh] text-base text-muted-foreground sm:line-clamp-2 sm:min-h-[2lh]">{industry.text}</p>
+                    <p className="mt-2 line-clamp-2 min-h-[2lh] font-heading text-xl leading-snug font-semibold sm:text-h3">{headline}</p>
+                    <p className="mt-3 mb-4 line-clamp-3 min-h-[3lh] text-base text-muted-foreground sm:line-clamp-2 sm:min-h-[2lh]">{industry.text}</p>
                     <p className="mt-auto">
                       <ArrowLink href={industry.href} className="after:absolute after:inset-0 after:rounded-lg">
                         {cta}
