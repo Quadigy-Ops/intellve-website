@@ -65,7 +65,7 @@ The site must look designed by a person with a point of view, not generated.
 - **Restrained color.** Neutral base, one accent used for meaning (actions, emphasis), not decoration. Check contrast (WCAG AA minimum).
 - **Real spacing system.** Use Tailwind's scale consistently; generous whitespace; align to a grid. No random one-off margins.
 - **Motion is functional.** Subtle, short, respects `prefers-reduced-motion`. No scroll-jacking or looping decorative animation.
-- **Real imagery or none.** No stock-photo handshakes or generic 3D blobs. Prefer diagrams, product UI, or typography.
+- **Authentic imagery.** Realistic photos are fine when they look natural and authentic. Avoid uncanny-valley AI portraits, cheesy stock-photo handshakes and generic 3D blobs. Diagrams, product UI and typography remain good choices.
 - **Accessible by default.** Semantic HTML, visible focus states, alt text, keyboard navigation, responsive from 360px up.
 - **Performance is design.** Use `next/image`, `next/font`, minimal client JS; Server Components by default, `"use client"` only when needed.
 

@@ -12,7 +12,20 @@ const nextConfig: NextConfig = {
       {
         pathname: '/api/media/file/**',
       },
+      {
+        pathname: '/brand/**',
+      },
+      {
+        pathname: '/monitoringhub/**',
+      },
     ],
+  },
+  async redirects() {
+    return [
+      { source: '/monitoringhub', destination: '/platform/monitoringhub', statusCode: 301 },
+      // Platform is a menu, not a page.
+      { source: '/platform', destination: '/platform/monitoringhub', permanent: false },
+    ]
   },
   webpack: (webpackConfig) => {
     webpackConfig.resolve.extensionAlias = {

@@ -2,6 +2,10 @@ import type { Metadata } from 'next'
 import { Manrope, Sora } from 'next/font/google'
 import React from 'react'
 
+import { SiteFooter } from '@/components/site/footer'
+import { SiteHeader } from '@/components/site/header'
+import { siteConfig } from '@/lib/site-config'
+
 import './globals.css'
 
 const sora = Sora({ subsets: ['latin'], weight: ['500', '600', '700'], variable: '--font-sora' })
@@ -12,15 +16,25 @@ const manrope = Manrope({
 })
 
 export const metadata: Metadata = {
-  title: 'Intellve Solutions',
-  description: 'Intellve Solutions corporate website.',
+  metadataBase: new URL(siteConfig.url),
+  title: { default: 'Intellve Solutions', template: '%s | Intellve' },
+  description:
+    'Intellve builds Unified Operational Intelligence. MonitoringHub brings cameras, alarms, access control and sensors from any brand and every site into one place.',
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`dark ${sora.variable} ${manrope.variable}`}>
       <body>
-        <main>{children}</main>
+        <a
+          href="#main"
+          className="sr-only rounded-full bg-primary px-5 py-3 text-primary-foreground focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50"
+        >
+          Skip to content
+        </a>
+        <SiteHeader />
+        <main id="main">{children}</main>
+        <SiteFooter />
       </body>
     </html>
   )

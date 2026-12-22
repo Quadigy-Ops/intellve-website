@@ -198,4 +198,13 @@
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-ring;
   }
+  html {
+    scroll-padding-top: 6rem;
+    caret-color: var(--primary);
+    scrollbar-color: var(--line-strong) var(--background);
+  }
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
 }

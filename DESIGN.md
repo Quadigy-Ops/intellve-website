@@ -122,5 +122,7 @@ Pills for buttons, fields and badges. 22px (`rounded-lg`) for cards, 14px (`roun
 - **Do** use lucide icons sparingly.
 - **Don't** fill headlines or body text with the gradient.
 - **Don't** exceed two glows per viewport or place them over content.
-- **Don't** add glassmorphism, stock photography, emoji or sparkle iconography.
+- **Do** use realistic photos where they look natural and authentic.
+- **Don't** use uncanny-valley AI portraits or cheesy stock-photo handshakes.
+- **Don't** add glassmorphism, emoji or sparkle iconography.
 - **Don't** add effects to the logo, or render it under 150px wide.
