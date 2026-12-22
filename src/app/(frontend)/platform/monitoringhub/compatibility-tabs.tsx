@@ -2,6 +2,7 @@
 
 import { ExplorerTabs } from '@/components/home/explorer-tabs'
 import { BrandTile } from '@/components/integrations/brand-tile'
+import { MicroPill } from '@/components/site/cta'
 
 // The five categories and brands on the client's live page.
 const categories = [
@@ -14,11 +15,27 @@ const categories = [
 
 export function CompatibilityTabs() {
   return (
-    <ExplorerTabs tabs={categories} label="Integration categories" panelClassName="pt-8 max-lg:data-[state=inactive]:hidden">
+    <ExplorerTabs
+      tabs={categories}
+      label="Integration categories"
+      bodyClassName="gap-y-8 pt-8 lg:grid-cols-[minmax(0,65fr)_minmax(0,35fr)] lg:items-start lg:gap-x-12 xl:items-center"
+      panelClassName="max-xl:data-[state=inactive]:hidden"
+      aside={() => (
+        <div className="lg:border-l lg:border-border lg:pl-6 xl:pl-8">
+          <p className="max-w-[60ch] font-medium">
+            Works with the cameras, NVRs and access control you already have installed — any brand, always.
+          </p>
+          <MicroPill href="/platform/integrations" className="mt-5">
+            Explore all 120+ integrations
+          </MicroPill>
+        </div>
+      )}
+    >
       {(value) => (
-        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+        <ul className="flex flex-wrap items-center gap-4">
           {categories.find((category) => category.value === value)!.brands.map((brand) => (
-            <li key={brand}>
+            // Five to a row on wide screens, so every category fits one line.
+            <li key={brand} className="w-[calc((100%-1rem)/2)] sm:w-[calc((100%-2rem)/3)] xl:w-[calc((100%-4rem)/5)]">
               <BrandTile name={brand} />
             </li>
           ))}

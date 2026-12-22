@@ -279,9 +279,6 @@ export default function MonitoringHubPage() {
         <div className="mt-16 lg:mt-20">
           <CompatibilityTabs />
         </div>
-        <p className="mt-8 max-w-[60ch] font-medium">
-          Works with the cameras, NVRs and access control you already have installed — any brand, always.
-        </p>
       </Section>
 
       <Section alt className={band}>

@@ -17,6 +17,7 @@ export function ExplorerTabs({
   label,
   panelClassName,
   aside,
+  bodyClassName,
   children,
 }: {
   tabs: ExplorerTab[]
@@ -24,6 +25,8 @@ export function ExplorerTabs({
   panelClassName?: string
   /** Shown once beside the panels, so it can animate from one tab to the next. */
   aside?: (value: string) => React.ReactNode
+  /** The grid holding the panels and the aside, for a different column split. */
+  bodyClassName?: string
   children: (value: string, active: boolean) => React.ReactNode
 }) {
   const [value, setValue] = useState(tabs[0].value)
@@ -76,7 +79,7 @@ export function ExplorerTabs({
           ))}
         </Tabs.List>
       </motion.div>
-      <div className={cn('grid', aside && 'lg:grid-cols-[1.12fr_1fr] lg:gap-x-16')}>
+      <div className={cn('grid', aside && 'lg:grid-cols-[1.12fr_1fr] lg:gap-x-16', bodyClassName)}>
         {tabs.map((tab) => (
           <Tabs.Content
             key={tab.value}
