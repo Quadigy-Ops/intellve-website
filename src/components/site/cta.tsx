@@ -125,7 +125,7 @@ const towers = [[150, 120, 90, 7, 4], [262, 40, 110, 11, 5], [394, 86, 84, 9, 3]
 /** The one filled-cyan panel on a page: midnight type, white button. */
 export function CtaBanner({ title, text, className }: { title: string; text: string; className?: string }) {
   return (
-    <div className={cn('relative isolate overflow-hidden rounded-lg bg-primary px-7 py-12 text-background sm:px-10 lg:px-14 lg:py-16', className)}>
+    <div className={cn('relative isolate overflow-hidden rounded-lg bg-primary px-7 py-8 text-background sm:px-10 lg:px-14 lg:py-10', className)}>
       <svg
         aria-hidden
         viewBox="0 0 640 280"
