@@ -3,8 +3,8 @@ import Image from 'next/image'
 import Link from 'next/link'
 
 import { Reveal } from '@/components/home/reveal'
-import { CategoryExplorer } from '@/components/integrations/category-explorer'
-import { PatchBay } from '@/components/integrations/patch-bay'
+import { BrandDirectory } from '@/components/integrations/brand-directory'
+import { SignalFlow } from '@/components/integrations/signal-flow'
 import { ArrowLink, ClosingCta } from '@/components/site/cta'
 import { EnquiryForm } from '@/components/site/enquiry-form'
 import { Faqs } from '@/components/site/faqs'
@@ -96,9 +96,9 @@ export default function IntegrationsPage() {
             </div>
           </div>
           <div className="mt-14 lg:mt-16">
-            <PatchBay />
+            <SignalFlow />
           </div>
-          <ul className="mt-7 flex flex-wrap gap-x-10 gap-y-2 font-heading text-lg font-semibold">
+          <ul className="mt-10 flex flex-wrap gap-x-10 gap-y-2 border-t border-border pt-7 font-heading text-lg font-semibold">
             <li>120+ integrations</li>
             <li>Any brand</li>
             <li>Two-way control on supported devices</li>
@@ -129,9 +129,9 @@ export default function IntegrationsPage() {
 
       <Section id="categories" className={cn(band, 'scroll-mt-16')}>
         <SectionHeading title="What MonitoringHub Connects To">
-          Choose a category to see what MonitoringHub does with it and which brands it already works with.
+          Search for a brand, or choose a category to see what MonitoringHub does with it and which brands it already works with.
         </SectionHeading>
-        <CategoryExplorer />
+        <BrandDirectory />
       </Section>
 
       <Section alt className={band}>

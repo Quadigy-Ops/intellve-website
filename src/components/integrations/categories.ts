@@ -22,7 +22,7 @@ export const categories: Category[] = [
     text: 'Live view, playback, export and events from cameras, recorders and video management software (VMS), with pan-tilt-zoom (PTZ) and two-way audio on supported models.',
     sends: ['Live view', 'Playback', 'Export', 'Events'],
     accepts: ['Pan-tilt-zoom', 'Two-way audio'],
-    brands: ['Hikvision', 'CP Plus', 'Dahua', 'Uniview', 'D-Link', 'Raysharp', 'Dax', 'Ambicam', 'Trueview', 'Matrix', 'Infinova', 'Axis', 'Milestone', 'Videonetics', 'Mirasys', 'Luxriot'],
+    brands: ['Hikvision', 'CP Plus', 'Dahua', 'Uniview', 'Axis', 'Matrix', 'Infinova', 'Milestone', 'Videonetics', 'Mirasys', 'Luxriot', 'D-Link', 'Raysharp', 'Dax', 'Ambicam', 'Trueview'],
   },
   {
     id: 'intrusion-detection',

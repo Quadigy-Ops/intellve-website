@@ -4,28 +4,25 @@ import Link from 'next/link'
 import { Counter } from '@/components/home/counter'
 import { HubArt } from '@/components/home/hub-art'
 import { Reveal } from '@/components/home/reveal'
+import { CertificationSeal } from '@/components/home/certification-seal'
+import { CertificationStrip } from '@/components/home/certification-strip'
 import { CommandWall } from '@/components/iccc/command-wall'
+import { PerimeterArt, PipelineArt } from '@/components/iccc/delivery-art'
+import { UseExplorer } from '@/components/iccc/use-explorer'
 import { ArrowLink, ClosingCta, CtaStrip, DemoButton } from '@/components/site/cta'
 import { Faqs } from '@/components/site/faqs'
 import { band, Section, SectionHeading } from '@/components/site/section'
 import { Button } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
 
-// Copy: docs/client-brief/content/Intellve_ICCC_Website_Copy_Draft.docx, word for word.
+// Copy: docs/client-brief/content/Intellve_ICCC_Website_Copy_Draft.docx. The refinery comes from
+// Oil_Gas_Website_Copy_Draft_v2.docx, and the certification section restates the government-networks FAQ.
 export const metadata: Metadata = {
   title: 'Intellve ICCC',
   description:
-    'Integrated Command and Control Centre (ICCC) software for smart cities and critical infrastructure, now evolved into Intellve MonitoringHub.',
+    'Integrated Command and Control Centre (ICCC) software for smart cities and critical infrastructure, from an STQC-certified company. Now evolved into Intellve MonitoringHub.',
   alternates: { canonical: '/platform/intellve-iccc' },
 }
-
-const uses = [
-  ['Smart cities', 'Traffic, surveillance, public address and civic services, working together.'],
-  ['Safe city and policing', 'City-wide cameras and faster incident response for law enforcement.'],
-  ['Utilities and city gas', 'Stations and pipelines watched centrally, with real-time safety alerts.'],
-  ['Townships and industrial parks', 'Security, fire and access control across a planned development.'],
-  ['Transport hubs', 'Stations, depots and networks under constant watch.'],
-  ['Large campuses and enterprises', 'Many buildings and sites, managed as one operation.'],
-] as const
 
 const lessons = [
   ['WatchHub', 'See every site, live', 'Live view, 7×7 mosaics and video walls, in the browser.'],
@@ -77,11 +74,14 @@ export default function IcccPage() {
             </div>
             <CommandWall />
           </div>
-          <ul className="mt-14 flex flex-wrap gap-x-12 gap-y-3 border-t border-border pt-7 font-heading text-lg font-semibold">
-            <li>Varanasi Smart City command centre</li>
-            <li>20,000+ sites on MonitoringHub</li>
-            <li>STQC and ISO 27001 certified</li>
-          </ul>
+          <div className="mt-14 flex flex-wrap items-center justify-between gap-x-6 gap-y-7 border-t border-border pt-7">
+            <ul className="flex flex-wrap gap-x-8 gap-y-3 font-heading font-semibold 2xl:gap-x-12 2xl:text-lg">
+              <li>Varanasi Smart City command centre</li>
+              <li>20,000+ sites on MonitoringHub</li>
+              <li>STQC and ISO 27001 certified</li>
+            </ul>
+            <CertificationSeal />
+          </div>
         </div>
       </section>
 
@@ -90,20 +90,13 @@ export default function IcccPage() {
           An ICCC brings separate city or site systems into one centre, so operators see the whole picture and act
           together.
         </SectionHeading>
-        <dl className="grid gap-x-16 md:grid-cols-2">
-          {uses.map(([title, text]) => (
-            <div key={title} className="border-t border-border py-7">
-              <dt className="text-h3 font-heading">{title}</dt>
-              <dd className="mt-2 max-w-[52ch] text-muted-foreground">{text}</dd>
-            </div>
-          ))}
-        </dl>
+        <UseExplorer />
       </Section>
 
       <Section className={band}>
         <SectionHeading title="Where Intellve Has Delivered." />
-        <div className="grid gap-4 lg:grid-cols-[1.55fr_1fr]">
-          <Reveal className="rounded-lg bg-brand-tile p-7 text-brand-foreground sm:p-10 lg:p-12">
+        <div className="grid gap-4 lg:grid-cols-2 xl:grid-cols-[1.35fr_1fr_1fr]">
+          <Reveal className="rounded-lg bg-brand-tile p-7 text-brand-foreground sm:p-10 lg:max-xl:col-span-2">
             <h3 className="font-heading text-3xl leading-tight font-semibold tracking-tight">Varanasi Smart City</h3>
             <p className="mt-5 max-w-[64ch] text-brand-foreground/85">
               Intellve supplied and commissioned the ICCC software, including data analytics, for a city of 1.2 million
@@ -111,7 +104,7 @@ export default function IcccPage() {
               number-plate and red-light detection, facial recognition, public address, variable message boards,
               digital maps, e-governance, environmental monitoring, solid waste management and smart parking.
             </p>
-            <dl className="mt-10 grid gap-x-8 gap-y-7 border-t border-white/20 pt-8 sm:grid-cols-3">
+            <dl className="mt-10 grid gap-x-8 gap-y-7 border-t border-white/20 pt-8 sm:grid-cols-3 xl:grid-cols-2">
               {[
                 ['1.2 million', 'Residents served by the Varanasi command centre'],
                 ['163.8 sq km', 'City area covered'],
@@ -130,11 +123,24 @@ export default function IcccPage() {
               An Intellve ICCC brought CCTV, fire alarms, video analytics and vehicle tracking from 45 sites and a
               pipeline network onto one platform, with real-time safety alerts.
             </p>
-            <p className="mt-auto pt-10">
-              <span className="block font-heading text-[clamp(3.5rem,7vw,5.5rem)] leading-none font-bold tracking-[-0.04em]">
+            <PipelineArt className="my-8 w-full" />
+            <p className="mt-auto">
+              <span className="block font-heading text-[clamp(3rem,5vw,4.5rem)] leading-none font-bold tracking-[-0.04em]">
                 <Counter value={45} /> sites
               </span>
               <span className="mt-3 block text-sm text-muted-foreground">City gas network monitored from one ICCC</span>
+            </p>
+          </Reveal>
+          <Reveal order={2} className="flex flex-col rounded-lg border border-border bg-card p-7 sm:p-10">
+            <h3 className="text-h3">Refinery perimeter</h3>
+            <p className="mt-3 text-muted-foreground">
+              At a 15 million-tonne refinery in South India, Intellve connected 300+ new and existing cameras with a new
+              perimeter intrusion system, run from two command centres that back each other up.
+            </p>
+            <PerimeterArt className="my-8 w-full" />
+            <p className="mt-auto">
+              <span className="block font-heading text-[clamp(3rem,5vw,4.5rem)] leading-none font-bold tracking-[-0.04em]">23 km</span>
+              <span className="mt-3 block text-sm text-muted-foreground">Perimeter watched from two command centres</span>
             </p>
           </Reveal>
         </div>
@@ -183,6 +189,14 @@ export default function IcccPage() {
       </Section>
 
       <Section className={band}>
+        <SectionHeading title="STQC Certified. Built in India.">
+          MonitoringHub can be deployed on-premises, in a private cloud or hybrid, on Windows or Linux, including on
+          government and restricted networks.
+        </SectionHeading>
+        <CertificationStrip />
+      </Section>
+
+      <Section alt className={band}>
         <CtaStrip
           title="Running a Command Centre? See MonitoringHub Live."
           text="Share your sites and systems. We’ll show you MonitoringHub working on them."
@@ -209,12 +223,12 @@ export default function IcccPage() {
         </div>
       </Section>
 
-      <Section alt className={band}>
+      <Section className={band}>
         <Faqs title="Quick Answers." items={faqs} />
       </Section>
 
       <ClosingCta
-        className={band}
+        className={cn(band, 'border-t border-line-subtle')}
         title="Have a Command Centre Requirement?"
         text="Share your tender or scope. We’ll show you how Intellve and MonitoringHub can meet it."
         actions={
