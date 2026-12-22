@@ -1,35 +1,62 @@
+import type { EstateId } from '@/components/industries/estate-diagram'
+
 import { banking } from './banking-financial-services'
+import { dataCentres } from './data-centres'
+import { education } from './education'
+import { energy } from './energy-oil-utilities'
+import { healthcare } from './healthcare'
+import { hospitality } from './hospitality-retail'
+import { manufacturing } from './manufacturing'
+import { smartCity } from './smart-city-real-estate'
+import { transport } from './transport-infrastructure'
+import { warehousing } from './warehousing-logistics'
 
 type Pair = readonly [title: string, text: string]
+export type UseCase = { title: string; text: string; hubs: readonly string[] }
+export type Challenge = {
+  title: string
+  text: string
+  /** Positions in `useCases.items` of the use cases that answer this challenge. */
+  answers: readonly number[]
+}
 
 /** One approved industry copy draft, section by section. */
 export type IndustryPage = {
-  /** Page name in the breadcrumb and browser tab. */
+  /** Page name in the hero badge and browser tab. */
   name: string
   description: string
   hero: { title: string; text: string; proof: readonly string[]; image: string }
-  challenges: { title: string; items: readonly Pair[] }
+  challenges: { title: string; items: readonly Challenge[] }
   how: { title: string; text: string; steps: readonly Pair[]; roles: readonly Pair[] }
-  useCases: {
+  useCases: { title: string; items: readonly UseCase[]; /** "Start with ..., then add ..." */ start: string }
+  /** Site layouts that suit the sector, most typical first. Captions rename the diagram's corner labels. */
+  estates: { ids: readonly EstateId[]; captions?: Partial<Record<EstateId, readonly string[]>> }
+  /** Sectors with a published result show `stats`, lead figure first. The others show `situations`. */
+  story: {
     title: string
-    /** The first Hub listed is the one drawn on the card. */
-    items: readonly { title: string; text: string; hubs: readonly string[] }[]
-    start: string
+    text: readonly string[]
+    stats?: readonly Pair[]
+    situations?: readonly Pair[]
+    note?: string
+    cta?: { label: string; href: string }
   }
-  banner: { title: string; text: string }
   /** Brands: names from the client's integration directory only. */
   compatibility: { title: string; text: string; items: readonly { title: string; text: string; brands: readonly string[] }[] }
-  /** The first figure is the lead one. */
-  story: { title: string; text: string; stats: readonly (readonly [figure: string, label: string])[] }
   why: { title: string; text: string; items: readonly Pair[]; compliance: string }
   faqs: readonly (readonly [question: string, answer: string])[]
   closing: { title: string; text: string }
 }
 
-/**
- * Pages that exist, by route slug. To publish another industry: add its copy file here and its route
- * to `liveRoutes` in src/lib/navigation.ts.
- */
+/** Every industry page, by route slug (docs/route-map.md). */
 export const industryPages: Partial<Record<string, IndustryPage>> = {
   'banking-financial-services': banking,
+  manufacturing,
+  'energy-oil-utilities': energy,
+  'transport-infrastructure': transport,
+  'smart-city-real-estate': smartCity,
+  'warehousing-logistics': warehousing,
+  'data-centres': dataCentres,
+  healthcare,
+  education,
+  'hospitality-retail': hospitality,
 }

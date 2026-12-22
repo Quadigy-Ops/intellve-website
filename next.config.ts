@@ -19,6 +19,9 @@ const nextConfig: NextConfig = {
         pathname: '/home/**',
       },
       {
+        pathname: '/industries/**',
+      },
+      {
         pathname: '/monitoringhub/**',
       },
     ],

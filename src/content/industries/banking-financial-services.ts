@@ -3,8 +3,7 @@ import type { IndustryPage } from '.'
 // Copy: docs/client-brief/content/Banking_Financial_Services_Website_Copy_Draft_v2.docx, unaltered.
 export const banking: IndustryPage = {
   name: 'Banking & Financial Services',
-  description:
-    'Watch every branch and ATM, act on alarms in seconds and prove it to auditors, on the equipment you already have, with Intellve MonitoringHub.',
+  description: 'Watch every branch and ATM, act on alarms in seconds and prove it to auditors, on the equipment you already have, with Intellve MonitoringHub.',
   hero: {
     title: 'Every Branch, ATM and Vault. One Screen.',
     text: 'Watch every branch and automated teller machine (ATM), act on alarms in seconds and prove it to auditors, on the equipment you already have. Banks and non-banking financial companies (NBFCs) do it with Intellve MonitoringHub, the Unified Operational Intelligence platform.',
@@ -14,12 +13,36 @@ export const banking: IndustryPage = {
   challenges: {
     title: 'Sound Familiar?',
     items: [
-      ['An alarm at 2 a.m. Who sees it?', 'Branches are empty after hours. Intrusion and ATM tampering need action in minutes.'],
-      ['A different system in every branch.', 'Each branch has its own recorder and alarm panel, so your team juggles consoles.'],
-      ['The real alarm is buried.', 'Thousands of routine events a day hide the one that matters.'],
-      ['The footage wasn’t there.', 'A camera was down, or thieves took the recorder. Either way, the evidence is gone.'],
-      ['Can you prove it to the auditor?', 'Regulators and insurers want proof, not paper registers.'],
-      ['Costs grow with every branch.', 'Guards, site visits and insurance premiums keep rising.'],
+      {
+        title: 'An alarm at 2 a.m. Who sees it?',
+        text: 'Branches are empty after hours. Intrusion and ATM tampering need action in minutes.',
+        answers: [2, 6],
+      },
+      {
+        title: 'A different system in every branch.',
+        text: 'Each branch has its own recorder and alarm panel, so your team juggles consoles.',
+        answers: [0],
+      },
+      {
+        title: 'The real alarm is buried.',
+        text: 'Thousands of routine events a day hide the one that matters.',
+        answers: [1],
+      },
+      {
+        title: 'The footage wasn’t there.',
+        text: 'A camera was down, or thieves took the recorder. Either way, the evidence is gone.',
+        answers: [4, 5],
+      },
+      {
+        title: 'Can you prove it to the auditor?',
+        text: 'Regulators and insurers want proof, not paper registers.',
+        answers: [7],
+      },
+      {
+        title: 'Costs grow with every branch.',
+        text: 'Guards, site visits and insurance premiums keep rising.',
+        answers: [3],
+      },
     ],
   },
   how: {
@@ -39,20 +62,61 @@ export const banking: IndustryPage = {
   useCases: {
     title: 'What Your Team Can Do With MonitoringHub.',
     items: [
-      { title: 'Watch any branch, live', text: 'Branches, ATMs and currency chests, on screen or on a video wall.', hubs: ['WatchHub'] },
-      { title: 'Handle alarms by branch hours', text: 'Intrusion, panic, fire and tamper alarms, plus strong-room access after hours.', hubs: ['AlarmHub'] },
-      { title: 'Talk down an intruder at the ATM', text: 'Speak through the camera or sound the siren, on supported devices.', hubs: ['WatchHub', 'ControlHub'] },
-      { title: 'Act remotely', text: 'Arm or disarm panels and unlock doors from the centre. Every command is logged.', hubs: ['ControlHub'] },
-      { title: 'Catch failures early', text: 'An offline camera or recorder raises a service ticket automatically.', hubs: ['PulseHub', 'AssetHub'] },
-      { title: 'Keep the evidence safe', text: 'Footage is backed up away from the branch, ready when you need it.', hubs: ['VaultHub'] },
-      { title: 'Alert the right people', text: 'Branch staff and managers notified by email, SMS or WhatsApp.', hubs: ['BroadcastHub'] },
-      { title: 'See it all in one dashboard', text: 'Uptime, response times and compliance, from region down to branch.', hubs: ['InsightHub'] },
+      {
+        title: 'Watch any branch, live',
+        text: 'Branches, ATMs and currency chests, on screen or on a video wall.',
+        hubs: ['WatchHub'],
+      },
+      {
+        title: 'Handle alarms by branch hours',
+        text: 'Intrusion, panic, fire and tamper alarms, plus strong-room access after hours.',
+        hubs: ['AlarmHub'],
+      },
+      {
+        title: 'Talk down an intruder at the ATM',
+        text: 'Speak through the camera or sound the siren, on supported devices.',
+        hubs: ['WatchHub', 'ControlHub'],
+      },
+      {
+        title: 'Act remotely',
+        text: 'Arm or disarm panels and unlock doors from the centre. Every command is logged.',
+        hubs: ['ControlHub'],
+      },
+      {
+        title: 'Catch failures early',
+        text: 'An offline camera or recorder raises a service ticket automatically.',
+        hubs: ['PulseHub', 'AssetHub'],
+      },
+      {
+        title: 'Keep the evidence safe',
+        text: 'Footage is backed up away from the branch, ready when you need it.',
+        hubs: ['VaultHub'],
+      },
+      {
+        title: 'Alert the right people',
+        text: 'Branch staff and managers notified by email, SMS or WhatsApp.',
+        hubs: ['BroadcastHub'],
+      },
+      {
+        title: 'See it all in one dashboard',
+        text: 'Uptime, response times and compliance, from region down to branch.',
+        hubs: ['InsightHub'],
+      },
     ],
     start: 'Start with WatchHub, AlarmHub and PulseHub, and add more Hubs as you grow, including AssetHub for warranties and service history.',
   },
-  banner: {
-    title: 'See MonitoringHub Running on Equipment Like Yours.',
-    text: 'Share your branch count and current systems. We’ll show you a demo built around them.',
+  estates: {
+    ids: ['branches'],
+  },
+  story: {
+    title: 'How One NBFC Runs 3,500+ Branches on MonitoringHub.',
+    text: ['Five separate security systems. 15,000+ cameras and 25,000+ sensors. Alerts missed, and response taking up to an hour. MonitoringHub brought it all onto one platform.'],
+    stats: [
+      ['60 seconds', 'Alert response, down from 1 hour'],
+      ['200,000 → 2,000', 'Daily events filtered to actionable alerts'],
+      ['40%', 'Lower insurance premiums'],
+      ['~₹100 crore', 'Cost saving'],
+    ],
   },
   compatibility: {
     title: 'Keep Your Cameras. Keep Your Panels.',
@@ -68,17 +132,11 @@ export const banking: IndustryPage = {
         text: 'Intrusion and fire panels, with remote arm and disarm on supported intrusion panels. Texecom, Securico, Smart I, Ajax and more.',
         brands: ['Texecom', 'Securico', 'Smart I', 'Ajax'],
       },
-      { title: 'Access control', text: 'Door events and remote control, including Gallagher.', brands: ['Gallagher'] },
-    ],
-  },
-  story: {
-    title: 'How One NBFC Runs 3,500+ Branches on MonitoringHub.',
-    text: 'Five separate security systems. 15,000+ cameras and 25,000+ sensors. Alerts missed, and response taking up to an hour. MonitoringHub brought it all onto one platform.',
-    stats: [
-      ['60 seconds', 'Alert response, down from 1 hour'],
-      ['200,000 → 2,000', 'Daily events filtered to actionable alerts'],
-      ['40%', 'Lower insurance premiums'],
-      ['~₹100 crore', 'Cost saving'],
+      {
+        title: 'Access control',
+        text: 'Door events and remote control, including Gallagher.',
+        brands: ['Gallagher'],
+      },
     ],
   },
   why: {
@@ -92,8 +150,7 @@ export const banking: IndustryPage = {
       ['Secure access', 'Encrypted credentials, one session per user and account lockout.'],
       ['Deploy your way', 'On-premises, private cloud, software as a service (SaaS) or hybrid, to meet data-residency rules.'],
     ],
-    compliance:
-      'MonitoringHub helps banks show the controls that Reserve Bank of India (RBI) and Indian Banks’ Association (IBA) security guidelines expect: cameras recording, alarms handled, footage kept.',
+    compliance: 'MonitoringHub helps banks show the controls that Reserve Bank of India (RBI) and Indian Banks’ Association (IBA) security guidelines expect: cameras recording, alarms handled, footage kept.',
   },
   faqs: [
     ['Do we need to replace our branch cameras and panels?', 'No. MonitoringHub connects to the equipment you already have, from leading brands.'],

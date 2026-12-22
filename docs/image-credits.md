@@ -11,3 +11,10 @@ Real photographs from Unsplash (free commercial licence, credit optional), cropp
 | `public/home/vault.webp` | Alex Duffy | https://images.unsplash.com/photo-1566254488277-aebfe9ebb6a8 |
 | `public/home/server-aisle.webp` | İsmail Enes Ayhan | https://images.unsplash.com/photo-1584169417032-d34e8d805e8b |
 | `public/home/clinic-corridor.webp` | Tasha Kostyuk (a brighter cut of `hospital.webp`) | https://images.unsplash.com/photo-1777269749032-d8d458ae594d |
+| `public/industries/manufacturing.webp` | Waldemar Brandt | https://images.unsplash.com/photo-1530037335614-e68828dcf258 |
+| `public/industries/energy.webp` | Alex Waldbrand | https://images.unsplash.com/photo-1693847173071-bd6237101335 |
+| `public/industries/transport.webp` | Zoshua Colah (metro line, India) | https://images.unsplash.com/photo-1793046478348-6182779feb34 |
+| `public/industries/city.webp` | Nishith Parikh (Marine Drive, Mumbai) | https://images.unsplash.com/photo-1666843527155-14ec5f016802 |
+| `public/industries/logistics.webp` | Lance Chang | https://images.unsplash.com/photo-1644079446600-219068676743 |
+| `public/industries/campus.webp` | Inja Pavlić (a wider cut of `campus.webp`) | https://images.unsplash.com/photo-1599043464895-0e273f94eed7 |
+| `public/industries/hospitality.webp` | Jakob Owens (a wider cut of `hospitality.webp`) | https://images.unsplash.com/photo-1637730827702-de34e9ae4ede |

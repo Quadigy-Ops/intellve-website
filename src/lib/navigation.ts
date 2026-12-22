@@ -72,7 +72,7 @@ export const liveRoutes = [
   '/platform/integrations',
   '/platform/intellve-iccc',
   '/solutions/industries',
-  '/solutions/industries/banking-financial-services',
+  ...industries.map(({ href }) => href),
   '/partners',
   '/contact',
   '/request-a-demo',
