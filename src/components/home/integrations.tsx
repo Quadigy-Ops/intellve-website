@@ -78,30 +78,39 @@ export function Integrations() {
 
       <Link
         href="/platform/integrations"
-        className="group mt-12 flex flex-wrap items-center justify-between gap-x-8 gap-y-5 rounded-lg border border-border bg-card p-6 transition-colors hover:border-primary/50 lg:mt-16"
+        className="group mt-12 block rounded-lg border border-[#343E7A] bg-card p-6 transition-colors hover:border-primary/50 lg:mt-16 lg:p-8"
       >
-        <span className="flex flex-wrap gap-3">
+        <span className="flex flex-col items-start gap-5 md:flex-row md:items-center md:justify-between md:gap-8">
+          <span>
+            <span className="block font-heading text-eyebrow text-primary uppercase">Supported ecosystem</span>
+            <span className="mt-2 block font-heading text-lg leading-snug font-medium">
+              Works natively with 120+ cameras, access controllers, and alarm panels
+            </span>
+          </span>
+          <span className="inline-flex min-h-11 shrink-0 items-center gap-3 rounded-full border border-line-strong py-1.5 pr-2.5 pl-5 font-heading text-[0.9375rem] font-medium tracking-tight transition-colors group-hover:border-primary/50 group-hover:text-primary">
+            <ArrowLabel>+ 110 more integrations</ArrowLabel>
+          </span>
+        </span>
+        {/* One row needs 1190px of card, so narrower screens get an even grid instead of a ragged wrap. */}
+        <span className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4 min-[1400px]:flex lg:mt-7">
           {brands.map((name) => {
             const logo = logos[name]
             return (
               <span
                 key={name}
-                className="flex h-11 items-center justify-center rounded-[12px] bg-white/95 px-4 py-2 transition-transform duration-300 ease-out hover:-translate-y-1 motion-reduce:transform-none"
+                className="flex h-16 items-center justify-center rounded-[12px] bg-white/95 px-4 transition-transform duration-300 ease-out hover:-translate-y-1 motion-reduce:transform-none sm:min-w-[130px] sm:px-6 min-[1400px]:flex-auto"
               >
                 <Image
                   src={logoSrc(logo)}
                   alt={name}
-                  width={Math.round((logo.width / logo.height) * 28)}
-                  height={28}
+                  width={Math.round((logo.width / logo.height) * 40)}
+                  height={40}
                   // Milestone is all lettering, so at full height it would outweigh the rest.
-                  className={cn('h-7 w-auto mix-blend-multiply', name === 'Milestone' && 'h-5')}
+                  className={cn('h-10 w-auto max-w-full object-contain mix-blend-multiply', name === 'Milestone' && 'h-6')}
                 />
               </span>
             )
           })}
-        </span>
-        <span className="inline-flex min-h-11 items-center gap-3 font-heading text-[0.9375rem] font-medium tracking-tight transition-colors group-hover:text-primary">
-          <ArrowLabel>+ 110 more integrations</ArrowLabel>
         </span>
       </Link>
 
