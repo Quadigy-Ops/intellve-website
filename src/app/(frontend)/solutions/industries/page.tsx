@@ -49,8 +49,8 @@ export default function IndustriesPage() {
         </div>
       </section>
 
-      <Section alt className={band}>
-        <div className="mb-10 grid gap-x-16 gap-y-5 lg:mb-12 lg:grid-cols-[1.12fr_1fr] lg:items-end">
+      <Section alt className="py-12 lg:py-16">
+        <div className="mb-5 grid gap-x-16 gap-y-4 lg:grid-cols-[1.12fr_1fr] lg:items-end">
           <h2 className="max-w-[16ch] text-h2">How MonitoringHub Fits Every Sector.</h2>
           <p className="max-w-[58ch] text-body-lg text-muted-foreground">
             It connects to the cameras, recorders and alarm panels each site already has, with no rip-and-replace. Only

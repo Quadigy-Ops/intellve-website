@@ -96,9 +96,10 @@ export function EstateExplorer() {
     <ExplorerTabs
       label="Types of site"
       tabs={estates.map(({ id, tab }) => ({ value: id, label: tab }))}
-      panelClassName="pt-9 lg:pt-14"
+      panelClassName="pt-6 lg:pt-8"
       aside={(value) => (
-        <div className="mt-9 rounded-lg border border-border bg-card p-4 sm:p-6 lg:mt-14 lg:self-start">
+        // 330px on desktop, growing only if the text beside it runs taller, so both columns end level.
+        <div className="relative mt-6 h-[300px] rounded-lg border border-border bg-card lg:mt-8 lg:h-auto lg:min-h-[330px]">
           <EstateDiagram estate={estates.find(({ id }) => id === value)!} />
         </div>
       )}
@@ -106,12 +107,12 @@ export function EstateExplorer() {
       {(value) => {
         const { title, text, facts } = estates.find(({ id }) => id === value)!
         return (
-          <div>
-            <h3 className="font-heading text-[1.75rem] leading-tight font-semibold tracking-tight text-balance">{title}</h3>
-            <p className="mt-4 max-w-[54ch] text-body-lg text-muted-foreground">{text}</p>
-            <dl className="mt-9">
+          <div className="flex h-full flex-col">
+            <h3 className="font-heading text-[1.75rem] leading-tight lg:max-xl:text-h3 font-semibold tracking-tight text-balance">{title}</h3>
+            <p className="mt-3 mb-5 max-w-[54ch] text-body-lg text-muted-foreground lg:max-xl:text-base">{text}</p>
+            <dl className="mt-auto">
               {facts.map(([term, detail]) => (
-                <div key={term} className="grid gap-x-8 gap-y-1 border-t border-border py-4 last:border-b sm:grid-cols-[8.5rem_1fr]">
+                <div key={term} className="grid gap-x-8 gap-y-1 border-t border-border py-2.5 last:border-b sm:grid-cols-[8.5rem_1fr] lg:max-xl:grid-cols-[7rem_1fr] lg:max-xl:text-base">
                   <dt className="text-muted-foreground">{term}</dt>
                   <dd className="font-medium">{detail}</dd>
                 </div>
@@ -128,7 +129,7 @@ export function EstateExplorer() {
 function EstateDiagram({ estate }: { estate: Estate }) {
   const still = useReducedMotion()
   return (
-    <svg aria-hidden viewBox="0 0 560 440" fill="none" className="w-full">
+    <svg aria-hidden viewBox="0 0 560 440" fill="none" className="absolute inset-0 size-full p-4">
       <AnimatePresence initial={false}>
         <motion.g
           key={estate.id}
