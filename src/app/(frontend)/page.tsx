@@ -3,6 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 
 import { CertificationSeal } from '@/components/home/certification-seal'
+import { ClientMarquee } from '@/components/home/client-marquee'
 import { EnterpriseBento } from '@/components/home/enterprise-bento'
 import { HeroStats } from '@/components/home/hero-stats'
 import { HeroVisual } from '@/components/home/hero-visual'
@@ -61,6 +62,8 @@ export default function HomePage() {
           <HeroStats />
         </div>
       </section>
+
+      <ClientMarquee />
 
       <ProofBar />
 
