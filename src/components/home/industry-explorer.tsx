@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from 'react'
 
 import { FilterPills } from '@/components/home/filter-pills'
 import { ArrowLink } from '@/components/site/cta'
-import { featuredIndustries, otherIndustries } from '@/lib/navigation'
+import { industryList as industries } from '@/lib/industries'
 import { cn } from '@/lib/utils'
 
 const GAP = 20 // gap-5
@@ -16,21 +16,18 @@ const PLANTS = 'Plants and warehouses'
 const NETWORKS = 'Branches, cities and transport'
 const CAMPUSES = 'Campuses and facilities'
 
-// Figures: PRODUCT.md, "Evidence on Hand", and the industry copy drafts.
-const details: Record<string, { sector: string; cta: string; headline: string }> = {
-  'Banking & Financial Services': { sector: NETWORKS, cta: 'See Banking', headline: '3,500+ branches on one platform' },
-  Manufacturing: { sector: PLANTS, cta: 'See Manufacturing', headline: '16 plants watched centrally' },
-  'Energy, Oil & Utilities': { sector: PLANTS, cta: 'See Energy & Utilities', headline: '45 city gas sites on one platform' },
-  'Transport & Infrastructure': { sector: NETWORKS, cta: 'See Transport', headline: '75,000 cameras across one railway network' },
-  'Smart City & Real Estate': { sector: NETWORKS, cta: 'See Smart City', headline: '1.2 million residents served in Varanasi' },
-  'Warehousing & Logistics': { sector: PLANTS, cta: 'See Logistics', headline: 'Video evidence for every dispatch dispute' },
-  'Data Centres & Critical Facilities': { sector: CAMPUSES, cta: 'See Data Centres', headline: 'Every event and command on record' },
-  Healthcare: { sector: CAMPUSES, cta: 'See Healthcare', headline: 'Restricted-zone alerts with live video' },
-  Education: { sector: CAMPUSES, cta: 'See Education', headline: '20+ campuses on one platform' },
-  'Hospitality & Retail': { sector: CAMPUSES, cta: 'See Hospitality & Retail', headline: 'After-hours alerts with live video' },
+const details: Record<string, { sector: string; cta: string }> = {
+  'Banking & Financial Services': { sector: NETWORKS, cta: 'See Banking' },
+  Manufacturing: { sector: PLANTS, cta: 'See Manufacturing' },
+  'Energy, Oil & Utilities': { sector: PLANTS, cta: 'See Energy & Utilities' },
+  'Transport & Infrastructure': { sector: NETWORKS, cta: 'See Transport' },
+  'Smart City & Real Estate': { sector: NETWORKS, cta: 'See Smart City' },
+  'Warehousing & Logistics': { sector: PLANTS, cta: 'See Logistics' },
+  'Data Centres & Critical Facilities': { sector: CAMPUSES, cta: 'See Data Centres' },
+  Healthcare: { sector: CAMPUSES, cta: 'See Healthcare' },
+  Education: { sector: CAMPUSES, cta: 'See Education' },
+  'Hospitality & Retail': { sector: CAMPUSES, cta: 'See Hospitality & Retail' },
 }
-
-const industries = [...featuredIndustries, ...otherIndustries]
 
 export function IndustryExplorer() {
   const [sector, setSector] = useState(ALL)
@@ -100,7 +97,7 @@ export function IndustryExplorer() {
       >
         <AnimatePresence mode="popLayout" initial={false}>
           {shown.map((industry) => {
-            const { headline, cta } = details[industry.label]
+            const { cta } = details[industry.label]
             return (
               <motion.li
                 key={industry.href}
@@ -125,7 +122,7 @@ export function IndustryExplorer() {
                     <h3 className="flex min-h-[2lh] items-end font-heading text-lg leading-snug font-semibold text-primary sm:min-h-[1lh]">
                       {industry.label}
                     </h3>
-                    <p className="mt-2 line-clamp-2 min-h-[2lh] font-heading text-xl leading-snug font-semibold sm:text-h3">{headline}</p>
+                    <p className="mt-2 line-clamp-2 min-h-[2lh] font-heading text-xl leading-snug font-semibold sm:text-h3">{industry.headline}</p>
                     <p className="mt-3 mb-4 line-clamp-3 min-h-[3lh] text-base text-muted-foreground sm:line-clamp-2 sm:min-h-[2lh]">{industry.text}</p>
                     <p className="mt-auto">
                       <ArrowLink href={industry.href} className="after:absolute after:inset-0 after:rounded-lg">

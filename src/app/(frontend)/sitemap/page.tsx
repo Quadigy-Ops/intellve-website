@@ -11,6 +11,7 @@ const groups: { title: string; links: NavLink[] }[] = [
     links: [
       { label: 'Home', href: '/' },
       { label: 'Request a Demo', href: '/request-a-demo' },
+      { label: 'Solutions by Industry', href: '/solutions/industries' },
       ...navLinks,
     ],
   },

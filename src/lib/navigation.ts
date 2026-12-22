@@ -71,6 +71,8 @@ export const liveRoutes = [
   '/platform/monitoringhub',
   '/platform/integrations',
   '/platform/intellve-iccc',
+  '/solutions/industries',
+  '/solutions/industries/banking-financial-services',
   '/partners',
   '/contact',
   '/request-a-demo',
