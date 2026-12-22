@@ -14,7 +14,7 @@ export function LegalPage({
   sections: LegalSection[]
 }) {
   return (
-    <article className="mx-auto max-w-[calc(68ch+2rem)] px-4 py-16 lg:py-24">
+    <article className="page-grid py-16 lg:py-24 *:max-w-[68ch]">
       <h1 className="text-h2">{title}</h1>
       <p className="mt-3 text-sm text-subtle-foreground">Last updated: {updated}</p>
       <p className="mt-8 text-body-lg text-muted-foreground">{intro}</p>

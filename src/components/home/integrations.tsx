@@ -1,9 +1,23 @@
-import { BridgeArt } from '@/components/home/enterprise-art'
+import Image from 'next/image'
+import Link from 'next/link'
+
+import { BridgeArt, DeploymentArt, DirectoryArt } from '@/components/home/enterprise-art'
 import { Reveal } from '@/components/home/reveal'
-import { ArrowLink } from '@/components/site/cta'
+import { ArrowLabel, ArrowLink } from '@/components/site/cta'
+import { cn } from '@/lib/utils'
 
 const systems = ['Cameras and recorders', 'Video management software', 'Access control', 'Intrusion and fire alarms', 'Remote terminal units', 'Video analytics']
-const brands = ['Hikvision', 'CP Plus', 'Dahua', 'Uniview', 'Luxriot', 'Gallagher', 'Texecom', 'Ajax']
+// Only artwork drawn for light backgrounds: the other supplied files are white and vanish on a white badge.
+const brands = [
+  { name: 'Milestone', file: 'VMS/milestone.svg', width: 1001, height: 178, className: 'h-5' },
+  { name: 'Matrix', file: 'Cameras & NVRs/Matrix.webp', width: 1600, height: 600 },
+  { name: 'Gallagher', file: 'ACS/Gallagher.webp', width: 1600, height: 663 },
+  { name: 'Videonetics', file: 'VMS/Videonetics.svg', width: 894, height: 299 },
+  { name: 'Infinova', file: 'Cameras & NVRs/Infinova.webp', width: 1243, height: 415 },
+  { name: 'Virdi', file: 'ACS/Virdi.webp', width: 1600, height: 717 },
+  { name: 'Securico', file: 'IDS/Securico.webp', width: 1600, height: 850 },
+  { name: 'RAX', file: 'IDS/Rax.webp', width: 1600, height: 1108 },
+]
 // Only what the client's documents confirm: the Integrations copy, and SIA on the MonitoringHub page.
 const standards = ['ONVIF', 'RTSP', 'SIA', 'REST API']
 
@@ -14,12 +28,14 @@ const tracks = [
     text: 'Get your products integrated, certified and listed in the integration directory.',
     cta: 'Partner as an OEM',
     href: '/partners#apply-oem',
+    Art: DirectoryArt,
   },
   {
     title: 'For system integrators',
     text: 'Deliver MonitoringHub on your customer projects, with training and deployment support.',
     cta: 'Partner as an integrator',
     href: '/partners#apply-integrator',
+    Art: DeploymentArt,
   },
 ]
 
@@ -68,32 +84,55 @@ export function Integrations() {
         </Reveal>
       </div>
 
-      <div className="mt-12 border-t border-border pt-7 lg:mt-16">
-        <p className="flex flex-wrap items-baseline gap-x-8 gap-y-2.5 font-heading text-lg font-semibold">
-          <span className="font-sans text-base font-normal text-subtle-foreground max-sm:w-full">Brands include</span>
-          {brands.map((brand) => (
-            <span key={brand}>{brand}</span>
+      <Link
+        href="/platform/integrations"
+        className="group mt-12 flex flex-wrap items-center justify-between gap-x-8 gap-y-5 rounded-lg border border-border bg-card p-6 transition-colors hover:border-primary/50 lg:mt-16"
+      >
+        <span className="flex flex-wrap gap-3">
+          {brands.map(({ name, file, width, height, className }) => (
+            <span
+              key={name}
+              className="flex h-11 items-center justify-center rounded-[12px] bg-white/95 px-4 py-2 transition-transform duration-300 ease-out hover:-translate-y-1 motion-reduce:transform-none"
+            >
+              <Image
+                // Encoded per segment: the folder name holds an ampersand.
+                src={`/brand/integrations/${file.split('/').map(encodeURIComponent).join('/')}`}
+                alt={name}
+                width={Math.round((width / height) * 28)}
+                height={28}
+                className={cn('h-7 w-auto mix-blend-multiply', className)}
+              />
+            </span>
           ))}
-        </p>
-      </div>
+        </span>
+        <span className="inline-flex min-h-11 items-center gap-3 font-heading text-[0.9375rem] font-medium tracking-tight transition-colors group-hover:text-primary">
+          <ArrowLabel>+ 110 more integrations</ArrowLabel>
+        </span>
+      </Link>
 
-      <div className="mt-7 grid gap-10 border-t border-border pt-10 lg:grid-cols-[1.15fr_1fr_1fr] lg:gap-12">
-        <div>
+      <div className="mt-16 grid gap-6 lg:mt-20 lg:grid-cols-[0.8fr_1fr_1fr] lg:gap-8">
+        <div className="max-lg:mb-4">
           <h3 className="text-h3">Grow With Intellve.</h3>
-          <p className="mt-2 mb-4 text-base text-muted-foreground">
+          <p className="mt-2 mb-4 max-w-[52ch] text-base text-muted-foreground">
             Manufacturers, technology companies and system integrators work with Intellve to bring more systems
             into one view.
           </p>
           <ArrowLink href="/partners">Become a Partner</ArrowLink>
         </div>
-        {tracks.map(({ title, text, cta, href }) => (
-          <div key={title} className="flex flex-col border-border lg:border-l lg:pl-12">
+        {tracks.map(({ title, text, cta, href, Art }) => (
+          <article
+            key={title}
+            className="group relative flex lights-up flex-col rounded-lg border border-border bg-card p-6 transition-colors [--rest:var(--input)] hover:border-primary/50 has-focus-visible:border-primary/50"
+          >
+            <Art className="mb-6 h-auto w-full border-b border-border pb-6" />
             <h4 className="font-heading text-lg leading-snug font-semibold">{title}</h4>
             <p className="mt-2 mb-4 text-base text-muted-foreground">{text}</p>
             <p className="mt-auto">
-              <ArrowLink href={href}>{cta}</ArrowLink>
+              <ArrowLink href={href} className="after:absolute after:inset-0 after:rounded-lg">
+                {cta}
+              </ArrowLink>
             </p>
-          </div>
+          </article>
         ))}
       </div>
     </>

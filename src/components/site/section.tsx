@@ -12,13 +12,13 @@ export function Section({
   return (
     <section
       className={cn(
-        'px-4 py-16 lg:px-10 lg:py-28',
+        'py-16 lg:py-28',
         alt && 'border-y border-line-subtle bg-surface-alt',
         className,
       )}
       {...props}
     >
-      <div className="mx-auto max-w-site">{children}</div>
+      <div className="page-grid">{children}</div>
     </section>
   )
 }

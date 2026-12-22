@@ -38,8 +38,8 @@ const faqs = [
 export default function ContactPage() {
   return (
     <>
-      <section className="px-4 pt-12 pb-20 lg:px-10 lg:pt-20 lg:pb-24">
-        <div className="mx-auto grid max-w-site gap-14 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
+      <section className="pt-12 pb-20 lg:pt-20 lg:pb-24">
+        <div className="page-grid grid gap-14 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
           <div>
             <h1 className="text-display">Let’s Talk About Your Sites.</h1>
             <p className="mt-7 max-w-[50ch] text-body-lg text-muted-foreground">

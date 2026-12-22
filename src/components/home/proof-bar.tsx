@@ -85,9 +85,9 @@ export function ProofBar() {
   return (
     <section
       aria-labelledby="proof-heading"
-      className="border-y border-line-subtle bg-surface-alt px-4 py-20 lg:px-10 lg:py-24"
+      className="border-y border-line-subtle bg-surface-alt py-20 lg:py-24"
     >
-      <div className="mx-auto max-w-site">
+      <div className="page-grid">
         <div className="mb-8 grid gap-x-16 gap-y-10 lg:mb-16 lg:grid-cols-[1fr_auto] lg:items-end">
           <div>
             <h2 id="proof-heading" className="text-h2">Built in India. Proven at Scale.</h2>

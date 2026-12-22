@@ -71,8 +71,8 @@ export function ResponseStepper() {
   }
 
   return (
-    <section className="px-4 py-20 lg:px-10 lg:py-24 stage:py-0">
-      <div ref={track} className="mx-auto max-w-site stage:h-[320svh]">
+    <section className="py-20 lg:py-24 stage:py-0">
+      <div ref={track} className="page-grid stage:h-[320svh]">
         <motion.div
           ref={stage}
           layoutRoot

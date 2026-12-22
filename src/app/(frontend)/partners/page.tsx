@@ -73,8 +73,8 @@ const faqs = [
 export default function PartnersPage() {
   return (
     <>
-      <section className="px-4 pt-12 pb-20 lg:px-10 lg:pt-20 lg:pb-24">
-        <div className="mx-auto grid max-w-site gap-14 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-16">
+      <section className="pt-12 pb-20 lg:pt-20 lg:pb-24">
+        <div className="page-grid grid gap-14 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-16">
           <div>
             <h1 className="text-display lg:max-xl:text-[2.875rem]">Partner With Intellve. Grow With MonitoringHub.</h1>
             <p className="mt-7 max-w-[54ch] text-body-lg text-muted-foreground">

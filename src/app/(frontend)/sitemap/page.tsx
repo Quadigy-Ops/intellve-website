@@ -20,7 +20,7 @@ const groups: { title: string; links: NavLink[] }[] = [
 
 export default function SitemapPage() {
   return (
-    <div className="mx-auto max-w-site px-4 py-16 lg:py-24">
+    <div className="page-grid py-16 lg:py-24">
       <h1 className="text-h2">Sitemap</h1>
       <div className="mt-12 gap-12 sm:columns-2 lg:columns-3">
         {groups.map((group) => {

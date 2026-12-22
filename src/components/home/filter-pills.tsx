@@ -18,7 +18,7 @@ export function FilterPills({
 }) {
   const id = useId()
   return (
-    <div role="group" aria-label={label} className="flex gap-2 max-md:-mx-4 max-md:overflow-x-auto max-md:px-4 max-md:py-1 max-md:[scrollbar-width:none] md:flex-wrap">
+    <div role="group" aria-label={label} className="flex gap-2 max-md:-mx-(--gutter) max-md:overflow-x-auto max-md:px-(--gutter) max-md:py-1 max-md:[scrollbar-width:none] md:flex-wrap">
       {options.map((option) => {
         const on = option === value
         return (

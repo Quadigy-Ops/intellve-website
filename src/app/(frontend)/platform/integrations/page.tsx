@@ -75,8 +75,8 @@ const faqs = [
 export default function IntegrationsPage() {
   return (
     <>
-      <section className="px-4 pt-12 pb-20 lg:px-10 lg:pt-16 lg:pb-24">
-        <div className="mx-auto max-w-site">
+      <section className="pt-12 pb-20 lg:pt-16 lg:pb-24">
+        <div className="page-grid">
           <div className="grid gap-x-16 gap-y-7 lg:grid-cols-[1.25fr_1fr] lg:items-end">
             <h1 className="text-display">MonitoringHub Works With What You Already Own</h1>
             <div>

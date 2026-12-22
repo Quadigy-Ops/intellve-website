@@ -45,7 +45,7 @@ export function ExplorerTabs({
       <motion.div
         ref={scroller}
         layoutScroll
-        className="relative -mx-4 overflow-x-auto border-b border-border px-4 [scrollbar-width:none] lg:mx-0 lg:px-0"
+        className="relative -mx-(--gutter) overflow-x-auto border-b border-border px-(--gutter) [scrollbar-width:none] lg:mx-0 lg:px-0"
       >
         <Tabs.List
           aria-label={label}

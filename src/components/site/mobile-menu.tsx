@@ -73,7 +73,7 @@ export function MobileMenu() {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -12, transition: { duration: 0.18 } }}
       transition={{ duration: 0.3 }}
-      className="absolute inset-x-0 top-full h-[calc(100dvh-5rem)] overflow-y-auto border-t border-line-subtle bg-background px-4 pt-4 pb-10 sm:px-10 lg:hidden"
+      className="absolute inset-x-0 top-full h-[calc(100dvh-5rem)] overflow-y-auto border-t border-line-subtle bg-background px-(--gutter) pt-4 pb-10 lg:hidden"
     >
       {groups.map((group) => (
         <Accordion key={group.label} {...group} />

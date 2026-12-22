@@ -14,7 +14,7 @@ import { ProofBar } from '@/components/home/proof-bar'
 import { ResponseStepper } from '@/components/home/response-stepper'
 import { ResultsExplorer } from '@/components/home/results-explorer'
 import { RoleShowcase } from '@/components/home/role-showcase'
-import { ArrowLink, ClosingCta, CtaStrip, DemoButton } from '@/components/site/cta'
+import { ArrowLink, ClosingCta, CtaBanner, DemoButton } from '@/components/site/cta'
 import { band, Section, SectionHeading } from '@/components/site/section'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
@@ -32,12 +32,12 @@ const insights = [
 export default function HomePage() {
   return (
     <>
-      <section className="group/hero relative isolate -mt-20 overflow-hidden px-4 pt-20 pb-8 lg:px-10 lg:pb-10">
-        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-          <div className="absolute top-[12%] left-[max(-8rem,calc(50%-54rem))] h-[32rem] w-[46rem] rounded-full bg-brand/25 blur-3xl" />
-          <div className="absolute inset-y-0 left-0 w-[min(60rem,65%)] blueprint-grid max-lg:w-full" />
+      <section className="group/hero relative isolate -mt-20 overflow-hidden pt-20 pb-8 lg:pb-10">
+        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 lg:hidden">
+          <div className="absolute top-[12%] -left-32 h-[32rem] w-[46rem] rounded-full bg-brand/25 blur-3xl" />
+          <div className="absolute inset-y-0 left-0 w-full blueprint-grid" />
         </div>
-        <div className="relative mx-auto flex max-w-site flex-col lg:static lg:min-h-[min(calc(100svh-7.5rem),52rem)]">
+        <div className="page-grid relative flex flex-col lg:static lg:min-h-[min(calc(100svh-7.5rem),52rem)]">
           <div className="relative z-10 max-lg:pt-12 lg:my-auto lg:max-w-[27rem] lg:py-10 xl:max-w-[31rem]">
             <p className="mb-5 font-heading text-eyebrow text-primary uppercase">Unified Operational Intelligence</p>
             <h1 className="text-display">
@@ -90,14 +90,11 @@ export default function HomePage() {
 
       <Section alt className={band}>
         <Integrations />
-        <div className="mt-16 lg:mt-20">
-          <CtaStrip
-            title="See MonitoringHub Running on Your Systems."
-            text="Tell us about your sites and systems. We’ll show you a demo built around them."
-          >
-            <DemoButton />
-          </CtaStrip>
-        </div>
+        <CtaBanner
+          className="mt-16 lg:mt-20"
+          title="See MonitoringHub Running on Your Systems."
+          text="Tell us about your sites and systems. We’ll show you a demo built around them."
+        />
       </Section>
 
       <Section className={band}>
@@ -107,7 +104,7 @@ export default function HomePage() {
               src="/home/city.webp"
               alt="City towers and an elevated road at dusk"
               fill
-              sizes="(min-width: 1024px) 580px, 100vw"
+              sizes="(min-width: 1024px) 45vw, 100vw"
               className="object-cover"
             />
             <div aria-hidden className="absolute inset-0 bg-linear-to-t from-background via-background/10 to-transparent" />
@@ -172,7 +169,7 @@ export default function HomePage() {
                   src={item.image}
                   alt=""
                   fill
-                  sizes="(min-width: 768px) 390px, 100vw"
+                  sizes="(min-width: 768px) 30vw, 100vw"
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transition-none"
                 />
               </div>

@@ -27,8 +27,8 @@ function Column({ title, links }: { title: string; links: NavLink[] }) {
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-line-subtle bg-surface-alt px-4 pt-16 pb-8 text-[0.9375rem] lg:px-10 lg:pt-20">
-      <div className="mx-auto max-w-site">
+    <footer className="border-t border-line-subtle bg-surface-alt pt-16 pb-8 text-[0.9375rem] lg:pt-20">
+      <div className="page-grid">
         <div className="grid grid-cols-2 gap-x-8 gap-y-12 lg:grid-cols-[1.9fr_0.9fr_0.9fr_1.6fr_1fr]">
           <div className="max-lg:col-span-2">
             <Link href="/" className="inline-block">

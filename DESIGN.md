@@ -91,7 +91,7 @@ Eyebrows are part of the approved system; use one only where it names the produc
 
 ## Layout
 
-Container `max-w-site` (1240px), side padding 16px on phones and 40px on desktop. Section rhythm 112 to 128px on desktop, about 64 to 80px on phones; pages from the homepage on use 96px and 80px (`band` in `src/components/site/section.tsx`). Alternate `bg-0` and `surface-alt` bands to separate sections. Bento grids lead with the strongest proof and collapse to one column below 900px. Vary section structure; not every section is a card grid.
+One container, `page-grid`: 1680px wide with 24/40/64/80px side padding (`--gutter`, stepping at 640, 1024 and 1280px). The header, hero, every section and the footer use it, so all left edges line up. The homepage hero artwork spans the full viewport under `hero-scrim`. Section rhythm 112 to 128px on desktop, about 64 to 80px on phones; pages from the homepage on use 96px and 80px (`band` in `src/components/site/section.tsx`). Alternate `bg-0` and `surface-alt` bands to separate sections. Bento grids lead with the strongest proof and collapse to one column below 900px. Vary section structure; not every section is a card grid.
 
 ## Elevation & Depth
 
@@ -101,6 +101,8 @@ Flat and tonal: depth comes from the three surfaces and 1px lines. Light is the 
 - `edge-gradient`: cyan-to-violet 1px border for a hero product frame or closing CTA panel.
 - `edge-ai`: violet-to-line 1px border, only where IntellveAI is doing the work.
 - One shadow, `0 24px 60px rgb(0 0 0 / 0.45)`, for a panel floating over another.
+
+- `CtaBanner`: the one filled-cyan panel allowed on a page, with midnight type, 1px elevation drawings and a white button.
 
 The gradient never fills text or a surface behind text.
 

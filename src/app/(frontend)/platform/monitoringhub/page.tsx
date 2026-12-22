@@ -162,8 +162,8 @@ export default function MonitoringHubPage() {
         </div>
       </Section>
 
-      <div className="px-4 lg:px-10">
-        <dl className="mx-auto grid max-w-site divide-y divide-border border-y border-border md:grid-cols-3 md:divide-x md:divide-y-0">
+      <div className="page-grid">
+        <dl className="grid divide-y divide-border border-y border-border md:grid-cols-3 md:divide-x md:divide-y-0">
           {[
             [600000, 'cameras, sensors and devices'],
             [20000, 'sites monitored, including remote and unmanned locations'],

@@ -24,7 +24,7 @@ export function HubExplorer() {
       <FilterPills label="Filter Hubs" options={Object.keys(groups)} value={group} onChange={setGroup} />
       <motion.ul
         layoutScroll
-        className="relative mt-8 flex gap-4 max-md:-mx-4 max-md:snap-x max-md:snap-mandatory max-md:scroll-px-4 max-md:overflow-x-auto max-md:px-4 max-md:py-1 max-md:[scrollbar-width:none] md:grid md:grid-cols-2 lg:grid-cols-4"
+        className="relative mt-8 flex gap-4 max-md:-mx-(--gutter) max-md:snap-x max-md:snap-mandatory max-md:scroll-px-(--gutter) max-md:overflow-x-auto max-md:px-(--gutter) max-md:py-1 max-md:[scrollbar-width:none] md:grid md:grid-cols-2 lg:grid-cols-4"
       >
         <AnimatePresence mode="popLayout" initial={false}>
           {hubs

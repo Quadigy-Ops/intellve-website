@@ -21,7 +21,7 @@ const menus = [
 ]
 
 const itemClass =
-  'rounded-full px-3 py-2 text-[0.9375rem] font-medium whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground xl:px-3.5'
+  'rounded-full px-2 py-2 text-[0.9375rem] font-medium whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground xl:px-3.5'
 
 export function SiteHeader() {
   const pathname = usePathname()
@@ -101,11 +101,11 @@ export function SiteHeader() {
         if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) hide()
       }}
       className={cn(
-        'sticky top-0 z-40 border-b px-4 transition-colors duration-300 lg:px-10',
+        'sticky top-0 z-40 border-b transition-colors duration-300',
         solid ? 'border-line-subtle bg-background' : 'border-transparent bg-transparent',
       )}
     >
-      <nav aria-label="Main" className="mx-auto flex h-20 max-w-site items-center justify-between gap-3">
+      <nav aria-label="Main" className="page-grid flex h-20 items-center justify-between gap-3">
         <Link href="/" className="shrink-0">
           <Image
             src="/brand/intellve-logo-white.png"
@@ -179,7 +179,7 @@ export function SiteHeader() {
 
       <div
         className={cn(
-          'absolute inset-x-0 top-full hidden px-4 pt-2 lg:block lg:px-10',
+          'page-grid absolute inset-x-0 top-full hidden pt-2 lg:block',
           open === null && 'pointer-events-none',
         )}
       >
@@ -194,7 +194,7 @@ export function SiteHeader() {
             duration: 0.25,
             height: reduceMotion ? { duration: 0 } : { type: 'spring', bounce: 0, visualDuration: 0.35 },
           }}
-          className="relative mx-auto max-w-site overflow-hidden rounded-lg border border-border bg-popover shadow-[0_24px_60px_rgb(0_0_0/0.45)]"
+          className="relative overflow-hidden rounded-lg border border-border bg-popover shadow-[0_24px_60px_rgb(0_0_0/0.45)]"
         >
           {menus.map(({ label, Panel }, index) => (
             <motion.div

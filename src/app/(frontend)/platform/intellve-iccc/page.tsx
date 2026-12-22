@@ -56,8 +56,8 @@ const faqs = [
 export default function IcccPage() {
   return (
     <>
-      <section className="px-4 pt-12 pb-20 lg:px-10 lg:pt-16 lg:pb-24">
-        <div className="mx-auto max-w-site">
+      <section className="pt-12 pb-20 lg:pt-16 lg:pb-24">
+        <div className="page-grid">
           <div className="grid gap-14 lg:grid-cols-[1fr_1.05fr] lg:items-center lg:gap-16">
             <div>
               <h1 className="text-display lg:max-xl:text-[2.875rem]">Integrated Command and Control, Proven in Cities.</h1>

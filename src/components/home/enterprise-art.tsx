@@ -180,3 +180,49 @@ export function AccessArt() {
     </Art>
   )
 }
+
+/** A maker's camera, panel and reader pass the certification check and join the directory. */
+export function DirectoryArt({ className }: { className?: string }) {
+  return (
+    <Art viewBox="0 0 400 120" className={className}>
+      {[20, 60, 100].map((y, index) => (
+        <Draw key={y} order={index} d={`M44 ${y} H80 C120 ${y}, 120 60, 160 60`} />
+      ))}
+      <Draw order={3} d="M224 60 H284" className="stroke-primary" />
+      <path d="M12 12 H36 V28 H12 Z M36 17 L44 13 V27 L36 23" className={node} />
+      <path d="M12 48 H44 V72 H12 Z M18 54 H30 M18 60 H38 M18 66 H26" className={node} />
+      <path d="M16 86 H40 V114 H16 Z M22 92 H34 V100 H22 Z" className={node} />
+      <circle cx={28} cy={107} r={2} className={spot} />
+      <circle cx={192} cy={60} r={40} strokeDasharray="2 5" className={trace} />
+      <path d="M192 28 L220 44 V76 L192 92 L164 76 V44 Z" className={node} />
+      <path d="M181 60 L189 68 L204 52" className="stroke-primary" />
+      <path d="M284 8 H388 V112 H284 Z" className={node} />
+      {[0, 1, 2, 3].map((row) => (
+        <g key={row}>
+          {row > 0 && <path d={`M284 ${8 + row * 26} H388`} className={trace} />}
+          <path d={`M296 ${15 + row * 26} H308 V${27 + row * 26} H296 Z M318 ${21 + row * 26} H${row % 2 ? 356 : 368}`} className={row === 2 ? 'stroke-primary' : trace} />
+        </g>
+      ))}
+    </Art>
+  )
+}
+
+/** An integrator takes one platform to three different customer sites. */
+export function DeploymentArt({ className }: { className?: string }) {
+  return (
+    <Art viewBox="0 0 400 120" className={className}>
+      <path d="M12 26 H108 V86 H12 Z M44 100 H76 M60 86 V100 M12 40 H108 M44 40 V86 M76 40 V86 M12 63 H108" className={node} />
+      <path d="M44 40 H76 V63 H44 Z" className="stroke-primary" />
+      <circle cx={60} cy={51.5} r={3} className={spot} />
+      <Draw d="M108 56 H196" className="stroke-primary" />
+      {[18, 60, 102].map((y, index) => (
+        <Draw key={y} order={index + 2} d={`M196 56 C240 56, 240 ${y}, 288 ${y}`} />
+      ))}
+      <circle cx={196} cy={56} r={12} strokeDasharray="2 4" className={trace} />
+      <circle cx={196} cy={56} r={4} className={spot} />
+      <path d="M296 32 V14 L312 6 V14 L328 6 V14 L344 6 V32 Z M296 32 H388 M352 32 V4 H360 V32" className={node} />
+      <path d="M300 74 V44 H330 V74 Z M330 74 V54 H364 V74 M307 52 H323 M307 60 H323 M307 68 H323 M338 62 H356 M296 74 H388" className={node} />
+      <path d="M296 116 V98 L342 86 L388 98 V116 Z M308 116 V102 H328 V116 M334 116 V102 H354 V116 M360 116 V102 H376 V116" className={node} />
+    </Art>
+  )
+}
