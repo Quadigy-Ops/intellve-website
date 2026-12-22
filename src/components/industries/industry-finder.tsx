@@ -5,7 +5,7 @@ import Image from 'next/image'
 import { useState } from 'react'
 
 import { FilterPills } from '@/components/home/filter-pills'
-import { ActionPillCta } from '@/components/ui/intellve-ui'
+import { ActionLinkCta } from '@/components/ui/intellve-ui'
 import { industryGroups, industryList } from '@/lib/industries'
 import { filtered } from '@/lib/motion-presets'
 import { cn } from '@/lib/utils'
@@ -102,9 +102,9 @@ function IndustryCard({ industry }: { industry: (typeof industryList)[number] })
               </li>
             ))}
           </ul>
-          <ActionPillCta href={href} stretched className="mt-6">
+          <ActionLinkCta href={href} stretched className="mt-6">
             Explore {short}
-          </ActionPillCta>
+          </ActionLinkCta>
         </div>
       </div>
     </article>

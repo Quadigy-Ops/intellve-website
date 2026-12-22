@@ -1,13 +1,14 @@
 'use client'
 
-import { ArrowUpRight, Download } from 'lucide-react'
+import { ArrowRight, ChevronDown, ChevronRight, Download } from 'lucide-react'
 import { motion, type HTMLMotionProps } from 'motion/react'
 import Link from 'next/link'
 
-import { tap, tapSpring } from '@/lib/motion-presets'
+import { buttonVariants } from '@/components/ui/button'
+import { nudge, sheen, tap, tapSpring, underline } from '@/lib/motion-presets'
 import { cn } from '@/lib/utils'
 
-// The site's only buttons and call-to-action links. Which one to use: "Components" in DESIGN.md.
+// The site's only buttons and call-to-action links. Which one to use: "Calls to action" in DESIGN.md.
 // `className` is for placement (margins, width), never for restyling.
 
 type Children = { children: React.ReactNode }
@@ -16,10 +17,13 @@ type ButtonProps = { href?: undefined } & Children & Omit<HTMLMotionProps<'butto
 type CtaProps = AnchorProps | ButtonProps
 
 const MotionLink = motion.create(Link)
-const press = { whileTap: tap, transition: tapSpring }
 
 /** Pages go through the router. Files, mail, phone and in-page links stay plain, so `hashchange` still fires. */
 const isPage = (href: string, download?: unknown) => href.startsWith('/') && download === undefined
+
+// Icons, sheen and underline inside a trigger follow these labels. `whileFocus` answers keyboard focus only.
+const states = { initial: 'rest', animate: 'rest', whileHover: 'hover', whileFocus: 'hover' }
+const press = { ...states, whileTap: tap, transition: tapSpring }
 
 /** A link when it has an `href`, otherwise a button. */
 function Pressable(props: CtaProps) {
@@ -28,89 +32,136 @@ function Pressable(props: CtaProps) {
   return <motion.a {...press} {...props} />
 }
 
-const pill =
-  'inline-flex shrink-0 items-center justify-center gap-2 rounded-full border px-6 py-3 text-center font-heading text-sm transition-colors duration-200 disabled:pointer-events-none disabled:opacity-50'
+// The shadcn button's base, machined: 12px corners (the `rounded-xl` token is 30px), 46px tall. Its CSS
+// press is switched off because the spring tap replaces it, and labels may wrap on a narrow phone.
+const machined = (className: string, placement?: string) =>
+  cn(
+    buttonVariants({ variant: null, size: null }),
+    'group/cta relative min-h-[46px] max-w-full cursor-pointer gap-2 rounded-[12px] px-4 py-2.5 sm:px-5 font-heading whitespace-normal transition-colors duration-200 active:not-aria-[haspopup]:translate-y-0',
+    'focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-ring focus-visible:outline-solid',
+    className,
+    placement,
+  )
 
-/** The main action. One per section. */
-export function PrimaryCta({ className, ...props }: CtaProps) {
+/** Clipped by its own layer, so the button's focus outline and drop shadow stay whole. */
+function Sheen({ className }: { className: string }) {
   return (
-    <Pressable
-      {...props}
-      className={cn(pill, 'border-transparent bg-primary font-semibold text-primary-foreground hover:bg-primary-hover', className)}
-    />
+    <span aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]">
+      <motion.span
+        variants={sheen}
+        style={{ skewX: -20 }}
+        className={cn('absolute inset-y-0 left-0 w-1/3 bg-linear-to-r from-transparent to-transparent', className)}
+      />
+    </span>
   )
 }
 
-/** The alternative beside a PrimaryCta. Shows a download icon when it links to a file. */
-export function SecondaryCta({ className, children, ...props }: CtaProps) {
+const MotionArrow = motion.create(ArrowRight)
+const MotionChevron = motion.create(ChevronRight)
+const MotionChevronDown = motion.create(ChevronDown)
+const MotionDownload = motion.create(Download)
+const forward = nudge(3)
+const down = nudge(0, 2)
+
+/** The main action, one per section: lit cyan metal. The arrow steps aside while a form is sending. */
+export function PrimaryCta({ className, children, ...props }: CtaProps) {
   return (
     <Pressable
       {...props}
-      className={cn(pill, 'border-line-strong bg-card font-medium text-slate-100 hover:border-primary/60 hover:bg-raised', className)}
+      className={machined(
+        'border-0 bg-linear-to-b from-[#29b9e6] to-[#148eb8] font-semibold text-primary-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.35)] hover:from-[#3ac6f0] hover:to-[#199cc9]',
+        className,
+      )}
     >
-      {children}
-      {'download' in props && <Download aria-hidden strokeWidth={1.75} className="size-4 text-primary" />}
+      <Sheen className="via-white/35" />
+      <span className="relative">{children}</span>
+      {!('disabled' in props && props.disabled) && (
+        <MotionArrow aria-hidden strokeWidth={1.75} variants={forward} className="relative size-4" />
+      )}
     </Pressable>
   )
 }
 
-/** The button on a filled-cyan banner, and nowhere else. */
-export function BannerWhiteCta({ className, ...props }: CtaProps) {
+/** The alternative beside a PrimaryCta. Its icon says what happens: go on, download a file, or show more below. */
+export function SecondaryCta({ className, children, ...props }: CtaProps) {
+  const [Icon, move] =
+    'download' in props ? [MotionDownload, down] : props.href === undefined ? [MotionChevronDown, down] : [MotionChevron, forward]
   return (
     <Pressable
       {...props}
-      className={cn(pill, 'border-transparent bg-white font-semibold text-background shadow-lg hover:bg-slate-100 focus-visible:outline-background', className)}
-    />
-  )
-}
-
-function Arrow({ className }: { className?: string }) {
-  return (
-    <ArrowUpRight
-      aria-hidden
-      strokeWidth={1.75}
-      className={cn(
-        'shrink-0 text-primary transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transform-none',
-        className,
-      )}
-    />
-  )
-}
-
-// No tap scale on a stretched link: scaling it would shrink its click area to the pill mid-press.
-const stretch =
-  'after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-ring focus-visible:after:ring-inset'
-
-type LinkCtaProps = { href: string; stretched?: boolean } & React.ComponentProps<'a'>
-
-/** The signature micro-pill: every card, list and section link. `stretched` makes its `group relative` card the target. */
-export function ActionPillCta({ stretched, className, children, ...props }: LinkCtaProps) {
-  const Tag = isPage(props.href, props.download) ? Link : 'a'
-  return (
-    <Tag
-      {...props}
-      className={cn(
-        'group inline-flex w-fit items-center gap-2 rounded-full border border-border bg-raised/90 px-4 py-2 font-heading text-xs font-medium text-slate-200 transition-[color,background-color,border-color] duration-300 group-hover:border-primary/60 group-hover:bg-primary/15 group-hover:text-white hover:border-primary/60 hover:bg-primary/15 hover:text-white',
-        // The pill is 34px tall; the pseudo-element brings its own target up to 44px.
-        stretched ? stretch : 'relative before:absolute before:inset-x-0 before:-inset-y-1.5',
+      className={machined(
+        'border-[#2d366b] bg-card/90 text-slate-100 shadow-[inset_0_1px_0_rgb(255_255_255/0.06)] hover:border-primary/70 hover:bg-[#131a40] focus-visible:border-primary/70',
         className,
       )}
     >
-      <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-primary" />
       <span>{children}</span>
-      <Arrow className="size-3.5" />
+      <Icon aria-hidden strokeWidth={1.75} variants={move} className="size-4 text-slate-400 transition-colors duration-200 group-hover/cta:text-primary group-focus-visible/cta:text-primary" />
+    </Pressable>
+  )
+}
+
+/** The button on a filled-cyan banner, and nowhere else: obsidian, so it is the darkest thing on the panel. */
+export function BannerCta({ className, children, ...props }: CtaProps) {
+  return (
+    <Pressable
+      {...props}
+      className={machined(
+        'border-white/15 bg-background bg-clip-border font-semibold text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.12)] hover:border-white/30 focus-visible:border-white/30 focus-visible:outline-background',
+        className,
+      )}
+    >
+      <Sheen className="via-white/15" />
+      <span className="relative">{children}</span>
+      <MotionArrow aria-hidden strokeWidth={1.75} variants={forward} className="relative size-4" />
+    </Pressable>
+  )
+}
+
+const stretch =
+  'after:absolute after:inset-0 after:z-10 after:rounded-lg focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-ring focus-visible:after:ring-inset'
+const reach = nudge(4)
+
+type LinkCtaProps = AnchorProps & {
+  /** Makes the link's `relative` card the target. The hover then plays from anywhere on the card. */
+  stretched?: boolean
+}
+
+/** What both typographic links share: a line drawn under the words and an arrow that glides and lights up. */
+function Drawn({ stretched, arrow, className, children, ...props }: LinkCtaProps & { arrow: string }) {
+  const Tag = isPage(props.href, props.download) ? MotionLink : motion.a
+  return (
+    <Tag
+      {...states}
+      {...props}
+      className={cn(
+        'group/cta inline-flex w-fit items-center gap-2 font-heading transition-colors duration-200',
+        // No tap scale here: on a stretched link it would shrink the card's click area mid-press.
+        stretched ? stretch : 'relative rounded-sm outline-offset-8 before:absolute before:-inset-x-2 before:-inset-y-3',
+        className,
+      )}
+    >
+      <span className="relative">
+        {children}
+        <motion.span aria-hidden variants={underline} className="absolute inset-x-0 -bottom-0.5 h-px origin-left bg-primary" />
+      </span>
+      <MotionArrow
+        aria-hidden
+        strokeWidth={1.75}
+        variants={reach}
+        className={cn('shrink-0 text-slate-400 transition-colors duration-200 group-hover/cta:text-primary group-focus-visible/cta:text-primary', arrow)}
+      />
     </Tag>
   )
 }
 
-/** A heading that is itself the link to its `group relative` item, for lists where a pill would only repeat the title. */
-export function TitleLink({ className, children, ...props }: LinkCtaProps) {
-  return (
-    <Link {...props} className={cn('inline-flex items-center gap-2 font-heading text-h3 transition-colors duration-200 group-hover:text-primary', stretch, className)}>
-      {children}
-      <Arrow className="size-5" />
-    </Link>
-  )
+/** Every card, list, section and menu link: words and an arrow, no container. */
+export function ActionLinkCta({ className, ...props }: LinkCtaProps) {
+  return <Drawn {...props} arrow="size-4" className={cn('text-sm font-medium text-slate-200 hover:text-white', className)} />
+}
+
+/** A heading that is itself the link to its `relative` item, for lists where an ActionLinkCta would repeat the title. */
+export function TitleLink({ className, ...props }: LinkCtaProps) {
+  return <Drawn {...props} stretched arrow="size-5" className={cn('text-h3 hover:text-white', className)} />
 }
 
 /** Links that aren't calls to action: `inline` inside a sentence, `quiet` in menus, footers and contact details. */

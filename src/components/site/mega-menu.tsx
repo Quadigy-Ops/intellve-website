@@ -6,7 +6,7 @@ import Link from 'next/link'
 import { useState } from 'react'
 
 import { icons } from '@/components/site/icons'
-import { ActionPillCta, TextLink, TitleLink } from '@/components/ui/intellve-ui'
+import { ActionLinkCta, TextLink, TitleLink } from '@/components/ui/intellve-ui'
 import { swap } from '@/lib/motion-presets'
 import { featuredIndustries, hubs, otherIndustries, platformLinks, roles, type NavItem } from '@/lib/navigation'
 import { cn } from '@/lib/utils'
@@ -40,9 +40,9 @@ export function PlatformPanel() {
         <div>
           <p className="font-heading text-xl font-semibold">{monitoringHub.label}</p>
           <p className="mt-2 text-sm leading-relaxed text-brand-foreground/85">{monitoringHub.text}</p>
-          <ActionPillCta href={monitoringHub.href} stretched className="mt-5">
+          <ActionLinkCta href={monitoringHub.href} stretched className="mt-5">
             See the platform
-          </ActionPillCta>
+          </ActionLinkCta>
         </div>
       </div>
       <ul className="grid grid-cols-2 gap-x-8 px-8 py-7">
@@ -84,9 +84,9 @@ export function IndustriesPanel() {
             </TextLink>
           ))}
         </div>
-        <ActionPillCta href="/solutions/industries" className="mt-4">
+        <ActionLinkCta href="/solutions/industries" className="mt-4">
           Explore All Industries
-        </ActionPillCta>
+        </ActionLinkCta>
       </div>
       <div aria-hidden className="relative overflow-hidden">
         {featuredIndustries.map((industry, index) => (
@@ -122,7 +122,7 @@ export function RolesPanel() {
         ))}
       </ul>
       <div className="mt-6 border-t border-border pt-5">
-        <ActionPillCta href="/solutions/roles">See Solutions for Your Role</ActionPillCta>
+        <ActionLinkCta href="/solutions/roles">See Solutions for Your Role</ActionLinkCta>
       </div>
     </div>
   )

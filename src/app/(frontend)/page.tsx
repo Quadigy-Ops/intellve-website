@@ -16,7 +16,7 @@ import { ResultsExplorer } from '@/components/home/results-explorer'
 import { RoleShowcase } from '@/components/home/role-showcase'
 import { ClosingCta, CtaBanner, DemoButton } from '@/components/site/cta'
 import { band, Section, SectionHeading } from '@/components/site/section'
-import { ActionPillCta, SecondaryCta, TitleLink } from '@/components/ui/intellve-ui'
+import { ActionLinkCta, SecondaryCta, TitleLink } from '@/components/ui/intellve-ui'
 import { cn } from '@/lib/utils'
 
 // Copy: docs/client-brief/content/Homepage_Website_Copy_Draft_04.docx, word for word. The roles
@@ -84,7 +84,7 @@ export default function HomePage() {
         <SectionHeading title="One platform. Tailored to every decision-maker." />
         <RoleShowcase />
         <p className="mt-6">
-          <ActionPillCta href="/solutions/roles">See Solutions for Your Role</ActionPillCta>
+          <ActionLinkCta href="/solutions/roles">See Solutions for Your Role</ActionLinkCta>
         </p>
       </Section>
 
@@ -136,9 +136,9 @@ export default function HomePage() {
               </p>
               <p>Also trusted by: Thane Safe City, Aligarh Smart City and Dholera Smart City.</p>
             </div>
-            <p className="mt-6 flex flex-wrap gap-3">
-              <ActionPillCta href="/platform/monitoringhub">Explore MonitoringHub</ActionPillCta>
-              <ActionPillCta href="/platform/intellve-iccc">About Intellve ICCC</ActionPillCta>
+            <p className="mt-6 flex flex-wrap gap-x-8 gap-y-6">
+              <ActionLinkCta href="/platform/monitoringhub">Explore MonitoringHub</ActionLinkCta>
+              <ActionLinkCta href="/platform/intellve-iccc">About Intellve ICCC</ActionLinkCta>
             </p>
           </div>
         </div>
@@ -148,7 +148,7 @@ export default function HomePage() {
         <SectionHeading title="Results You Can Measure." className="mb-8" />
         <ResultsExplorer />
         <p className="mt-10">
-          <ActionPillCta href="/resources/case-studies">Read Case Studies</ActionPillCta>
+          <ActionLinkCta href="/resources/case-studies">Read Case Studies</ActionLinkCta>
         </p>
       </Section>
 
@@ -183,7 +183,7 @@ export default function HomePage() {
           ))}
         </ul>
         <p className="mt-10">
-          <ActionPillCta href="/resources">Browse Resources</ActionPillCta>
+          <ActionLinkCta href="/resources">Browse Resources</ActionLinkCta>
         </p>
       </Section>
 

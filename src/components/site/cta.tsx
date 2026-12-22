@@ -1,6 +1,6 @@
 import Image from 'next/image'
 
-import { BannerWhiteCta, PrimaryCta, SecondaryCta } from '@/components/ui/intellve-ui'
+import { BannerCta, PrimaryCta, SecondaryCta } from '@/components/ui/intellve-ui'
 import { siteConfig } from '@/lib/site-config'
 import { cn } from '@/lib/utils'
 
@@ -70,7 +70,7 @@ export function CtaStrip({ title, text, children }: { title: string; text: strin
 // Tower elevations as [left, top, width, rows, columns] on a 640 x 280 drawing.
 const towers = [[150, 120, 90, 7, 4], [262, 40, 110, 11, 5], [394, 86, 84, 9, 3], [500, 150, 112, 5, 6]]
 
-/** The one filled-cyan panel on a page: midnight type, white button. */
+/** The one filled-cyan panel on a page: midnight type, obsidian button. */
 export function CtaBanner({ title, text, className }: { title: string; text?: string; className?: string }) {
   return (
     <div className={cn('relative isolate overflow-hidden rounded-lg bg-primary px-7 py-8 text-background sm:px-10 lg:px-14 lg:py-10', className)}>
@@ -103,7 +103,7 @@ export function CtaBanner({ title, text, className }: { title: string; text?: st
           <h2 className="max-w-[20ch] text-h2">{title}</h2>
           {text && <p className="mt-4 max-w-[46ch] text-body-lg font-medium">{text}</p>}
         </div>
-        <BannerWhiteCta href="/request-a-demo">Request a Demo</BannerWhiteCta>
+        <BannerCta href="/request-a-demo">Request a Demo</BannerCta>
       </div>
     </div>
   )

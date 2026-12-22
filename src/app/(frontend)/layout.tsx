@@ -28,7 +28,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`dark ${sora.variable} ${manrope.variable}`}>
       <body>
-        <PrimaryCta href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-6 focus:py-3">
+        <PrimaryCta href="#main" className="sr-only absolute focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2.5">
           Skip to content
         </PrimaryCta>
         <noscript>

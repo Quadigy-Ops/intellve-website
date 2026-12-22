@@ -33,14 +33,14 @@ const eslintConfig = [
         {
           paths: [
             { name: '@/components/ui/button', message: 'Use the CTAs in @/components/ui/intellve-ui.' },
-            { name: 'lucide-react', importNames: ['ArrowUpRight'], message: 'Use ActionPillCta or TitleLink from @/components/ui/intellve-ui.' },
+            { name: 'lucide-react', importNames: ['ArrowUpRight'], message: 'Site links point right. Use ActionLinkCta or TitleLink from @/components/ui/intellve-ui.' },
           ],
         },
       ],
       'no-restricted-syntax': [
         'error',
         {
-          selector: "JSXOpeningElement[name.name=/^(a|button|Link)$/] JSXAttribute[name.name='className'] Literal[value=/rounded-full/]",
+          selector: "JSXOpeningElement[name.name=/^(a|button|Link)$/] JSXAttribute[name.name='className'] Literal[value=/rounded-(full|\\[12px\\])/]",
           message: 'Hand-rolled button. Use a primitive from @/components/ui/intellve-ui.',
         },
         {

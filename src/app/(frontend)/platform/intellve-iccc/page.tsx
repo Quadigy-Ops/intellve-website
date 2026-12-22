@@ -11,7 +11,7 @@ import { UseExplorer } from '@/components/iccc/use-explorer'
 import { ClosingCta, CtaStrip, DemoButton } from '@/components/site/cta'
 import { Faqs } from '@/components/site/faqs'
 import { band, Section, SectionHeading } from '@/components/site/section'
-import { ActionPillCta, PrimaryCta, SecondaryCta, TitleLink } from '@/components/ui/intellve-ui'
+import { ActionLinkCta, PrimaryCta, SecondaryCta, TitleLink } from '@/components/ui/intellve-ui'
 import { cn } from '@/lib/utils'
 
 // Copy: docs/client-brief/content/Intellve_ICCC_Website_Copy_Draft.docx. The refinery comes from
@@ -143,7 +143,7 @@ export default function IcccPage() {
           <p className="text-muted-foreground">
             Also trusted by: Thane Safe City, Aligarh Smart City and Dholera Smart City.
           </p>
-          <ActionPillCta href="/resources/case-studies">Read the Case Study</ActionPillCta>
+          <ActionLinkCta href="/resources/case-studies">Read the Case Study</ActionLinkCta>
         </div>
       </Section>
 
@@ -171,9 +171,9 @@ export default function IcccPage() {
                 <div>
                   <h3 className="text-h3">{title}</h3>
                   <p className="mt-2 text-muted-foreground">{text}</p>
-                  <ActionPillCta href={`/platform/${hub.toLowerCase()}`} stretched className="mt-3">
+                  <ActionLinkCta href={`/platform/${hub.toLowerCase()}`} stretched className="mt-3">
                     Powered by {hub}
-                  </ActionPillCta>
+                  </ActionLinkCta>
                 </div>
               </li>
             ))}

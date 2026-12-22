@@ -2,7 +2,7 @@ import { Check } from 'lucide-react'
 import Image from 'next/image'
 
 import { Reveal } from '@/components/home/reveal'
-import { ActionPillCta } from '@/components/ui/intellve-ui'
+import { ActionLinkCta } from '@/components/ui/intellve-ui'
 import { roles } from '@/lib/navigation'
 
 // Outcomes and button text: the role copy drafts in docs/client-brief/content/.
@@ -44,7 +44,7 @@ export function RoleShowcase() {
               order={index}
               className="group relative isolate flex w-full flex-col overflow-hidden rounded-lg border border-border bg-card card-link md:max-lg:grid md:max-lg:grid-cols-[1fr_1.4fr]"
             >
-              <div className="relative h-64 overflow-hidden md:max-lg:h-full lg:h-72">
+              <div className="relative -z-10 h-64 overflow-hidden md:max-lg:h-full lg:h-72">
                 <Image
                   src={`/monitoringhub/${image}.webp`}
                   alt=""
@@ -54,7 +54,7 @@ export function RoleShowcase() {
                 />
                 <div aria-hidden className="absolute inset-0 glow-edge" />
               </div>
-              <div className="relative flex flex-1 flex-col p-7 max-md:-mt-14 lg:-mt-14">
+              <div className="flex flex-1 flex-col p-7 max-md:-mt-14 lg:-mt-14">
                 <h3 className="text-h3">{role.label}</h3>
                 <p className="mt-2 text-base text-muted-foreground lg:min-h-[3lh] xl:min-h-[2lh]">{role.text}</p>
                 <p className="mt-5 border-t border-border pt-5">
@@ -70,9 +70,9 @@ export function RoleShowcase() {
                   ))}
                 </ul>
                 <p className="mt-auto">
-                  <ActionPillCta href={role.href} stretched>
+                  <ActionLinkCta href={role.href} stretched>
                     {cta}
-                  </ActionPillCta>
+                  </ActionLinkCta>
                 </p>
               </div>
             </Reveal>

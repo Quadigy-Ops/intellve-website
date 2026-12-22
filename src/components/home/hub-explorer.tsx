@@ -5,7 +5,7 @@ import { useState } from 'react'
 
 import { FilterPills } from '@/components/home/filter-pills'
 import { HubArt } from '@/components/home/hub-art'
-import { ActionPillCta } from '@/components/ui/intellve-ui'
+import { ActionLinkCta } from '@/components/ui/intellve-ui'
 import { filtered } from '@/lib/motion-presets'
 import { hubs } from '@/lib/navigation'
 
@@ -37,14 +37,14 @@ export function HubExplorer() {
                 {...filtered}
                 className="flex max-md:w-[17.5rem] max-md:shrink-0 max-md:snap-start"
               >
-                <article className="group relative flex w-full flex-col overflow-hidden rounded-lg border border-border bg-card glow-edge p-5 lights-up lg:max-xl:p-3 card-link">
+                <article className="group relative flex w-full flex-col overflow-hidden rounded-lg border border-border bg-card glow-edge p-5 lights-up card-link">
                   <HubArt hub={hub.label} />
                   <h3 className="mt-5 text-h3">{hub.label}</h3>
                   <p className="mt-2 mb-4 text-base text-muted-foreground">{hub.text}</p>
                   <p className="mt-auto">
-                    <ActionPillCta href={hub.href} stretched>
+                    <ActionLinkCta href={hub.href} stretched>
                       See {hub.label}
-                    </ActionPillCta>
+                    </ActionLinkCta>
                   </p>
                 </article>
               </motion.li>

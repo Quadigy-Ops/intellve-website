@@ -9,7 +9,7 @@ import { EnquiryForm } from '@/components/site/enquiry-form'
 import { Faqs } from '@/components/site/faqs'
 import { band, Section, SectionHeading } from '@/components/site/section'
 import { StepLine } from '@/components/site/step-line'
-import { ActionPillCta, PrimaryCta, SecondaryCta } from '@/components/ui/intellve-ui'
+import { ActionLinkCta, PrimaryCta, SecondaryCta } from '@/components/ui/intellve-ui'
 import { cn } from '@/lib/utils'
 
 // Copy: docs/client-brief/content/Integrations_Website_Copy_Draft_v2.docx.
@@ -188,7 +188,7 @@ export default function IntegrationsPage() {
                 </div>
               ))}
             </dl>
-            <ActionPillCta href="/partners">Explore the Partner Program</ActionPillCta>
+            <ActionLinkCta href="/partners">Explore the Partner Program</ActionLinkCta>
           </div>
           <Reveal className="self-start rounded-lg bg-brand-tile p-7 text-brand-foreground sm:p-10">
             <div className="flex flex-wrap items-center gap-x-6 gap-y-5">

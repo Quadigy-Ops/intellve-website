@@ -111,6 +111,7 @@ export function SiteFooter() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Intellve on LinkedIn (opens in a new tab)"
+            // eslint-disable-next-line no-restricted-syntax -- a social mark, the only one, not a call to action
             className="justify-self-end rounded-[12px] border border-border p-2.5 text-foreground transition-colors duration-200 hover:border-primary/60 hover:text-primary"
           >
             {/* lucide no longer ships brand marks. */}

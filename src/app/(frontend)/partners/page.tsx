@@ -9,7 +9,7 @@ import { EnquiryForm } from '@/components/site/enquiry-form'
 import { Faqs } from '@/components/site/faqs'
 import { band, Section, SectionHeading } from '@/components/site/section'
 import { StepLine } from '@/components/site/step-line'
-import { ActionPillCta, PrimaryCta, SecondaryCta } from '@/components/ui/intellve-ui'
+import { ActionLinkCta, PrimaryCta, SecondaryCta } from '@/components/ui/intellve-ui'
 import { cn } from '@/lib/utils'
 
 // Copy: docs/client-brief/content/Partners_Website_Copy_Draft.docx.
@@ -101,9 +101,9 @@ export default function PartnersPage() {
               <h3 className="text-h3">{title}</h3>
               <p className="mt-3 mb-5 text-muted-foreground">{text}</p>
               <p className="mt-auto">
-                <ActionPillCta href={href} stretched>
+                <ActionLinkCta href={href} stretched>
                   {cta}
-                </ActionPillCta>
+                </ActionLinkCta>
               </p>
             </li>
           ))}
@@ -154,7 +154,7 @@ export default function PartnersPage() {
           ))}
         </dl>
         <p className="mt-6">
-          <ActionPillCta href="/platform/integrations">See All Integrations</ActionPillCta>
+          <ActionLinkCta href="/platform/integrations">See All Integrations</ActionLinkCta>
         </p>
 
         <h2 className="mt-20 text-h2 lg:mt-24">See Partner Integrations at Work.</h2>

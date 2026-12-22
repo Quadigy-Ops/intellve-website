@@ -7,7 +7,7 @@ import { useState } from 'react'
 
 import { FilterPills } from '@/components/home/filter-pills'
 import { categories, type Category } from '@/components/integrations/categories'
-import { ActionPillCta } from '@/components/ui/intellve-ui'
+import { ActionLinkCta } from '@/components/ui/intellve-ui'
 import { enter, leave, swap } from '@/lib/motion-presets'
 import { cn } from '@/lib/utils'
 
@@ -101,9 +101,9 @@ function Hub({ system, className }: { system: Category; className?: string }) {
           </motion.div>
         </AnimatePresence>
       </div>
-      <ActionPillCta href={`#${system.id}`} className="mt-auto self-start">
+      <ActionLinkCta href={`#${system.id}`} className="mt-auto self-start">
         See the brands
-      </ActionPillCta>
+      </ActionLinkCta>
     </div>
   )
 }

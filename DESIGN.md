@@ -35,15 +35,16 @@ rounded:
   sm: "8px"
   md: "14px"
   lg: "22px"
+  control: "12px"
   xl: "30px"
   pill: "999px"
 components:
-  button-primary: { backgroundColor: "{colors.cyan}", textColor: "{colors.on-cyan}", rounded: "{rounded.pill}", padding: "12px 24px" }
-  button-primary-hover: { backgroundColor: "{colors.cyan-300}" }
-  button-secondary: { backgroundColor: "{colors.bg-1}", textColor: "#f1f5f9", rounded: "{rounded.pill}", padding: "12px 24px" }
-  button-secondary-hover: { backgroundColor: "{colors.raised}" }
-  button-banner: { backgroundColor: "#ffffff", textColor: "{colors.on-cyan}", rounded: "{rounded.pill}", padding: "12px 24px" }
-  action-pill: { backgroundColor: "{colors.raised}", textColor: "#e2e8f0", rounded: "{rounded.pill}", padding: "8px 16px" }
+  button-primary: { backgroundColor: "linear-gradient(#29b9e6, #148eb8)", textColor: "{colors.on-cyan}", rounded: "{rounded.control}", height: "46px", padding: "0 20px" }
+  button-primary-hover: { backgroundColor: "linear-gradient(#3ac6f0, #199cc9)" }
+  button-secondary: { backgroundColor: "{colors.bg-1}", textColor: "#f1f5f9", rounded: "{rounded.control}", height: "46px", padding: "0 20px" }
+  button-secondary-hover: { backgroundColor: "#131a40" }
+  button-banner: { backgroundColor: "{colors.bg-0}", textColor: "#ffffff", rounded: "{rounded.control}", height: "46px", padding: "0 20px" }
+  action-link: { textColor: "#e2e8f0" }
   button-ai: { backgroundColor: "{colors.violet-500}", textColor: "#ffffff", rounded: "{rounded.pill}", height: "48px" }
   card: { backgroundColor: "{colors.bg-1}", rounded: "{rounded.lg}", padding: "32px" }
   input: { backgroundColor: "{colors.bg-0}", textColor: "{colors.text-1}", rounded: "{rounded.pill}", height: "48px" }
@@ -71,8 +72,8 @@ The mockup is a reference for look, **not for copy**. Its headlines, customer na
 - **Violet 500** `#6d4aff` (`ai`): IntellveAI fills. **Violet 300** `#a78bfa` (`ai-text`): IntellveAI text and icons.
 
 ### Neutral
-- `bg-0` page, `bg-alt` alternate bands (`surface-alt`), `bg-1` cards, `raised` pills on a card and hovered secondary buttons.
-- `line-subtle` band dividers, `line` borders, `line-strong` secondary-button outlines.
+- `bg-0` page, `bg-alt` alternate bands (`surface-alt`), `bg-1` cards, `raised` hovered rows and round controls.
+- `line-subtle` band dividers, `line` borders, `line-strong` round-control outlines and resting line art.
 - `text-1` headings and body (15.8:1 on cards), `text-2` supporting copy (8.2:1, `muted-foreground`), `text-3` captions (5.9:1, `subtle-foreground`).
 - **Navy** `#093977` to `#121a52`: brand tiles for hero stats and lead bento cells only.
 
@@ -106,13 +107,13 @@ Flat and tonal: depth comes from the three surfaces and 1px lines. Light is the 
 - `edge-ai`: violet-to-line 1px border, only where IntellveAI is doing the work.
 - One shadow, `0 24px 60px rgb(0 0 0 / 0.45)`, for a panel floating over another.
 
-- `CtaBanner`: the one filled-cyan panel allowed on a page, with midnight type, 1px elevation drawings and a white button.
+- `CtaBanner`: the one filled-cyan panel allowed on a page, with midnight type, 1px elevation drawings and an obsidian button.
 
-The gradient never fills text or a surface behind text.
+The cyan-to-violet gradient never fills text or a surface behind text. The one gradient that carries text is the vertical cyan on `PrimaryCta`.
 
 ## Shapes
 
-Pills for buttons, fields and badges. 22px (`rounded-lg`) for cards, 14px (`rounded-md`) for media inside cards, 30px (`rounded-xl`) for the closing CTA panel.
+12px for buttons (`rounded-[12px]`; the `rounded-xl` token is 30px). Pills for fields, filters and badges, circles for icon controls. 22px (`rounded-lg`) for cards, 14px (`rounded-md`) for media inside cards, 30px (`rounded-xl`) for the closing CTA panel.
 
 ## Components
 
@@ -127,32 +128,34 @@ Binding for every page, card, menu and dropdown. The code is the source of truth
 
 ### Calls to action
 
-All are pills in Sora with a 1px border slot, so they line up side by side. A route renders a Next link; `#`, `mailto:`, `tel:` and downloads render a plain link; no `href` renders a button.
+Precision controls, not candy: small corners, a hard 1px light along the top edge, and one exact movement each. They are built on the shadcn button base. The three buttons are 46px tall with 12px corners, 20px side padding (16px on phones) and 14px Sora, so they line up side by side. A route renders a Next link; `#`, `mailto:`, `tel:` and downloads render a plain link; no `href` renders a button.
 
-| Primitive | Use it for | Look | Hover |
+| Primitive | Use it for | Look | Hover and keyboard focus |
 |---|---|---|---|
-| `PrimaryCta` | The main action, one per section. Form submits. | `#1ba9d6`, midnight text, 24 x 12px padding, 14px semibold | `#38bdf8` |
-| `SecondaryCta` | The alternative beside it. Downloads (adds the icon itself). | `#0e1330`, 1px `#343e7a`, 14px medium | Border cyan at 60%, fill `#141a3e` |
-| `BannerWhiteCta` | The button on the filled-cyan `CtaBanner`, nowhere else. | White, midnight text, `shadow-lg` | `slate-100` |
-| `ActionPillCta` | Every card, list, section and menu link. | `#141a3e` at 90%, 1px `#252c5c`, 12px medium, cyan dot left, `ArrowUpRight` right | Border cyan at 60%, fill cyan at 15%, white text, arrow moves 2px up and right |
+| `PrimaryCta` | The main action, one per section. Form submits. | Vertical cyan `#29b9e6` to `#148eb8`, white 35% top edge, midnight semibold, `ArrowRight` | Diagonal sheen crosses once, arrow moves 3px, cyan lifts slightly |
+| `SecondaryCta` | The alternative beside it. | `#0e1330` at 90%, 1px `#2d366b`, white 6% top edge, medium, `ChevronRight` | Border cyan at 70%, fill `#131a40`, chevron moves 3px |
+| `BannerCta` | The button on the filled-cyan `CtaBanner`, nowhere else. | Obsidian `#070a1f`, white text, white 15% border, white 12% top edge, `ArrowRight` | Sheen, arrow moves 3px, border to white 30% |
+| `ActionLinkCta` | Every card, list, section and menu link. | Words and an `ArrowRight`, 14px medium `slate-200`. No container, no dot. | 1px cyan underline draws from the left, arrow glides 4px and turns cyan, words go white |
 
-- The first three scale to 0.98 when pressed (`tap`).
-- `ActionPillCta stretched` makes the whole card the target. The card is `group relative` and adds `card-link`, which turns its border cyan on hover and focus. Stretched pills don't scale: that would shrink the click area mid-press.
-- The micro-pill is 34px tall, so it carries an invisible 44px target.
-- One filled-cyan panel per page, so at most one `BannerWhiteCta`.
+- The three buttons press like a key: scale 0.985 and 1px down, on a spring (`tap`).
+- Icons say what happens. `SecondaryCta` swaps its chevron for `Download` on a file and `ChevronDown` when it shows more in place. `PrimaryCta` drops its arrow while a form is sending.
+- `ActionLinkCta stretched` makes the whole card the target, and its hover plays from anywhere on the card. The card is `relative` and adds `card-link`, which turns its border cyan; nothing between the card and the link may be positioned, or the target shrinks to it. It never scales: that would shrink the click area mid-press.
+- An unstretched `ActionLinkCta` is one line of text, so it carries an invisible 44px target. Leave 24px between two that may wrap.
+- The sheen is light on a surface, once per hover. Nothing shines on its own.
+- One filled-cyan panel per page, so at most one `BannerCta`.
 
 ### Links and controls
 
-- `TitleLink`: a heading that is the link, for lists where a pill would only repeat the title.
+- `TitleLink`: a heading that is the link, for lists where an `ActionLinkCta` would only repeat the title. Same underline and arrow.
 - `TextLink`: `inline` (cyan, underlined) inside a sentence; `quiet` (muted, cyan on hover) in menus, footer, sitemap and contact details.
 - `IconButton`: a round 44px control with one icon. Always named with `aria-label` or sr-only text.
 - Choosing between views: `FilterPills`, `ExplorerTabs` or `GlideList`. Each marks its choice with one highlight that glides (`layoutId` and `spring`). Hover never looks the same as selected.
-- Focus is the cyan ring everywhere, dark on the cyan banner.
+- Focus is a 2px cyan outline everywhere, midnight on the cyan banner. It plays the hover movement too.
 
 ### Iconography and line art
 
 - Lucide only, at stroke 1.75. `globals.css` sets this once for every icon, so never pass `strokeWidth`.
-- Icons are cyan when they label something and inherit the text colour inside a control. `ArrowUpRight` belongs to `ActionPillCta` and `TitleLink`.
+- Icons are cyan when they label something and inherit the text colour inside a control. Site links use `ArrowRight`; `ArrowUpRight` is not used.
 - Schematics are geometric 1px SVG lines in `#252c5c`, turning `#1ba9d6` when their card is lit (`lights-up` and `--trace`). Where a schematic is the only content, its lines rest on the lighter `line-strong` or `input` so they stay visible.
 - A signal may run along a line three times, then stops.
 
@@ -162,6 +165,9 @@ All are pills in Sora with a 1px border slot, so they line up side by side. A ro
 |---|---|
 | `spring` | Highlights that travel, layout changes |
 | `tap` | Buttons under the finger |
+| `nudge(px)` | An icon sliding where the action leads |
+| `sheen` | Light crossing a button once, 0.9s |
+| `underline` | The line under an `ActionLinkCta`, 0.35s |
 | `swap` / `leave` | Content replaced in place: 0.35s in, 0.15s out |
 | `enter(delay)` | Something appearing on load, 0.6s |
 | `reveal(order)` | Cards rising into view once, through `Reveal` |

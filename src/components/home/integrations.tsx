@@ -3,7 +3,7 @@ import Image from 'next/image'
 import { BridgeArt, DeploymentArt, DirectoryArt } from '@/components/home/enterprise-art'
 import { Reveal } from '@/components/home/reveal'
 import { logos, logoSrc } from '@/components/integrations/brands'
-import { ActionPillCta } from '@/components/ui/intellve-ui'
+import { ActionLinkCta } from '@/components/ui/intellve-ui'
 import { cn } from '@/lib/utils'
 
 const systems = ['Cameras and recorders', 'Video management software', 'Access control', 'Intrusion and fire alarms', 'Remote terminal units', 'Video analytics']
@@ -47,9 +47,9 @@ export function Integrations() {
           <p className="mt-5 text-muted-foreground">
             Not listed? Tell us your system, and our engineers will assess it.
           </p>
-          <p className="mt-6 flex flex-wrap gap-3">
-            <ActionPillCta href="/platform/integrations">Check Compatibility</ActionPillCta>
-            <ActionPillCta href="/platform/integrations#request">Request an Integration</ActionPillCta>
+          <p className="mt-6 flex flex-wrap gap-x-8 gap-y-6">
+            <ActionLinkCta href="/platform/integrations">Check Compatibility</ActionLinkCta>
+            <ActionLinkCta href="/platform/integrations#request">Request an Integration</ActionLinkCta>
           </p>
         </div>
 
@@ -83,9 +83,9 @@ export function Integrations() {
               Works natively with 120+ cameras, access controllers, and alarm panels
             </p>
           </div>
-          <ActionPillCta href="/platform/integrations" stretched className="shrink-0">
+          <ActionLinkCta href="/platform/integrations" stretched className="shrink-0">
             + 110 more integrations
-          </ActionPillCta>
+          </ActionLinkCta>
         </div>
         {/* One row needs 1190px of card, so narrower screens get an even grid instead of a ragged wrap. */}
         <ul className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4 min-[1400px]:flex lg:mt-7">
@@ -117,7 +117,7 @@ export function Integrations() {
             Manufacturers, technology companies and system integrators work with Intellve to bring more systems
             into one view.
           </p>
-          <ActionPillCta href="/partners">Become a Partner</ActionPillCta>
+          <ActionLinkCta href="/partners">Become a Partner</ActionLinkCta>
         </div>
         {tracks.map(({ title, text, cta, href, Art }) => (
           <article
@@ -128,9 +128,9 @@ export function Integrations() {
             <h4 className="font-heading text-lg leading-snug font-semibold">{title}</h4>
             <p className="mt-2 mb-4 text-base text-muted-foreground">{text}</p>
             <p className="mt-auto">
-              <ActionPillCta href={href} stretched>
+              <ActionLinkCta href={href} stretched>
                 {cta}
-              </ActionPillCta>
+              </ActionLinkCta>
             </p>
           </article>
         ))}

@@ -6,7 +6,7 @@ import Image from 'next/image'
 import { useEffect, useRef, useState } from 'react'
 
 import { FilterPills } from '@/components/home/filter-pills'
-import { ActionPillCta, IconButton } from '@/components/ui/intellve-ui'
+import { ActionLinkCta, IconButton } from '@/components/ui/intellve-ui'
 import { industryList as industries } from '@/lib/industries'
 import { filtered } from '@/lib/motion-presets'
 import { cn } from '@/lib/utils'
@@ -122,9 +122,9 @@ export function IndustryExplorer() {
                     <p className="mt-2 line-clamp-2 min-h-[2lh] font-heading text-xl leading-snug font-semibold sm:text-h3">{industry.headline}</p>
                     <p className="mt-3 mb-4 line-clamp-3 min-h-[3lh] text-base text-muted-foreground sm:line-clamp-2 sm:min-h-[2lh]">{industry.text}</p>
                     <p className="mt-auto">
-                      <ActionPillCta href={industry.href} stretched>
+                      <ActionLinkCta href={industry.href} stretched>
                         {cta}
-                      </ActionPillCta>
+                      </ActionLinkCta>
                     </p>
                   </div>
                 </article>
@@ -135,7 +135,7 @@ export function IndustryExplorer() {
       </motion.ul>
 
       <div className="mt-6 flex items-center justify-between gap-4">
-        <ActionPillCta href="/solutions/industries">Find Your Industry</ActionPillCta>
+        <ActionLinkCta href="/solutions/industries">Find Your Industry</ActionLinkCta>
         <div className={cn('flex gap-2', first === 0 && last === shown.length - 1 && 'invisible')}>
           <IconButton aria-label="Previous industry" aria-disabled={first === 0} onClick={() => show(first - 1)}>
             <ArrowLeft aria-hidden className="size-5" />

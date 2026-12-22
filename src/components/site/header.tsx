@@ -22,7 +22,7 @@ const menus = [
 ]
 
 const itemClass =
-  'rounded-full px-2 py-2 text-[0.9375rem] font-medium whitespace-nowrap text-muted-foreground transition-colors duration-200 hover:text-primary xl:px-3.5'
+  'rounded-full px-1.5 py-2 text-[0.9375rem] font-medium whitespace-nowrap text-muted-foreground transition-colors duration-200 hover:text-primary xl:px-3.5'
 
 export function SiteHeader() {
   const pathname = usePathname()
@@ -157,7 +157,7 @@ export function SiteHeader() {
           ))}
         </ul>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <PrimaryCta href="/request-a-demo">
             <span>
               <span className="max-[28rem]:sr-only">Request a </span>Demo

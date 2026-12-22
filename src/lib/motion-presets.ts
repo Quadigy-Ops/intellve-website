@@ -7,9 +7,29 @@ export const ease = [0.16, 1, 0.3, 1] as const
 /** Highlights that travel (`layoutId` tab lines, filter pills, lit cards) and layout changes. */
 export const spring = { type: 'spring', bounce: 0.14, visualDuration: 0.4 } as const
 
-/** Buttons under the finger. */
-export const tap = { scale: 0.98 }
+/** Buttons under the finger: a short, damped key press. */
+export const tap = { scale: 0.985, y: 1 }
 export const tapSpring = { type: 'spring', bounce: 0.2, visualDuration: 0.2 } as const
+
+// The parts of a trigger, driven by the `rest` and `hover` labels its root sets (hover or keyboard focus).
+
+/** An icon sliding `x` and `y` px towards where the action leads. */
+export const nudge = (x: number, y = 0) => {
+  const transition = { type: 'spring', bounce: 0.3, visualDuration: 0.25 } as const
+  return { rest: { x: 0, y: 0, transition }, hover: { x, y, transition } }
+}
+
+/** A band of light crossing a button once. It fades if the pointer leaves early, and never sweeps back. */
+export const sheen = {
+  rest: { x: '-160%', opacity: 0, transition: { opacity: { duration: 0.15 }, x: { duration: 0, delay: 0.15 } } },
+  hover: { x: '360%', opacity: 1, transition: { x: { duration: 0.9, ease }, opacity: { duration: 0 } } },
+}
+
+/** An underline drawing itself from the left. */
+export const underline = {
+  rest: { scaleX: 0, transition: { duration: 0.2, ease } },
+  hover: { scaleX: 1, transition: { duration: 0.35, ease } },
+}
 
 /** Content replaced in place: tab panels, menus, form fields. */
 export const swap = { duration: 0.35, ease } as const

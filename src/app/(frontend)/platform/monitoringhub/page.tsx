@@ -14,7 +14,7 @@ import { Reveal } from '@/components/home/reveal'
 import { CtaBanner, DemoButton } from '@/components/site/cta'
 import { Faqs } from '@/components/site/faqs'
 import { band, Section, SectionHeading } from '@/components/site/section'
-import { ActionPillCta, SecondaryCta } from '@/components/ui/intellve-ui'
+import { ActionLinkCta, SecondaryCta } from '@/components/ui/intellve-ui'
 import { industryList } from '@/lib/industries'
 import { siteConfig } from '@/lib/site-config'
 import { cn } from '@/lib/utils'
@@ -408,9 +408,9 @@ export default function MonitoringHubPage() {
               <h3 className="mt-5 text-h3">{name}</h3>
               <p className="mt-2 mb-6 text-base text-muted-foreground">{text}</p>
               <p className="mt-auto">
-                <ActionPillCta href={`/platform/${name.toLowerCase()}`} stretched>
+                <ActionLinkCta href={`/platform/${name.toLowerCase()}`} stretched>
                   Know More<span className="sr-only"> about {name}</span>
-                </ActionPillCta>
+                </ActionLinkCta>
               </p>
             </GlideItem>
           ))}
@@ -421,7 +421,7 @@ export default function MonitoringHubPage() {
       <Section alt className={band}>
         <div className="mb-10 flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
           <SectionHeading title="Real Scenarios. Real Control." className="mb-0" />
-          <ActionPillCta href="/solutions/industries">Explore All Industries</ActionPillCta>
+          <ActionLinkCta href="/solutions/industries">Explore All Industries</ActionLinkCta>
         </div>
         <GlideList initial={industryList[0].label} className="border-b border-border">
           {industryList.map(({ label, short, href, text }) => {
@@ -439,9 +439,9 @@ export default function MonitoringHubPage() {
                 </h3>
                 <p className="text-muted-foreground">{scenario}</p>
                 <p className="max-md:mt-1 md:text-right md:max-lg:col-start-2 md:max-lg:row-span-2 md:max-lg:row-start-1">
-                  <ActionPillCta href={href} stretched>
+                  <ActionLinkCta href={href} stretched>
                     Explore {short}
-                  </ActionPillCta>
+                  </ActionLinkCta>
                 </p>
               </GlideItem>
             )
@@ -461,7 +461,7 @@ export default function MonitoringHubPage() {
                 order={index}
                 className={cn(card, 'group relative isolate flex w-full flex-col overflow-hidden card-link md:max-lg:grid md:max-lg:grid-cols-[1fr_1.4fr]')}
               >
-                <div className="relative h-64 overflow-hidden md:max-lg:h-full lg:h-72">
+                <div className="relative -z-10 h-64 overflow-hidden md:max-lg:h-full lg:h-72">
                   <Image
                     src={`/monitoringhub/${slug}.webp`}
                     alt=""
@@ -471,13 +471,13 @@ export default function MonitoringHubPage() {
                   />
                   <div aria-hidden className="absolute inset-0 glow-edge" />
                 </div>
-                <div className="relative flex flex-1 flex-col p-7 max-md:-mt-14 lg:-mt-14">
+                <div className="flex flex-1 flex-col p-7 max-md:-mt-14 lg:-mt-14">
                   <h3 className="text-h3">{role}</h3>
                   <p className="mt-2 mb-7 text-muted-foreground">{text}</p>
                   <p className="mt-auto">
-                    <ActionPillCta href={`/solutions/roles/${slug}`} stretched>
+                    <ActionLinkCta href={`/solutions/roles/${slug}`} stretched>
                       {cta}
-                    </ActionPillCta>
+                    </ActionLinkCta>
                   </p>
                 </div>
               </Reveal>
@@ -537,9 +537,9 @@ export default function MonitoringHubPage() {
                 <h3 className="text-h3">MonitoringHub × {name}</h3>
                 <p className="mt-3 mb-7 max-w-[55ch] text-muted-foreground">{text}</p>
                 <p className="mt-auto">
-                  <ActionPillCta href="/resources/case-studies" stretched>
+                  <ActionLinkCta href="/resources/case-studies" stretched>
                     Read the case study<span className="sr-only">: {name}</span>
-                  </ActionPillCta>
+                  </ActionLinkCta>
                 </p>
               </div>
             </li>
@@ -556,9 +556,9 @@ export default function MonitoringHubPage() {
               video management (RVM) companies to bring the MonitoringHub platform into more sites,
               faster. If you’re building on top of security, video and operational systems, let’s talk.
             </p>
-            <ActionPillCta href="/partners" className="mt-8">
+            <ActionLinkCta href="/partners" className="mt-8">
               Explore Partnership
-            </ActionPillCta>
+            </ActionLinkCta>
           </div>
           <PartnerDiagram />
         </div>

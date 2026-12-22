@@ -12,7 +12,7 @@ import { CtaBanner, DemoButton } from '@/components/site/cta'
 import { Faqs } from '@/components/site/faqs'
 import { band, Section, SectionHeading } from '@/components/site/section'
 import { StepLine } from '@/components/site/step-line'
-import { ActionPillCta, SecondaryCta, TextLink } from '@/components/ui/intellve-ui'
+import { ActionLinkCta, SecondaryCta, TextLink } from '@/components/ui/intellve-ui'
 import { industryPages } from '@/content/industries'
 import { cn } from '@/lib/utils'
 
@@ -117,9 +117,9 @@ export default async function IndustryPage({ params }: Props) {
               </dl>
             )}
             {story.cta && (
-              <ActionPillCta href={story.cta.href} className="mt-5">
+              <ActionLinkCta href={story.cta.href} className="mt-5">
                 {story.cta.label}
-              </ActionPillCta>
+              </ActionLinkCta>
             )}
           </div>
           <EstatePanel {...estates} />

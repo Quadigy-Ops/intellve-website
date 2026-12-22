@@ -58,7 +58,7 @@ Neon Postgres. Dev uses Payload's schema push; before production use real migrat
 The site must look designed by a person with a point of view, not generated.
 
 - **No generic gradients.** No purple-to-blue hero gradients, glowing blobs, or glassmorphism cards for decoration.
-  - Approved exception (client design system, see `DESIGN.md`): soft cyan/violet background glows (max 2 per viewport, behind content) and a cyan-to-violet 1px border. Nothing beyond what `DESIGN.md` allows.
+  - Approved exception (client design system, see `DESIGN.md`): soft cyan/violet background glows (max 2 per viewport, behind content) and a cyan-to-violet 1px border. The vertical cyan sheen on `PrimaryCta` is also approved. Nothing beyond what `DESIGN.md` allows.
 - **No emoji as icons**, no sparkle/rocket/lightbulb iconography. Use a single consistent icon set (lucide) sparingly, or none.
 - **No filler copy.** Banned: "Unlock the power of", "Seamlessly", "Elevate your", "Revolutionize", "In today's fast-paced world", "cutting-edge", "game-changer", "leverage" as a verb. Say what the thing does, for whom, with specifics. No lorem ipsum, no invented stats, testimonials, logos or client names.
 - **No card-grid default.** Don't reflexively wrap every section in identical three-up rounded cards with icon + heading + blurb. Vary layout and density with purpose.
@@ -74,8 +74,8 @@ The site must look designed by a person with a point of view, not generated.
 
 - TypeScript strict; no `any` unless justified.
 - Server Components by default. Fetch Payload data server-side.
-- **No hand-rolled buttons, CTAs or links.** Every interactive trigger on every page, card, menu and dropdown uses a shared primitive from `src/components/ui/intellve-ui.tsx` (`PrimaryCta`, `SecondaryCta`, `BannerWhiteCta`, `ActionPillCta`, `TitleLink`, `TextLink`, `IconButton`) or a shared selector (`FilterPills`, `ExplorerTabs`, `GlideList`). `className` on them is for placement only, never restyling. If none fits, change the primitive and `DESIGN.md`, not the page.
-- **No inline animation settings.** Springs, easings and durations come from `src/lib/motion-presets.ts`. ESLint rejects the shadcn button, hand-rolled pill links, inline springs and inline easing arrays outside `src/components/ui`.
+- **No hand-rolled buttons, CTAs or links.** Every interactive trigger on every page, card, menu and dropdown uses a shared primitive from `src/components/ui/intellve-ui.tsx` (`PrimaryCta`, `SecondaryCta`, `BannerCta`, `ActionLinkCta`, `TitleLink`, `TextLink`, `IconButton`) or a shared selector (`FilterPills`, `ExplorerTabs`, `GlideList`). `className` on them is for placement only, never restyling. If none fits, change the primitive and `DESIGN.md`, not the page.
+- **No inline animation settings.** Springs, easings and durations come from `src/lib/motion-presets.ts`. ESLint rejects the shadcn button, hand-rolled button links, inline springs and inline easing arrays outside `src/components/ui`.
 - Icons are Lucide at the site-wide 1.75 stroke (set once in `globals.css`); don't set `strokeWidth` per icon. Full rules: "Component, CTA, Iconography & Motion System" in `DESIGN.md`.
 - Use shadcn components from `src/components/ui`; extend rather than fork. Use the `cn()` helper from `@/lib/utils`.
 - Keep components small and named for what they are. Don't add abstractions or dependencies without a reason.

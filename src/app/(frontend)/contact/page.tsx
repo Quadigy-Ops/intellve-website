@@ -6,7 +6,7 @@ import { EnquiryForm } from '@/components/site/enquiry-form'
 import { Faqs } from '@/components/site/faqs'
 import { band, Section, SectionHeading } from '@/components/site/section'
 import { StepLine } from '@/components/site/step-line'
-import { ActionPillCta, SecondaryCta, TextLink } from '@/components/ui/intellve-ui'
+import { ActionLinkCta, SecondaryCta, TextLink } from '@/components/ui/intellve-ui'
 import { siteConfig } from '@/lib/site-config'
 
 // Copy: docs/client-brief/content/Contact_Us_Website_Copy_Draft.docx, with the form moved up beside
@@ -89,7 +89,7 @@ export default function ContactPage() {
             <p className="border-t border-border pt-5 text-muted-foreground">
               Partners: OEMs, resellers and integrators can apply through the Partner Program.
             </p>
-            <ActionPillCta href="/partners" className="mt-4">See Partner Program</ActionPillCta>
+            <ActionLinkCta href="/partners" className="mt-4">See Partner Program</ActionLinkCta>
           </div>
 
           <div className="self-start rounded-lg edge-gradient p-6 sm:p-10">
