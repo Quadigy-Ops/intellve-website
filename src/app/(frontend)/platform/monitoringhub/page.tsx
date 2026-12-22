@@ -542,12 +542,17 @@ export default function MonitoringHubPage() {
               Certified
             </h2>
             <ul className="mt-6 flex flex-wrap items-center gap-3">
-              {([['iso-9001', 'ISO 9001:2015', 176], ['stqc', 'STQC', 177], ['owasp', 'OWASP', 579], ['rdso', 'RDSO', 235]] as const).map(([file, alt, width]) => (
-                <li key={file} className="rounded-md bg-white p-2">
-                  <Image src={`/monitoringhub/certs/${file}.png`} alt={alt} width={width} height={176} className="h-20 w-auto" />
+              {([
+                ['/monitoringhub/certs/iso-9001.png', 'ISO 9001:2015', 176],
+                ['/brand/certifications/ISO-27001-logo.png', 'ISO 27001', 179],
+                ['/monitoringhub/certs/stqc.png', 'STQC', 177],
+                ['/monitoringhub/certs/owasp.png', 'OWASP', 579],
+                ['/monitoringhub/certs/rdso.png', 'RDSO', 235],
+              ] as const).map(([src, alt, width]) => (
+                <li key={src} className="rounded-[12px] bg-white/95 p-2">
+                  <Image src={src} alt={alt} width={width} height={176} className="h-20 w-auto object-contain mix-blend-multiply" />
                 </li>
               ))}
-              <li className="grid h-24 place-items-center rounded-md border border-line-strong px-5 font-heading font-semibold">ISO 27001</li>
             </ul>
           </div>
           <div className={cn(card, 'p-7')}>
