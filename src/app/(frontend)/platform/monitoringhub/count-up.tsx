@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react'
 
 const format = (n: number) => n.toLocaleString('en-US')
 
-/** Counts up once when scrolled into view. The server renders the real figure. */
+/** Counts up from zero once, when scrolled into view. The server renders the real figure. */
 export function CountUp({ value }: { value: number }) {
   const ref = useRef<HTMLSpanElement>(null)
 
@@ -18,7 +18,7 @@ export function CountUp({ value }: { value: number }) {
       observer.disconnect()
       const start = performance.now()
       const tick = (now: number) => {
-        const t = Math.min((now - start) / 900, 1)
+        const t = Math.min((now - start) / 2000, 1)
         node.textContent = format(Math.round(value * (1 - (1 - t) ** 3)))
         if (t < 1) frame = requestAnimationFrame(tick)
       }
