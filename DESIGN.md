@@ -115,6 +115,7 @@ Pills for buttons, fields and badges. 22px (`rounded-lg`) for cards, 14px (`roun
 - **Primary button:** cyan pill, 48px, Sora 600 15px. **Secondary:** translucent pill with `line-strong` border. **AI button:** violet pill, only for IntellveAI.
 - **Field:** pill, visible label above, `input` border, cyan focus ring.
 - **Card:** `bg-1`, 1px `line`, 22px.
+- **Brand logos:** dark-ink artwork on a `white/95` badge (12px radius); white artwork (Axis, Dahua, Uniview, Texecom, Luxriot, Mirasys, ONVIF, SIA) straight on a dark `bg-1` card, never on white. `src/components/integrations/brands.ts` records which is which. Never recolour a mark.
 - The shadcn button ships at 32px; extend its variants and sizes to the above before building pages.
 
 ## Do's and Don'ts

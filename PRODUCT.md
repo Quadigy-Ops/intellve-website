@@ -67,7 +67,9 @@ Sources for claims: `docs/client-brief/MonitoringHub Brochure 2026.pdf` (officia
 - Certification marks: official files in `public/brand/certifications/`.
 - Assets: logos in `public/brand/`; current-site screenshots in `docs/client-brief/existing-work/`.
 
-Not on hand: customer logo files, integration brand logos, product UI screenshots, case-study documents, compatibility sheet, leader bios, testimonials.
+- Integration brand logos: `public/brand/integrations/`. No files yet for Hikvision, CP Plus, Ajax and the other typeset brands.
+
+Not on hand: customer logo files, product UI screenshots, case-study documents, compatibility sheet, leader bios, testimonials.
 
 ## Product Principles
 

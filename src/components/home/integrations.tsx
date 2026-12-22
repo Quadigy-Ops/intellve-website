@@ -3,21 +3,13 @@ import Link from 'next/link'
 
 import { BridgeArt, DeploymentArt, DirectoryArt } from '@/components/home/enterprise-art'
 import { Reveal } from '@/components/home/reveal'
+import { logos, logoSrc } from '@/components/integrations/brands'
 import { ArrowLabel, ArrowLink } from '@/components/site/cta'
 import { cn } from '@/lib/utils'
 
 const systems = ['Cameras and recorders', 'Video management software', 'Access control', 'Intrusion and fire alarms', 'Remote terminal units', 'Video analytics']
-// Only artwork drawn for light backgrounds: the other supplied files are white and vanish on a white badge.
-const brands = [
-  { name: 'Milestone', file: 'VMS/milestone.svg', width: 1001, height: 178, className: 'h-5' },
-  { name: 'Matrix', file: 'Cameras & NVRs/Matrix.webp', width: 1600, height: 600 },
-  { name: 'Gallagher', file: 'ACS/Gallagher.webp', width: 1600, height: 663 },
-  { name: 'Videonetics', file: 'VMS/Videonetics.svg', width: 894, height: 299 },
-  { name: 'Infinova', file: 'Cameras & NVRs/Infinova.webp', width: 1243, height: 415 },
-  { name: 'Virdi', file: 'ACS/Virdi.webp', width: 1600, height: 717 },
-  { name: 'Securico', file: 'IDS/Securico.webp', width: 1600, height: 850 },
-  { name: 'RAX', file: 'IDS/Rax.webp', width: 1600, height: 1108 },
-]
+// Only artwork drawn for light backgrounds: the white files vanish on a white badge.
+const brands = ['Milestone', 'Matrix', 'Gallagher', 'Videonetics', 'Infinova', 'Virdi', 'Securico', 'RAX']
 // Only what the client's documents confirm: the Integrations copy, and SIA on the MonitoringHub page.
 const standards = ['ONVIF', 'RTSP', 'SIA', 'REST API']
 
@@ -89,21 +81,24 @@ export function Integrations() {
         className="group mt-12 flex flex-wrap items-center justify-between gap-x-8 gap-y-5 rounded-lg border border-border bg-card p-6 transition-colors hover:border-primary/50 lg:mt-16"
       >
         <span className="flex flex-wrap gap-3">
-          {brands.map(({ name, file, width, height, className }) => (
-            <span
-              key={name}
-              className="flex h-11 items-center justify-center rounded-[12px] bg-white/95 px-4 py-2 transition-transform duration-300 ease-out hover:-translate-y-1 motion-reduce:transform-none"
-            >
-              <Image
-                // Encoded per segment: the folder name holds an ampersand.
-                src={`/brand/integrations/${file.split('/').map(encodeURIComponent).join('/')}`}
-                alt={name}
-                width={Math.round((width / height) * 28)}
-                height={28}
-                className={cn('h-7 w-auto mix-blend-multiply', className)}
-              />
-            </span>
-          ))}
+          {brands.map((name) => {
+            const logo = logos[name]
+            return (
+              <span
+                key={name}
+                className="flex h-11 items-center justify-center rounded-[12px] bg-white/95 px-4 py-2 transition-transform duration-300 ease-out hover:-translate-y-1 motion-reduce:transform-none"
+              >
+                <Image
+                  src={logoSrc(logo)}
+                  alt={name}
+                  width={Math.round((logo.width / logo.height) * 28)}
+                  height={28}
+                  // Milestone is all lettering, so at full height it would outweigh the rest.
+                  className={cn('h-7 w-auto mix-blend-multiply', name === 'Milestone' && 'h-5')}
+                />
+              </span>
+            )
+          })}
         </span>
         <span className="inline-flex min-h-11 items-center gap-3 font-heading text-[0.9375rem] font-medium tracking-tight transition-colors group-hover:text-primary">
           <ArrowLabel>+ 110 more integrations</ArrowLabel>

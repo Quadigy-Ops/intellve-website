@@ -13,6 +13,7 @@ export type Category = {
 
 // Copy: docs/client-brief/content/Integrations_Website_Copy_Draft_v2.docx, section 03. `sends` and
 // `accepts` only split its sentences by direction. The ids are the anchors in docs/route-map.md.
+// Matrix, Infinova, Axis, Milestone, Videonetics, Mirasys and Virdi come from the client's live compatibility list.
 export const categories: Category[] = [
   {
     id: 'cctv-vms',
@@ -21,7 +22,7 @@ export const categories: Category[] = [
     text: 'Live view, playback, export and events from cameras, recorders and video management software (VMS), with pan-tilt-zoom (PTZ) and two-way audio on supported models.',
     sends: ['Live view', 'Playback', 'Export', 'Events'],
     accepts: ['Pan-tilt-zoom', 'Two-way audio'],
-    brands: ['Hikvision', 'CP Plus', 'Dahua', 'Uniview', 'D-Link', 'Raysharp', 'Dax', 'Ambicam', 'Trueview', 'Luxriot'],
+    brands: ['Hikvision', 'CP Plus', 'Dahua', 'Uniview', 'D-Link', 'Raysharp', 'Dax', 'Ambicam', 'Trueview', 'Matrix', 'Infinova', 'Axis', 'Milestone', 'Videonetics', 'Mirasys', 'Luxriot'],
   },
   {
     id: 'intrusion-detection',
@@ -39,7 +40,7 @@ export const categories: Category[] = [
     text: 'Door events and forced-door alerts, with remote door control on supported systems.',
     sends: ['Door events', 'Forced-door alerts'],
     accepts: ['Door control'],
-    brands: ['Gallagher', 'Smart I'],
+    brands: ['Gallagher', 'Virdi', 'Smart I'],
   },
   {
     id: 'fire-alarm',
