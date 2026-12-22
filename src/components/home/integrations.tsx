@@ -13,11 +13,13 @@ const tracks = [
     title: 'For manufacturers and technology companies',
     text: 'Get your products integrated, certified and listed in the integration directory.',
     cta: 'Partner as an OEM',
+    href: '/partners#apply-oem',
   },
   {
     title: 'For system integrators',
     text: 'Deliver MonitoringHub on your customer projects, with training and deployment support.',
     cta: 'Partner as an integrator',
+    href: '/partners#apply-integrator',
   },
 ]
 
@@ -40,7 +42,7 @@ export function Integrations() {
           </p>
           <p className="mt-6 flex flex-wrap gap-x-8">
             <ArrowLink href="/platform/integrations">Check Compatibility</ArrowLink>
-            <ArrowLink href="/contact">Request an Integration</ArrowLink>
+            <ArrowLink href="/platform/integrations#request">Request an Integration</ArrowLink>
           </p>
         </div>
 
@@ -84,12 +86,12 @@ export function Integrations() {
           </p>
           <ArrowLink href="/partners">Become a Partner</ArrowLink>
         </div>
-        {tracks.map(({ title, text, cta }) => (
+        {tracks.map(({ title, text, cta, href }) => (
           <div key={title} className="flex flex-col border-border lg:border-l lg:pl-12">
             <h4 className="font-heading text-lg leading-snug font-semibold">{title}</h4>
             <p className="mt-2 mb-4 text-base text-muted-foreground">{text}</p>
             <p className="mt-auto">
-              <ArrowLink href="/partners">{cta}</ArrowLink>
+              <ArrowLink href={href}>{cta}</ArrowLink>
             </p>
           </div>
         ))}

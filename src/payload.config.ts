@@ -7,6 +7,7 @@ import sharp from 'sharp'
 import { fileURLToPath } from 'url'
 
 import { DemoRequests } from './collections/DemoRequests'
+import { Enquiries } from './collections/Enquiries'
 import { Media } from './collections/Media'
 import { Users } from './collections/Users'
 
@@ -20,7 +21,7 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, Media, DemoRequests],
+  collections: [Users, Media, DemoRequests, Enquiries],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {

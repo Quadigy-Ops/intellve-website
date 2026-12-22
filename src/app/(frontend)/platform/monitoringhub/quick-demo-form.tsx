@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { startTransition, useActionState, useEffect, useRef } from 'react'
 
 import { requestDemo, type DemoState } from '@/app/(frontend)/request-a-demo/actions'
-import { Field } from '@/app/(frontend)/request-a-demo/demo-form'
+import { Field } from '@/components/site/form-fields'
 import { Button } from '@/components/ui/button'
 
 export function QuickDemoForm() {

@@ -14,8 +14,8 @@ import { ProofBar } from '@/components/home/proof-bar'
 import { ResponseStepper } from '@/components/home/response-stepper'
 import { ResultsExplorer } from '@/components/home/results-explorer'
 import { RoleShowcase } from '@/components/home/role-showcase'
-import { ArrowLink, ClosingCta, DemoButton } from '@/components/site/cta'
-import { Section, SectionHeading } from '@/components/site/section'
+import { ArrowLink, ClosingCta, CtaStrip, DemoButton } from '@/components/site/cta'
+import { band, Section, SectionHeading } from '@/components/site/section'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 
@@ -28,9 +28,6 @@ const insights = [
   { href: '/resources/case-studies', image: '/home/transport.webp', title: 'Case studies', text: 'Results from banks, manufacturers and cities.' },
   { href: '/resources', image: '/home/energy.webp', title: 'Guides and insights', text: 'Practical advice on bringing security and operations together.' },
 ]
-
-// One vertical rhythm for every band on this page.
-const band = 'py-20 lg:py-24'
 
 export default function HomePage() {
   return (
@@ -93,14 +90,13 @@ export default function HomePage() {
 
       <Section alt className={band}>
         <Integrations />
-        <div className="mt-16 flex flex-col gap-6 rounded-lg edge-gradient p-7 lg:mt-20 lg:flex-row lg:items-center lg:justify-between lg:gap-12 lg:p-10">
-          <div>
-            <h2 className="text-h3">See MonitoringHub Running on Your Systems.</h2>
-            <p className="mt-2 text-muted-foreground">
-              Tell us about your sites and systems. We’ll show you a demo built around them.
-            </p>
-          </div>
-          <DemoButton />
+        <div className="mt-16 lg:mt-20">
+          <CtaStrip
+            title="See MonitoringHub Running on Your Systems."
+            text="Tell us about your sites and systems. We’ll show you a demo built around them."
+          >
+            <DemoButton />
+          </CtaStrip>
         </div>
       </Section>
 

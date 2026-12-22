@@ -70,6 +70,7 @@ export interface Config {
     users: User;
     media: Media;
     'demo-requests': DemoRequest;
+    enquiries: Enquiry;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -80,6 +81,7 @@ export interface Config {
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     'demo-requests': DemoRequestsSelect<false> | DemoRequestsSelect<true>;
+    enquiries: EnquiriesSelect<false> | EnquiriesSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -186,6 +188,32 @@ export interface DemoRequest {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "enquiries".
+ */
+export interface Enquiry {
+  id: number;
+  type: string;
+  name: string;
+  email: string;
+  company: string;
+  phone?: string | null;
+  role?: string | null;
+  industry?: string | null;
+  sites?: string | null;
+  hubs?: string | null;
+  brands?: string | null;
+  partnerType?: string | null;
+  country?: string | null;
+  systemType?: string | null;
+  brand?: string | null;
+  model?: string | null;
+  devices?: string | null;
+  message?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -219,6 +247,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'demo-requests';
         value: number | DemoRequest;
+      } | null)
+    | ({
+        relationTo: 'enquiries';
+        value: number | Enquiry;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -318,6 +350,31 @@ export interface DemoRequestsSelect<T extends boolean = true> {
   sites?: T;
   hubs?: T;
   brands?: T;
+  message?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "enquiries_select".
+ */
+export interface EnquiriesSelect<T extends boolean = true> {
+  type?: T;
+  name?: T;
+  email?: T;
+  company?: T;
+  phone?: T;
+  role?: T;
+  industry?: T;
+  sites?: T;
+  hubs?: T;
+  brands?: T;
+  partnerType?: T;
+  country?: T;
+  systemType?: T;
+  brand?: T;
+  model?: T;
+  devices?: T;
   message?: T;
   updatedAt?: T;
   createdAt?: T;

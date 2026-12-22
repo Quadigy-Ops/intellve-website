@@ -16,8 +16,10 @@ export function ArrowLink({
   className?: string
   children: React.ReactNode
 }) {
+  // Plain anchors for in-page links: the browser then fires `hashchange`, which `useHash` listens for.
+  const Tag = href.startsWith('#') ? 'a' : Link
   return (
-    <Link
+    <Tag
       href={href}
       className={cn(
         'group inline-flex min-h-11 items-center gap-3 font-heading text-[0.9375rem] font-medium tracking-tight text-foreground transition-colors hover:text-primary group-hover:text-primary',
@@ -37,7 +39,7 @@ export function ArrowLink({
           className="size-3.5 transition-transform duration-300 ease-out group-hover:translate-x-[3px] motion-reduce:transition-none"
         />
       </span>
-    </Link>
+    </Tag>
   )
 }
 
@@ -49,7 +51,18 @@ export function DemoButton() {
   )
 }
 
-export function ClosingCta({ title, text, className }: { title: string; text: string; className?: string }) {
+export function ClosingCta({
+  title,
+  text,
+  actions,
+  className,
+}: {
+  title: string
+  text: string
+  /** Replaces the default "Request a Demo" and "Talk to Our Experts" pair. */
+  actions?: React.ReactNode
+  className?: string
+}) {
   return (
     <section className={cn('px-4 py-16 lg:px-10 lg:py-28', className)}>
       <div className="relative isolate mx-auto max-w-site overflow-hidden rounded-xl edge-gradient px-6 py-16 sm:px-10 lg:px-16 lg:py-28">
@@ -68,12 +81,29 @@ export function ClosingCta({ title, text, className }: { title: string; text: st
         <h2 className="max-w-[16ch] text-display">{title}</h2>
         <p className="mt-6 max-w-[44ch] text-body-lg text-foreground/90">{text}</p>
         <div className="mt-9 flex flex-wrap gap-3">
-          <DemoButton />
-          <Button asChild variant="quiet" size="pill" className="bg-background">
-            <a href={`mailto:${siteConfig.email}`}>Talk to Our Experts</a>
-          </Button>
+          {actions ?? (
+            <>
+              <DemoButton />
+              <Button asChild variant="quiet" size="pill" className="bg-background">
+                <a href={`mailto:${siteConfig.email}`}>Talk to Our Experts</a>
+              </Button>
+            </>
+          )}
         </div>
       </div>
     </section>
+  )
+}
+
+/** A slim prompt between sections. The full closing panel stays at the end of the page. */
+export function CtaStrip({ title, text, children }: { title: string; text: string; children: React.ReactNode }) {
+  return (
+    <div className="flex flex-col gap-6 rounded-lg edge-gradient p-7 lg:flex-row lg:items-center lg:justify-between lg:gap-12 lg:p-10">
+      <div>
+        <h2 className="text-h3">{title}</h2>
+        <p className="mt-2 max-w-[65ch] text-muted-foreground">{text}</p>
+      </div>
+      <div className="flex shrink-0 flex-wrap gap-3">{children}</div>
+    </div>
   )
 }

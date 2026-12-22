@@ -1,5 +1,8 @@
 import { cn } from '@/lib/utils'
 
+/** Vertical rhythm for page bands: 80px on phones, 96px from lg. */
+export const band = 'py-20 lg:py-24'
+
 export function Section({
   className,
   children,

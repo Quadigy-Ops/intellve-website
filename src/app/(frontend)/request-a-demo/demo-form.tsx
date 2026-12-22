@@ -3,14 +3,14 @@
 import Link from 'next/link'
 import { startTransition, useActionState, useEffect, useRef } from 'react'
 
+import { Field, Select, TextArea, Honeypot } from '@/components/site/form-fields'
 import { Button } from '@/components/ui/button'
 import { industries } from '@/lib/navigation'
-import { cn } from '@/lib/utils'
 
 import { requestDemo, type DemoState } from './actions'
 
-const roleOptions = ['Security Head', 'CFO / COO', 'IT / Facilities', 'Other']
-const hubOptions = [
+export const roleOptions = ['Security Head', 'CFO / COO', 'IT / Facilities', 'Other']
+export const hubOptions = [
   'WatchHub',
   'AlarmHub',
   'ControlHub',
@@ -21,58 +21,6 @@ const hubOptions = [
   'AssetHub',
   'Not sure yet',
 ]
-
-const control =
-  'w-full min-h-12 rounded-full border border-input bg-background px-5 text-foreground aria-invalid:border-destructive'
-
-export function Field({
-  label,
-  name,
-  error,
-  required,
-  className,
-  ...props
-}: React.ComponentProps<'input'> & { label: string; name: string; error?: string }) {
-  return (
-    <div className={className}>
-      <label htmlFor={name} className="mb-2 block text-sm font-semibold">
-        {label}
-        {!required && <span className="font-normal text-subtle-foreground"> (optional)</span>}
-      </label>
-      <input
-        id={name}
-        name={name}
-        required={required}
-        aria-invalid={error ? true : undefined}
-        aria-describedby={error ? `${name}-error` : undefined}
-        className={control}
-        {...props}
-      />
-      {error && (
-        <p id={`${name}-error`} className="mt-2 text-sm text-critical">
-          {error}
-        </p>
-      )}
-    </div>
-  )
-}
-
-function Select({ label, name, options }: { label: string; name: string; options: string[] }) {
-  return (
-    <div>
-      <label htmlFor={name} className="mb-2 block text-sm font-semibold">
-        {label}
-        <span className="font-normal text-subtle-foreground"> (optional)</span>
-      </label>
-      <select id={name} name={name} defaultValue="" className={cn(control, 'pr-4')}>
-        <option value="">Choose one</option>
-        {options.map((option) => (
-          <option key={option}>{option}</option>
-        ))}
-      </select>
-    </div>
-  )
-}
 
 export function DemoForm() {
   const [state, action, pending] = useActionState<DemoState, FormData>(requestDemo, {
@@ -136,17 +84,8 @@ export function DemoForm() {
         </div>
       </fieldset>
 
-      <div className="sm:col-span-2">
-        <label htmlFor="message" className="mb-2 block text-sm font-semibold">
-          Message<span className="font-normal text-subtle-foreground"> (optional)</span>
-        </label>
-        <textarea id="message" name="message" rows={4} maxLength={3000} className={cn(control, 'rounded-md py-3')} />
-      </div>
-
-      <div hidden aria-hidden>
-        <label htmlFor="website">Leave this empty</label>
-        <input id="website" name="website" tabIndex={-1} autoComplete="off" />
-      </div>
+      <TextArea label="Message" name="message" className="sm:col-span-2" />
+      <Honeypot />
 
       <div className="sm:col-span-2">
         {state.status === 'error' && (

@@ -1,0 +1,231 @@
+import type { Metadata } from 'next'
+import Link from 'next/link'
+
+import { Counter } from '@/components/home/counter'
+import { HubArt } from '@/components/home/hub-art'
+import { Reveal } from '@/components/home/reveal'
+import { CommandWall } from '@/components/iccc/command-wall'
+import { ArrowLink, ClosingCta, CtaStrip, DemoButton } from '@/components/site/cta'
+import { Faqs } from '@/components/site/faqs'
+import { band, Section, SectionHeading } from '@/components/site/section'
+import { Button } from '@/components/ui/button'
+
+// Copy: docs/client-brief/content/Intellve_ICCC_Website_Copy_Draft.docx, word for word.
+export const metadata: Metadata = {
+  title: 'Intellve ICCC',
+  description:
+    'Integrated Command and Control Centre (ICCC) software for smart cities and critical infrastructure, now evolved into Intellve MonitoringHub.',
+  alternates: { canonical: '/platform/intellve-iccc' },
+}
+
+const uses = [
+  ['Smart cities', 'Traffic, surveillance, public address and civic services, working together.'],
+  ['Safe city and policing', 'City-wide cameras and faster incident response for law enforcement.'],
+  ['Utilities and city gas', 'Stations and pipelines watched centrally, with real-time safety alerts.'],
+  ['Townships and industrial parks', 'Security, fire and access control across a planned development.'],
+  ['Transport hubs', 'Stations, depots and networks under constant watch.'],
+  ['Large campuses and enterprises', 'Many buildings and sites, managed as one operation.'],
+] as const
+
+const lessons = [
+  ['WatchHub', 'See every site, live', 'Live view, 7×7 mosaics and video walls, in the browser.'],
+  ['AlarmHub', 'Handle alerts by SOP', 'Rules filter routine events, and each alert arrives with the standard operating procedure (SOP) to follow.'],
+  ['ControlHub', 'Act remotely', 'Sirens, relays and doors on supported devices, with every command logged.'],
+  ['PulseHub', 'Catch failures early', 'An offline camera or recorder raises a service ticket automatically.'],
+  ['VaultHub', 'Keep the evidence', 'Footage backed up, even when recorders fail.'],
+  ['InsightHub', 'Report on performance', 'Uptime, response-time and compliance dashboards, from city down to device.'],
+] as const
+
+const related = [
+  ['MonitoringHub', 'the platform and all its Hubs.', '/platform/monitoringhub'],
+  ['Smart City & Real Estate', 'MonitoringHub for wards, townships and property portfolios.', '/solutions/industries/smart-city-real-estate'],
+  ['Energy, Oil & Utilities', 'monitoring for plants, pipelines and city gas networks.', '/solutions/industries/energy-oil-utilities'],
+  ['Transport & Infrastructure', 'stations, depots and networks, monitored centrally.', '/solutions/industries/transport-infrastructure'],
+  ['Integrations', 'the cameras, panels and sensors MonitoringHub connects to.', '/platform/integrations'],
+] as const
+
+const faqs = [
+  ['What is an Integrated Command and Control Centre (ICCC)?', 'An ICCC brings a city’s or organisation’s separate systems, such as surveillance, traffic, alarms and public address, into one centre. Operators can see incidents and coordinate the response from one place.'],
+  ['Does Intellve provide ICCC software?', 'Yes. Intellve has delivered ICCC software for smart cities and critical infrastructure, including Varanasi Smart City, commissioned in August 2020. Intellve ICCC has since evolved into Intellve MonitoringHub.'],
+  ['How is MonitoringHub related to Intellve ICCC?', 'MonitoringHub is the evolution of Intellve ICCC: the same command-centre experience in a modular, browser-based platform that brings surveillance, alarms and device health from any brand together and grows site by site.'],
+  ['Can MonitoringHub work with the systems a command centre already has?', 'Yes. MonitoringHub connects to the cameras, recorders, alarm panels and sensors already installed, from leading brands, so there’s no rip-and-replace.'],
+  ['Can it run on government or restricted networks?', 'Yes. MonitoringHub can be deployed on-premises, in a private cloud or hybrid, on Windows or Linux. It is built in India by Intellve, which holds STQC, ISO 27001 and CMMI ML3 certification.'],
+  ['Which cities has Intellve worked with?', 'Varanasi Smart City, Thane Safe City, Aligarh Smart City and Dholera Smart City.'],
+] as const
+
+export default function IcccPage() {
+  return (
+    <>
+      <section className="px-4 pt-12 pb-20 lg:px-10 lg:pt-16 lg:pb-24">
+        <div className="mx-auto max-w-site">
+          <div className="grid gap-14 lg:grid-cols-[1fr_1.05fr] lg:items-center lg:gap-16">
+            <div>
+              <h1 className="text-display lg:max-xl:text-[2.875rem]">Integrated Command and Control, Proven in Cities.</h1>
+              <p className="mt-7 max-w-[54ch] text-body-lg text-muted-foreground">
+                Intellve has delivered Integrated Command and Control Centre (ICCC) software for India’s smart cities and
+                critical infrastructure. Today, Intellve ICCC has evolved into Intellve MonitoringHub, a Unified
+                Operational Intelligence platform for every city, campus and enterprise.
+              </p>
+              <div className="mt-9 flex flex-wrap gap-3">
+                <Button asChild variant="cta" size="pill">
+                  <Link href="/platform/monitoringhub">Explore MonitoringHub</Link>
+                </Button>
+                <Button asChild variant="quiet" size="pill">
+                  <Link href="/contact">Discuss Your ICCC Requirement</Link>
+                </Button>
+              </div>
+            </div>
+            <CommandWall />
+          </div>
+          <ul className="mt-14 flex flex-wrap gap-x-12 gap-y-3 border-t border-border pt-7 font-heading text-lg font-semibold">
+            <li>Varanasi Smart City command centre</li>
+            <li>20,000+ sites on MonitoringHub</li>
+            <li>STQC and ISO 27001 certified</li>
+          </ul>
+        </div>
+      </section>
+
+      <Section alt className={band}>
+        <SectionHeading title="Where a Command Centre Makes the Difference.">
+          An ICCC brings separate city or site systems into one centre, so operators see the whole picture and act
+          together.
+        </SectionHeading>
+        <dl className="grid gap-x-16 md:grid-cols-2">
+          {uses.map(([title, text]) => (
+            <div key={title} className="border-t border-border py-7">
+              <dt className="text-h3 font-heading">{title}</dt>
+              <dd className="mt-2 max-w-[52ch] text-muted-foreground">{text}</dd>
+            </div>
+          ))}
+        </dl>
+      </Section>
+
+      <Section className={band}>
+        <SectionHeading title="Where Intellve Has Delivered." />
+        <div className="grid gap-4 lg:grid-cols-[1.55fr_1fr]">
+          <Reveal className="rounded-lg bg-brand-tile p-7 text-brand-foreground sm:p-10 lg:p-12">
+            <h3 className="font-heading text-3xl leading-tight font-semibold tracking-tight">Varanasi Smart City</h3>
+            <p className="mt-5 max-w-[64ch] text-brand-foreground/85">
+              Intellve supplied and commissioned the ICCC software, including data analytics, for a city of 1.2 million
+              people across 163.8 sq km, completed in August 2020. The command centre brought together traffic control,
+              number-plate and red-light detection, facial recognition, public address, variable message boards,
+              digital maps, e-governance, environmental monitoring, solid waste management and smart parking.
+            </p>
+            <dl className="mt-10 grid gap-x-8 gap-y-7 border-t border-white/20 pt-8 sm:grid-cols-3">
+              {[
+                ['1.2 million', 'Residents served by the Varanasi command centre'],
+                ['163.8 sq km', 'City area covered'],
+                ['13 city systems', 'Brought into one command centre'],
+              ].map(([figure, label]) => (
+                <div key={figure} className="flex flex-col-reverse justify-end">
+                  <dt className="mt-2 text-sm leading-snug text-brand-foreground/85">{label}</dt>
+                  <dd className="font-heading text-2xl leading-none font-bold whitespace-nowrap">{figure}</dd>
+                </div>
+              ))}
+            </dl>
+          </Reveal>
+          <Reveal order={1} className="flex flex-col rounded-lg border border-border bg-card p-7 sm:p-10">
+            <h3 className="text-h3">City gas distribution</h3>
+            <p className="mt-3 text-muted-foreground">
+              An Intellve ICCC brought CCTV, fire alarms, video analytics and vehicle tracking from 45 sites and a
+              pipeline network onto one platform, with real-time safety alerts.
+            </p>
+            <p className="mt-auto pt-10">
+              <span className="block font-heading text-[clamp(3.5rem,7vw,5.5rem)] leading-none font-bold tracking-[-0.04em]">
+                <Counter value={45} /> sites
+              </span>
+              <span className="mt-3 block text-sm text-muted-foreground">City gas network monitored from one ICCC</span>
+            </p>
+          </Reveal>
+        </div>
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-x-10 gap-y-3">
+          <p className="text-muted-foreground">
+            Also trusted by: Thane Safe City, Aligarh Smart City and Dholera Smart City.
+          </p>
+          <ArrowLink href="/resources/case-studies">Read the Case Study</ArrowLink>
+        </div>
+      </Section>
+
+      <Section alt className={band}>
+        <div className="grid gap-12 lg:grid-cols-[1fr_1.45fr] lg:gap-20">
+          <div className="lg:sticky lg:top-32 lg:self-start">
+            <h2 className="text-h2">What ICCC Taught Us, Built Into MonitoringHub.</h2>
+            <p className="mt-5 max-w-[50ch] text-body-lg text-muted-foreground">
+              MonitoringHub carries that command-centre experience into a modular, browser-based platform that grows
+              site by site and works with any brand.
+            </p>
+            <p className="mt-5 max-w-[50ch] text-muted-foreground">
+              Add BroadcastHub for alerts by email, SMS or WhatsApp, and AssetHub for warranties and service history.
+              MonitoringHub offers 120+ integrations, with no software limit on sites or cameras.
+            </p>
+            <Button asChild variant="cta" size="pill" className="mt-8">
+              <Link href="/platform/monitoringhub">Explore MonitoringHub</Link>
+            </Button>
+          </div>
+          <ul>
+            {lessons.map(([hub, title, text]) => (
+              <li
+                key={hub}
+                className="group relative grid items-center gap-x-8 gap-y-4 border-t border-border py-7 lights-up last:border-b sm:grid-cols-[11rem_1fr]"
+              >
+                <HubArt hub={hub} className="max-w-44" />
+                <div>
+                  <h3 className="text-h3">{title}</h3>
+                  <p className="mt-2 text-muted-foreground">{text}</p>
+                  <ArrowLink href={`/platform/${hub.toLowerCase()}`} className="mt-1 after:absolute after:inset-0">
+                    Powered by {hub}
+                  </ArrowLink>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Section>
+
+      <Section className={band}>
+        <CtaStrip
+          title="Running a Command Centre? See MonitoringHub Live."
+          text="Share your sites and systems. We’ll show you MonitoringHub working on them."
+        >
+          <DemoButton />
+        </CtaStrip>
+        <div className="mt-20 grid gap-10 lg:mt-24 lg:grid-cols-[1fr_1.45fr] lg:gap-20">
+          <div>
+            <h2 className="text-h2">Explore MonitoringHub and More.</h2>
+            <Button asChild variant="quiet" size="pill" className="mt-8">
+              <Link href="/platform/integrations">See Integrations</Link>
+            </Button>
+          </div>
+          <ul>
+            {related.map(([title, text, href]) => (
+              <li key={href} className="group relative border-t border-border py-4 last:border-b">
+                <ArrowLink href={href} className="text-h3 after:absolute after:inset-0">
+                  {title}
+                </ArrowLink>
+                <p className="text-muted-foreground first-letter:uppercase">{text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Section>
+
+      <Section alt className={band}>
+        <Faqs title="Quick Answers." items={faqs} />
+      </Section>
+
+      <ClosingCta
+        className={band}
+        title="Have a Command Centre Requirement?"
+        text="Share your tender or scope. We’ll show you how Intellve and MonitoringHub can meet it."
+        actions={
+          <>
+            <DemoButton />
+            <Button asChild variant="quiet" size="pill" className="bg-background">
+              <Link href="/contact">Contact Us About ICCC</Link>
+            </Button>
+          </>
+        }
+      />
+    </>
+  )
+}
