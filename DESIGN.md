@@ -147,7 +147,7 @@ Precision controls, not candy: small corners, a hard 1px light along the top edg
 
 ### Links and controls
 
-- `TitleLink`: a heading that is the link, for lists where an `ActionLinkCta` would only repeat the title. A 1px cyan underline draws from the left, and its `ArrowRight` glides 4px and turns cyan.
+- `TitleLink`: a heading that is the link, for lists where an `ActionLinkCta` would only repeat the title. Same white words, cyan hover and `ChevronRight` (20px here), including on touch screens.
 - `TextLink`: `inline` (cyan, underlined) inside a sentence; `quiet` (muted, cyan on hover) in menus, footer, sitemap and contact details.
 - `IconButton`: a round 44px control with one icon. Always named with `aria-label` or sr-only text.
 - Choosing between views: `FilterPills`, `ExplorerTabs` or `GlideList`. Each marks its choice with one highlight that glides (`layoutId` and `spring`). Hover never looks the same as selected.
@@ -156,7 +156,7 @@ Precision controls, not candy: small corners, a hard 1px light along the top edg
 ### Iconography and line art
 
 - Lucide only, at stroke 1.75. `globals.css` sets this once for every icon, so never pass `strokeWidth`.
-- Icons are cyan when they label something and inherit the text colour inside a control. `ActionLinkCta` uses `ChevronRight`, `TitleLink` uses `ArrowRight`; `ArrowUpRight` is not used.
+- Icons are cyan when they label something and inherit the text colour inside a control. `ActionLinkCta` and `TitleLink` use `ChevronRight`, `PrimaryCta` and `BannerCta` use `ArrowRight`; `ArrowUpRight` is not used.
 - Schematics are geometric 1px SVG lines in `#252c5c`, turning `#1ba9d6` when their card is lit (`lights-up` and `--trace`). Where a schematic is the only content, its lines rest on the lighter `line-strong` or `input` so they stay visible.
 - A signal may run along a line three times, then stops.
 
@@ -168,7 +168,6 @@ Precision controls, not candy: small corners, a hard 1px light along the top edg
 | `tap` | Buttons under the finger |
 | `nudge(px)` | An icon sliding where the action leads |
 | `sheen` | Light crossing a button once, 0.9s |
-| `underline` | The line under a `TitleLink`, 0.35s |
 | `swap` / `leave` | Content replaced in place: 0.35s in, 0.15s out |
 | `enter(delay)` | Something appearing on load, 0.6s |
 | `reveal(order)` | Cards rising into view once, through `Reveal` |

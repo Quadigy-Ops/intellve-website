@@ -5,7 +5,7 @@ import { motion, type HTMLMotionProps } from 'motion/react'
 import Link from 'next/link'
 
 import { buttonVariants } from '@/components/ui/button'
-import { nudge, sheen, tap, tapSpring, underline } from '@/lib/motion-presets'
+import { nudge, sheen, tap, tapSpring } from '@/lib/motion-presets'
 import { cn } from '@/lib/utils'
 
 // The site's only buttons and call-to-action links. Which one to use: "Calls to action" in DESIGN.md.
@@ -21,7 +21,7 @@ const MotionLink = motion.create(Link)
 /** Pages go through the router. Files, mail, phone and in-page links stay plain, so `hashchange` still fires. */
 const isPage = (href: string, download?: unknown) => href.startsWith('/') && download === undefined
 
-// Icons, sheen and underline inside a motion trigger follow these labels. `whileFocus` answers keyboard focus only.
+// The icon and sheen inside a button follow these labels. `whileFocus` answers keyboard focus only.
 const states = { initial: 'rest', animate: 'rest', whileHover: 'hover', whileFocus: 'hover' }
 const press = { ...states, whileTap: tap, transition: tapSpring }
 
@@ -119,22 +119,20 @@ export function BannerCta({ className, children, ...props }: CtaProps) {
 
 const stretch =
   'after:absolute after:inset-0 after:z-10 after:rounded-lg focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-ring focus-visible:after:ring-inset'
-const reach = nudge(4)
 
-type ActionLinkProps = { href: string; /** Makes the link's `relative` card the target. */ stretched?: boolean } & React.ComponentProps<'a'>
+type LinkCtaProps = { href: string } & React.ComponentProps<'a'>
 
 /**
- * Every card, list, section and menu link: white words that turn cyan as a chevron fades in, on hover of the
- * link or its `group` card. Touch screens have no hover, so there the chevron always shows.
+ * What both typographic links share: white words that turn cyan as a chevron fades in, on hover of the link or
+ * its `group` card. Touch screens have no hover, so there the chevron always shows.
  */
-export function ActionLinkCta({ stretched, className, children, ...props }: ActionLinkProps) {
+function ChevronLink({ chevron, className, children, ...props }: LinkCtaProps & { chevron: string }) {
   const Tag = isPage(props.href, props.download) ? Link : 'a'
   return (
     <Tag
       {...props}
       className={cn(
-        'group/cta inline-flex w-fit items-center gap-1 font-heading text-sm font-medium text-white transition-colors duration-200 ease-out group-hover:text-primary hover:text-primary focus-visible:text-primary',
-        stretched ? stretch : 'relative rounded-sm outline-offset-8 before:absolute before:-inset-x-2 before:-inset-y-3',
+        'group/cta inline-flex w-fit items-center gap-1 font-heading text-white transition-colors duration-200 ease-out group-hover:text-primary hover:text-primary focus-visible:text-primary',
         className,
       )}
     >
@@ -143,37 +141,34 @@ export function ActionLinkCta({ stretched, className, children, ...props }: Acti
         aria-hidden
         strokeWidth={1.75}
         className={cn(
-          'size-4 shrink-0 transition-[opacity,translate] duration-200 ease-out motion-reduce:transition-none',
+          'shrink-0 transition-[opacity,translate] duration-200 ease-out motion-reduce:transition-none',
           '[@media(hover:hover)]:-translate-x-1.5 [@media(hover:hover)]:opacity-0',
           'group-hover:translate-x-0 group-hover:opacity-100 group-hover/cta:translate-x-0 group-hover/cta:opacity-100 group-focus-visible/cta:translate-x-0 group-focus-visible/cta:opacity-100',
+          chevron,
         )}
       />
     </Tag>
   )
 }
 
-/** A heading that is itself the link to its `relative` item, for lists where an ActionLinkCta would repeat the title. */
-export function TitleLink({ className, children, ...props }: AnchorProps) {
-  const Tag = isPage(props.href, props.download) ? MotionLink : motion.a
+/** Every card, list, section and menu link. `stretched` makes the link's `relative` card the target. */
+export function ActionLinkCta({ stretched, className, ...props }: LinkCtaProps & { stretched?: boolean }) {
   return (
-    // No tap scale here: it would shrink the item's click area mid-press.
-    <Tag
-      {...states}
+    <ChevronLink
       {...props}
-      className={cn('group/cta inline-flex w-fit items-center gap-2 font-heading text-h3 transition-colors duration-200 hover:text-white', stretch, className)}
-    >
-      <span className="relative">
-        {children}
-        <motion.span aria-hidden variants={underline} className="absolute inset-x-0 -bottom-0.5 h-px origin-left bg-primary" />
-      </span>
-      <MotionArrow
-        aria-hidden
-        strokeWidth={1.75}
-        variants={reach}
-        className="size-5 shrink-0 text-slate-400 transition-colors duration-200 group-hover/cta:text-primary group-focus-visible/cta:text-primary"
-      />
-    </Tag>
+      chevron="size-4"
+      className={cn(
+        'text-sm font-medium',
+        stretched ? stretch : 'relative rounded-sm outline-offset-8 before:absolute before:-inset-x-2 before:-inset-y-3',
+        className,
+      )}
+    />
   )
+}
+
+/** A heading that is itself the link to its `relative` item, for lists where an ActionLinkCta would repeat the title. */
+export function TitleLink({ className, ...props }: LinkCtaProps) {
+  return <ChevronLink {...props} chevron="size-5" className={cn('text-h3', stretch, className)} />
 }
 
 /** Links that aren't calls to action: `inline` inside a sentence, `quiet` in menus, footers and contact details. */

@@ -25,12 +25,6 @@ export const sheen = {
   hover: { x: '360%', opacity: 1, transition: { x: { duration: 0.9, ease }, opacity: { duration: 0 } } },
 }
 
-/** An underline drawing itself from the left. */
-export const underline = {
-  rest: { scaleX: 0, transition: { duration: 0.2, ease } },
-  hover: { scaleX: 1, transition: { duration: 0.35, ease } },
-}
-
 /** Content replaced in place: tab panels, menus, form fields. */
 export const swap = { duration: 0.35, ease } as const
 
