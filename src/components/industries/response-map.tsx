@@ -7,6 +7,7 @@ import { HubArt } from '@/components/home/hub-art'
 import { ActionLinkCta, TextLink } from '@/components/ui/intellve-ui'
 import type { Challenge, UseCase } from '@/content/industries'
 import { spring, swap } from '@/lib/motion-presets'
+import { useHoverIntent } from '@/lib/use-hover-intent'
 import { cn } from '@/lib/utils'
 
 /**
@@ -16,13 +17,18 @@ import { cn } from '@/lib/utils'
 export function ResponseMap({ challenges, useCases }: { challenges: readonly Challenge[]; useCases: readonly UseCase[] }) {
   const [active, setActive] = useState(0)
   const id = useId()
+  const hover = useHoverIntent('right')
   return (
     <ul className="lg:grid lg:grid-cols-[1fr_1.1fr] lg:gap-x-16">
       {challenges.map(({ title, text, answers }, index) => {
         const on = index === active
         return (
           <li key={title} className="lg:contents">
-            <div className="group relative border-t border-border py-5 lg:col-start-1" style={{ gridRow: index + 1 }}>
+            <div
+              {...hover(() => setActive(index))}
+              className="group relative border-t border-border py-5 transition-colors lg:col-start-1 lg:px-5 lg:hover:bg-card/60"
+              style={{ gridRow: index + 1 }}
+            >
               {on && (
                 <motion.span
                   layoutId={`${id}-line`}

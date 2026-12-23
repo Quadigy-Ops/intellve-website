@@ -9,6 +9,7 @@ import { FilterPills } from '@/components/home/filter-pills'
 import { categories, type Category } from '@/components/integrations/categories'
 import { ActionLinkCta } from '@/components/ui/intellve-ui'
 import { enter, leave, swap } from '@/lib/motion-presets'
+import { useHoverIntent } from '@/lib/use-hover-intent'
 import { cn } from '@/lib/utils'
 
 // Row centres on a 100 x 700 drawing, gathered into a narrower band where they meet the platform.
@@ -114,6 +115,7 @@ function Hub({ system, className }: { system: Category; className?: string }) {
  */
 export function SignalFlow() {
   const [active, setActive] = useState(categories[0].id)
+  const hover = useHoverIntent('right')
   const system = categories.find(({ id }) => id === active)!
 
   return (
@@ -135,6 +137,7 @@ export function SignalFlow() {
                 <button
                   type="button"
                   aria-pressed={on}
+                  {...hover(() => setActive(id))}
                   onClick={() => setActive(id)}
                   className={cn(
                     'group flex h-full min-h-[4.25rem] w-full cursor-pointer items-center gap-4 rounded-md border px-4 text-left transition-colors duration-300',

@@ -21,7 +21,7 @@ export function RoleIndustries({ industries }: { industries: readonly RoleIndust
             key={href}
             name={label}
             onActive={() => setActive(index)}
-            className="border-t border-border px-4 py-5 sm:px-6"
+            className="border-t border-border px-4 py-5 transition-colors hover:bg-card/60 sm:px-6"
             lightClassName="rounded-md bg-card"
           >
             <h3>

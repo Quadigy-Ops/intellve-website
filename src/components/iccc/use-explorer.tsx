@@ -5,6 +5,7 @@ import Image from 'next/image'
 import { useState } from 'react'
 
 import { enter } from '@/lib/motion-presets'
+import { useHoverIntent } from '@/lib/use-hover-intent'
 import { cn } from '@/lib/utils'
 
 const uses = [
@@ -19,6 +20,7 @@ const uses = [
 /** Six places an ICCC applies. All the text is always on the page; choosing one changes the picture. */
 export function UseExplorer() {
   const [active, setActive] = useState(0)
+  const hover = useHoverIntent('right')
   const image = uses[active][2]
   return (
     <div className="grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
@@ -28,8 +30,8 @@ export function UseExplorer() {
           return (
             <li
               key={title}
-              onPointerEnter={(event) => event.pointerType === 'mouse' && setActive(index)}
-              className="group relative border-t border-border py-5 last:border-b"
+              {...hover(() => setActive(index))}
+              className="group relative border-t border-border py-5 transition-colors last:border-b lg:px-5 lg:hover:bg-card/60"
             >
               <span aria-hidden className={cn('absolute -top-px left-0 h-px bg-primary transition-[width] duration-500 ease-out motion-reduce:transition-none max-lg:hidden', on ? 'w-full' : 'w-0')} />
               <h3>

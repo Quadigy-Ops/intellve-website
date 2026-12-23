@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from 'react'
 
 import { ResponsePreview } from '@/components/home/response-preview'
 import { ActionLinkCta } from '@/components/ui/intellve-ui'
+import { useHoverIntent } from '@/lib/use-hover-intent'
 import { cn } from '@/lib/utils'
 
 // Matches the `stage` variant in globals.css.
@@ -28,6 +29,7 @@ export function ResponseStepper() {
   const [held, setHeld] = useState(false)
   const progress = useMotionValue(0)
   const reduceMotion = useReducedMotion()
+  const hover = useHoverIntent('right')
   const inView = useInView(stage, { amount: 0.4 })
   const { scrollYProgress } = useScroll({ target: track, offset: ['start start', 'end end'] })
 
@@ -40,6 +42,8 @@ export function ResponseStepper() {
   useEffect(() => {
     if (reduceMotion || stopped) return progress.set(1)
     if (held || !inView) return
+    // A step chosen by pointing shows a full bar. Its time starts when the pointer leaves.
+    if (progress.get() === 1) progress.set(0)
     const controls = animate(progress, 1, {
       duration: SECONDS_PER_STEP * (1 - progress.get()),
       ease: 'linear',
@@ -91,9 +95,14 @@ export function ResponseStepper() {
                   return (
                     <li
                       key={step.title}
+                      {...hover(() => {
+                        if (on) return
+                        progress.set(1)
+                        setActive(index)
+                      })}
                       className={cn(
-                        'group relative rounded-md px-4 py-3.5 transition-colors hover:bg-card/70',
-                        on && 'bg-card/70',
+                        'group relative rounded-md px-4 py-3.5 transition-colors',
+                        on ? 'bg-card' : 'hover:bg-card/60',
                       )}
                     >
                       <span aria-hidden className="absolute inset-y-3.5 left-0 w-0.5 overflow-hidden rounded-full bg-border">

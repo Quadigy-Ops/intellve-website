@@ -9,12 +9,13 @@ import { icons } from '@/components/site/icons'
 import { ActionLinkCta, TextLink, TitleLink } from '@/components/ui/intellve-ui'
 import { swap } from '@/lib/motion-presets'
 import { featuredIndustries, hubs, otherIndustries, platformLinks, roles, type NavItem } from '@/lib/navigation'
+import { useHoverIntent } from '@/lib/use-hover-intent'
 import { cn } from '@/lib/utils'
 
 const titleClass = 'font-heading text-[0.9375rem] font-semibold'
 
 /** One destination in a menu: icon, name and a line about it. */
-function MenuRow({ link, ...props }: { link: NavItem } & Pick<React.ComponentProps<'a'>, 'onPointerEnter' | 'onFocus'>) {
+function MenuRow({ link, ...props }: { link: NavItem } & Omit<React.ComponentProps<'a'>, 'href' | 'className' | 'ref'>) {
   const Icon = icons[link.label]
   return (
     <Link
@@ -67,13 +68,14 @@ export function PlatformPanel() {
 
 export function IndustriesPanel() {
   const [preview, setPreview] = useState(0)
+  const hover = useHoverIntent('right')
   return (
     <div className="grid grid-cols-[1fr_22rem]">
       <div className="px-8 py-7">
         <ul className="grid grid-cols-2 gap-x-8">
           {featuredIndustries.map((industry, index) => (
             <li key={industry.href}>
-              <MenuRow link={industry} onPointerEnter={() => setPreview(index)} onFocus={() => setPreview(index)} />
+              <MenuRow link={industry} {...hover(() => setPreview(index))} onFocus={() => setPreview(index)} />
             </li>
           ))}
         </ul>

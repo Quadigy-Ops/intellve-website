@@ -6,6 +6,7 @@ import Image from 'next/image'
 import { useEffect, useState } from 'react'
 
 import { enter, spring } from '@/lib/motion-presets'
+import { useHoverIntent } from '@/lib/use-hover-intent'
 import { cn } from '@/lib/utils'
 
 import { LineIcon, type IconName } from './icons'
@@ -30,6 +31,7 @@ const lane = (index: number) => {
 export function HeroDiagram() {
   const [active, setActive] = useState(0)
   const [stage, setStage] = useState(1)
+  const hover = useHoverIntent('right')
 
   useEffect(() => {
     if (stage === 4) return
@@ -50,11 +52,11 @@ export function HeroDiagram() {
         <p className="col-start-3 pb-4 font-heading text-xs font-medium tracking-[0.1em] text-primary uppercase">One platform</p>
         <ul className="grid auto-rows-fr">
           {systems.map(([icon, name], index) => (
-            <li key={name} onPointerEnter={() => choose(index)} className="py-1 sm:py-1.5">
+            <li key={name} {...hover(() => choose(index))} onClick={() => choose(index)} className="cursor-pointer py-1 sm:py-1.5">
               <span
                 className={cn(
                   'flex h-full min-h-14 items-center gap-2 rounded-md border bg-card px-3 font-heading text-xs leading-tight font-medium transition-colors duration-300 sm:min-h-[4.25rem] sm:gap-3.5 sm:px-4 sm:text-[0.9375rem] lg:max-xl:gap-3 lg:max-xl:px-3 lg:max-xl:text-sm',
-                  index === active ? 'border-primary [--trace:var(--primary)]' : 'border-border text-muted-foreground',
+                  index === active ? 'border-primary [--trace:var(--primary)]' : 'border-border text-muted-foreground hover:bg-raised hover:text-foreground',
                 )}
               >
                 <LineIcon name={icon} className="size-5 sm:size-8" />

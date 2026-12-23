@@ -4,6 +4,7 @@ import { motion } from 'motion/react'
 import { createContext, use, useId, useState } from 'react'
 
 import { spring } from '@/lib/motion-presets'
+import { useHoverIntent } from '@/lib/use-hover-intent'
 import { cn } from '@/lib/utils'
 
 const GlideContext = createContext<{ id: string; active: string; setActive: (name: string) => void } | null>(null)
@@ -21,10 +22,11 @@ export function GlideList({ initial, className, children }: { initial: string; c
   )
 }
 
-/** Line art inside the lit item turns cyan. */
+/** Line art inside the lit item turns cyan. With `onActive`, which switches a preview to the right, the light waits for hover intent. */
 export function GlideItem({ name, onActive, className, lightClassName, children }: { name: string; onActive?: () => void; className?: string; lightClassName?: string; children: React.ReactNode }) {
   const { id, active, setActive } = use(GlideContext)!
   const on = active === name
+  const hover = useHoverIntent('right')
   const light = () => {
     setActive(name)
     onActive?.()
@@ -32,7 +34,7 @@ export function GlideItem({ name, onActive, className, lightClassName, children 
   return (
     <li
       data-active={on || undefined}
-      onPointerEnter={light}
+      {...(onActive ? { ...hover(light), onClick: light } : { onPointerEnter: light })}
       onFocus={light}
       className={cn('group relative isolate lights-up data-active:z-10 data-active:[--trace:var(--primary)]', className)}
     >

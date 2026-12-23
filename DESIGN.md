@@ -152,6 +152,7 @@ Precision controls, not candy: small corners, a hard 1px light along the top edg
 - `TextLink`: `inline` (cyan, underlined) inside a sentence; `quiet` (muted, cyan on hover) in menus, footer, sitemap and contact details.
 - `IconButton`: a round 44px control with one icon. Always named with `aria-label` or sr-only text.
 - Choosing between views: `FilterPills`, `ExplorerTabs` or `GlideList`. Each marks its choice with one highlight that glides (`layoutId` and `spring`). Hover never looks the same as selected.
+- Pointing chooses too, wherever a row, tab or pill switches a preview: `useHoverIntent` waits 90ms, and waits again while the pointer is on its way to the preview. Click, tap and keys act at once. Rows rest clear and take `card` at 60% on hover. Filters stay click-only, because they move the page.
 - Focus is a 2px cyan outline everywhere, midnight on the cyan banner. It plays the hover movement too.
 
 ### Iconography and line art

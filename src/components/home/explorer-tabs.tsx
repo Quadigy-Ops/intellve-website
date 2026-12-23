@@ -5,12 +5,13 @@ import { Tabs } from 'radix-ui'
 import { useId, useRef, useState } from 'react'
 
 import { spring, swap } from '@/lib/motion-presets'
+import { useHoverIntent } from '@/lib/use-hover-intent'
 import { cn } from '@/lib/utils'
 
 export type ExplorerTab = { value: string; label: string }
 
 /**
- * Horizontal tabs with a sliding indicator. Every panel stays in the HTML and shares one grid cell,
+ * Horizontal tabs with a sliding indicator, chosen by pointing, clicking or arrow keys. Every panel stays in the HTML and shares one grid cell,
  * so the section keeps its height when the tab changes.
  */
 export function ExplorerTabs({
@@ -33,6 +34,7 @@ export function ExplorerTabs({
   const [value, setValue] = useState(tabs[0].value)
   const scroller = useRef<HTMLDivElement>(null)
   const id = useId()
+  const hover = useHoverIntent('below')
 
   const change = (next: string) => {
     setValue(next)
@@ -65,7 +67,8 @@ export function ExplorerTabs({
               key={tab.value}
               value={tab.value}
               data-tab={tab.value}
-              className="relative flex min-h-14 shrink-0 items-center rounded-sm px-4 font-heading text-[0.9375rem] font-semibold whitespace-nowrap text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset group-data-[pointer]/list:focus-visible:ring-0 data-[state=active]:text-foreground"
+              {...hover(() => setValue(tab.value))}
+              className="relative flex min-h-14 shrink-0 cursor-pointer items-center rounded-sm px-4 font-heading text-[0.9375rem] font-semibold whitespace-nowrap text-muted-foreground transition-colors outline-none hover:bg-card/60 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset group-data-[pointer]/list:focus-visible:ring-0 data-[state=active]:text-foreground"
             >
               {value === tab.value && (
                 <motion.span

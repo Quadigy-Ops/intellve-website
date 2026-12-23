@@ -4,20 +4,25 @@ import { motion } from 'motion/react'
 import { useId } from 'react'
 
 import { spring } from '@/lib/motion-presets'
+import { useHoverIntent } from '@/lib/use-hover-intent'
 import { cn } from '@/lib/utils'
 
+/** Pills with one chosen. `preview` also lets pointing choose, for pills that switch a picture above them; never for filters, which move the page. */
 export function FilterPills({
   label,
   options,
   value,
   onChange,
+  preview = false,
 }: {
   label: string
   options: string[]
   value: string
   onChange: (value: string) => void
+  preview?: boolean
 }) {
   const id = useId()
+  const hover = useHoverIntent('above')
   return (
     <div role="group" aria-label={label} className="flex gap-2 max-md:-mx-(--gutter) max-md:overflow-x-auto max-md:px-(--gutter) max-md:py-1 max-md:[scrollbar-width:none] md:flex-wrap">
       {options.map((option) => {
@@ -27,10 +32,12 @@ export function FilterPills({
             key={option}
             type="button"
             aria-pressed={on}
+            {...(preview && hover(() => onChange(option)))}
             onClick={() => onChange(option)}
             className={cn(
               'relative min-h-11 shrink-0 cursor-pointer whitespace-nowrap rounded-full border border-border px-5 text-sm font-semibold transition-colors duration-200',
               on ? 'text-foreground' : 'text-muted-foreground hover:border-primary/60 hover:text-foreground',
+              preview && !on && 'hover:bg-card/60',
             )}
           >
             {on && (
