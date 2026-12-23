@@ -152,6 +152,7 @@ Precision controls, not candy: small corners, a hard 1px light along the top edg
 - `TitleLink`: a heading that is the link, for lists where an `ActionLinkCta` would only repeat the title. Same white words, cyan hover and `ChevronRight` (20px here), including on touch screens.
 - `TextLink`: `inline` (cyan, underlined) inside a sentence; `quiet` (muted, cyan on hover) in menus, footer, sitemap and contact details.
 - `IconButton`: a round 44px control with one icon. Always named with `aria-label` or sr-only text.
+- `ConsoleButton`: the control inside a sample console, flatter than a CTA. `key` is a small labelled button, `tile` a picture or cell, `line` a borderless row. `act` is the one cyan step that sends something. Never outside a console.
 - Choosing between views: `FilterPills`, `ExplorerTabs` or `GlideList`. Each marks its choice with one highlight that glides (`layoutId` and `spring`). Hover never looks the same as selected.
 - Pointing chooses too, wherever a row, tab or pill switches a preview: `useHoverIntent` waits 90ms, and waits again while the pointer is on its way to the preview. Click, tap and keys act at once. Rows rest clear and take `card` at 60% on hover. Filters stay click-only, because they move the page.
 - Focus is a 2px cyan outline everywhere, midnight on the cyan banner. It plays the hover movement too.
@@ -161,8 +162,15 @@ Precision controls, not candy: small corners, a hard 1px light along the top edg
 - Lucide only, at stroke 1.75. `globals.css` sets this once for every icon, so never pass `strokeWidth`.
 - Icons are cyan when they label something and inherit the text colour inside a control. `ActionLinkCta` and `TitleLink` use `ChevronRight`, `PrimaryCta` and `BannerCta` use `ArrowRight`; `ArrowUpRight` is not used.
 - Schematics are geometric 1px SVG lines in `#252c5c`, turning `#1ba9d6` when their card is lit (`lights-up` and `--trace`). Where a schematic is the only content, its lines rest on the lighter `line-strong` or `input` so they stay visible.
-- A signal may run along a line three times, then stops. The exceptions are the client-requested looping schematics: `RoleSchematic` (the role pages and the roles overview switcher) and `HubSchematic` (the eight Hub heroes). They are built from `src/components/site/schematic.tsx`, loop on the `loop` preset while on screen, have a pause button (WCAG 2.2.2) and hold a finished frame under reduced motion.
-- A Hub's capabilities each have a 240 x 120 drawing in `capability-art.tsx`: a resting line in `input`, and a cyan one that draws itself when its row is chosen in `CapabilityExplorer`.
+- A signal may run along a line three times, then stops. The exceptions are the client-requested looping schematics: `RoleSchematic` (the role pages and the roles overview switcher) and `HubSchematic` (beside the steps on the eight Hub pages). They are built from `src/components/site/schematic.tsx`, loop on the `loop` preset while on screen, have a pause button (WCAG 2.2.2) and hold a finished frame under reduced motion.
+- A Hub's capabilities each have a 240 x 120 drawing in `capability-art.tsx`. At rest its setting is `line` (`#252c5c`) and its key lines are `input`; in the lit cell all of it is cyan and the key lines draw themselves.
+
+### Hub pages
+
+- **Sample console** (`src/components/hubs/sim/`): each Hub hero ends in its own playable screen inside `Console`, which adds the Hub's name, a status line and the pause button. `useDemo` plays it while it is on screen, waits while the pointer or focus is inside, and stops on a click. Under reduced motion it holds its first frame. Each console loads only on its own page.
+- Every console is captioned as a sample. It shows only what the Hub's approved copy says it does: BroadcastHub uses email, SMS, WhatsApp and webhooks, not public address; VaultHub's audit log "can't be edited"; fire panels only send events, and an operator confirms every command.
+- **Capability bento** (`capability-bento.tsx`): twelve columns, a different arrangement for each Hub, with its strongest capability in a lead cell. One cell is lit through `GlideList`. New arrangements must fill their rows exactly.
+- **Without and with** (`before-after.tsx`): `ExplorerTabs` over the draft's "Sound Familiar?" questions, beside one drawing whose four loose lines join at the Hub.
 
 ### Motion
 
@@ -176,6 +184,7 @@ Precision controls, not candy: small corners, a hard 1px light along the top edg
 | `enter(delay)` | Something appearing on load, 0.6s |
 | `reveal(order)` | Cards rising into view once, through `Reveal` |
 | `draw(order)` | Line art drawing itself, 1s |
+| `deliver(order)` | A message crossing its channel in a sample console, 1.8s |
 | `loop(seconds)` | The clock of a looping schematic, endless and linear; its parts use `eased` |
 | `settle` | Hero photographs, 1.4s |
 | `filtered` | Cards joining or leaving a filtered list |

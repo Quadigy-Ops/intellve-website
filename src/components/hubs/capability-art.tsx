@@ -1,11 +1,6 @@
-'use client'
-
-import { motion, useReducedMotion } from 'motion/react'
-
 import { circle, elbow, frame, square } from '@/components/site/line-art'
-import { draw } from '@/lib/motion-presets'
 
-// One 240 x 120 drawing per capability: `rest` stays quiet, `lit` draws itself in cyan when its row is chosen.
+// One 240 x 120 drawing per capability: `rest` is the setting, `lit` the part that draws itself in cyan when its cell is lit.
 type Art = readonly [rest: string, lit: string]
 const range = (length: number) => Array.from({ length }, (_, index) => index)
 // Rounded, so the server and the browser write the same number.
@@ -78,19 +73,18 @@ const art = {
 
 export type CapabilityArt = keyof typeof art
 
-export function CapabilityDrawing({ name, on, className }: { name: CapabilityArt; on: boolean; className?: string }) {
+/** The setting rests in the border colour and its key lines a step brighter, so the picture still reads. In a lit cell every line takes `--trace`, and the key ones draw themselves. */
+export function CapabilityDrawing({ name, className }: { name: CapabilityArt; className?: string }) {
   const [rest, lit] = art[name]
-  const still = useReducedMotion()
   return (
     <svg aria-hidden viewBox="0 0 240 120" fill="none" className={className}>
-      <path d={rest} className="stroke-input" />
-      <motion.path
+      <path d={rest} className="stroke-(--trace) transition-[stroke,opacity] duration-300 group-data-active:opacity-60" />
+      <path d={lit} className="stroke-input transition-opacity duration-300 group-data-active:opacity-0" />
+      <path
         d={lit}
-        initial={false}
-        animate={{ pathLength: on ? 1 : 0, opacity: on ? 1 : 0 }}
-        transition={on && !still ? draw(0, 0.1) : { duration: 0 }}
-        strokeWidth={1.25}
-        className="stroke-primary"
+        pathLength={1}
+        strokeWidth={1.5}
+        className="stroke-primary opacity-0 [stroke-dasharray:1_1] [stroke-dashoffset:1] group-data-active:animate-draw-in group-data-active:opacity-100 motion-reduce:[stroke-dashoffset:0]"
       />
     </svg>
   )

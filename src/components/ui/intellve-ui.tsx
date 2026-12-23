@@ -200,3 +200,29 @@ export function IconButton({ bare, className, ...props }: { bare?: boolean } & R
     />
   )
 }
+
+/**
+ * A control inside a sample console, flatter than a CTA so it never competes with one. `key` is a small labelled button,
+ * `tile` a picture, row or cell that can be picked, `line` a borderless row in a list. `pressed` marks what is chosen; `act` is the one step that sends something.
+ */
+export function ConsoleButton({ shape = 'key', pressed, act, className, ...props }: { shape?: 'key' | 'tile' | 'line'; pressed?: boolean; act?: boolean } & React.ComponentProps<'button'>) {
+  return (
+    <button
+      type="button"
+      aria-pressed={pressed}
+      {...props}
+      className={cn(
+        'relative cursor-pointer rounded-sm border transition-colors duration-200 disabled:cursor-default',
+        shape === 'key' ? 'inline-flex min-h-11 items-center justify-center gap-2 px-3.5 text-sm font-medium' : 'text-left',
+        act
+          ? 'border-primary bg-primary font-semibold text-primary-foreground hover:border-primary-hover hover:bg-primary-hover'
+          : pressed
+            ? 'border-primary/70 bg-primary/10 text-foreground'
+            : shape === 'line'
+              ? 'border-transparent hover:bg-raised'
+              : 'border-border bg-background text-muted-foreground hover:border-line-strong hover:text-foreground',
+        className,
+      )}
+    />
+  )
+}

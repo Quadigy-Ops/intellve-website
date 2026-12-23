@@ -94,6 +94,11 @@
     --animate-lane-flow: lane-flow 2.4s linear infinite;
     --animate-tick-wave: tick-wave 0.5s ease-in-out;
     --animate-marquee: marquee 50s linear infinite;
+    /* The `draw` preset's timing, for line art lit from CSS. */
+    --animate-draw-in: draw-in 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    @keyframes draw-in {
+        to { stroke-dashoffset: 0; }
+    }
     @keyframes marquee {
         to { transform: translateX(-50%); }
     }
@@ -279,6 +284,42 @@
   background:
     linear-gradient(var(--background), var(--background)) padding-box,
     linear-gradient(120deg, var(--foreground), var(--input) 30%, var(--muted-foreground) 55%, var(--primary)) border-box;
+}
+
+/* The slider and tick box inside a sample console. */
+@utility console-range {
+  cursor: pointer;
+  appearance: none;
+  background: linear-gradient(var(--input), var(--input)) center / 100% 2px no-repeat;
+  &::-webkit-slider-thumb {
+    appearance: none;
+    width: 1rem;
+    height: 1rem;
+    border: 3px solid var(--card);
+    border-radius: 999px;
+    background: var(--primary);
+    outline: 1px solid var(--primary);
+  }
+  &::-moz-range-thumb {
+    width: 0.75rem;
+    height: 0.75rem;
+    border: 3px solid var(--card);
+    border-radius: 999px;
+    background: var(--primary);
+    outline: 1px solid var(--primary);
+  }
+}
+@utility console-check {
+  flex: none;
+  appearance: none;
+  cursor: pointer;
+  border: 1px solid var(--input);
+  border-radius: 4px;
+  &:checked {
+    border-color: var(--primary);
+    background: var(--primary)
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23070a1f' stroke-width='2'%3E%3Cpath d='M4 8.5 7 11l5-6'/%3E%3C/svg%3E") center / 100% no-repeat;
+  }
 }
 
 /* The one page container: header, hero, every section and the footer share it, so left edges line up. */

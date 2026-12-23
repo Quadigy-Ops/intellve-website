@@ -1,4 +1,5 @@
 import type { CapabilityArt } from '@/components/hubs/capability-art'
+import type { glyphs } from '@/components/site/line-art'
 import type { IndustryPage } from '@/content/industries'
 
 import { alarmHub } from './alarmhub'
@@ -10,6 +11,8 @@ import { pulseHub } from './pulsehub'
 import { vaultHub } from './vaulthub'
 import { watchHub } from './watchhub'
 
+type Four<T> = readonly [T, T, T, T]
+type Glyph = keyof typeof glyphs
 type Pair = readonly [title: string, text: string]
 export type HubSlug = 'watchhub' | 'alarmhub' | 'controlhub' | 'broadcasthub' | 'vaulthub' | 'insighthub' | 'pulsehub' | 'assethub'
 
@@ -19,8 +22,6 @@ export type Capability = {
   text: string
   stage: (typeof stages)[number]
   art: CapabilityArt
-  /** Position in `challenges` of the question this capability answers. */
-  answers?: number
 }
 
 /** One approved Hub copy draft, section by section. */
@@ -30,6 +31,12 @@ export type HubPage = {
   description: string
   hero: { title: string; text: string; proof: readonly string[]; /** How to read the drawing. */ schematic: string }
   challenges: readonly Pair[]
+  /** The questions again, by position in `challenges`, with the draft's own answer to each. */
+  compare: {
+    /** Four things that end in four places without the Hub, and in one with it. `after` is one short line per row. */
+    scene: { from: Four<Glyph>; before: Four<string>; after: readonly string[] }
+    answers: readonly (readonly [challenge: number, answer: string])[]
+  }
   capabilities: { title: string; items: readonly Capability[] }
   how: { title: string; text: string; steps: readonly Pair[]; roles: readonly Pair[] }
   /** The draft's "Works with" line, one Hub at a time. */

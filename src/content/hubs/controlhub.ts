@@ -21,15 +21,25 @@ export const controlHub: HubPage = {
     ['Does the siren even work?', 'Hooters and relays get tested only when something goes wrong.'],
     ['What does each callout cost?', 'Every trip to arm a panel or open a door costs time and money.'],
   ],
+  compare: {
+    scene: { from: ['panel', 'door', 'perimeter', 'branch'], before: ['Panel software', 'Door software', 'A test on site', 'A guard callout'], after: ['One', 'screen,', 'one log'] },
+    answers: [
+      [0, 'Arm the intrusion panel from any desk, on supported devices.'],
+      [1, 'Sound a siren from the camera view to warn an intruder off.'],
+      [2, 'Supported panels, doors and sirens on the screen your team uses for alerts.'],
+      [3, 'Each command is logged with the user, time, device and action.'],
+      [4, 'Send a test command without a site visit.'],
+    ],
+  },
   capabilities: {
     title: 'What You Can Do With ControlHub.',
     items: [
-      { stage: 'Monitors', art: 'test', answers: 4, title: 'Test devices from the desk', text: 'Send a test command to a panel, relay or hooter without a site visit.' },
-      { stage: 'Automates', art: 'log', answers: 3, title: 'See every command', text: 'Each command is confirmed before it’s sent, and logged with who sent what, where and when.' },
-      { stage: 'Resolves', art: 'shield', answers: 0, title: 'Arm and disarm remotely', text: 'Arm or disarm a site’s intrusion panel, or a single partition, from any desk.' },
-      { stage: 'Resolves', art: 'door', answers: 2, title: 'Lock down a door', text: 'Lock or unlock doors on supported access control, such as Gallagher.' },
-      { stage: 'Resolves', art: 'siren', answers: 1, title: 'Sound the alarm', text: 'Trigger a hooter or siren from the camera view to warn an intruder off.' },
-      { stage: 'Resolves', art: 'relay', answers: 5, title: 'Switch relay outputs', text: 'Trigger relay outputs to operate devices wired to a supported panel.' },
+      { stage: 'Monitors', art: 'test', title: 'Test devices from the desk', text: 'Send a test command to a panel, relay or hooter without a site visit.' },
+      { stage: 'Automates', art: 'log', title: 'See every command', text: 'Each command is confirmed before it’s sent, and logged with who sent what, where and when.' },
+      { stage: 'Resolves', art: 'shield', title: 'Arm and disarm remotely', text: 'Arm or disarm a site’s intrusion panel, or a single partition, from any desk.' },
+      { stage: 'Resolves', art: 'door', title: 'Lock down a door', text: 'Lock or unlock doors on supported access control, such as Gallagher.' },
+      { stage: 'Resolves', art: 'siren', title: 'Sound the alarm', text: 'Trigger a hooter or siren from the camera view to warn an intruder off.' },
+      { stage: 'Resolves', art: 'relay', title: 'Switch relay outputs', text: 'Trigger relay outputs to operate devices wired to a supported panel.' },
     ],
   },
   how: {

@@ -7,24 +7,26 @@ import { spring } from '@/lib/motion-presets'
 import { useHoverIntent } from '@/lib/use-hover-intent'
 import { cn } from '@/lib/utils'
 
-/** Pills with one chosen. `preview` also lets pointing choose, for pills that switch a picture above them; never for filters, which move the page. */
+/** Pills with one chosen. `preview` also lets pointing choose, for pills that switch a picture above them; never for filters, which move the page. `inset` keeps them inside a panel, wrapping, instead of running to the screen's edge on phones. */
 export function FilterPills({
   label,
   options,
   value,
   onChange,
   preview = false,
+  inset = false,
 }: {
   label: string
   options: string[]
   value: string
   onChange: (value: string) => void
   preview?: boolean
+  inset?: boolean
 }) {
   const id = useId()
   const hover = useHoverIntent('above')
   return (
-    <div role="group" aria-label={label} className="flex gap-2 max-md:-mx-(--gutter) max-md:overflow-x-auto max-md:px-(--gutter) max-md:py-1 max-md:[scrollbar-width:none] md:flex-wrap">
+    <div role="group" aria-label={label} className={cn('flex gap-2', inset ? 'flex-wrap' : 'max-md:-mx-(--gutter) max-md:overflow-x-auto max-md:px-(--gutter) max-md:py-1 max-md:[scrollbar-width:none] md:flex-wrap')}>
       {options.map((option) => {
         const on = option === value
         return (
