@@ -135,18 +135,19 @@ Precision controls, not candy: small corners, a hard 1px light along the top edg
 | `PrimaryCta` | The main action, one per section. Form submits. | Vertical cyan `#29b9e6` to `#148eb8`, white 35% top edge, midnight semibold, `ArrowRight` | Diagonal sheen crosses once, arrow moves 3px, cyan lifts slightly |
 | `SecondaryCta` | The alternative beside it. | `#0e1330` at 90%, 1px `#2d366b`, white 6% top edge, medium, `ChevronRight` | Border cyan at 70%, fill `#131a40`, chevron moves 3px |
 | `BannerCta` | The button on the filled-cyan `CtaBanner`, nowhere else. | Obsidian `#070a1f`, white text, white 15% border, white 12% top edge, `ArrowRight` | Sheen, arrow moves 3px, border to white 30% |
-| `ActionLinkCta` | Every card, list, section and menu link. | Words and an `ArrowRight`, 14px medium `slate-200`. No container, no dot. | 1px cyan underline draws from the left, arrow glides 4px and turns cyan, words go white |
+| `ActionLinkCta` | Every card, list, section and menu link. | White words, 14px medium. No underline, arrow, container or dot. | Words turn cyan while a cyan `ChevronRight` fades in from 6px left, 0.2s ease-out |
 
 - The three buttons press like a key: scale 0.985 and 1px down, on a spring (`tap`).
-- Icons say what happens. `SecondaryCta` swaps its chevron for `Download` on a file and `ChevronDown` when it shows more in place. `PrimaryCta` drops its arrow while a form is sending.
-- `ActionLinkCta stretched` makes the whole card the target, and its hover plays from anywhere on the card. The card is `relative` and adds `card-link`, which turns its border cyan; nothing between the card and the link may be positioned, or the target shrinks to it. It never scales: that would shrink the click area mid-press.
+- Icons say what happens. `SecondaryCta` swaps its chevron for `Download` on a file and `ChevronDown` when it shows more in place. `PrimaryCta` drops its arrow while a form is sending, and in the navbar, where `showArrow={false}` leaves plain text.
+- `ActionLinkCta stretched` makes the whole card the target, and its hover plays from anywhere on the card, as it does inside any `group` card. The card is `relative` and adds `card-link`, which turns its border cyan; nothing between the card and the link may be positioned, or the target shrinks to it. It never scales: that would shrink the click area mid-press.
+- The `ActionLinkCta` chevron hides at rest only where a pointer can hover (`hover: hover`). Touch screens always show it. Its space is reserved, so nothing shifts.
 - An unstretched `ActionLinkCta` is one line of text, so it carries an invisible 44px target. Leave 24px between two that may wrap.
 - The sheen is light on a surface, once per hover. Nothing shines on its own.
 - One filled-cyan panel per page, so at most one `BannerCta`.
 
 ### Links and controls
 
-- `TitleLink`: a heading that is the link, for lists where an `ActionLinkCta` would only repeat the title. Same underline and arrow.
+- `TitleLink`: a heading that is the link, for lists where an `ActionLinkCta` would only repeat the title. A 1px cyan underline draws from the left, and its `ArrowRight` glides 4px and turns cyan.
 - `TextLink`: `inline` (cyan, underlined) inside a sentence; `quiet` (muted, cyan on hover) in menus, footer, sitemap and contact details.
 - `IconButton`: a round 44px control with one icon. Always named with `aria-label` or sr-only text.
 - Choosing between views: `FilterPills`, `ExplorerTabs` or `GlideList`. Each marks its choice with one highlight that glides (`layoutId` and `spring`). Hover never looks the same as selected.
@@ -155,7 +156,7 @@ Precision controls, not candy: small corners, a hard 1px light along the top edg
 ### Iconography and line art
 
 - Lucide only, at stroke 1.75. `globals.css` sets this once for every icon, so never pass `strokeWidth`.
-- Icons are cyan when they label something and inherit the text colour inside a control. Site links use `ArrowRight`; `ArrowUpRight` is not used.
+- Icons are cyan when they label something and inherit the text colour inside a control. `ActionLinkCta` uses `ChevronRight`, `TitleLink` uses `ArrowRight`; `ArrowUpRight` is not used.
 - Schematics are geometric 1px SVG lines in `#252c5c`, turning `#1ba9d6` when their card is lit (`lights-up` and `--trace`). Where a schematic is the only content, its lines rest on the lighter `line-strong` or `input` so they stay visible.
 - A signal may run along a line three times, then stops.
 
@@ -167,7 +168,7 @@ Precision controls, not candy: small corners, a hard 1px light along the top edg
 | `tap` | Buttons under the finger |
 | `nudge(px)` | An icon sliding where the action leads |
 | `sheen` | Light crossing a button once, 0.9s |
-| `underline` | The line under an `ActionLinkCta`, 0.35s |
+| `underline` | The line under a `TitleLink`, 0.35s |
 | `swap` / `leave` | Content replaced in place: 0.35s in, 0.15s out |
 | `enter(delay)` | Something appearing on load, 0.6s |
 | `reveal(order)` | Cards rising into view once, through `Reveal` |

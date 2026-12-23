@@ -21,7 +21,7 @@ const MotionLink = motion.create(Link)
 /** Pages go through the router. Files, mail, phone and in-page links stay plain, so `hashchange` still fires. */
 const isPage = (href: string, download?: unknown) => href.startsWith('/') && download === undefined
 
-// Icons, sheen and underline inside a trigger follow these labels. `whileFocus` answers keyboard focus only.
+// Icons, sheen and underline inside a motion trigger follow these labels. `whileFocus` answers keyboard focus only.
 const states = { initial: 'rest', animate: 'rest', whileHover: 'hover', whileFocus: 'hover' }
 const press = { ...states, whileTap: tap, transition: tapSpring }
 
@@ -63,8 +63,8 @@ const MotionDownload = motion.create(Download)
 const forward = nudge(3)
 const down = nudge(0, 2)
 
-/** The main action, one per section: lit cyan metal. The arrow steps aside while a form is sending. */
-export function PrimaryCta({ className, children, ...props }: CtaProps) {
+/** The main action, one per section: lit cyan metal. No arrow in the navbar (`showArrow={false}`) or while a form is sending. */
+export function PrimaryCta({ showArrow = true, className, children, ...props }: CtaProps & { showArrow?: boolean }) {
   return (
     <Pressable
       {...props}
@@ -75,7 +75,7 @@ export function PrimaryCta({ className, children, ...props }: CtaProps) {
     >
       <Sheen className="via-white/35" />
       <span className="relative">{children}</span>
-      {!('disabled' in props && props.disabled) && (
+      {showArrow && !('disabled' in props && props.disabled) && (
         <MotionArrow aria-hidden strokeWidth={1.75} variants={forward} className="relative size-4" />
       )}
     </Pressable>
@@ -121,24 +121,46 @@ const stretch =
   'after:absolute after:inset-0 after:z-10 after:rounded-lg focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-ring focus-visible:after:ring-inset'
 const reach = nudge(4)
 
-type LinkCtaProps = AnchorProps & {
-  /** Makes the link's `relative` card the target. The hover then plays from anywhere on the card. */
-  stretched?: boolean
-}
+type ActionLinkProps = { href: string; /** Makes the link's `relative` card the target. */ stretched?: boolean } & React.ComponentProps<'a'>
 
-/** What both typographic links share: a line drawn under the words and an arrow that glides and lights up. */
-function Drawn({ stretched, arrow, className, children, ...props }: LinkCtaProps & { arrow: string }) {
-  const Tag = isPage(props.href, props.download) ? MotionLink : motion.a
+/**
+ * Every card, list, section and menu link: white words that turn cyan as a chevron fades in, on hover of the
+ * link or its `group` card. Touch screens have no hover, so there the chevron always shows.
+ */
+export function ActionLinkCta({ stretched, className, children, ...props }: ActionLinkProps) {
+  const Tag = isPage(props.href, props.download) ? Link : 'a'
   return (
     <Tag
-      {...states}
       {...props}
       className={cn(
-        'group/cta inline-flex w-fit items-center gap-2 font-heading transition-colors duration-200',
-        // No tap scale here: on a stretched link it would shrink the card's click area mid-press.
+        'group/cta inline-flex w-fit items-center gap-1 font-heading text-sm font-medium text-white transition-colors duration-200 ease-out group-hover:text-primary hover:text-primary focus-visible:text-primary',
         stretched ? stretch : 'relative rounded-sm outline-offset-8 before:absolute before:-inset-x-2 before:-inset-y-3',
         className,
       )}
+    >
+      <span>{children}</span>
+      <ChevronRight
+        aria-hidden
+        strokeWidth={1.75}
+        className={cn(
+          'size-4 shrink-0 transition-[opacity,translate] duration-200 ease-out motion-reduce:transition-none',
+          '[@media(hover:hover)]:-translate-x-1.5 [@media(hover:hover)]:opacity-0',
+          'group-hover:translate-x-0 group-hover:opacity-100 group-hover/cta:translate-x-0 group-hover/cta:opacity-100 group-focus-visible/cta:translate-x-0 group-focus-visible/cta:opacity-100',
+        )}
+      />
+    </Tag>
+  )
+}
+
+/** A heading that is itself the link to its `relative` item, for lists where an ActionLinkCta would repeat the title. */
+export function TitleLink({ className, children, ...props }: AnchorProps) {
+  const Tag = isPage(props.href, props.download) ? MotionLink : motion.a
+  return (
+    // No tap scale here: it would shrink the item's click area mid-press.
+    <Tag
+      {...states}
+      {...props}
+      className={cn('group/cta inline-flex w-fit items-center gap-2 font-heading text-h3 transition-colors duration-200 hover:text-white', stretch, className)}
     >
       <span className="relative">
         {children}
@@ -148,20 +170,10 @@ function Drawn({ stretched, arrow, className, children, ...props }: LinkCtaProps
         aria-hidden
         strokeWidth={1.75}
         variants={reach}
-        className={cn('shrink-0 text-slate-400 transition-colors duration-200 group-hover/cta:text-primary group-focus-visible/cta:text-primary', arrow)}
+        className="size-5 shrink-0 text-slate-400 transition-colors duration-200 group-hover/cta:text-primary group-focus-visible/cta:text-primary"
       />
     </Tag>
   )
-}
-
-/** Every card, list, section and menu link: words and an arrow, no container. */
-export function ActionLinkCta({ className, ...props }: LinkCtaProps) {
-  return <Drawn {...props} arrow="size-4" className={cn('text-sm font-medium text-slate-200 hover:text-white', className)} />
-}
-
-/** A heading that is itself the link to its `relative` item, for lists where an ActionLinkCta would repeat the title. */
-export function TitleLink({ className, ...props }: LinkCtaProps) {
-  return <Drawn {...props} stretched arrow="size-5" className={cn('text-h3 hover:text-white', className)} />
 }
 
 /** Links that aren't calls to action: `inline` inside a sentence, `quiet` in menus, footers and contact details. */
