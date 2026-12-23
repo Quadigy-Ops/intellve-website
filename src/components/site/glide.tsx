@@ -22,14 +22,18 @@ export function GlideList({ initial, className, children }: { initial: string; c
 }
 
 /** Line art inside the lit item turns cyan. */
-export function GlideItem({ name, className, lightClassName, children }: { name: string; className?: string; lightClassName?: string; children: React.ReactNode }) {
+export function GlideItem({ name, onActive, className, lightClassName, children }: { name: string; onActive?: () => void; className?: string; lightClassName?: string; children: React.ReactNode }) {
   const { id, active, setActive } = use(GlideContext)!
   const on = active === name
+  const light = () => {
+    setActive(name)
+    onActive?.()
+  }
   return (
     <li
       data-active={on || undefined}
-      onPointerEnter={() => setActive(name)}
-      onFocus={() => setActive(name)}
+      onPointerEnter={light}
+      onFocus={light}
       className={cn('group relative isolate lights-up data-active:z-10 data-active:[--trace:var(--primary)]', className)}
     >
       {on && (

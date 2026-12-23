@@ -1,6 +1,6 @@
 import { cn } from '@/lib/utils'
 
-// 1px line art, one drawing per Hub. `trace` lines take their colour from the card (see `lights-up`
+// 1px line art, one drawing per Hub, plus two for the platform beneath them. `trace` lines take their colour from the card (see `lights-up`
 // in globals.css): quiet at rest, cyan when the card is hovered, focused or pressed.
 const trace = 'stroke-(--trace) transition-[stroke] duration-300'
 const node = 'fill-card stroke-(--trace) transition-[stroke] duration-300'
@@ -143,6 +143,47 @@ function Asset() {
   )
 }
 
+/** Devices of different makes joining one platform. */
+function Connect() {
+  return (
+    <>
+      {[20, 52, 84, 116].map((y, index) => (
+        <g key={y}>
+          <path d={`M62 ${y} H96 L128 68`} className={trace} />
+          {index % 2 === 0 ? (
+            <rect x={34} y={y - 9} width={28} height={18} rx={3} className={node} />
+          ) : (
+            <circle cx={50} cy={y} r={10} className={node} />
+          )}
+          <circle cx={index % 2 === 0 ? 48 : 50} cy={y} r={2.5} className={spot} />
+        </g>
+      ))}
+      <path d="M128 68 H158" className="stroke-primary" />
+      <rect x={158} y={36} width={54} height={64} rx={6} className={node} />
+      <path d="M168 52 H202 M168 68 H202 M168 84 H190" className={trace} />
+      <circle cx={158} cy={68} r={3.5} className={spot} />
+    </>
+  )
+}
+
+/** One session, behind a lock. */
+function Secure() {
+  return (
+    <>
+      <rect x={40} y={20} width={160} height={96} rx={6} className={node} />
+      <path d="M40 38 H200" className={trace} />
+      {[50, 60, 70].map((x) => (
+        <circle key={x} cx={x} cy={29} r={2.5} className={node} />
+      ))}
+      <circle cx={120} cy={77} r={30} strokeDasharray="2 4" className={trace} />
+      <rect x={106} y={73} width={28} height={22} rx={3} className="stroke-primary" />
+      <path d="M111 73 V66 A9 9 0 0 1 129 66 V73" className="stroke-primary" />
+      <circle cx={120} cy={84} r={2.5} className={spot} />
+      <path d="M54 66 H78 M54 77 H72 M54 88 H78 M162 66 H186 M168 77 H186 M162 88 H186" className={trace} />
+    </>
+  )
+}
+
 const drawings: Record<string, () => React.JSX.Element> = {
   WatchHub: Watch,
   AlarmHub: Alarm,
@@ -152,6 +193,8 @@ const drawings: Record<string, () => React.JSX.Element> = {
   InsightHub: Insight,
   PulseHub: Pulse,
   AssetHub: Asset,
+  Connect,
+  Secure,
 }
 
 export function HubArt({ hub, className }: { hub: string; className?: string }) {

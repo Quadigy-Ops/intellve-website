@@ -4,13 +4,13 @@ import { motion } from 'motion/react'
 import { Fragment, useId, useState } from 'react'
 
 import { HubArt } from '@/components/home/hub-art'
-import { TextLink } from '@/components/ui/intellve-ui'
+import { ActionLinkCta, TextLink } from '@/components/ui/intellve-ui'
 import type { Challenge, UseCase } from '@/content/industries'
 import { spring, swap } from '@/lib/motion-presets'
 import { cn } from '@/lib/utils'
 
 /**
- * Six sector problems, each opening the MonitoringHub use cases that answer it: under the problem on
+ * Six problems from a sector or role draft, each opening the MonitoringHub use cases that answer it: under the problem on
  * phones, beside the list on desktop. All the text is in the HTML whichever one is open.
  */
 export function ResponseMap({ challenges, useCases }: { challenges: readonly Challenge[]; useCases: readonly UseCase[] }) {
@@ -74,24 +74,28 @@ export function ResponseMap({ challenges, useCases }: { challenges: readonly Cha
 }
 
 function Response({ useCase, pair, className }: { useCase: UseCase; pair: boolean; className?: string }) {
-  const { title, text, hubs } = useCase
+  const { title, text, hubs, art = hubs[0] } = useCase
   return (
     <div className={cn('lights-up [--rest:var(--input)]', pair && 'sm:grid sm:grid-cols-[11rem_1fr] sm:items-center sm:gap-8', className)}>
-      <HubArt hub={hubs[0]} className={pair ? 'max-w-44' : 'max-w-80 max-lg:max-w-56'} />
+      <HubArt hub={art} className={pair ? 'max-w-44' : 'max-w-80 max-lg:max-w-56'} />
       <div className={cn('mt-5', pair ? 'sm:mt-0' : 'lg:mt-8')}>
         <h4 className={cn('font-heading font-semibold tracking-tight', pair ? 'text-h3' : 'text-[1.75rem] leading-tight max-sm:text-h3')}>{title}</h4>
         <p className="mt-2 max-w-[48ch] text-muted-foreground">{text}</p>
-        <p className="mt-2 text-sm text-subtle-foreground">
-          Powered by{' '}
-          {hubs.map((hub, index) => (
-            <Fragment key={hub}>
-              {index > 0 && ' and '}
-              <TextLink href={`/platform/${hub.toLowerCase()}`} className="inline-flex min-h-11 items-center font-semibold">
-                {hub}
-              </TextLink>
-            </Fragment>
-          ))}
-        </p>
+        {hubs.length > 0 ? (
+          <p className="mt-2 text-sm text-subtle-foreground">
+            Powered by{' '}
+            {hubs.map((hub, index) => (
+              <Fragment key={hub}>
+                {index > 0 && ' and '}
+                <TextLink href={`/platform/${hub.toLowerCase()}`} className="inline-flex min-h-11 items-center font-semibold">
+                  {hub}
+                </TextLink>
+              </Fragment>
+            ))}
+          </p>
+        ) : (
+          <ActionLinkCta href="/platform/monitoringhub" className="mt-5">Explore MonitoringHub</ActionLinkCta>
+        )}
       </div>
     </div>
   )

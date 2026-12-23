@@ -12,7 +12,13 @@ import { transport } from './transport-infrastructure'
 import { warehousing } from './warehousing-logistics'
 
 type Pair = readonly [title: string, text: string]
-export type UseCase = { title: string; text: string; hubs: readonly string[] }
+export type UseCase = {
+  title: string
+  text: string
+  hubs: readonly string[]
+  /** The drawing for an answer that comes from the platform itself, not from a Hub. */
+  art?: string
+}
 export type Challenge = {
   title: string
   text: string

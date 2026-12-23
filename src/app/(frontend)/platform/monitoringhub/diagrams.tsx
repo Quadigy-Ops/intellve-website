@@ -1,9 +1,9 @@
 import { ArrowRight } from 'lucide-react'
 import Image from 'next/image'
 
+import { GlideItem, GlideList } from '@/components/site/glide'
 import { cn } from '@/lib/utils'
 
-import { GlideItem, GlideList } from './glide'
 import { LineIcon, type IconName } from './icons'
 
 const label = 'mb-4 font-heading text-xs font-medium tracking-[0.1em] uppercase'
