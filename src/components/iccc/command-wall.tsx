@@ -1,7 +1,7 @@
 'use client'
 
 import {
-  ChartNoAxesColumn, CircleParking, Landmark, Leaf, Map, Megaphone, OctagonX, ScanFace, ScanLine, SignpostBig, TrafficCone, Trash2,
+  ChartNoAxesColumn, CircleParking, Landmark, Leaf, Map, Megaphone, Network, OctagonX, ScanFace, ScanLine, SignpostBig, Smartphone, TrafficCone, Trash2,
   type LucideIcon,
 } from 'lucide-react'
 import { motion } from 'motion/react'
@@ -17,10 +17,10 @@ const TRAFFIC = 'Traffic'
 const SAFETY = 'Public safety'
 const CIVIC = 'Civic services'
 
-// The systems named in the approved Varanasi paragraph, in its order, with data analytics last.
-// The views only group them; maps and analytics serve every view.
+// The 13 systems in the client's note on Varanasi, in its order, then the data analytics module.
+// The views only group them; maps, the network and analytics serve every view.
 const systems: [name: string, icon: LucideIcon, views: string[]][] = [
-  ['Traffic control', TrafficCone, [TRAFFIC]],
+  ['Adaptive traffic control', TrafficCone, [TRAFFIC]],
   ['Number-plate detection', ScanLine, [TRAFFIC, SAFETY]],
   ['Red-light detection', OctagonX, [TRAFFIC]],
   ['Facial recognition', ScanFace, [SAFETY]],
@@ -28,13 +28,15 @@ const systems: [name: string, icon: LucideIcon, views: string[]][] = [
   ['Variable message boards', SignpostBig, [TRAFFIC]],
   ['Digital maps', Map, [TRAFFIC, SAFETY, CIVIC]],
   ['E-governance', Landmark, [CIVIC]],
-  ['Environmental monitoring', Leaf, [CIVIC]],
+  ['Mobile apps', Smartphone, [CIVIC]],
+  ['Environmental sensors', Leaf, [CIVIC]],
+  ['Network management', Network, [TRAFFIC, SAFETY, CIVIC]],
   ['Solid waste management', Trash2, [CIVIC]],
   ['Smart parking', CircleParking, [TRAFFIC]],
   ['Data analytics', ChartNoAxesColumn, [TRAFFIC, SAFETY, CIVIC]],
 ]
 
-/** A control-room video wall: one city across twelve screens. A view lights the systems it draws on. */
+/** A control-room video wall: one city across fourteen screens, two of them wide so that every row is full. A view lights the systems it draws on. */
 export function CommandWall() {
   const [view, setView] = useState(ALL)
   return (
@@ -49,7 +51,8 @@ export function CommandWall() {
             sizes="(min-width: 1024px) 48vw, 100vw"
             className="-z-10 object-cover object-[50%_60%]"
           />
-          <ul className="grid grid-cols-3 gap-1 sm:grid-cols-4">
+          {/* Three columns wherever the wall is narrow: on phones, and beside the text on small laptops. */}
+          <ul className="grid auto-rows-fr grid-cols-3 gap-1 sm:max-lg:grid-cols-4 xl:grid-cols-4">
             {systems.map(([name, Icon, views], index) => {
               const lit = view !== ALL && views.includes(view)
               const off = view !== ALL && !lit
@@ -58,8 +61,12 @@ export function CommandWall() {
                   key={name}
                   initial={{ backgroundColor: 'rgb(7 10 31 / 0.98)' }}
                   animate={{ backgroundColor: off ? 'rgb(7 10 31 / 0.93)' : lit ? 'rgb(7 10 31 / 0.6)' : 'rgb(7 10 31 / 0.74)' }}
-                  transition={enter(view === ALL ? 0.2 + ((index * 5) % 12) * 0.06 : index * 0.025)}
-                  className="relative flex aspect-[1/1.08] flex-col justify-between p-2 outline outline-4 outline-card sm:aspect-[4/3.4] sm:p-3.5"
+                  transition={enter(view === ALL ? 0.2 + ((index * 5) % 14) * 0.06 : index * 0.025)}
+                  className={cn(
+                    'relative flex min-h-26 flex-col justify-between gap-2 p-2 outline outline-4 outline-card sm:p-3.5 2xl:min-h-28',
+                    name === 'Data analytics' && 'col-span-2',
+                    name === 'Digital maps' && 'sm:max-lg:col-span-2 xl:col-span-2',
+                  )}
                 >
                   <span aria-hidden className={cn('absolute inset-0 border-2 border-primary transition-opacity duration-300', lit ? 'opacity-100' : 'opacity-0')} />
                   <Icon aria-hidden className={cn('size-5 transition-colors duration-300 xl:size-6', off ? 'text-subtle-foreground' : 'text-primary')} />
@@ -82,7 +89,7 @@ export function CommandWall() {
         <FilterPills preview label="Show the systems behind" options={[ALL, TRAFFIC, SAFETY, CIVIC]} value={view} onChange={setView} />
       </div>
       <figcaption className="mt-4 text-sm text-subtle-foreground">
-        Systems brought together in the Varanasi Smart City command centre. Creative illustration.
+        One example: the systems brought together for Varanasi Smart City. Creative illustration.
       </figcaption>
     </figure>
   )

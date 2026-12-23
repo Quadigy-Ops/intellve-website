@@ -117,10 +117,10 @@ export const smartCity: IndustryPage = {
     title: 'Proven in India’s Smart Cities.',
     text: ['For Varanasi Smart City, Intellve supplied and commissioned the Integrated Command and Control Centre (ICCC) software, with data analytics. It brought traffic control, number-plate and red-light detection, facial recognition, public address, smart parking and more into one command centre.', 'That city-scale experience is built into MonitoringHub.'],
     stats: [
-      ['1.2 million', 'Residents served by the Varanasi command centre'],
+      ['1.2 million', 'Population of Varanasi'],
       ['163.8 sq km', 'City area covered'],
-      ['August 2020', 'Command centre commissioned'],
-      ['14 city systems', 'Brought into one command centre'],
+      ['August 2020', 'Command centre completed'],
+      ['13 city systems', 'Brought into one command centre'],
     ],
     cta: {
       label: 'About Intellve ICCC',

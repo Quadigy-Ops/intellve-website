@@ -46,7 +46,7 @@ const details: Record<string, Details> = {
   'Smart City & Real Estate': {
     short: 'Smart City',
     group: 'Public & Logistics',
-    headline: '1.2 million residents served in Varanasi',
+    headline: 'A command centre for a city of 1.2 million',
     pain: ['Ten systems. Ten screens.', 'Surveillance, alarms and building systems each run separately, with no shared picture.'],
     hubs: ['WatchHub', 'AlarmHub', 'PulseHub'],
   },

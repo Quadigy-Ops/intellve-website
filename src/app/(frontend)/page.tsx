@@ -128,7 +128,7 @@ export default function HomePage() {
             <div className="mt-5 max-w-[60ch] space-y-5 text-muted-foreground">
               <p>
                 Intellve’s Integrated Command and Control Centre (ICCC) software runs smart-city and
-                critical-infrastructure operations, from Varanasi Smart City, commissioned in August 2020, to a
+                critical-infrastructure operations, from Varanasi Smart City, completed in August 2020, to a
                 45-site city gas network and a refinery with a 23 km perimeter.
               </p>
               <p>
