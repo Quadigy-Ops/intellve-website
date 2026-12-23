@@ -189,7 +189,7 @@ export default function IntegrationsPage() {
       </Section>
 
       <Section alt className={band}>
-        <Faqs title="Quick Answers" items={faqs} />
+        <Faqs items={faqs} />
       </Section>
 
       <ClosingCta

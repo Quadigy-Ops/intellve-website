@@ -231,7 +231,7 @@ export default function IcccPage() {
       </Section>
 
       <Section className={band}>
-        <Faqs title="Quick Answers." items={faqs} />
+        <Faqs items={faqs} />
       </Section>
 
       <ClosingCta

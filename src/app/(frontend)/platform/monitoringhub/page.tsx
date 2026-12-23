@@ -459,7 +459,7 @@ export default function MonitoringHubPage() {
       </Section>
 
       <Section className={band}>
-        <Faqs title="FAQ" items={faqs} />
+        <Faqs items={faqs} />
       </Section>
 
       <Section alt className={band}>

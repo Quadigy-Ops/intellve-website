@@ -141,7 +141,7 @@ export default async function HubDetailPage({ params }: Props) {
       </Section>
 
       <Section className={snugBand}>
-        <Faqs title="Quick Answers." items={faqs} />
+        <Faqs items={faqs} />
       </Section>
 
       <Section alt className={snugBand}>

@@ -102,7 +102,7 @@ export default function ContactPage() {
       </Section>
 
       <Section className={band}>
-        <Faqs title="Quick Answers." items={faqs} />
+        <Faqs items={faqs} />
       </Section>
     </>
   )

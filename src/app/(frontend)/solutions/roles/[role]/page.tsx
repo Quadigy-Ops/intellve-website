@@ -140,7 +140,7 @@ export default async function RoleDetailPage({ params }: Props) {
       </Section>
 
       <Section alt className={band}>
-        <Faqs title="Quick Answers." items={faqs} />
+        <Faqs items={faqs} />
       </Section>
 
       <Section className={band}>

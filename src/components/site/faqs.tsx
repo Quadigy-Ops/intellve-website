@@ -1,10 +1,10 @@
 import { Plus } from 'lucide-react'
 
-/** Native disclosures: they work without JavaScript, and the answers stay searchable in the page. */
-export function Faqs({ title, items }: { title: string; items: readonly (readonly [question: string, answer: string])[] }) {
+/** One title on every page, from the approved drafts. Native disclosures: they work without JavaScript, and the answers stay searchable in the page. */
+export function Faqs({ items }: { items: readonly (readonly [question: string, answer: string])[] }) {
   return (
     <div className="grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-20">
-      <h2 className="text-h2">{title}</h2>
+      <h2 className="text-h2">Quick Answers.</h2>
       <div>
         {items.map(([question, answer], index) => (
           <details key={question} name="faq" open={index === 0} className="group border-t border-border last:border-b">

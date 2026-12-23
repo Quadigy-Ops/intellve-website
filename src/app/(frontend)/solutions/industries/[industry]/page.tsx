@@ -131,7 +131,7 @@ export default async function IndustryPage({ params }: Props) {
       </Section>
 
       <Section alt className={snugBand}>
-        <Faqs title="Quick Answers." items={faqs} />
+        <Faqs items={faqs} />
       </Section>
 
       <Section className={snugBand}>

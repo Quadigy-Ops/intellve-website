@@ -170,7 +170,7 @@ export default function PartnersPage() {
       </Section>
 
       <Section className={band}>
-        <Faqs title="Quick Answers." items={faqs} />
+        <Faqs items={faqs} />
       </Section>
 
       <Section alt id="apply" className={cn(band, 'scroll-mt-16')}>
