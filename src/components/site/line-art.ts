@@ -13,3 +13,15 @@ export const glyphs = {
   panel: 'M-7 -9H7V9H-7ZM-3.5 -5H3.5M-3.5 -1H3.5M-1 5H1',
   api: 'M-4 -6L-9 0L-4 6M4 -6L9 0L4 6',
 }
+
+// Path builders. Everything is a path, so any shape can be traced or lit.
+export const circle = (x: number, y: number, r: number) => `M${x} ${y - r}A${r} ${r} 0 1 1 ${x - 0.01} ${y - r}`
+export const square = (x: number, y: number, half: number) => `M${x - half} ${y - half}H${x + half}V${y + half}H${x - half}Z`
+export const frame = (x: number, y: number, width: number, height: number, r = 8) =>
+  `M${x + r} ${y}H${x + width - r}Q${x + width} ${y} ${x + width} ${y + r}V${y + height - r}Q${x + width} ${y + height} ${x + width - r} ${y + height}H${x + r}Q${x} ${y + height} ${x} ${y + height - r}V${y + r}Q${x} ${y} ${x + r} ${y}Z`
+/** Across, up or down at `bend`, then across again, with rounded corners. */
+export const elbow = (x1: number, y1: number, bend: number, y2: number, x2: number) => {
+  if (y1 === y2) return `M${x1} ${y1}H${x2}`
+  const r = y2 > y1 ? 8 : -8
+  return `M${x1} ${y1}H${bend - 8}Q${bend} ${y1} ${bend} ${y1 + r}V${y2 - r}Q${bend} ${y2} ${bend + 8} ${y2}H${x2}`
+}

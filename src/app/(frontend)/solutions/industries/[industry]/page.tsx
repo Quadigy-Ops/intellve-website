@@ -10,7 +10,7 @@ import { ResponseMap } from '@/components/industries/response-map'
 import { CtaBanner, DemoButton } from '@/components/site/cta'
 import { Faqs } from '@/components/site/faqs'
 import { band, Section, SectionHeading } from '@/components/site/section'
-import { Compatibility, Stats, WhyIntellve } from '@/components/site/solution-sections'
+import { Compatibility, MeansForYou, Stats, WhyIntellve } from '@/components/site/solution-sections'
 import { StepLine } from '@/components/site/step-line'
 import { ActionLinkCta, SecondaryCta, TextLink } from '@/components/ui/intellve-ui'
 import { industryPages } from '@/content/industries'
@@ -77,17 +77,7 @@ export default async function IndustryPage({ params }: Props) {
       <Section id="how" className={cn(band, 'scroll-mt-16')}>
         <SectionHeading title={how.title}>{how.text}</SectionHeading>
         <StepLine steps={how.steps} />
-        <div className="mt-16 grid gap-x-20 gap-y-6 lg:mt-20 lg:grid-cols-[1fr_2fr]">
-          <h3 className="text-h3">What it means for you</h3>
-          <dl>
-            {how.roles.map(([role, text]) => (
-              <div key={role} className="grid gap-x-8 gap-y-1 border-t border-border py-5 last:border-b sm:grid-cols-[11rem_1fr]">
-                <dt className="font-heading font-semibold">{role}</dt>
-                <dd className="text-muted-foreground">{text}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
+        <MeansForYou roles={how.roles} />
       </Section>
 
       <Section alt className={band}>

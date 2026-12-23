@@ -70,6 +70,7 @@ export const legalLinks: NavLink[] = [
 export const liveRoutes = [
   '/',
   '/platform/monitoringhub',
+  ...hubs.map(({ href }) => href),
   '/platform/integrations',
   '/platform/intellve-iccc',
   '/solutions/industries',

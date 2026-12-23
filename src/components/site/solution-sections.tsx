@@ -5,7 +5,7 @@ import { SecondaryCta } from '@/components/ui/intellve-ui'
 import type { IndustryPage } from '@/content/industries'
 import { cn } from '@/lib/utils'
 
-// Sections the industry and role templates share.
+// Sections the industry, role and Hub templates share.
 
 /** Four approved results. The lead one takes the navy tile. */
 export function Stats({ stats: [lead, ...rest] }: { stats: readonly (readonly [figure: string, label: string])[] }) {
@@ -22,6 +22,23 @@ export function Stats({ stats: [lead, ...rest] }: { stats: readonly (readonly [f
         </Reveal>
       ))}
     </dl>
+  )
+}
+
+/** One line for each of the three decision-makers. */
+export function MeansForYou({ roles }: { roles: IndustryPage['how']['roles'] }) {
+  return (
+    <div className="mt-16 grid gap-x-20 gap-y-6 lg:mt-20 lg:grid-cols-[1fr_2fr]">
+      <h3 className="text-h3">What it means for you</h3>
+      <dl>
+        {roles.map(([role, text]) => (
+          <div key={role} className="grid gap-x-8 gap-y-1 border-t border-border py-5 last:border-b sm:grid-cols-[11rem_1fr]">
+            <dt className="font-heading font-semibold">{role}</dt>
+            <dd className="text-muted-foreground">{text}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
   )
 }
 
@@ -44,17 +61,19 @@ export function Compatibility({ title, text, items, cta = 'Check Compatibility' 
               <h3 className="text-h3">{title}</h3>
               <p className="mt-2 max-w-[68ch] text-muted-foreground">{text}</p>
             </div>
-            <div
-              className={cn(
-                'mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4',
-                brands.length === 5 && 'sm:grid-cols-5',
-                brands.length === 1 && 'sm:mt-0 sm:grid-cols-1',
-              )}
-            >
-              {brands.map((brand) => (
-                <BrandTile key={brand} name={brand} />
-              ))}
-            </div>
+            {brands.length > 0 && (
+              <div
+                className={cn(
+                  'mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4',
+                  brands.length === 5 && 'sm:grid-cols-5',
+                  brands.length === 1 && 'sm:mt-0 sm:grid-cols-1',
+                )}
+              >
+                {brands.map((brand) => (
+                  <BrandTile key={brand} name={brand} />
+                ))}
+              </div>
+            )}
           </li>
         ))}
       </ul>

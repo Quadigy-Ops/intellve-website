@@ -97,11 +97,11 @@ WCAG 2.1 AA. Keyboard navigable, visible focus, reduced motion honoured, respons
 - 2026-12-22: no standalone IntellveAI page yet. Feature it with a "Coming soon" badge on the home and MonitoringHub pages.
 - 2026-12-22: Contact, partner and integration forms save to one Payload collection, `enquiries`; demo requests stay in `demo-requests`.
 - 2026-12-23: The official phone number is +91 91360 55712. The one in the Contact draft (+91 91850 59712) is out of date.
+- 2026-12-23: Fire panels only send events. No page offers to arm, disarm or control one, whatever the brochure and ControlHub draft say.
 - 2026-12-22: Why Intellve and About stay out of navigation until the client sends content.
 
 ## Open Decisions
 
-- Fire panels: the brochure and ControlHub copy say they can be armed and disarmed; internal copy guidance says they only send events.
 - **[VERIFY WITH CLIENT]** Modbus, BACnet and OSDP support. No client document confirms them, so pages list ONVIF, RTSP, SIA and REST API only. OSDP still labels the sample access console in the homepage 4-step section (`src/components/home/response-preview.tsx`).
 - **Files to supply:** compatibility sheet (Integrations), and the Luxriot, Gallagher and Ajax videos (Partners). Their buttons are left off until then.
 - Copy not yet supplied for Why Intellve, About Us and Resources.

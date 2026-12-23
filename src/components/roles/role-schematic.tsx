@@ -1,66 +1,14 @@
 'use client'
 
-import { Pause, Play } from 'lucide-react'
-import { animate, AnimatePresence, motion, useInView, useMotionValue, useReducedMotion, useTransform, type MotionValue } from 'motion/react'
-import { useEffect, useRef, useState } from 'react'
+import { AnimatePresence, motion, useTransform } from 'motion/react'
 
-import { box, glyph, glyphs, lettering, wire } from '@/components/site/line-art'
-import { IconButton } from '@/components/ui/intellve-ui'
+import { box, circle, glyph, glyphs, lettering, square, wire } from '@/components/site/line-art'
+import { during, linear, Lit, Pulse, ramp, SchematicCard, Sheet, Trace, useLoop, type At, type Clock, type DrawingProps } from '@/components/site/schematic'
 import type { RoleSlug } from '@/content/roles'
 import { captions } from '@/content/roles/captions'
-import { eased, loop, swap } from '@/lib/motion-presets'
-import { cn } from '@/lib/utils'
+import { swap } from '@/lib/motion-presets'
 
-// One drawing per role on a 400 x 320 sheet, shown at up to 400px so a line stays 1px. Every moving part reads the
-// same clock, so a loop cannot drift, and its first and last frames match.
-type Clock = MotionValue<number>
-type At = (time: number) => number
-
-const clamp = (value: number) => Math.min(1, Math.max(0, value))
-const linear = (value: number, from: number, to: number) => clamp((value - from) / (to - from))
-const ramp = (value: number, from: number, to: number) => eased(linear(value, from, to))
-/** Up between `a` and `b`, down between `c` and `d`. */
-const during = (value: number, a: number, b: number, c: number, d: number) => ramp(value, a, b) * (1 - ramp(value, c, d))
-
-/** Counts turns while the drawing is on screen and not paused, and picks up where it stopped. Under reduced motion it rests on `still`. */
-function useLoop(paused: boolean, seconds: number, still: number, turns = 1) {
-  const ref = useRef<SVGSVGElement>(null)
-  const seen = useInView(ref)
-  const reduced = useReducedMotion()
-  const clock = useMotionValue(still)
-  useEffect(() => {
-    if (reduced) clock.set(still)
-    if (reduced || !seen || paused) return
-    const from = clock.get()
-    const playback = animate(clock, [0, turns], loop(seconds * turns))
-    playback.time = from * seconds
-    return () => playback.stop()
-  }, [clock, paused, reduced, seen, seconds, still, turns])
-  return { ref, clock }
-}
-
-type DrawingProps = { paused: boolean }
-/** The cyan copy of a line, as bright as `at` says. */
-function Lit({ clock, at, className, ...path }: { clock: Clock; at: At; d: string; transform?: string; className?: string }) {
-  return <motion.path {...path} style={{ opacity: useTransform(clock, at) }} className={cn('stroke-primary', className)} />
-}
-
-/** A line drawn as far as `at` says, then faded by `fade`. */
-function Trace({ clock, at, fade, d }: { clock: Clock; at: At; fade: At; d: string }) {
-  return <motion.path d={d} style={{ pathLength: useTransform(clock, at), opacity: useTransform(clock, fade) }} className="stroke-primary" />
-}
-
-/** A short signal travelling the length of a line as `at` goes from 0 to 1. */
-function Pulse({ clock, at, d, reach = 0.2 }: { clock: Clock; at: At; d: string; reach?: number }) {
-  const head = (time: number) => at(time) * (1 + reach)
-  const pathOffset = useTransform(clock, (time) => clamp(head(time) - reach))
-  const pathLength = useTransform(clock, (time) => clamp(head(time)) - clamp(head(time) - reach))
-  return <motion.path d={d} style={{ pathLength, pathOffset }} strokeWidth={2} className="stroke-primary-hover" />
-}
-
-const circle = (x: number, y: number, r: number) => `M${x} ${y - r}A${r} ${r} 0 1 1 ${x - 0.01} ${y - r}`
-const square = (x: number, y: number, half: number) => `M${x - half} ${y - half}H${x + half}V${y + half}H${x - half}Z`
-
+// One drawing per role, shown at up to 400px so a line stays 1px.
 // Security Head: a device raises an alert, command answers it by SOP inside 60 seconds, and it closes.
 const CORE = { x: 200, y: 170 }
 const devices = (['camera', 'door', 'perimeter'] as const).flatMap((kind, row) =>
@@ -244,14 +192,6 @@ function Gateway({ paused }: DrawingProps) {
   )
 }
 
-function Sheet({ ref, children }: { ref: React.Ref<SVGSVGElement>; children: React.ReactNode }) {
-  return (
-    <svg ref={ref} aria-hidden viewBox="0 0 400 320" fill="none" className="w-full max-w-[25rem]">
-      {children}
-    </svg>
-  )
-}
-
 const drawings: Record<RoleSlug, (props: DrawingProps) => React.ReactNode> = { 'security-head': Command, 'cfo-coo': Audit, 'it-facilities-lead': Gateway }
 
 /**
@@ -259,29 +199,26 @@ const drawings: Record<RoleSlug, (props: DrawingProps) => React.ReactNode> = { '
  * When `role` changes, the drawings cross-fade in the same card and a pause carries over. `result` puts the headline figure in the caption.
  */
 export function RoleSchematic({ role, result = false, className }: { role: RoleSlug; result?: boolean; className?: string }) {
-  const [paused, setPaused] = useState(false)
   const Drawing = drawings[role]
-  const Icon = paused ? Play : Pause
   const { figure, label, schematic } = captions[role]
   return (
     <figure className={className}>
-      <div className="relative grid place-items-center rounded-lg border border-border bg-card glow-edge p-3 max-xl:pb-11 sm:p-8 lg:max-xl:p-5 lg:max-xl:pb-11">
-        <AnimatePresence initial={false}>
-          <motion.div
-            key={role}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={swap}
-            className="grid w-full place-items-center [grid-area:1/1]"
-          >
-            <Drawing paused={paused} />
-          </motion.div>
-        </AnimatePresence>
-        <IconButton bare aria-label={paused ? 'Play animation' : 'Pause animation'} onClick={() => setPaused(!paused)} className="absolute right-1 bottom-1 motion-reduce:hidden">
-          <Icon aria-hidden className="size-4 opacity-60" />
-        </IconButton>
-      </div>
+      <SchematicCard className="max-xl:pb-11 sm:p-8 lg:max-xl:p-5 lg:max-xl:pb-11">
+        {(paused) => (
+          <AnimatePresence initial={false}>
+            <motion.div
+              key={role}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={swap}
+              className="grid w-full place-items-center [grid-area:1/1]"
+            >
+              <Drawing paused={paused} />
+            </motion.div>
+          </AnimatePresence>
+        )}
+      </SchematicCard>
       {result ? (
         <figcaption className="mt-5 grid gap-x-8 gap-y-3 sm:max-lg:grid-cols-[auto_1fr] xl:grid-cols-[auto_1fr]">
           <span>

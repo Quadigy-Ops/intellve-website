@@ -386,7 +386,7 @@ export default function MonitoringHubPage() {
         </div>
       </Section>
 
-      <Section className={cn(band, 'overflow-x-clip')}>
+      <Section id="hubs" className={cn(band, 'overflow-x-clip')}>
         <Heading title="Modular by Design. Built to Scale.">
           <span className="text-foreground">
             A Hub is a self-contained module of the platform, built for one operational job.
