@@ -6,6 +6,7 @@ import Image from 'next/image'
 import { Fragment } from 'react'
 
 import { AccessActivity, AlarmZones, CameraFeeds } from '@/components/home/console-previews'
+import { IllustrationNote } from '@/components/site/illustration-note'
 import { enter, leave, spring, swap } from '@/lib/motion-presets'
 import { cn } from '@/lib/utils'
 
@@ -257,7 +258,7 @@ export function ResponsePreview({ step }: { step: number }) {
           </AnimatePresence>
         </div>
       </div>
-      <figcaption className="mt-3 text-xs text-subtle-foreground">Sample alert, for illustration.</figcaption>
+      <figcaption className="mt-4 text-sm"><IllustrationNote /></figcaption>
     </figure>
   )
 }

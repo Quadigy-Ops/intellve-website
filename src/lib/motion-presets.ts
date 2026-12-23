@@ -44,7 +44,7 @@ export const enter = (delay = 0) => ({ duration: 0.6, delay, ease })
 /** Line art drawing itself. `order` staggers its lines. */
 export const draw = (order = 0, delay = 0) => ({ duration: 1, delay: delay + order * 0.07, ease })
 
-/** A message travelling along its channel in a sample console. */
+/** A message travelling along its channel in a playable illustration. */
 export const deliver = (order = 0) => ({ duration: 1.8, delay: order * 0.25, ease })
 
 /** The clock of a schematic that runs without end. Its parts add their own easing. */

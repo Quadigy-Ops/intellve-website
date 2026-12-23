@@ -2,11 +2,11 @@ import { BrandTile } from '@/components/integrations/brand-tile'
 import { GlideItem, GlideList } from '@/components/site/glide'
 import { cn } from '@/lib/utils'
 
-/** One line as the console would show it: what it is about, and its state. */
+/** One made-up record: what it is about, and its state. */
 export type SampleRow = readonly [item: string, state: string]
 export type Fact = { title: string; text: string; sample?: SampleRow; /** Shows the maker's logo in place of the title. */ brand?: boolean }
 
-/** Console lines under a rule, for a fact that a record shows better than a drawing. The state turns cyan while its cell is lit. */
+/** Example entries under a rule, for a fact that a record shows better than a drawing. The state turns cyan while its cell is lit. */
 export function SampleRows({ rows, className }: { rows: readonly SampleRow[]; className?: string }) {
   return (
     <div aria-hidden className={cn('divide-y divide-border border-t border-border text-sm', className)}>
@@ -24,12 +24,12 @@ export function SampleRows({ rows, className }: { rows: readonly SampleRow[]; cl
 export function SampleNote({ className }: { className?: string }) {
   return (
     <p aria-hidden className={cn('mt-4 text-sm text-subtle-foreground', className)}>
-      Console lines are samples, for illustration.
+      Example entries, for illustration only.
     </p>
   )
 }
 
-/** Short facts in one ruled panel, each with a line from the console where there is one. `cells` sit side by side, `rows` run down a column. */
+/** Short facts in one ruled panel, each with an example entry where there is one. `cells` sit side by side, `rows` run down a column. */
 export function FactPanel({ items, shape = 'cells', heading: Heading = 'h3', className }: { items: readonly Fact[]; shape?: 'cells' | 'rows'; heading?: 'h2' | 'h3' | 'h4'; className?: string }) {
   const cells = shape === 'cells'
   return (

@@ -152,7 +152,7 @@ Precision controls, not candy: small corners, a hard 1px light along the top edg
 - `TitleLink`: a heading that is the link, for lists where an `ActionLinkCta` would only repeat the title. Same white words, cyan hover and `ChevronRight` (20px here), including on touch screens.
 - `TextLink`: `inline` (cyan, underlined) inside a sentence; `quiet` (muted, cyan on hover) in menus, footer, sitemap and contact details. Without an `href` it is a button, for a small action such as "Clear all".
 - `IconButton`: a round 44px control with one icon. Always named with `aria-label` or sr-only text.
-- `ConsoleButton`: the control inside a sample console, flatter than a CTA. `key` is a small labelled button, `tile` a picture or cell, `line` a borderless row. `act` is the one cyan step that sends something. Never outside a console.
+- `ConsoleButton`: the control inside a playable illustration, flatter than a CTA. `key` is a small labelled button, `tile` a picture or cell, `line` a borderless row. `act` is the one cyan step that sends something. Never outside one.
 - Choosing between views: `FilterPills`, `ExplorerTabs` or `GlideList`. Each marks its choice with one highlight that glides (`layoutId` and `spring`). Hover never looks the same as selected.
 - Choosing several at once: `SelectTiles`, tick boxes drawn as the cells of a ruled panel, each with an icon and a live count. Used with the search field on Integrations, where the two narrow the list together. If the ticked systems hold no match but others do, say which.
 - Pointing chooses too, wherever a row, tab or pill switches a preview: `useHoverIntent` waits 90ms, and waits again while the pointer is on its way to the preview. Click, tap and keys act at once. Rows rest clear and take `card` at 60% on hover. Filters stay click-only, because they move the page.
@@ -164,13 +164,13 @@ Precision controls, not candy: small corners, a hard 1px light along the top edg
 - Icons are cyan when they label something and inherit the text colour inside a control. `ActionLinkCta` and `TitleLink` use `ChevronRight`, `PrimaryCta` and `BannerCta` use `ArrowRight`; `ArrowUpRight` is not used.
 - Schematics are geometric 1px SVG lines in `#252c5c`, turning `#1ba9d6` when their card is lit (`lights-up` and `--trace`). Where a schematic is the only content, its lines rest on the lighter `line-strong` or `input` so they stay visible.
 - A signal may run along a line three times, then stops. The exceptions are the client-requested looping schematics: `RoleSchematic` (the role pages and the roles overview switcher) and `HubSchematic` (beside the steps on the eight Hub pages). They are built from `src/components/site/schematic.tsx`, loop on the `loop` preset while on screen, have a pause button (WCAG 2.2.2) and hold a finished frame under reduced motion.
-- A Hub's lead capability has a 240 x 120 drawing in `capability-art.tsx`. At rest its setting is `input` and its key lines are cyan at 70%, so it reads before anyone points at it; in the lit cell all of it is cyan and the key lines draw themselves. The other capabilities show a line from the console (`sample` in the content file).
+- A Hub's lead capability has a 240 x 120 drawing in `capability-art.tsx`. At rest its setting is `input` and its key lines are cyan at 70%, so it reads before anyone points at it; in the lit cell all of it is cyan and the key lines draw themselves. The other capabilities show an example entry (`sample` in the content file).
 - Site layouts (`estate-diagram.tsx`) name real places from the sector's own copy, such as ATMs or wards, in sentence case. No invented codes ("Region 01", "Gate 04") and no technical-sounding captions.
 
 ### Hub pages
 
-- **Sample console** (`src/components/hubs/sim/`): each Hub hero ends in its own playable screen inside `Console`, which adds the Hub's name, a status line and the pause button. `useDemo` plays it while it is on screen, waits while the pointer or focus is inside, and stops on a click. Under reduced motion it holds its first frame. Each console loads only on its own page.
-- Every console is captioned as a sample. It shows only what the Hub's approved copy says it does: BroadcastHub uses email, SMS, WhatsApp and webhooks, not public address; VaultHub's audit log "can't be edited"; fire panels only send events, and an operator confirms every command.
+- **Playable illustration** (`src/components/hubs/sim/`): each Hub hero ends in its own playable illustration inside `Console`, which adds the Hub's name, a status line and the pause button. `useDemo` plays it while it is on screen, waits while the pointer or focus is inside, and stops on a click. Under reduced motion it holds its first frame. Each one loads only on its own page.
+- Every one is captioned with `IllustrationNote` ("Creative illustration, not a product screen."), as is the alert on Home. The client does not show real screenshots, so nothing on the site is called a sample screen, a console or a demo of the product. It shows only what the Hub's approved copy says it does: BroadcastHub uses email, SMS, WhatsApp and webhooks, not public address; VaultHub's audit log "can't be edited"; fire panels only send events, and an operator confirms every command.
 - **Capability bento** (`capability-bento.tsx`): three rows on twelve columns, a different arrangement for each Hub, with its strongest capability in a lead cell. Cells hug their content; never give them a fixed height. One cell is lit through `GlideList`. New arrangements must fill their rows exactly.
 - **Without and with** (`before-after.tsx`): `ExplorerTabs` over the draft's "Sound Familiar?" questions, beside one drawing whose four loose lines join at the Hub.
 
@@ -190,8 +190,8 @@ No dead panels: a card is as tall as its words and drawing need. Where a panel m
 
 A drawing stays only if it explains something words can't: how signals flow, how a site is laid out, the one capability a Hub leads with. Never add one to fill a card. Never set a run of short facts as plain bold labels over grey sentences beside an empty column either. Pick the treatment that fits, and don't use the same one twice in a row on a page:
 
-- **`FactPanel`**: one ruled panel. Each fact can end in a line from the console, such as "Rear entrance door: Locked" (`SampleRows`). `cells` side by side, `rows` down a narrow column. `brand` shows the maker's logo as the title.
-- **Sample lines** use made-up but ordinary records: a camera, a door, a ticket. Never a performance figure or anything that reads as a claim. `SampleNote` goes under every panel that has them. They are hidden from screen readers.
+- **`FactPanel`**: one ruled panel. Each fact can end in an example entry, such as "Rear entrance door: Locked" (`SampleRows`). `cells` side by side, `rows` down a narrow column. `brand` shows the maker's logo as the title.
+- **Example entries** use made-up but ordinary records: a camera, a door, a ticket. Never a performance figure or anything that reads as a claim. `SampleNote` goes under every panel that has them. They are hidden from screen readers.
 - **A checklist** (Integrations, "Before you start") for things to have ready.
 - **Customers' own logos** (`ClientBadges`, Partners) for who uses it. Cleared names only.
 - **`PhotoFacts`**: four facts beside a heading set on a photograph.
@@ -215,7 +215,7 @@ Wrap them in `isLive(href)` from `navigation.ts`. They stay hidden until the rou
 | `enter(delay)` | Something appearing on load, 0.6s |
 | `reveal(order)` | Cards rising into view once, through `Reveal` |
 | `draw(order)` | Line art drawing itself, 1s |
-| `deliver(order)` | A message crossing its channel in a sample console, 1.8s |
+| `deliver(order)` | A message crossing its channel in a playable illustration, 1.8s |
 | `loop(seconds)` | The clock of a looping schematic, endless and linear; its parts use `eased` |
 | `settle` | Hero photographs, 1.4s |
 | `filtered` | Cards joining or leaving a filtered list |
@@ -225,7 +225,7 @@ One curve, `ease` (0.16, 1, 0.3, 1). CSS hovers take 0.2s on controls and 0.3s o
 ## Do's and Don'ts
 
 - **Do** use cyan for every primary action, and keep violet for IntellveAI.
-- **Do** use real product UI, diagrams or typography; label any illustrative UI as a sample.
+- **Do** use diagrams, photography, typography and creative illustrations. **Don't** use or ask for real product screenshots, and don't describe an illustration as a sample of the product.
 - **Do** use lucide icons sparingly.
 - **Don't** hand-roll a button, link pill, spring or easing in a page.
 - **Don't** fill headlines or body text with the gradient.

@@ -286,7 +286,7 @@
     linear-gradient(120deg, var(--foreground), var(--input) 30%, var(--muted-foreground) 55%, var(--primary)) border-box;
 }
 
-/* The slider and tick box inside a sample console. */
+/* The slider and tick box inside a playable illustration. */
 @utility console-range {
   cursor: pointer;
   appearance: none;

@@ -69,7 +69,9 @@ Sources for claims: `docs/client-brief/MonitoringHub Brochure 2026.pdf` (officia
 
 - Integration brand logos: `public/brand/integrations/`. No files yet for Hikvision, CP Plus, Ajax and the other typeset brands.
 
-Not on hand: customer logo files, product UI screenshots, case-study documents, compatibility sheet, leader bios, testimonials.
+**No real product screenshots.** MonitoringHub does not want them on the site (client decision, 23 December 2026). Interface-like visuals are creative illustrations and must say so, without implying they resemble the product.
+
+Not on hand: customer logo files, case-study documents, compatibility sheet, leader bios, testimonials.
 
 ## Product Principles
 

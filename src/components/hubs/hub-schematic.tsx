@@ -22,7 +22,7 @@ export function HubSchematic({ hub, caption }: { hub: HubSlug; caption: string }
   return (
     <figure>
       <SchematicCard className="pb-11 sm:p-8 sm:pb-11 xl:px-12">{(paused) => <Drawing paused={paused} />}</SchematicCard>
-      <figcaption className="mt-4 text-sm text-pretty text-muted-foreground">{caption} Sample layout.</figcaption>
+      <figcaption className="mt-4 text-sm text-pretty text-muted-foreground">{caption} Creative illustration.</figcaption>
     </figure>
   )
 }

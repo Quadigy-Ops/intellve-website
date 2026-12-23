@@ -22,7 +22,7 @@ export type Capability = {
   title: string
   text: string
   stage: (typeof stages)[number]
-  /** The strongest capability is drawn large. The others show a line from the console instead. */
+  /** The strongest capability is drawn large. The others show an example entry instead. */
   art?: CapabilityArt
   sample?: SampleRow
 }

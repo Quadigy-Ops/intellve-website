@@ -16,7 +16,7 @@ const consoles: Record<HubSlug, React.ComponentType> = {
   assethub: dynamic(() => import('./asset').then((file) => file.AssetConsole)),
 }
 
-/** The Hub's own sample console, playable by pointer, touch and keyboard. */
+/** The Hub's own illustration, playable by pointer, touch and keyboard. */
 export function HubConsole({ hub }: { hub: HubSlug }) {
   const Playable = consoles[hub]
   return <Playable />

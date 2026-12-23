@@ -82,7 +82,7 @@ export function CommandWall() {
         <FilterPills preview label="Show the systems behind" options={[ALL, TRAFFIC, SAFETY, CIVIC]} value={view} onChange={setView} />
       </div>
       <figcaption className="mt-4 text-sm text-subtle-foreground">
-        Systems brought together in the Varanasi Smart City command centre.
+        Systems brought together in the Varanasi Smart City command centre. Creative illustration.
       </figcaption>
     </figure>
   )

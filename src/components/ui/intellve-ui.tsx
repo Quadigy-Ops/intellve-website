@@ -201,7 +201,7 @@ export function IconButton({ bare, className, ...props }: { bare?: boolean } & R
 }
 
 /**
- * A control inside a sample console, flatter than a CTA so it never competes with one. `key` is a small labelled button,
+ * A control inside a playable illustration, flatter than a CTA so it never competes with one. `key` is a small labelled button,
  * `tile` a picture, row or cell that can be picked, `line` a borderless row in a list. `pressed` marks what is chosen; `act` is the one step that sends something.
  */
 export function ConsoleButton({ shape = 'key', pressed, act, className, ...props }: { shape?: 'key' | 'tile' | 'line'; pressed?: boolean; act?: boolean } & React.ComponentProps<'button'>) {

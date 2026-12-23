@@ -5,13 +5,14 @@ import { useInView, useReducedMotion } from 'motion/react'
 import Image from 'next/image'
 import { useEffect, useEffectEvent, useRef, useState, useSyncExternalStore } from 'react'
 
+import { IllustrationNote } from '@/components/site/illustration-note'
 import { IconButton } from '@/components/ui/intellve-ui'
 import { cn } from '@/lib/utils'
 
 const subscribeNever = () => () => {}
 
 /**
- * Plays a sample console by itself, one tick at a time, while it is on screen. The visitor always wins: it waits while the
+ * Plays an illustration by itself, one tick at a time, while it is on screen. The visitor always wins: it waits while the
  * pointer or focus is inside, and a click stops it. `live` consoles keep their own time, so there only the pause button stops them.
  * Under reduced motion it stays on the first tick, which must be a frame worth reading.
  */
@@ -41,18 +42,18 @@ export function useDemo({ first = 0, steps = Infinity, seconds, live = false, on
 }
 export type Demo = ReturnType<typeof useDemo>
 
-/** The window a sample console runs in: the Hub's name, its status line and the pause button WCAG 2.2.2 asks for. */
+/** The frame a Hub's playable illustration runs in: the Hub's name, its status line and the pause button WCAG 2.2.2 asks for. */
 export function Console({ hub, demo, status, caption, className, children }: { hub: string; demo: Demo; status: React.ReactNode; caption: string; className?: string; children: React.ReactNode }) {
   const { ref, live, paused, setPaused, setHeld } = demo
   const Icon = paused ? Play : Pause
   return (
-    <figure ref={ref} aria-label={`Sample ${hub} screen`}>
+    <figure ref={ref} aria-label={`${hub}, creative illustration`}>
       <div className="overflow-hidden rounded-lg border border-border bg-card glow-edge shadow-[0_24px_60px_rgb(0_0_0/0.45)]">
         <div className="flex min-h-13 items-center gap-3 border-b border-border pr-1 pl-4 sm:pl-5">
           <Image src="/monitoringhub/mark.png" alt="" width={34} height={18} />
           <p className="font-heading text-sm font-semibold">{hub}</p>
           <div className="ml-auto text-right text-xs text-muted-foreground tabular-nums motion-reduce:pr-3 sm:text-sm">{status}</div>
-          <IconButton bare aria-label={paused ? 'Play demo' : 'Pause demo'} onClick={() => setPaused(!paused)} className="motion-reduce:hidden">
+          <IconButton bare aria-label={paused ? 'Play illustration' : 'Pause illustration'} onClick={() => setPaused(!paused)} className="motion-reduce:hidden">
             <Icon aria-hidden className="size-4 opacity-60" />
           </IconButton>
         </div>
@@ -67,7 +68,10 @@ export function Console({ hub, demo, status, caption, className, children }: { h
           {children}
         </div>
       </div>
-      <figcaption className="mt-4 text-sm text-pretty text-muted-foreground">{caption} Sample screen and data, for illustration.</figcaption>
+      <figcaption className="mt-4 space-y-1 text-sm text-pretty text-muted-foreground">
+        <IllustrationNote />
+        <span className="block">{caption}</span>
+      </figcaption>
     </figure>
   )
 }
