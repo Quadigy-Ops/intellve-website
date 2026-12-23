@@ -9,6 +9,7 @@ import { RoleSchematic } from '@/components/roles/role-schematic'
 import { RoleIndustries } from '@/components/roles/role-industries'
 import { CtaBanner, DemoButton } from '@/components/site/cta'
 import { Faqs } from '@/components/site/faqs'
+import { DrawnPanel } from '@/components/site/drawn-panel'
 import { band, Section, SectionHeading } from '@/components/site/section'
 import { Compatibility, Stats, WhyIntellve } from '@/components/site/solution-sections'
 import { StepLine } from '@/components/site/step-line'
@@ -92,15 +93,8 @@ export default async function RoleDetailPage({ params }: Props) {
       <Section alt className={band}>
         <SectionHeading title={challenges.title} className="mb-10" />
         <ResponseMap challenges={challenges.items} useCases={[...useCases.items, ...platform]} />
-        <h3 className="mt-16 text-h3 lg:mt-20">What it means for you</h3>
-        <dl className="mt-6 grid gap-x-12 lg:grid-cols-3">
-          {outcomes.map(([term, text]) => (
-            <div key={term} className="border-t border-primary py-5">
-              <dt className="font-heading text-[1.75rem] leading-tight font-semibold tracking-tight">{term}</dt>
-              <dd className="mt-2 max-w-[44ch] text-muted-foreground">{text}</dd>
-            </div>
-          ))}
-        </dl>
+        <h3 className="mt-14 text-h3 lg:mt-16">What it means for you</h3>
+        <DrawnPanel heading="h4" items={outcomes} className="mt-6" />
       </Section>
 
       <Section className={band}>

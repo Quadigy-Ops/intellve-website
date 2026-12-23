@@ -5,6 +5,7 @@ import { RoleCards } from '@/components/roles/role-cards'
 import { RoleSwitcher } from '@/components/roles/role-switcher'
 import { SharedAlert } from '@/components/roles/shared-alert'
 import { CtaBanner } from '@/components/site/cta'
+import { type Drawn, DrawnPanel } from '@/components/site/drawn-panel'
 import { band, Section, SectionHeading } from '@/components/site/section'
 import { ActionLinkCta, PrimaryCta, SecondaryCta } from '@/components/ui/intellve-ui'
 
@@ -16,10 +17,10 @@ export const metadata: Metadata = {
   alternates: { canonical: '/solutions/roles' },
 }
 
-const governance = [
-  ['Role-based access', 'Each team sees only the sites and actions it is responsible for.'],
-  ['Every action on record', 'Audit logs that can’t be edited.'],
-  ['Deploy your way', 'On-premises, private cloud, software as a service (SaaS) or hybrid.'],
+const governance: Drawn[] = [
+  { title: 'Role-based access', text: 'Each team sees only the sites and actions it is responsible for.', art: 'group' },
+  { title: 'Every action on record', text: 'Audit logs that can’t be edited.', art: 'log' },
+  { title: 'Deploy your way', text: 'On-premises, private cloud, software as a service (SaaS) or hybrid.', art: 'deploy' },
 ]
 
 export default function RolesPage() {
@@ -73,14 +74,7 @@ export default function RolesPage() {
             </p>
             <ActionLinkCta href="/platform/integrations" className="mt-5">Check Compatibility</ActionLinkCta>
           </div>
-          <dl>
-            {governance.map(([term, text]) => (
-              <div key={term} className="grid gap-x-8 gap-y-1 border-t border-border py-5 last:border-b sm:grid-cols-[13rem_1fr]">
-                <dt className="font-heading font-semibold">{term}</dt>
-                <dd className="text-muted-foreground">{text}</dd>
-              </div>
-            ))}
-          </dl>
+          <DrawnPanel shape="rows" heading="h4" items={governance} />
         </div>
       </Section>
 

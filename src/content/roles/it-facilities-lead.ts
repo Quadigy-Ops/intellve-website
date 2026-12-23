@@ -25,9 +25,9 @@ export const itFacilitiesLead: RolePage = {
     { title: 'Secure access', text: 'Encrypted credentials and connections, one session per user and account lockout.', hubs: [], art: 'Secure' },
   ],
   outcomes: [
-    ['Every device', 'One health view, across brands and sites.'],
-    ['Every fault', 'Ticketed and tracked to closure.'],
-    ['Every site', 'Checked remotely, with fewer site visits.'],
+    { title: 'Every device', text: 'One health view, across brands and sites.', art: 'devices' },
+    { title: 'Every fault', text: 'Ticketed and tracked to closure.', art: 'ticket' },
+    { title: 'Every site', text: 'Checked remotely, with fewer site visits.', art: 'drill' },
   ],
   how: {
     title: 'How MonitoringHub Works for IT and Facilities.',

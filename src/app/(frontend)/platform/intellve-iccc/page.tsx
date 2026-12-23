@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 
 import { Counter } from '@/components/home/counter'
 import { HubArt } from '@/components/home/hub-art'
@@ -33,11 +34,11 @@ const lessons = [
 ] as const
 
 const related = [
-  ['MonitoringHub', 'the platform and all its Hubs.', '/platform/monitoringhub'],
-  ['Smart City & Real Estate', 'MonitoringHub for wards, townships and property portfolios.', '/solutions/industries/smart-city-real-estate'],
-  ['Energy, Oil & Utilities', 'monitoring for plants, pipelines and city gas networks.', '/solutions/industries/energy-oil-utilities'],
-  ['Transport & Infrastructure', 'stations, depots and networks, monitored centrally.', '/solutions/industries/transport-infrastructure'],
-  ['Integrations', 'the cameras, panels and sensors MonitoringHub connects to.', '/platform/integrations'],
+  ['MonitoringHub', 'the platform and all its Hubs.', '/platform/monitoringhub', '/home/connected-operations.webp'],
+  ['Smart City & Real Estate', 'MonitoringHub for wards, townships and property portfolios.', '/solutions/industries/smart-city-real-estate', '/industries/city.webp'],
+  ['Energy, Oil & Utilities', 'monitoring for plants, pipelines and city gas networks.', '/solutions/industries/energy-oil-utilities', '/industries/energy.webp'],
+  ['Transport & Infrastructure', 'stations, depots and networks, monitored centrally.', '/solutions/industries/transport-infrastructure', '/industries/transport.webp'],
+  ['Integrations', 'the cameras, panels and sensors MonitoringHub connects to.', '/platform/integrations', '/home/server-aisle.webp'],
 ] as const
 
 const faqs = [
@@ -165,7 +166,7 @@ export default function IcccPage() {
             {lessons.map(([hub, title, text]) => (
               <li
                 key={hub}
-                className="group relative grid items-center gap-x-8 gap-y-4 border-t border-border py-7 lights-up last:border-b sm:grid-cols-[11rem_1fr]"
+                className="group relative grid items-center gap-x-8 gap-y-4 border-t border-border py-7 lights-up [--rest:var(--input)] last:border-b sm:grid-cols-[11rem_1fr]"
               >
                 <HubArt hub={hub} className="max-w-44" />
                 <div>
@@ -196,22 +197,36 @@ export default function IcccPage() {
         >
           <DemoButton />
         </CtaStrip>
-        <div className="mt-20 grid gap-10 lg:mt-24 lg:grid-cols-[1fr_1.45fr] lg:gap-20">
-          <div>
-            <h2 className="text-h2">Explore MonitoringHub and More.</h2>
-            <SecondaryCta href="/platform/integrations" className="mt-8">See Integrations</SecondaryCta>
-          </div>
-          <ul>
-            {related.map(([title, text, href]) => (
-              <li key={href} className="group relative border-t border-border py-4 last:border-b">
-                <TitleLink href={href}>
-                  {title}
-                </TitleLink>
-                <p className="text-muted-foreground first-letter:uppercase">{text}</p>
-              </li>
-            ))}
-          </ul>
+        <div className="mt-20 mb-10 flex flex-wrap items-end justify-between gap-x-10 gap-y-6 lg:mt-24">
+          <h2 className="text-h2">Explore MonitoringHub and More.</h2>
+          <SecondaryCta href="/platform/integrations">See Integrations</SecondaryCta>
         </div>
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
+          {related.map(([title, text, href, photo], index) => (
+            <li
+              key={href}
+              className={cn(
+                'group relative isolate flex min-h-64 flex-col justify-end overflow-hidden rounded-lg border border-border bg-card p-6 card-link',
+                index === 0 && 'sm:max-lg:col-span-2',
+                index < 2 ? 'lg:col-span-3 lg:min-h-72 lg:p-8' : 'lg:col-span-2',
+              )}
+            >
+              <div aria-hidden className="absolute inset-0 -z-10 overflow-hidden mask-b-from-10% mask-b-to-78%">
+                <Image
+                  src={photo}
+                  alt=""
+                  fill
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none"
+                />
+              </div>
+              <h3>
+                <TitleLink href={href}>{title}</TitleLink>
+              </h3>
+              <p className="mt-1 max-w-[48ch] text-base text-pretty text-muted-foreground first-letter:uppercase">{text}</p>
+            </li>
+          ))}
+        </ul>
       </Section>
 
       <Section className={band}>

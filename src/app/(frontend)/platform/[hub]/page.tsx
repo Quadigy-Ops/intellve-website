@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
 import { notFound } from 'next/navigation'
 
 import { CertificationStrip } from '@/components/home/certification-strip'
@@ -11,6 +10,7 @@ import { HubSchematic } from '@/components/hubs/hub-schematic'
 import { HubConsole } from '@/components/hubs/sim'
 import { CtaBanner, DemoButton } from '@/components/site/cta'
 import { Faqs } from '@/components/site/faqs'
+import { PhotoFacts } from '@/components/site/photo-facts'
 import { Section, SectionHeading, snugBand } from '@/components/site/section'
 import { Compatibility, Stats, WhyIntellve } from '@/components/site/solution-sections'
 import { RoleOutcomes } from '@/components/site/role-outcomes'
@@ -129,7 +129,8 @@ export default async function HubDetailPage({ params }: Props) {
       </Section>
 
       <Section alt className={snugBand}>
-        {story.situations ? <Situations title={story.title} situations={story.situations} photo={story.photo} note={story.note} /> : <Story {...story} />}
+        {/* Where there is no published result yet, four places the Hub helps. */}
+        {story.situations ? <PhotoFacts title={story.title} items={story.situations} photo={story.photo} /> : <Story {...story} />}
       </Section>
 
       <Section className={snugBand}>
@@ -162,31 +163,6 @@ function Story({ title, text, stats, note }: HubPage['story']) {
       </div>
       {stats && <Stats stats={stats} />}
       {note && <p className="mt-10 max-w-[75ch] text-body-lg">{note}</p>}
-    </>
-  )
-}
-
-/** Four places the Hub helps, where there is no published result yet, against a photograph of one of them. */
-function Situations({ title, situations, photo, note }: Pick<HubPage['story'], 'title' | 'situations' | 'photo' | 'note'>) {
-  return (
-    <>
-      <div className="relative isolate overflow-hidden rounded-lg border border-border bg-card lg:grid lg:grid-cols-[1fr_1.7fr] lg:gap-x-8">
-        {photo && (
-          <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-64 mask-b-from-0% lg:inset-y-0 lg:right-auto lg:h-auto lg:w-[42%] lg:mask-r-from-40% lg:mask-b-from-0%">
-            <Image src={photo} alt="" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
-          </div>
-        )}
-        <h2 className="flex items-end p-6 text-h2 max-lg:min-h-52 lg:p-9">{title}</h2>
-        <dl className="grid gap-x-10 px-6 pb-3 sm:grid-cols-2 lg:px-9 lg:py-5">
-          {situations!.map(([place, help], index) => (
-            <div key={place} className={cn('border-border py-6', index > 0 && 'border-t', index === 1 && 'sm:border-t-0')}>
-              <dt className="font-heading text-lg font-semibold">{place}</dt>
-              <dd className="mt-1.5 max-w-[44ch] text-pretty text-muted-foreground">{help}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-      {note && <p className="mt-8 max-w-[75ch] text-body-lg">{note}</p>}
     </>
   )
 }

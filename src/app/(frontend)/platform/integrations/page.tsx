@@ -3,10 +3,13 @@ import Image from 'next/image'
 
 import { Reveal } from '@/components/home/reveal'
 import { BrandDirectory } from '@/components/integrations/brand-directory'
+import { PlatformStack } from '@/components/integrations/platform-stack'
 import { SignalFlow } from '@/components/integrations/signal-flow'
 import { ClosingCta } from '@/components/site/cta'
+import { type Drawn, DrawnPanel } from '@/components/site/drawn-panel'
 import { EnquiryForm } from '@/components/site/enquiry-form'
 import { Faqs } from '@/components/site/faqs'
+import { PhotoFacts } from '@/components/site/photo-facts'
 import { band, Section, SectionHeading } from '@/components/site/section'
 import { StepLine } from '@/components/site/step-line'
 import { ActionLinkCta, PrimaryCta, SecondaryCta } from '@/components/ui/intellve-ui'
@@ -37,12 +40,12 @@ const steps = [
   ['Go live', 'Devices join your site hierarchy and are monitored from day one.'],
 ] as const
 
-const before = [
-  ['Model and firmware', 'integrations are validated per model and firmware version.'],
-  ['Network access', 'devices must reach the MonitoringHub server, directly or over a virtual private network (VPN).'],
-  ['Credentials', 'device logins, plus any manufacturer licences needed for deeper control.'],
-  ['Bandwidth', 'alert-based video keeps usage low at remote sites.'],
-] as const
+const before: Drawn[] = [
+  { title: 'Model and firmware', text: 'integrations are validated per model and firmware version.', art: 'firmware' },
+  { title: 'Network access', text: 'devices must reach the MonitoringHub server, directly or over a virtual private network (VPN).', art: 'network' },
+  { title: 'Credentials', text: 'device logins, plus any manufacturer licences needed for deeper control.', art: 'login' },
+  { title: 'Bandwidth', text: 'alert-based video keeps usage low at remote sites.', art: 'bandwidth' },
+]
 
 const benefits = [
   ['Protect your investment', 'Keep the cameras, panels and controllers you’ve installed, and build on them.'],
@@ -51,11 +54,11 @@ const benefits = [
   ['Lower running costs', 'Fewer systems to license, maintain and staff.'],
 ] as const
 
-const partners = [
-  ['Original equipment manufacturers (OEMs)', 'Camera, recorder, panel, access control, fire and sensor makers, with integration support and certification.'],
-  ['Technology partners', 'Analytics, AI, sensor and software platforms, with application programming interfaces (APIs), joint solutions and co-marketing.'],
-  ['System integrators', 'Training, deployment support and MonitoringHub for your customer projects.'],
-] as const
+const partners: Drawn[] = [
+  { title: 'Original equipment manufacturers (OEMs)', text: 'Camera, recorder, panel, access control, fire and sensor makers, with integration support and certification.', art: 'dial' },
+  { title: 'Technology partners', text: 'Analytics, AI, sensor and software platforms, with application programming interfaces (APIs), joint solutions and co-marketing.', art: 'webhook' },
+  { title: 'System integrators', text: 'Training, deployment support and MonitoringHub for your customer projects.', art: 'assign' },
+]
 
 const certifiedGains = [
   ['Win tenders faster', 'pre-validated compatibility removes a common hurdle in enterprise and government buying.'],
@@ -103,24 +106,11 @@ export default function IntegrationsPage() {
       </section>
 
       <Section alt className={band}>
-        <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
-          <div>
-            <h2 className="text-h2">One Platform Above Every System</h2>
-            <p className="mt-5 max-w-[58ch] text-body-lg text-muted-foreground">
-              Your cameras, panels and controllers came from different vendors, each with its own console and alerts.
-              MonitoringHub takes in video and events from all of them and, where the device allows, sends commands
-              back.
-            </p>
-          </div>
-          <dl>
-            {verbs.map(([title, text]) => (
-              <div key={title} className="grid gap-x-8 gap-y-1 border-t border-border py-5 last:border-b sm:grid-cols-[9rem_1fr]">
-                <dt className="text-h3 font-heading">{title}</dt>
-                <dd className="text-muted-foreground sm:pt-0.5">{text}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
+        <SectionHeading split title="One Platform Above Every System">
+          Your cameras, panels and controllers came from different vendors, each with its own console and alerts.
+          MonitoringHub takes in video and events from all of them and, where the device allows, sends commands back.
+        </SectionHeading>
+        <PlatformStack layers={verbs} />
       </Section>
 
       <Section id="categories" className={cn(band, 'scroll-mt-16')}>
@@ -133,16 +123,8 @@ export default function IntegrationsPage() {
       <Section alt className={band}>
         <SectionHeading title="How a Device Joins MonitoringHub" />
         <StepLine steps={steps} />
-        <div className="mt-16 grid gap-x-20 gap-y-8 border-t border-border pt-10 lg:grid-cols-[1fr_2fr]">
-          <h3 className="text-h3">Before you start</h3>
-          <ul className="grid gap-x-10 gap-y-6 sm:grid-cols-2">
-            {before.map(([title, text]) => (
-              <li key={title} className="text-muted-foreground">
-                <strong className="font-semibold text-foreground">{title}:</strong> {text}
-              </li>
-            ))}
-          </ul>
-        </div>
+        <h3 className="mt-16 mb-6 text-h3">Before you start</h3>
+        <DrawnPanel heading="h4" items={before} />
       </Section>
 
       <Section id="request" className={cn(band, 'scroll-mt-16')}>
@@ -161,17 +143,7 @@ export default function IntegrationsPage() {
       </Section>
 
       <Section alt className={band}>
-        <div className="grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
-          <h2 className="text-h2">Keep What Works. Add What’s Missing.</h2>
-          <dl className="grid gap-x-12 gap-y-10 sm:grid-cols-2">
-            {benefits.map(([title, text], index) => (
-              <Reveal key={title} order={index}>
-                <dt className="text-h3 font-heading">{title}</dt>
-                <dd className="mt-2 text-muted-foreground">{text}</dd>
-              </Reveal>
-            ))}
-          </dl>
-        </div>
+        <PhotoFacts title="Keep What Works. Add What’s Missing." items={benefits} photo="/home/server-aisle.webp" />
       </Section>
 
       <Section className={band}>
@@ -181,14 +153,7 @@ export default function IntegrationsPage() {
         </SectionHeading>
         <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
           <div>
-            <dl>
-              {partners.map(([title, text]) => (
-                <div key={title} className="border-t border-border py-6">
-                  <dt className="font-heading text-lg leading-snug font-semibold">{title}</dt>
-                  <dd className="mt-2 text-muted-foreground">{text}</dd>
-                </div>
-              ))}
-            </dl>
+            <DrawnPanel shape="rows" items={partners} className="mb-6" />
             <ActionLinkCta href="/partners">Explore the Partner Program</ActionLinkCta>
           </div>
           <Reveal className="self-start rounded-lg bg-brand-tile p-7 text-brand-foreground sm:p-10">

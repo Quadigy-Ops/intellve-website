@@ -38,7 +38,7 @@ export function ClosingCta({
             aria-hidden
             className="absolute inset-0 -z-10 bg-linear-to-t from-background via-background/85 to-background/45 lg:bg-linear-to-r lg:via-background/80 lg:to-background/25"
           />
-          <h2 className="max-w-[16ch] text-display">{title}</h2>
+          <h2 className="max-w-[16ch] text-display max-[380px]:text-[2.25rem]">{title}</h2>
           <p className="mt-6 max-w-[44ch] text-body-lg text-foreground/90">{text}</p>
           <div className="mt-9 flex flex-wrap gap-3">
             {actions ?? (

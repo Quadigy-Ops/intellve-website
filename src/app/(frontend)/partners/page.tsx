@@ -1,14 +1,16 @@
 import type { Metadata } from 'next'
 
 import { CertificationStrip } from '@/components/home/certification-strip'
-import { Reveal } from '@/components/home/reveal'
 import { BrandTile } from '@/components/integrations/brand-tile'
 import { CertificationPath } from '@/components/partners/certification-path'
 import { PartnerRoutes } from '@/components/partners/partner-routes'
 import { PartnerTracks } from '@/components/partners/partner-tracks'
 import { CtaStrip } from '@/components/site/cta'
+import { type Drawn, DrawnPanel } from '@/components/site/drawn-panel'
 import { EnquiryForm } from '@/components/site/enquiry-form'
 import { Faqs } from '@/components/site/faqs'
+import { GlideItem, GlideList } from '@/components/site/glide'
+import { equipmentIcons, sensorIcon } from '@/components/site/icons'
 import { band, Section, SectionHeading } from '@/components/site/section'
 import { StepLine } from '@/components/site/step-line'
 import { ActionLinkCta, PrimaryCta, SecondaryCta } from '@/components/ui/intellve-ui'
@@ -35,21 +37,21 @@ const brands = [
   ['Video management software', ['Luxriot']],
   ['Alarm panels', ['Texecom', 'Securico', 'Smart I', 'Ajax']],
   ['Access control', ['Gallagher']],
-  ['Remote terminal units', ['RAX']],
   ['Video analytics', ['Ambicam', 'Trueview', 'Boparis', 'Blue']],
+  ['Remote terminal units', ['RAX']],
 ] as const
 
-const inAction = [
-  ['Luxriot', 'See, replay and respond to every Luxriot camera from one screen.'],
-  ['Gallagher', 'Spot a door breach and lock it down without leaving MonitoringHub.'],
-  ['Ajax', 'Arm, disarm and sound the siren on every Ajax panel from one view.'],
-] as const
+const inAction: Drawn[] = [
+  { title: 'Luxriot', text: 'See, replay and respond to every Luxriot camera from one screen.', art: 'wall', brand: true },
+  { title: 'Gallagher', text: 'Spot a door breach and lock it down without leaving MonitoringHub.', art: 'door', brand: true },
+  { title: 'Ajax', text: 'Arm, disarm and sound the siren on every Ajax panel from one view.', art: 'siren', brand: true },
+]
 
-const record = [
-  ['Proven at scale', '600,000+ cameras, sensors and devices across 20,000+ sites.'],
-  ['Trusted by enterprises', '70+ enterprise customers, including Kotak, IndianOil, Vedanta and ITC.'],
-  ['Industry experience', '10+ years of building command centres and monitoring platforms.'],
-] as const
+const record: Drawn[] = [
+  { title: 'Proven at scale', text: '600,000+ cameras, sensors and devices across 20,000+ sites.', art: 'estate' },
+  { title: 'Trusted by enterprises', text: '70+ enterprise customers, including Kotak, IndianOil, Vedanta and ITC.', art: 'enterprises' },
+  { title: 'Industry experience', text: '10+ years of building command centres and monitoring platforms.', art: 'wall' },
+]
 
 const faqs = [
   ['Who can become an Intellve partner?', 'OEMs and technology companies, channel partners and distributors, and system integrators and consultants.'],
@@ -117,45 +119,39 @@ export default function PartnersPage() {
         <SectionHeading title="Works With Leading Brands.">
           MonitoringHub connects to products from OEM and technology partners across every category.
         </SectionHeading>
-        <dl>
-          {brands.map(([category, names]) => (
-            <div key={category} className="grid gap-x-10 gap-y-2 border-t border-border py-5 last:border-b md:grid-cols-[17rem_1fr] md:items-baseline">
-              <dt className="text-muted-foreground">{category}</dt>
-              <dd className="flex flex-wrap gap-x-7 gap-y-1.5 font-heading text-xl font-semibold">
-                {names.map((name) => (
-                  <span key={name}>{name}</span>
-                ))}
-              </dd>
-            </div>
-          ))}
-        </dl>
+        <div className="overflow-hidden rounded-lg border border-border bg-card">
+          <GlideList initial={brands[0][0]} className="grid gap-px bg-border lg:grid-cols-[2fr_1fr]">
+            {brands.map(([category, names]) => {
+              const Icon = equipmentIcons[category] ?? sensorIcon
+              return (
+                <GlideItem key={category} name={category} light="top" className="bg-card p-6 lg:p-7">
+                  <h3 className="flex items-center gap-3 font-heading text-lg leading-snug font-semibold">
+                    <Icon aria-hidden className="size-6 shrink-0 text-subtle-foreground transition-colors duration-300 group-data-active:text-primary" />
+                    {category}
+                  </h3>
+                  <ul className="mt-5 flex flex-wrap gap-2">
+                    {names.map((name) => (
+                      <li key={name}>
+                        <BrandTile compact name={name} className="w-[7.25rem]" />
+                      </li>
+                    ))}
+                  </ul>
+                </GlideItem>
+              )
+            })}
+          </GlideList>
+        </div>
         <p className="mt-6">
           <ActionLinkCta href="/platform/integrations">See All Integrations</ActionLinkCta>
         </p>
 
         <h2 className="mt-20 text-h2 lg:mt-24">See Partner Integrations at Work.</h2>
-        <ul className="mt-10 grid gap-8 md:grid-cols-3">
-          {inAction.map(([name, text], index) => (
-            <li key={name}>
-              <Reveal order={index}>
-                <BrandTile name={name} className="h-40 rounded-lg bg-card" />
-                <p className="mt-5 max-w-[42ch] text-muted-foreground">{text}</p>
-              </Reveal>
-            </li>
-          ))}
-        </ul>
+        <DrawnPanel items={inAction} className="mt-10" />
       </Section>
 
       <Section alt className={band}>
         <SectionHeading title="A Partner With a Track Record." />
-        <dl className="mb-14 grid gap-x-12 gap-y-9 md:grid-cols-3">
-          {record.map(([title, text]) => (
-            <div key={title}>
-              <dt className="text-h3 font-heading">{title}</dt>
-              <dd className="mt-2 text-muted-foreground">{text}</dd>
-            </div>
-          ))}
-        </dl>
+        <DrawnPanel items={record} className="mb-6" />
         <CertificationStrip />
       </Section>
 

@@ -185,6 +185,17 @@ No dead panels: a card is as tall as its words and drawing need. Where a panel m
 - **Lit items:** `GlideItem light` is `card` (a whole card), `row` (a cyan left edge) or `top` (a cyan top edge).
 - Photographs fade into the panel with a `mask-*` utility, and text sits on the faded part only.
 
+### Short facts are drawn, not listed
+
+Never set a run of short facts as plain bold labels over grey sentences beside an empty column. Pick the treatment that fits, and don't use the same one twice in a row on a page:
+
+- **`DrawnPanel`**: one ruled panel, a `CapabilityDrawing` per fact. `cells` side by side, `rows` down a narrow column. `brand` shows the maker's logo as the title. A new drawing goes in the `art` map in `capability-art.tsx`.
+- **`PhotoFacts`**: four facts beside a heading set on a photograph.
+- **`PlatformStack`** (Integrations only): the four layers, lit from the list beside them.
+- **`ReachPanel`** (Contact only): phone, email and office. The streets behind the office are a drawing, not a map.
+- **Links to other pages** are photo tiles with `card-link`, as at the end of the ICCC page.
+- **Brands** are `BrandTile`s, never typeset as a sentence.
+
 ### Motion
 
 | Preset | For |

@@ -1,6 +1,6 @@
 import { circle, elbow, frame, square } from '@/components/site/line-art'
 
-// One 240 x 120 drawing per capability: `rest` is the setting, `lit` the part that draws itself in cyan when its cell is lit.
+// One 240 x 120 drawing per capability, and for the short facts in `DrawnPanel`: `rest` is the setting, `lit` the part that draws itself in cyan when its cell is lit.
 type Art = readonly [rest: string, lit: string]
 const range = (length: number) => Array.from({ length }, (_, index) => index)
 // Rounded, so the server and the browser write the same number.
@@ -12,6 +12,8 @@ const person = (x: number, y: number) => `${circle(x, y - 9, 6)}M${x - 11} ${y +
 const camera = (x: number, y: number) => `M${x - 18} ${y - 10}H${x + 8}V${y + 10}H${x - 18}ZM${x + 8} ${y - 2}L${x + 18} ${y - 8}V${y + 8}L${x + 8} ${y + 2}`
 const sheet = (x: number, y: number) => `M${x} ${y}H${x + 46}L${x + 60} ${y + 14}V${y + 84}H${x}ZM${x + 46} ${y}V${y + 14}H${x + 60}`
 const slab = (y: number) => `M120 ${y}L172 ${y + 20}L120 ${y + 40}L68 ${y + 20}Z`
+/** The outer end of one of twelve spokes, long and short by turns. */
+const spoke = (i: number): [x: number, y: number] => [Math.round(120 + (i % 2 ? 46 : 34) * Math.cos((i * Math.PI) / 6) * 1.5), Math.round(60 + (i % 2 ? 46 : 34) * Math.sin((i * Math.PI) / 6))]
 const four = many(4, (i) => frame(66 + (i % 2) * 56, 10 + Math.floor(i / 2) * 42, 52, 38, 4))
 
 const art = {
@@ -69,6 +71,14 @@ const art = {
   assign: [`M40 34H108V50A8 8 0 0 0 108 66V84H40V66A8 8 0 0 0 40 50ZM52 50H88M52 62H78${person(178, 60)}`, `M116 59H152M144 51L152 59L144 67${circle(178, 60, 30)}`],
   close: [`${frame(64, 10, 112, 100, 6)}M80 30H132M80 42H120`, `${frame(80, 56, 80, 38, 4)}M90 68H146M90 80H124${tick(146, 82)}`],
   warranty: [`M120 8L160 22V56C160 82 142 100 120 112C98 100 80 82 80 56V22Z`, `${circle(120, 56, 22)}M120 42V56L130 62`],
+  firmware: [`${camera(66, 60)}${frame(118, 24, 86, 72, 6)}M130 42H178M130 56H164`, `${circle(66, 60, 30)}M96 60H118M130 78H154${tick(182, 77)}`],
+  network: [`${frame(30, 40, 48, 40, 5)}${camera(54, 60)}${many(3, (i) => frame(168, 22 + i * 27, 42, 21, 4))}M94 46H152M94 74H152`, `M78 60H112${frame(112, 52, 22, 18, 3)}M117 52V47A6 6 0 0 1 129 47V52M134 60H168`],
+  login: [`${frame(52, 10, 136, 100, 6)}M68 28H108${frame(68, 40, 104, 22, 4)}${frame(68, 74, 104, 22, 4)}`, `M78 51H112${many(5, (i) => circle(81 + i * 12, 85, 3))}${tick(158, 51)}`],
+  bandwidth: [`M36 104H204${many(14, (i) => `M${42 + i * 12} 104V98`)}`, 'M36 84H100V22H148V84H204M118 42L132 52L118 62Z'],
+  estate: [many(12, (i) => { const [x, y] = spoke(i); return `M${polar(120, 60, 18, (i * Math.PI) / 6)}L${polar(120, 60, i % 2 ? 40 : 28, (i * Math.PI) / 6)}${circle(x, y, 5)}` }), `${circle(120, 60, 18)}${circle(120, 60, 5)}${[1, 5, 9].map((i) => circle(...spoke(i), 9)).join('')}`],
+  enterprises: ['M32 106H208M44 106V46H84V106M100 106V14H140V106M156 106V58H196V106', 'M54 62H74M54 78H74M110 30H130M110 46H130M110 62H130M110 78H130M166 74H186M166 90H186'],
+  saving: [`M44 10V104H200${many(5, (i) => frame(56 + i * 28, 32 + i * 13, 18, 72 - i * 13, 2))}`, 'M58 18L178 70M166 72L178 70L172 59'],
+  deploy: [`${frame(34, 24, 46, 60, 5)}M44 38H70M44 54H70M44 70H70M106 78A14 14 0 0 1 108 50A20 20 0 0 1 146 46A16 16 0 0 1 148 78Z${frame(172, 28, 40, 52, 5)}M172 42H212`, 'M57 84V104H192V80M127 78V104'],
 } satisfies Record<string, Art>
 
 export type CapabilityArt = keyof typeof art

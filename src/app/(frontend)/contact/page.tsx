@@ -1,13 +1,14 @@
-import { Mail, MapPin, Phone } from 'lucide-react'
 import type { Metadata } from 'next'
 
 import { CtaStrip, DemoButton } from '@/components/site/cta'
 import { DepartmentList } from '@/components/site/department-list'
+import { type Drawn, DrawnPanel } from '@/components/site/drawn-panel'
 import { EnquiryForm } from '@/components/site/enquiry-form'
 import { Faqs } from '@/components/site/faqs'
+import { ReachPanel } from '@/components/site/reach-panel'
 import { band, Section, SectionHeading } from '@/components/site/section'
 import { StepLine } from '@/components/site/step-line'
-import { ActionLinkCta, SecondaryCta, TextLink } from '@/components/ui/intellve-ui'
+import { SecondaryCta } from '@/components/ui/intellve-ui'
 import { siteConfig } from '@/lib/site-config'
 
 // Copy: docs/client-brief/content/Contact_Us_Website_Copy_Draft.docx, with the form moved up beside
@@ -18,11 +19,11 @@ export const metadata: Metadata = {
   alternates: { canonical: '/contact' },
 }
 
-const demo = [
-  ['Your equipment', 'the camera, alarm and access control brands you run, connected in MonitoringHub.'],
-  ['Your alerts', 'how real alerts are filtered, handled to procedure and escalated.'],
-  ['Your reports', 'the dashboards and records your role needs, from response times to uptime.'],
-] as const
+const demo: Drawn[] = [
+  { title: 'Your equipment', text: 'the camera, alarm and access control brands you run, connected in MonitoringHub.', art: 'gateway' },
+  { title: 'Your alerts', text: 'how real alerts are filtered, handled to procedure and escalated.', art: 'funnel' },
+  { title: 'Your reports', text: 'the dashboards and records your role needs, from response times to uptime.', art: 'dashboard' },
+]
 
 const next = [
   ['We read your request', 'The right person at Intellve picks it up, based on what you’ve chosen.'],
@@ -35,9 +36,6 @@ const faqs = [
   ['Do we need to share anything before the demo?', 'No. Telling us your site count and the brands you run simply helps us tailor it.'],
   ['Can we try MonitoringHub on our own cameras?', 'Talk to us about a pilot at one of your sites after the demo.'],
 ] as const
-
-const reach = 'flex items-center gap-2.5 text-sm text-subtle-foreground'
-const directions = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(siteConfig.address.join(', '))}`
 
 export default function ContactPage() {
   return (
@@ -80,46 +78,8 @@ export default function ContactPage() {
 
       <Section className={band}>
         <h2 className="text-h2">Reach Us Directly.</h2>
-        <dl className="mt-10 grid gap-x-12 border-t border-border lg:grid-cols-3">
-          <div className="py-7 max-lg:border-b max-lg:border-border">
-            <dt className={reach}>
-              <Phone aria-hidden className="size-4 text-primary" /> Phone
-            </dt>
-            <dd className="mt-2">
-              <TextLink tone="quiet" href={siteConfig.phoneHref} className="inline-flex min-h-11 items-center font-heading text-2xl font-semibold tracking-tight text-foreground tabular-nums">
-                {siteConfig.phone}
-              </TextLink>
-            </dd>
-          </div>
-          <div className="py-7 max-lg:border-b max-lg:border-border">
-            <dt className={reach}>
-              <Mail aria-hidden className="size-4 text-primary" /> Email
-            </dt>
-            <dd className="mt-2">
-              <TextLink tone="quiet" href={`mailto:${siteConfig.email}`} className="inline-flex min-h-11 items-center font-heading text-2xl font-semibold tracking-tight text-foreground">
-                {siteConfig.email}
-              </TextLink>
-            </dd>
-          </div>
-          <div className="py-7">
-            <dt className={reach}>
-              <MapPin aria-hidden className="size-4 text-primary" /> Office
-            </dt>
-            <dd className="mt-4">
-              <address className="not-italic">
-                {siteConfig.address.map((line) => (
-                  <span key={line} className="block">
-                    {line}
-                  </span>
-                ))}
-              </address>
-              <ActionLinkCta href={directions} target="_blank" rel="noreferrer" className="mt-5">
-                Get Directions<span className="sr-only"> (opens Google Maps in a new tab)</span>
-              </ActionLinkCta>
-            </dd>
-          </div>
-        </dl>
-        <div className="mt-14">
+        <ReachPanel />
+        <div className="mt-6">
           <CtaStrip title="Partner With Intellve." text="OEMs, resellers and integrators can apply through the Partner Program.">
             <SecondaryCta href="/partners">See Partner Program</SecondaryCta>
           </CtaStrip>
@@ -137,14 +97,7 @@ export default function ContactPage() {
               <DemoButton />
             </div>
           </div>
-          <dl>
-            {demo.map(([title, text]) => (
-              <div key={title} className="grid gap-x-8 gap-y-1 border-t border-border py-6 last:border-b sm:grid-cols-[12rem_1fr]">
-                <dt className="text-h3 font-heading">{title}</dt>
-                <dd className="text-muted-foreground first-letter:uppercase sm:pt-0.5">{text}</dd>
-              </div>
-            ))}
-          </dl>
+          <DrawnPanel shape="rows" items={demo} className="self-start" />
         </div>
       </Section>
 
