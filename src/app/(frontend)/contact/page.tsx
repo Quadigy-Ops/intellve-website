@@ -1,7 +1,8 @@
 import { Mail, MapPin, Phone } from 'lucide-react'
 import type { Metadata } from 'next'
 
-import { DemoButton } from '@/components/site/cta'
+import { CtaStrip, DemoButton } from '@/components/site/cta'
+import { DepartmentList } from '@/components/site/department-list'
 import { EnquiryForm } from '@/components/site/enquiry-form'
 import { Faqs } from '@/components/site/faqs'
 import { band, Section, SectionHeading } from '@/components/site/section'
@@ -10,7 +11,7 @@ import { ActionLinkCta, SecondaryCta, TextLink } from '@/components/ui/intellve-
 import { siteConfig } from '@/lib/site-config'
 
 // Copy: docs/client-brief/content/Contact_Us_Website_Copy_Draft.docx, with the form moved up beside
-// the introduction. The draft's phone number differs from the brochure's; siteConfig holds the latter.
+// the introduction. The draft's phone number is out of date; siteConfig holds the official one.
 export const metadata: Metadata = {
   title: 'Contact Us',
   description: 'Book a demo, ask about a project or reach the Intellve team by phone, by email or at our Mumbai office.',
@@ -35,6 +36,9 @@ const faqs = [
   ['Can we try MonitoringHub on our own cameras?', 'Talk to us about a pilot at one of your sites after the demo.'],
 ] as const
 
+const reach = 'flex items-center gap-2.5 text-sm text-subtle-foreground'
+const directions = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(siteConfig.address.join(', '))}`
+
 export default function ContactPage() {
   return (
     <>
@@ -51,48 +55,15 @@ export default function ContactPage() {
               <SecondaryCta href={siteConfig.phoneHref}>Call Us</SecondaryCta>
             </div>
 
-            <h2 className="mt-14 text-h3">Reach Us Directly.</h2>
-            <dl className="mt-5">
-              <div className="flex gap-5 border-t border-border py-4">
-                <dt className="flex w-24 shrink-0 items-center gap-2.5 text-sm text-subtle-foreground">
-                  <Mail aria-hidden className="size-4 text-primary" /> Email
-                </dt>
-                <dd>
-                  <TextLink tone="quiet" href={`mailto:${siteConfig.email}`} className="-my-2 inline-block py-2 font-heading font-semibold text-foreground">
-                    {siteConfig.email}
-                  </TextLink>
-                </dd>
-              </div>
-              <div className="flex gap-5 border-t border-border py-4">
-                <dt className="flex w-24 shrink-0 items-center gap-2.5 text-sm text-subtle-foreground">
-                  <Phone aria-hidden className="size-4 text-primary" /> Phone
-                </dt>
-                <dd>
-                  <TextLink tone="quiet" href={siteConfig.phoneHref} className="-my-2 inline-block py-2 font-heading font-semibold text-foreground tabular-nums">
-                    {siteConfig.phone}
-                  </TextLink>
-                </dd>
-              </div>
-              <div className="flex gap-5 border-t border-border py-4">
-                <dt className="flex w-24 shrink-0 gap-2.5 pt-0.5 text-sm text-subtle-foreground">
-                  <MapPin aria-hidden className="mt-0.5 size-4 text-primary" /> Office
-                </dt>
-                <dd className="text-muted-foreground">
-                  {siteConfig.address.map((line) => (
-                    <span key={line} className="block">
-                      {line}
-                    </span>
-                  ))}
-                </dd>
-              </div>
-            </dl>
-            <p className="border-t border-border pt-5 text-muted-foreground">
-              Partners: OEMs, resellers and integrators can apply through the Partner Program.
-            </p>
-            <ActionLinkCta href="/partners" className="mt-4">See Partner Program</ActionLinkCta>
+            <h2 className="mt-14 mb-5 text-h3">Who Would You Like to Reach?</h2>
+            <DepartmentList />
           </div>
 
-          <div className="self-start rounded-lg edge-gradient p-6 sm:p-10">
+          <div id="enquiry" className="relative scroll-mt-24 self-start rounded-lg edge-gradient p-6 sm:p-10">
+            {/* Targets for the department links; the form reads which one was followed. */}
+            {siteConfig.departments.map(({ id }) => (
+              <span key={id} id={id} className="absolute top-0 scroll-mt-24" />
+            ))}
             <h2 className="text-h3">Tell Us What You Need.</h2>
             <p className="mt-2 mb-8 text-muted-foreground">
               Choose what you’re contacting us about and share a few details, so the right person gets back to you.
@@ -108,6 +79,54 @@ export default function ContactPage() {
       </Section>
 
       <Section className={band}>
+        <h2 className="text-h2">Reach Us Directly.</h2>
+        <dl className="mt-10 grid gap-x-12 border-t border-border lg:grid-cols-3">
+          <div className="py-7 max-lg:border-b max-lg:border-border">
+            <dt className={reach}>
+              <Phone aria-hidden className="size-4 text-primary" /> Phone
+            </dt>
+            <dd className="mt-2">
+              <TextLink tone="quiet" href={siteConfig.phoneHref} className="inline-flex min-h-11 items-center font-heading text-2xl font-semibold tracking-tight text-foreground tabular-nums">
+                {siteConfig.phone}
+              </TextLink>
+            </dd>
+          </div>
+          <div className="py-7 max-lg:border-b max-lg:border-border">
+            <dt className={reach}>
+              <Mail aria-hidden className="size-4 text-primary" /> Email
+            </dt>
+            <dd className="mt-2">
+              <TextLink tone="quiet" href={`mailto:${siteConfig.email}`} className="inline-flex min-h-11 items-center font-heading text-2xl font-semibold tracking-tight text-foreground">
+                {siteConfig.email}
+              </TextLink>
+            </dd>
+          </div>
+          <div className="py-7">
+            <dt className={reach}>
+              <MapPin aria-hidden className="size-4 text-primary" /> Office
+            </dt>
+            <dd className="mt-4">
+              <address className="not-italic">
+                {siteConfig.address.map((line) => (
+                  <span key={line} className="block">
+                    {line}
+                  </span>
+                ))}
+              </address>
+              <ActionLinkCta href={directions} target="_blank" rel="noreferrer" className="mt-5">
+                Get Directions<span className="sr-only"> (opens Google Maps in a new tab)</span>
+              </ActionLinkCta>
+            </dd>
+          </div>
+        </dl>
+        <div className="mt-14">
+          <CtaStrip title="Partner With Intellve." text="OEMs, resellers and integrators can apply through the Partner Program.">
+            <SecondaryCta href="/partners">See Partner Program</SecondaryCta>
+          </CtaStrip>
+        </div>
+      </Section>
+
+      <Section alt className={band}>
         <div className="grid gap-12 lg:grid-cols-[1fr_1.45fr] lg:gap-20">
           <div>
             <h2 className="text-h2 text-wrap">See MonitoringHub on Your Own Systems.</h2>
@@ -129,7 +148,7 @@ export default function ContactPage() {
         </div>
       </Section>
 
-      <Section alt className={band}>
+      <Section className={band}>
         <Faqs title="Quick Answers." items={faqs} />
       </Section>
     </>

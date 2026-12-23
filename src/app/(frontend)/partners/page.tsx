@@ -3,7 +3,9 @@ import type { Metadata } from 'next'
 import { CertificationStrip } from '@/components/home/certification-strip'
 import { Reveal } from '@/components/home/reveal'
 import { BrandTile } from '@/components/integrations/brand-tile'
+import { CertificationPath } from '@/components/partners/certification-path'
 import { PartnerRoutes } from '@/components/partners/partner-routes'
+import { PartnerTracks } from '@/components/partners/partner-tracks'
 import { CtaStrip } from '@/components/site/cta'
 import { EnquiryForm } from '@/components/site/enquiry-form'
 import { Faqs } from '@/components/site/faqs'
@@ -13,6 +15,7 @@ import { ActionLinkCta, PrimaryCta, SecondaryCta } from '@/components/ui/intellv
 import { cn } from '@/lib/utils'
 
 // Copy: docs/client-brief/content/Partners_Website_Copy_Draft.docx.
+// The certification section adds the badge copy from Integrations_Website_Copy_Draft_v2.docx.
 // Not on the page: the three "Watch the video" links. The client has not supplied the videos yet.
 export const metadata: Metadata = {
   title: 'Partners',
@@ -20,18 +23,6 @@ export const metadata: Metadata = {
     'Partner with Intellve as an OEM, channel partner or system integrator, and bring MonitoringHub to the sites your customers run.',
   alternates: { canonical: '/partners' },
 }
-
-const ways = [
-  ['OEMs and technology partners', 'Camera, recorder, alarm panel, access control, analytics and software makers who want their products to work inside MonitoringHub.', 'Partner as an OEM', '#apply-oem'],
-  ['Channel partners and distributors', 'Companies that sell security and building systems and want a platform to offer alongside them.', 'Partner as a reseller', '#apply-reseller'],
-  ['System integrators and consultants', 'Integrators, security consultants and project management consultants who design and deliver enterprise sites.', 'Partner as an integrator', '#apply-integrator'],
-] as const
-
-const gains = [
-  ['OEMs and technology partners', 'Your products reach enterprise sites through MonitoringHub’s 120+ integrations. Integrations are built and tested in Intellve’s Mumbai lab, then listed on the Integrations page.'],
-  ['Channel partners and distributors', 'A modular platform you can sell a Hub at a time, as a bundle or in full. It works with any brand of hardware you already sell, with no rip-and-replace.'],
-  ['System integrators and consultants', 'An architect and engineer specification to design MonitoringHub into projects, open standards such as ONVIF and a documented REST API, and deployment on-premises, in a private cloud, as SaaS or hybrid.'],
-] as const
 
 const steps = [
   ['Apply', 'Tell us about your company and how you want to partner, using the form below.'],
@@ -75,7 +66,10 @@ export default function PartnersPage() {
       <section className="pt-12 pb-20 lg:pt-20 lg:pb-24">
         <div className="page-grid grid gap-14 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-16">
           <div>
-            <h1 className="text-display lg:max-xl:text-[2.875rem]">Partner With Intellve. Grow With MonitoringHub.</h1>
+            <h1 className="text-display lg:text-[clamp(2rem,3.15vw,3.25rem)]">
+              <span className="block">Partner With Intellve. </span>
+              <span className="block">Grow With MonitoringHub.</span>
+            </h1>
             <p className="mt-7 max-w-[54ch] text-body-lg text-muted-foreground">
               Connect your devices to it, sell it to your customers, or design it into your projects. Intellve
               MonitoringHub, the Unified Operational Intelligence platform, works with the cameras, panels and sensors
@@ -91,37 +85,19 @@ export default function PartnersPage() {
       </section>
 
       <Section alt className={band}>
-        <SectionHeading title="Three Ways to Partner." />
-        <ul className="grid gap-10 lg:grid-cols-3 lg:gap-0">
-          {ways.map(([title, text, cta, href]) => (
-            <li
-              key={href}
-              className="group relative flex flex-col border-border max-lg:border-t max-lg:pt-8 lg:border-l lg:px-9 lg:first:border-l-0 lg:first:pl-0 lg:last:pr-0"
-            >
-              <h3 className="text-h3">{title}</h3>
-              <p className="mt-3 mb-5 text-muted-foreground">{text}</p>
-              <p className="mt-auto">
-                <ActionLinkCta href={href} stretched>
-                  {cta}
-                </ActionLinkCta>
-              </p>
-            </li>
-          ))}
-        </ul>
+        <SectionHeading title="Three Ways to Partner." className="mb-6" />
+        <PartnerTracks />
       </Section>
 
-      <Section className={band}>
-        <div className="grid gap-12 lg:grid-cols-[1fr_1.45fr] lg:gap-20">
-          <h2 className="text-h2 lg:sticky lg:top-32 lg:self-start">What Partnering With MonitoringHub Gives You.</h2>
-          <dl>
-            {gains.map(([title, text]) => (
-              <div key={title} className="border-t border-border py-8 last:border-b">
-                <dt className="text-h3 font-heading">{title}</dt>
-                <dd className="mt-3 max-w-[64ch] text-body-lg text-muted-foreground">{text}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
+      <Section id="certification" className={cn(band, 'scroll-mt-16')}>
+        <SectionHeading title="Intellve Certified Integration.">
+          Have your product tested by Intellve’s integration team and listed on the Integrations page with a
+          certification badge.
+        </SectionHeading>
+        <CertificationPath />
+        <PrimaryCta href="#apply-oem" className="mt-10">
+          Apply for Certification
+        </PrimaryCta>
       </Section>
 
       <Section alt className={band}>

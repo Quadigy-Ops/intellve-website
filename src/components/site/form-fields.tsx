@@ -1,7 +1,75 @@
+import { Check, ChevronDown } from 'lucide-react'
+
 import { cn } from '@/lib/utils'
 
 const control =
   'w-full min-h-12 rounded-full border border-input bg-background px-5 text-foreground aria-invalid:border-destructive'
+
+/** Picking from a short list as chips: one with `radio`, any number with `checkbox`. */
+export function Choice({
+  type,
+  label,
+  name,
+  options,
+  error,
+  required,
+  value,
+  onChange,
+  className,
+}: {
+  type: 'radio' | 'checkbox'
+  label: string
+  name: string
+  options: readonly string[]
+  error?: string
+  required?: boolean
+  value?: string
+  onChange?: (value: string) => void
+  className?: string
+}) {
+  return (
+    <fieldset aria-describedby={error ? `${name}-error` : undefined} className={cn('min-w-0', className)}>
+      <legend className="mb-3 text-sm font-semibold">
+        {label}
+        {!required && <span className="font-normal text-subtle-foreground"> (optional)</span>}
+      </legend>
+      <div className="flex flex-wrap gap-2">
+        {options.map((option, index) => (
+          <label
+            key={option}
+            className={cn(
+              'flex min-h-11 cursor-pointer items-center gap-2.5 rounded-full border border-input px-4 text-sm transition-colors duration-200 hover:border-primary/60 has-checked:border-primary has-checked:bg-primary/10 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring',
+              error && 'border-destructive',
+            )}
+          >
+            <span className="relative grid shrink-0 place-items-center">
+              <input
+                type={type}
+                name={name}
+                value={option}
+                required={type === 'radio' && required}
+                // The form moves focus here when nothing was chosen.
+                data-invalid={(error && index === 0) || undefined}
+                className={cn(
+                  'peer size-4 cursor-pointer appearance-none border border-input bg-background outline-none checked:border-primary',
+                  type === 'radio' ? 'rounded-full checked:border-[5px]' : 'rounded-[5px] checked:bg-primary',
+                )}
+                {...(onChange && { checked: value === option, onChange: () => onChange(option) })}
+              />
+              {type === 'checkbox' && <Check aria-hidden className="pointer-events-none absolute size-3 text-primary-foreground opacity-0 peer-checked:opacity-100" />}
+            </span>
+            {option}
+          </label>
+        ))}
+      </div>
+      {error && (
+        <p id={`${name}-error`} className="mt-2 text-sm text-critical">
+          {error}
+        </p>
+      )}
+    </fieldset>
+  )
+}
 
 export function Field({
   label,
@@ -50,21 +118,24 @@ export function Select({
         {label}
         {!required && <span className="font-normal text-subtle-foreground"> (optional)</span>}
       </label>
-      <select
-        id={name}
-        name={name}
-        required={required}
-        aria-invalid={error ? true : undefined}
-        aria-describedby={error ? `${name}-error` : undefined}
-        defaultValue={props.value === undefined ? '' : undefined}
-        className={cn(control, 'pr-4')}
-        {...props}
-      >
-        <option value="">Choose one</option>
-        {options.map((option) => (
-          <option key={option}>{option}</option>
-        ))}
-      </select>
+      <div className="relative">
+        <select
+          id={name}
+          name={name}
+          required={required}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error ? `${name}-error` : undefined}
+          defaultValue={props.value === undefined ? '' : undefined}
+          className={cn(control, 'cursor-pointer appearance-none pr-12')}
+          {...props}
+        >
+          <option value="">Choose one</option>
+          {options.map((option) => (
+            <option key={option}>{option}</option>
+          ))}
+        </select>
+        <ChevronDown aria-hidden className="pointer-events-none absolute top-1/2 right-4.5 size-4 -translate-y-1/2 text-muted-foreground" />
+      </div>
       {error && (
         <p id={`${name}-error`} className="mt-2 text-sm text-critical">
           {error}

@@ -2,7 +2,7 @@
 
 import { startTransition, useActionState, useEffect, useRef } from 'react'
 
-import { Field, Select, TextArea, Honeypot } from '@/components/site/form-fields'
+import { Choice, Field, Select, TextArea, Honeypot } from '@/components/site/form-fields'
 import { PrimaryCta, TextLink } from '@/components/ui/intellve-ui'
 import { industries } from '@/lib/navigation'
 
@@ -65,23 +65,7 @@ export function DemoForm() {
       <Field label="Number of sites" name="sites" type="number" min={1} inputMode="numeric" />
       <Field label="Camera and alarm brands you run" name="brands" />
 
-      <fieldset className="sm:col-span-2">
-        <legend className="mb-3 text-sm font-semibold">
-          Which Hubs interest you?
-          <span className="font-normal text-subtle-foreground"> (optional)</span>
-        </legend>
-        <div className="flex flex-wrap gap-2">
-          {hubOptions.map((hub) => (
-            <label
-              key={hub}
-              className="flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-input px-4 text-sm has-checked:border-primary has-checked:bg-primary/10"
-            >
-              <input type="checkbox" name="hubs" value={hub} className="accent-primary" />
-              {hub}
-            </label>
-          ))}
-        </div>
-      </fieldset>
+      <Choice type="checkbox" label="Which Hubs interest you?" name="hubs" options={hubOptions} className="sm:col-span-2" />
 
       <TextArea label="Message" name="message" className="sm:col-span-2" />
       <Honeypot />

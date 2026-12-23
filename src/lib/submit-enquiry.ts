@@ -26,7 +26,7 @@ export async function submitEnquiry(kind: EnquiryKind, _previous: EnquiryState, 
   if (kind === 'contact' && !isOneOf(enquiryTypes, type)) errors.type = 'Choose what you’re contacting us about.'
   if (!name) errors.name = 'Enter your name.'
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.email = 'Enter an email address, such as name@company.com.'
-  if (!company) errors.company = 'Enter your company name.'
+  if (!company && type !== 'Careers') errors.company = 'Enter your company name.'
   if (kind === 'partner' && !isOneOf(partnerTypes, partnerType)) errors.partnerType = 'Choose how you want to partner.'
   if (Object.keys(errors).length) return { status: 'error', message: 'Check the highlighted fields.', errors }
 
@@ -38,7 +38,7 @@ export async function submitEnquiry(kind: EnquiryKind, _previous: EnquiryState, 
         type,
         name,
         email,
-        company,
+        company: company || 'Not given',
         partnerType,
         phone: text('phone', 30),
         role: text('role'),

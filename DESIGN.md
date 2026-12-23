@@ -118,6 +118,7 @@ The cyan-to-violet gradient never fills text or a surface behind text. The one g
 ## Components
 
 - **Field:** pill, visible label above, `input` border, cyan focus ring.
+- **Choice** (`form-fields.tsx`): a short list as 44px chips, radio or checkbox. The chosen chip has a cyan border, a cyan tint and a filled mark. Use it for up to about nine options that shape the form; use a select for longer lists.
 - **Card:** `bg-1`, 1px `line`, 22px.
 - **Brand logos:** dark-ink artwork on a `white/95` badge (12px radius); white artwork (Axis, Dahua, Uniview, Texecom, Luxriot, Mirasys, ONVIF, SIA) straight on a dark `bg-1` card, never on white. `src/components/integrations/brands.ts` records which is which. Never recolour a mark.
 - Buttons, links, icons and motion: the next section.

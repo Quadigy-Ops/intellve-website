@@ -4,19 +4,23 @@ import { AnimatePresence, motion } from 'motion/react'
 import { startTransition, useActionState, useEffect, useRef, useState } from 'react'
 
 import { hubOptions, roleOptions } from '@/app/(frontend)/request-a-demo/demo-form'
-import { Field, Honeypot, Select, TextArea } from '@/components/site/form-fields'
+import { Choice, Field, Honeypot, Select, TextArea } from '@/components/site/form-fields'
 import { PrimaryCta, TextLink } from '@/components/ui/intellve-ui'
 import { enquiryTypes, partnerTypes, systemTypes, type EnquiryKind, type EnquiryState } from '@/lib/enquiries'
 import { swap } from '@/lib/motion-presets'
 import { industries } from '@/lib/navigation'
+import { siteConfig } from '@/lib/site-config'
 import { submitEnquiry } from '@/lib/submit-enquiry'
 import { useHash } from '@/lib/use-hash'
 
-// "Partner as an OEM" and its siblings link here, so the form opens with that type chosen.
-const partnerAnchors: Record<string, string> = {
-  'apply-oem': partnerTypes[0],
-  'apply-reseller': partnerTypes[1],
-  'apply-integrator': partnerTypes[2],
+// "Partner as an OEM", the Contact page's departments and their siblings link here, so the form opens with that type chosen.
+const anchors: Partial<Record<EnquiryKind, Record<string, string>>> = {
+  partner: {
+    'apply-oem': partnerTypes[0],
+    'apply-reseller': partnerTypes[1],
+    'apply-integrator': partnerTypes[2],
+  },
+  contact: Object.fromEntries(siteConfig.departments.map(({ id, enquiryType }) => [id, enquiryType])),
 }
 
 const submitLabel: Record<EnquiryKind, string> = {
@@ -30,15 +34,22 @@ export function EnquiryForm({ kind }: { kind: EnquiryKind }) {
   const formRef = useRef<HTMLFormElement>(null)
   const sentRef = useRef<HTMLParagraphElement>(null)
   const hash = useHash()
-  const [type, setType] = useState('')
-  // A choice made by hand holds until another "Partner as…" link is followed.
-  const [picked, setPicked] = useState({ hash: '', value: '' })
-  const partnerType = picked.value && picked.hash === hash ? picked.value : (partnerAnchors[hash] ?? '')
+  const linked = anchors[kind]?.[hash]
+  const [picked, setPicked] = useState('')
+  const type = linked ?? picked
+  const pick = (value: string) => {
+    setPicked(value)
+    // Drops the fragment, so this choice wins and following the same link again still works.
+    if (linked) {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search)
+      window.dispatchEvent(new HashChangeEvent('hashchange'))
+    }
+  }
   const errors = state.errors ?? {}
 
   useEffect(() => {
     if (state.status === 'sent') sentRef.current?.focus()
-    if (state.errors) formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus()
+    if (state.errors) formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"], [data-invalid]')?.focus()
   }, [state])
 
   if (state.status === 'sent') {
@@ -63,32 +74,14 @@ export function EnquiryForm({ kind }: { kind: EnquiryKind }) {
       className="grid gap-5 sm:grid-cols-2"
     >
       {kind === 'contact' && (
-        <Select
-          label="Enquiry type"
-          name="type"
-          options={enquiryTypes}
-          required
-          error={errors.type}
-          value={type}
-          onChange={(event) => setType(event.target.value)}
-          className="sm:col-span-2"
-        />
+        <Choice type="radio" label="Enquiry type" name="type" options={enquiryTypes} required error={errors.type} value={type} onChange={pick} className="sm:col-span-2" />
       )}
       {kind === 'partner' && (
-        <Select
-          label="Partner type"
-          name="partnerType"
-          options={partnerTypes}
-          required
-          error={errors.partnerType}
-          value={partnerType}
-          onChange={(event) => setPicked({ hash, value: event.target.value })}
-          className="sm:col-span-2"
-        />
+        <Choice type="radio" label="Partner type" name="partnerType" options={partnerTypes} required error={errors.partnerType} value={type} onChange={pick} className="sm:col-span-2" />
       )}
 
       <Field label={kind === 'integration' ? 'Name' : 'Full name'} name="name" autoComplete="name" required error={errors.name} />
-      <Field label="Company" name="company" autoComplete="organization" required error={errors.company} />
+      <Field label="Company" name="company" autoComplete="organization" required={type !== 'Careers'} error={errors.company} />
       <Field label={kind === 'integration' ? 'Email' : 'Work email'} name="email" type="email" autoComplete="email" required error={errors.email} />
 
       {kind === 'integration' ? (
@@ -116,6 +109,19 @@ export function EnquiryForm({ kind }: { kind: EnquiryKind }) {
           <Select label="Industry" name="industry" options={[...industries.map((industry) => industry.label), 'Other']} />
           <Field label="Number of sites" name="sites" type="number" min={1} inputMode="numeric" className="sm:col-span-2" />
           <AnimatePresence initial={false}>
+            {type === 'Partnership' && (
+              <motion.p
+                key="partner"
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: 'auto', opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                transition={swap}
+                className="-mx-1 overflow-hidden px-1 text-muted-foreground sm:col-span-2"
+              >
+                OEMs, resellers and integrators can apply through the{' '}
+                <TextLink href="/partners">Partner Program</TextLink>.
+              </motion.p>
+            )}
             {type === 'Request a demo' && (
               <motion.div
                 key="demo"
@@ -125,23 +131,7 @@ export function EnquiryForm({ kind }: { kind: EnquiryKind }) {
                 transition={swap}
                 className="-mx-1 overflow-hidden px-1 sm:col-span-2"
               >
-                <fieldset>
-                  <legend className="mb-3 text-sm font-semibold">
-                    Which Hubs interest you?
-                    <span className="font-normal text-subtle-foreground"> (optional)</span>
-                  </legend>
-                  <div className="flex flex-wrap gap-2">
-                    {hubOptions.map((hub) => (
-                      <label
-                        key={hub}
-                        className="flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-input px-4 text-sm has-checked:border-primary has-checked:bg-primary/10"
-                      >
-                        <input type="checkbox" name="hubs" value={hub} className="accent-primary" />
-                        {hub}
-                      </label>
-                    ))}
-                  </div>
-                </fieldset>
+                <Choice type="checkbox" label="Which Hubs interest you?" name="hubs" options={hubOptions} />
                 <Field label="Which camera and alarm brands do you run?" name="brands" className="mt-5 pb-1" />
               </motion.div>
             )}

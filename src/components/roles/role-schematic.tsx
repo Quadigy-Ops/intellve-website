@@ -4,6 +4,7 @@ import { Pause, Play } from 'lucide-react'
 import { animate, motion, useInView, useMotionValue, useReducedMotion, useTransform, type MotionValue } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
 
+import { box, glyph, glyphs, lettering, wire } from '@/components/site/line-art'
 import { IconButton } from '@/components/ui/intellve-ui'
 import type { RoleSlug } from '@/content/roles'
 import { captions } from '@/content/roles/captions'
@@ -39,11 +40,6 @@ function useLoop(paused: boolean, seconds: number, still: number, turns = 1) {
 }
 
 type DrawingProps = { paused: boolean }
-const wire = 'stroke-border'
-const box = 'fill-background stroke-border'
-const glyph = 'stroke-input'
-const lettering = 'fill-muted-foreground font-heading text-[11px] font-medium tracking-[0.1em] uppercase'
-
 /** The cyan copy of a line, as bright as `at` says. */
 function Lit({ clock, at, className, ...path }: { clock: Clock; at: At; d: string; transform?: string; className?: string }) {
   return <motion.path {...path} style={{ opacity: useTransform(clock, at) }} className={cn('stroke-primary', className)} />
@@ -64,16 +60,6 @@ function Pulse({ clock, at, d, reach = 0.2 }: { clock: Clock; at: At; d: string;
 
 const circle = (x: number, y: number, r: number) => `M${x} ${y - r}A${r} ${r} 0 1 1 ${x - 0.01} ${y - r}`
 const square = (x: number, y: number, half: number) => `M${x - half} ${y - half}H${x + half}V${y + half}H${x - half}Z`
-
-const glyphs = {
-  camera: 'M-9 -5H4V5H-9ZM4 -1L9 -4V4L4 1',
-  door: 'M-6 9V-9H6V9M-9 9H9M2.5 -1V2',
-  perimeter: 'M-7 9V-8M0 9V-8M7 9V-8M-10 -3H10M-10 4H10',
-  branch: 'M-8 9V-1M8 9V-1M-10 9H10M-10 -1L-7 -8H7L10 -1ZM-2.5 9V3H2.5V9',
-  recorder: 'M-9 -7H9V7H-9ZM-2.5 -3.5L3.5 0L-2.5 3.5Z',
-  panel: 'M-7 -9H7V9H-7ZM-3.5 -5H3.5M-3.5 -1H3.5M-1 5H1',
-  api: 'M-4 -6L-9 0L-4 6M4 -6L9 0L4 6',
-}
 
 // Security Head: a device raises an alert, command answers it by SOP inside 60 seconds, and it closes.
 const CORE = { x: 200, y: 170 }
