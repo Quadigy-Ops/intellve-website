@@ -215,3 +215,4 @@ One curve, `ease` (0.16, 1, 0.3, 1). CSS hovers take 0.2s on controls and 0.3s o
 - **Don't** use uncanny-valley AI portraits or cheesy stock-photo handshakes.
 - **Don't** add glassmorphism, emoji or sparkle iconography.
 - **Don't** add effects to the logo, or render it under 150px wide.
+- **Don't** put the coloured logo (`intellve-logo-color.png`) on a dark surface: its navy letters disappear. It sits only on the `white/95` plate at the left of the footer bar, cut at the slant of its V. The header uses the white logo.

@@ -99,11 +99,16 @@ export function SiteFooter() {
       </div>
 
       <div className="page-grid">
-        <div className="mt-6 grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-4 rounded-[16px] border border-border bg-card/90 px-6 py-4 md:grid-cols-[auto_1fr_auto] lg:grid-cols-[1fr_auto_1fr]">
-          <Link href="/" className="w-[150px]">
-            <Image src="/brand/intellve-logo-white.png" alt={`Intellve, ${siteConfig.tagline}: home`} width={150} height={53} />
-          </Link>
-          <p className="text-sm text-muted-foreground md:text-center max-md:order-last max-md:col-span-2">
+        <div className="mt-6 grid grid-cols-[1fr_auto] items-center gap-x-3 overflow-hidden rounded-[16px] border border-border bg-card/90 sm:gap-x-6 md:grid-cols-[auto_1fr_auto] lg:grid-cols-[1fr_auto_1fr]">
+          {/* The coloured logo needs a light ground: a plate cut at the slant of its own V, with a cyan line along the cut. */}
+          <div className="relative isolate justify-self-start py-4 pr-11 pl-6 sm:pr-14">
+            <span aria-hidden className="absolute inset-0 -z-10 bg-white/95 [clip-path:polygon(0_0,100%_0,calc(100%-1.75rem)_100%,0_100%)]" />
+            <span aria-hidden className="absolute inset-y-0 left-[calc(100%-1.375rem)] -z-10 w-[calc(1.75rem+3px)] bg-primary [clip-path:polygon(1.75rem_0,100%_0,3px_100%,0_100%)]" />
+            <Link href="/" className="block w-40 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-background">
+              <Image src="/brand/intellve-logo-color.png" alt={`Intellve, ${siteConfig.tagline}: home`} width={160} height={56} />
+            </Link>
+          </div>
+          <p className="text-sm text-balance text-muted-foreground max-md:order-last max-md:col-span-2 max-md:border-t max-md:border-border max-md:px-6 max-md:py-4 md:text-center">
             © {new Date().getFullYear()} {siteConfig.legalName} All rights reserved.
           </p>
           <a
@@ -112,7 +117,7 @@ export function SiteFooter() {
             rel="noopener noreferrer"
             aria-label="Intellve on LinkedIn (opens in a new tab)"
             // eslint-disable-next-line no-restricted-syntax -- a social mark, the only one, not a call to action
-            className="justify-self-end rounded-[12px] border border-border p-2.5 text-foreground transition-colors duration-200 hover:border-primary/60 hover:text-primary"
+            className="mr-4 justify-self-end sm:mr-6 rounded-[12px] border border-border p-2.5 text-foreground transition-colors duration-200 hover:border-primary/60 hover:text-primary"
           >
             {/* lucide no longer ships brand marks. */}
             <svg aria-hidden viewBox="0 0 24 24" fill="currentColor" className="size-6 p-0.5">
