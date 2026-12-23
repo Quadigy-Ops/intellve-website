@@ -60,6 +60,9 @@ export function SiteHeader() {
     pinned.current = false
     setOpen(null)
   }
+  // Everything in the bar without a menu closes the open one as the pointer reaches it, even one opened by a click.
+  // Not on focus: Tab passes these links on its way from a menu's button to its panel.
+  const closes = { onPointerEnter: (event: React.PointerEvent) => event.pointerType === 'mouse' && hide() }
 
   useEffect(() => {
     if (open === null && !mobileOpen) return
@@ -107,7 +110,7 @@ export function SiteHeader() {
       )}
     >
       <nav aria-label="Main" className="page-grid flex h-20 items-center justify-between gap-3">
-        <Link href="/" className="shrink-0">
+        <Link href="/" {...closes} className="shrink-0">
           <Image
             src="/brand/intellve-logo-white.png"
             alt={`Intellve, ${siteConfig.tagline}: home`}
@@ -149,7 +152,7 @@ export function SiteHeader() {
             </li>
           ))}
           {navLinks.map((link) => (
-            <li key={link.href}>
+            <li key={link.href} {...closes}>
               <TextLink tone="quiet" href={link.href} className={cn(itemClass, 'block')}>
                 {link.label}
               </TextLink>
@@ -157,7 +160,7 @@ export function SiteHeader() {
           ))}
         </ul>
 
-        <div className="flex shrink-0 items-center gap-2">
+        <div {...closes} className="flex shrink-0 items-center gap-2">
           <PrimaryCta href="/request-a-demo" showArrow={false}>
             <span>
               <span className="max-[28rem]:sr-only">Request a </span>Demo
