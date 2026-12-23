@@ -1,8 +1,10 @@
 'use client'
 
+import { Pause, Play } from 'lucide-react'
 import { animate, motion, useInView, useMotionValue, useReducedMotion, useTransform, type MotionValue } from 'motion/react'
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
+import { IconButton } from '@/components/ui/intellve-ui'
 import type { RoleSlug } from '@/content/roles'
 import { captions } from '@/content/roles/captions'
 import { eased, loop } from '@/lib/motion-presets'
@@ -19,21 +21,24 @@ const ramp = (value: number, from: number, to: number) => eased(linear(value, fr
 /** Up between `a` and `b`, down between `c` and `d`. */
 const during = (value: number, a: number, b: number, c: number, d: number) => ramp(value, a, b) * (1 - ramp(value, c, d))
 
-/** Counts turns while the drawing is on screen. Before that, and under reduced motion, it rests on the `still` frame. */
-function useLoop(seconds: number, still: number, turns = 1) {
+/** Counts turns while the drawing is on screen and not paused, and picks up where it stopped. Under reduced motion it rests on `still`. */
+function useLoop(paused: boolean, seconds: number, still: number, turns = 1) {
   const ref = useRef<SVGSVGElement>(null)
   const seen = useInView(ref)
   const reduced = useReducedMotion()
   const clock = useMotionValue(still)
   useEffect(() => {
     if (reduced) clock.set(still)
-    if (reduced || !seen) return
+    if (reduced || !seen || paused) return
+    const from = clock.get()
     const playback = animate(clock, [0, turns], loop(seconds * turns))
+    playback.time = from * seconds
     return () => playback.stop()
-  }, [clock, reduced, seen, seconds, still, turns])
+  }, [clock, paused, reduced, seen, seconds, still, turns])
   return { ref, clock }
 }
 
+type DrawingProps = { paused: boolean }
 const wire = 'stroke-border'
 const box = 'fill-background stroke-border'
 const glyph = 'stroke-input'
@@ -103,8 +108,8 @@ function Device({ clock, kind, x, y, route, turn }: (typeof devices)[number] & {
   )
 }
 
-function Command() {
-  const { ref, clock } = useLoop(4.5, 0.8, order.length)
+function Command({ paused }: DrawingProps) {
+  const { ref, clock } = useLoop(paused, 4.5, 0.8, order.length)
   const within = (at: At): At => (time) => at(time % 1)
   const swept = (time: number) => linear(time % 1, 0.32, 0.7)
   const seconds = useTransform(clock, (time) => `${Math.round(60 * swept(time))}s`)
@@ -158,8 +163,8 @@ function Bar({ clock, index, x, height }: (typeof bars)[number] & { clock: Clock
   )
 }
 
-function Audit() {
-  const { ref, clock } = useLoop(6, 0.85)
+function Audit({ paused }: DrawingProps) {
+  const { ref, clock } = useLoop(paused, 6, 0.85)
   const closing = (time: number) => 1 - ramp(time, 0.9, 0.98)
   const fall = useTransform(clock, (time) => `−${Math.round(40 * ramp(time, 0.56, 0.8))}%`)
   const shown = useTransform(clock, (time) => during(time, 0.56, 0.6, 0.9, 0.96))
@@ -237,8 +242,8 @@ function Lane({ clock, index, protocol, kind, dash }: (typeof lanes)[number] & {
   )
 }
 
-function Gateway() {
-  const { ref, clock } = useLoop(4.5, 0.12)
+function Gateway({ paused }: DrawingProps) {
+  const { ref, clock } = useLoop(paused, 4.5, 0.12)
   return (
     <Sheet ref={ref}>
       <rect x={172} y={44} width={56} height={232} rx={12} className="fill-background stroke-line-strong" />
@@ -261,15 +266,20 @@ function Sheet({ ref, children }: { ref: React.Ref<SVGSVGElement>; children: Rea
   )
 }
 
-const drawings: Record<RoleSlug, () => React.ReactNode> = { 'security-head': Command, 'cfo-coo': Audit, 'it-facilities-lead': Gateway }
+const drawings: Record<RoleSlug, (props: DrawingProps) => React.ReactNode> = { 'security-head': Command, 'cfo-coo': Audit, 'it-facilities-lead': Gateway }
 
-/** The role's result as a working drawing. It loops while on screen; under reduced motion it holds its finished frame. */
+/** The role's result as a working drawing. It loops while on screen until paused; under reduced motion it holds its finished frame. */
 export function RoleSchematic({ role }: { role: RoleSlug }) {
+  const [paused, setPaused] = useState(false)
   const Drawing = drawings[role]
+  const Icon = paused ? Play : Pause
   return (
     <figure>
-      <div className="grid place-items-center rounded-lg border border-border bg-card glow-edge p-3 sm:p-8 lg:max-xl:p-5">
-        <Drawing />
+      <div className="relative grid place-items-center rounded-lg border border-border bg-card glow-edge p-3 max-xl:pb-11 sm:p-8 lg:max-xl:p-5 lg:max-xl:pb-11">
+        <Drawing paused={paused} />
+        <IconButton bare aria-label={paused ? 'Play animation' : 'Pause animation'} onClick={() => setPaused(!paused)} className="absolute right-1 bottom-1 motion-reduce:hidden">
+          <Icon aria-hidden className="size-4 opacity-60" />
+        </IconButton>
       </div>
       <figcaption className="mt-4 text-sm text-muted-foreground">{captions[role].schematic}</figcaption>
     </figure>

@@ -158,7 +158,7 @@ Precision controls, not candy: small corners, a hard 1px light along the top edg
 - Lucide only, at stroke 1.75. `globals.css` sets this once for every icon, so never pass `strokeWidth`.
 - Icons are cyan when they label something and inherit the text colour inside a control. `ActionLinkCta` and `TitleLink` use `ChevronRight`, `PrimaryCta` and `BannerCta` use `ArrowRight`; `ArrowUpRight` is not used.
 - Schematics are geometric 1px SVG lines in `#252c5c`, turning `#1ba9d6` when their card is lit (`lights-up` and `--trace`). Where a schematic is the only content, its lines rest on the lighter `line-strong` or `input` so they stay visible.
-- A signal may run along a line three times, then stops. The one exception is the client-requested `RoleSchematic` on the three role pages, which loops on the `loop` preset while it is on screen and holds a finished frame under reduced motion.
+- A signal may run along a line three times, then stops. The one exception is the client-requested `RoleSchematic` on the three role pages, which loops on the `loop` preset while it is on screen, has a pause button (WCAG 2.2.2) and holds a finished frame under reduced motion.
 
 ### Motion
 
