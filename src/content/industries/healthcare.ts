@@ -108,6 +108,9 @@ export const healthcare: IndustryPage = {
   },
   estates: {
     ids: ['campuses'],
+    captions: {
+      campuses: ['Entrances', 'Wards', 'Maternity', 'Corridors', 'Restricted zone', 'Door held open'],
+    },
   },
   story: {
     title: 'Where MonitoringHub Helps in Healthcare.',

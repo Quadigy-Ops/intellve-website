@@ -31,14 +31,14 @@ export const alarmHub: HubPage = {
   capabilities: {
     title: 'What You Can Do With AlarmHub.',
     items: [
-      { stage: 'Monitors', art: 'queue', title: 'See every open alert', text: 'A live grid pairs each open alert with its camera feed, updating as alerts arrive.' },
-      { stage: 'Monitors', art: 'calendar', title: 'Set when sites are watched', text: 'Monitoring schedules by day, with holiday exceptions and overrides for each zone.' },
+      { stage: 'Monitors', title: 'See every open alert', text: 'A live grid pairs each open alert with its camera feed, updating as alerts arrive.', sample: ['Intrusion, rear entrance', 'Open'] },
+      { stage: 'Monitors', title: 'Set when sites are watched', text: 'Monitoring schedules by day, with holiday exceptions and overrides for each zone.', sample: ['Public holiday', 'All day'] },
       { stage: 'Automates', art: 'funnel', title: 'Filter the noise', text: 'Rules, thresholds and suppression windows stop routine events becoming alerts.' },
-      { stage: 'Automates', art: 'balance', title: 'Share the load', text: 'Incoming alerts are spread across online operators by their current workload.' },
-      { stage: 'Automates', art: 'escalate', title: 'Escalate on time', text: 'Workflows start escalation timers, notify the right people and raise tickets automatically.' },
-      { stage: 'Resolves', art: 'checklist', title: 'Follow the procedure', text: 'Each alert type carries its SOP, and photos, clips and voice notes stay with the alert.' },
-      { stage: 'Resolves', art: 'review', title: 'Review before closing', text: 'A maker-checker queue lets supervisors approve, reject or reassign closed alerts.' },
-      { stage: 'Resolves', art: 'report', title: 'Report on performance', text: 'Alert volume, response times and operator performance, exported to PDF or CSV.' },
+      { stage: 'Automates', title: 'Share the load', text: 'Incoming alerts are spread across online operators by their current workload.', sample: ['New alert', 'To operator 3'] },
+      { stage: 'Automates', title: 'Escalate on time', text: 'Workflows start escalation timers, notify the right people and raise tickets automatically.', sample: ['No action yet', 'To supervisor'] },
+      { stage: 'Resolves', title: 'Follow the procedure', text: 'Each alert type carries its SOP, and photos, clips and voice notes stay with the alert.', sample: ['Sound the siren', 'Done'] },
+      { stage: 'Resolves', title: 'Review before closing', text: 'A maker-checker queue lets supervisors approve, reject or reassign closed alerts.', sample: ['Rear entrance', 'Approved'] },
+      { stage: 'Resolves', title: 'Report on performance', text: 'Alert volume, response times and operator performance, exported to PDF or CSV.', sample: ['Responses, July', 'PDF'] },
     ],
   },
   how: {

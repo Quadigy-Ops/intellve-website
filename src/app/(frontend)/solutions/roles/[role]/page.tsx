@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
-import { CertificationStrip } from '@/components/home/certification-strip'
 import { HeroPhoto } from '@/components/industries/hero-photo'
 import { HubGrid } from '@/components/industries/hub-grid'
 import { ResponseMap } from '@/components/industries/response-map'
@@ -9,7 +8,7 @@ import { RoleSchematic } from '@/components/roles/role-schematic'
 import { RoleIndustries } from '@/components/roles/role-industries'
 import { CtaBanner, DemoButton } from '@/components/site/cta'
 import { Faqs } from '@/components/site/faqs'
-import { DrawnPanel } from '@/components/site/drawn-panel'
+import { FactPanel } from '@/components/site/fact-panel'
 import { band, Section, SectionHeading } from '@/components/site/section'
 import { Compatibility, Stats, WhyIntellve } from '@/components/site/solution-sections'
 import { StepLine } from '@/components/site/step-line'
@@ -18,6 +17,7 @@ import { industryPages } from '@/content/industries'
 import { rolePages, type RolePage, type RoleSlug } from '@/content/roles'
 import { photos } from '@/content/roles/photos'
 import { industryList } from '@/lib/industries'
+import { isLive } from '@/lib/navigation'
 
 // One template for every role page. The words live in src/content/roles.
 type Props = { params: Promise<{ role: string }> }
@@ -94,7 +94,7 @@ export default async function RoleDetailPage({ params }: Props) {
         <SectionHeading title={challenges.title} className="mb-10" />
         <ResponseMap challenges={challenges.items} useCases={[...useCases.items, ...platform]} />
         <h3 className="mt-14 text-h3 lg:mt-16">What it means for you</h3>
-        <DrawnPanel heading="h4" items={outcomes} className="mt-6" />
+        <FactPanel heading="h4" items={outcomes} className="mt-6" />
       </Section>
 
       <Section className={band}>
@@ -114,9 +114,11 @@ export default async function RoleDetailPage({ params }: Props) {
           <div>
             <h2 className="max-w-[18ch] text-h2">{story.title}</h2>
             <p className="mt-6 max-w-[58ch] text-body-lg text-muted-foreground">{story.text}</p>
-            <ActionLinkCta href="/resources/case-studies" className="mt-6">
-              Read the Case Study
-            </ActionLinkCta>
+            {isLive('/resources/case-studies') && (
+              <ActionLinkCta href="/resources/case-studies" className="mt-6">
+                Read the Case Study
+              </ActionLinkCta>
+            )}
           </div>
           <RoleSchematic role={role} />
         </div>
@@ -142,8 +144,7 @@ export default async function RoleDetailPage({ params }: Props) {
       </Section>
 
       <Section className={band}>
-        <CertificationStrip />
-        <CtaBanner className="mt-14 lg:mt-16" title={closing.title} text={closing.text} />
+        <CtaBanner title={closing.title} text={closing.text} />
       </Section>
     </>
   )

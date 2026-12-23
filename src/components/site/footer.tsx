@@ -2,12 +2,12 @@ import Image from 'next/image'
 import Link from 'next/link'
 
 import { PrimaryCta, TextLink } from '@/components/ui/intellve-ui'
-import { hubs, legalLinks, liveRoutes, platformLinks, type NavLink } from '@/lib/navigation'
+import { hubs, isLive, legalLinks, platformLinks, type NavLink } from '@/lib/navigation'
 import { siteConfig } from '@/lib/site-config'
 import { cn } from '@/lib/utils'
 
 // Only pages that exist are linked: each link appears once its route joins `liveRoutes`.
-const live = (links: NavLink[]) => links.filter((link) => liveRoutes.includes(link.href))
+const live = (links: NavLink[]) => links.filter(({ href }) => isLive(href))
 
 const platform = live(platformLinks)
 const liveHubs = live(hubs)
@@ -38,7 +38,7 @@ function Links({ links, label, className }: { links: NavLink[]; label?: string; 
 
 export function SiteFooter() {
   return (
-    <footer className="relative isolate overflow-hidden border-t border-line-subtle bg-background pt-16 pb-6 text-[0.9375rem] lg:pt-20 lg:pb-8">
+    <footer className="border-t border-line-subtle bg-background pt-16 pb-6 text-[0.9375rem] lg:pt-20 lg:pb-8">
       <div className="page-grid grid gap-x-10 gap-y-12 lg:grid-cols-[minmax(0,1fr)_18.75rem] xl:gap-x-16">
         <nav
           aria-label="Footer"
@@ -92,14 +92,8 @@ export function SiteFooter() {
         </div>
       </div>
 
-      <div aria-hidden className="pointer-events-none relative mt-14 select-none lg:mt-16">
-        <div className="absolute inset-x-[10%] top-0 -z-10 h-[22vw] -translate-y-1/2 opacity-70 glow-cyan" />
-        {/* 22vw spans the page. The nudge evens out the side bearings of the I and the E. */}
-        <p className="-translate-x-[0.9vw] text-center font-heading text-[22vw] leading-[0.78] font-bold tracking-tighter whitespace-nowrap text-white/[0.035]">INTELLVE</p>
-      </div>
-
       <div className="page-grid">
-        <div className="mt-6 grid grid-cols-[1fr_auto] items-center gap-x-3 overflow-hidden rounded-[16px] border border-border bg-card/90 sm:gap-x-6 md:grid-cols-[auto_1fr_auto] lg:grid-cols-[1fr_auto_1fr]">
+        <div className="mt-14 grid grid-cols-[1fr_auto] items-center gap-x-3 overflow-hidden rounded-[16px] border border-border bg-card/90 sm:gap-x-6 md:grid-cols-[auto_1fr_auto] lg:grid-cols-[1fr_auto_1fr]">
           {/* The coloured logo needs a light ground: a plate cut at the slant of its own V, with a cyan line along the cut. */}
           <div className="relative isolate justify-self-start py-4 pr-11 pl-6 sm:pr-14">
             <span aria-hidden className="absolute inset-0 -z-10 bg-white/95 [clip-path:polygon(0_0,100%_0,calc(100%-1.75rem)_100%,0_100%)]" />

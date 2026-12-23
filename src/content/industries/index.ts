@@ -35,7 +35,7 @@ export type IndustryPage = {
   challenges: { title: string; items: readonly Challenge[] }
   how: { title: string; text: string; steps: readonly Pair[]; roles: readonly Pair[] }
   useCases: { title: string; items: readonly UseCase[]; /** "Start with ..., then add ..." */ start: string }
-  /** Site layouts that suit the sector, most typical first. Captions rename the diagram's corner labels. */
+  /** Site layouts that suit the sector, most typical first. Captions give the sector's own names for the places drawn, then for the alert. Only words from its copy; '' leaves a place unnamed. */
   estates: { ids: readonly EstateId[]; captions?: Partial<Record<EstateId, readonly string[]>> }
   /** Sectors with a published result show `stats`, lead figure first. The others show `situations`. */
   story: {

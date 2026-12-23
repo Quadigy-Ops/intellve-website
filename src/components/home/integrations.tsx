@@ -1,6 +1,6 @@
 import Image from 'next/image'
 
-import { BridgeArt, DeploymentArt, DirectoryArt } from '@/components/home/enterprise-art'
+import { BridgeArt } from '@/components/home/enterprise-art'
 import { Reveal } from '@/components/home/reveal'
 import { logos, logoSrc } from '@/components/integrations/brands'
 import { ActionLinkCta } from '@/components/ui/intellve-ui'
@@ -19,14 +19,12 @@ const tracks = [
     text: 'Get your products integrated, certified and listed in the integration directory.',
     cta: 'Partner as an OEM',
     href: '/partners#apply-oem',
-    Art: DirectoryArt,
   },
   {
     title: 'For system integrators',
     text: 'Deliver MonitoringHub on your customer projects, with training and deployment support.',
     cta: 'Partner as an integrator',
     href: '/partners#apply-integrator',
-    Art: DeploymentArt,
   },
 ]
 
@@ -119,12 +117,11 @@ export function Integrations() {
           </p>
           <ActionLinkCta href="/partners">Become a Partner</ActionLinkCta>
         </div>
-        {tracks.map(({ title, text, cta, href, Art }) => (
+        {tracks.map(({ title, text, cta, href }) => (
           <article
             key={title}
-            className="group relative flex lights-up flex-col rounded-lg border border-border bg-card p-6 [--rest:var(--input)] card-link"
+            className="group relative flex flex-col rounded-lg border border-border bg-card p-6 card-link"
           >
-            <Art className="mb-6 h-auto w-full border-b border-border pb-6" />
             <h4 className="font-heading text-lg leading-snug font-semibold">{title}</h4>
             <p className="mt-2 mb-4 text-base text-muted-foreground">{text}</p>
             <p className="mt-auto">

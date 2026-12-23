@@ -34,12 +34,12 @@ export const controlHub: HubPage = {
   capabilities: {
     title: 'What You Can Do With ControlHub.',
     items: [
-      { stage: 'Monitors', art: 'test', title: 'Test devices from the desk', text: 'Send a test command to a panel, relay or hooter without a site visit.' },
-      { stage: 'Automates', art: 'log', title: 'See every command', text: 'Each command is confirmed before it’s sent, and logged with who sent what, where and when.' },
+      { stage: 'Monitors', title: 'Test devices from the desk', text: 'Send a test command to a panel, relay or hooter without a site visit.', sample: ['Hooter test, gate 1', 'Passed'] },
+      { stage: 'Automates', title: 'See every command', text: 'Each command is confirmed before it’s sent, and logged with who sent what, where and when.', sample: ['02:14:34, siren sounded', 'Operator'] },
       { stage: 'Resolves', art: 'shield', title: 'Arm and disarm remotely', text: 'Arm or disarm a site’s intrusion panel, or a single partition, from any desk.' },
-      { stage: 'Resolves', art: 'door', title: 'Lock down a door', text: 'Lock or unlock doors on supported access control, such as Gallagher.' },
-      { stage: 'Resolves', art: 'siren', title: 'Sound the alarm', text: 'Trigger a hooter or siren from the camera view to warn an intruder off.' },
-      { stage: 'Resolves', art: 'relay', title: 'Switch relay outputs', text: 'Trigger relay outputs to operate devices wired to a supported panel.' },
+      { stage: 'Resolves', title: 'Lock down a door', text: 'Lock or unlock doors on supported access control, such as Gallagher.', sample: ['Rear entrance door', 'Locked'] },
+      { stage: 'Resolves', title: 'Sound the alarm', text: 'Trigger a hooter or siren from the camera view to warn an intruder off.', sample: ['Siren, loading bay 2', 'On'] },
+      { stage: 'Resolves', title: 'Switch relay outputs', text: 'Trigger relay outputs to operate devices wired to a supported panel.', sample: ['Relay 2, floodlights', 'On'] },
     ],
   },
   how: {

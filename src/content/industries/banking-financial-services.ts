@@ -108,6 +108,9 @@ export const banking: IndustryPage = {
   },
   estates: {
     ids: ['branches'],
+    captions: {
+      branches: ['Branches', 'ATMs', 'Currency chests', 'Strong rooms', 'Tamper alarm'],
+    },
   },
   story: {
     title: 'How One NBFC Runs 3,500+ Branches on MonitoringHub.',

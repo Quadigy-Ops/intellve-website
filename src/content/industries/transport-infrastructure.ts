@@ -109,7 +109,7 @@ export const transport: IndustryPage = {
   estates: {
     ids: ['corridors'],
     captions: {
-      corridors: ['Zone 01 · Stations', 'Zone 02 · Depots'],
+      corridors: ['Stations', 'Depots', 'Trespass alert'],
     },
   },
   story: {

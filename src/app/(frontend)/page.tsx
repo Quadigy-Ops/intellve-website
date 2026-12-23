@@ -17,6 +17,7 @@ import { RoleShowcase } from '@/components/home/role-showcase'
 import { ClosingCta, CtaBanner, DemoButton } from '@/components/site/cta'
 import { band, Section, SectionHeading } from '@/components/site/section'
 import { ActionLinkCta, SecondaryCta, TitleLink } from '@/components/ui/intellve-ui'
+import { isLive } from '@/lib/navigation'
 import { cn } from '@/lib/utils'
 
 // Copy: docs/client-brief/content/Homepage_Website_Copy_Draft_04.docx, word for word. The roles
@@ -147,9 +148,11 @@ export default function HomePage() {
       <Section alt className={band}>
         <SectionHeading title="Results You Can Measure." className="mb-8" />
         <ResultsExplorer />
-        <p className="mt-10">
-          <ActionLinkCta href="/resources/case-studies">Read Case Studies</ActionLinkCta>
-        </p>
+        {isLive('/resources/case-studies') && (
+          <p className="mt-10">
+            <ActionLinkCta href="/resources/case-studies">Read Case Studies</ActionLinkCta>
+          </p>
+        )}
       </Section>
 
       <Section className={band}>
@@ -159,33 +162,36 @@ export default function HomePage() {
         <EnterpriseBento />
       </Section>
 
-      <Section alt className={band}>
-        <SectionHeading title="Learn How Others Run Their Sites." className="mb-10" />
-        <ul className="grid gap-x-8 gap-y-12 md:grid-cols-3">
-          {insights.map((item) => (
-            <li key={item.title} className="group relative flex flex-col">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-md">
-                <Image
-                  src={item.image}
-                  alt=""
-                  fill
-                  sizes="(min-width: 768px) 30vw, 100vw"
-                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none"
-                />
-              </div>
-              <h3 className="mt-5">
-                <TitleLink href={item.href}>
-                  {item.title}
-                </TitleLink>
-              </h3>
-              <p className="mt-1 max-w-[44ch] text-base text-muted-foreground">{item.text}</p>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-10">
-          <ActionLinkCta href="/resources">Browse Resources</ActionLinkCta>
-        </p>
-      </Section>
+      {/* Two of its three cards lead to the Resources hub, so the section waits for it. */}
+      {isLive('/resources') && (
+        <Section alt className={band}>
+          <SectionHeading title="Learn How Others Run Their Sites." className="mb-10" />
+          <ul className="grid gap-x-8 gap-y-12 md:grid-cols-3">
+            {insights.map((item) => (
+              <li key={item.title} className="group relative flex flex-col">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-md">
+                  <Image
+                    src={item.image}
+                    alt=""
+                    fill
+                    sizes="(min-width: 768px) 30vw, 100vw"
+                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none"
+                  />
+                </div>
+                <h3 className="mt-5">
+                  <TitleLink href={item.href}>
+                    {item.title}
+                  </TitleLink>
+                </h3>
+                <p className="mt-1 max-w-[44ch] text-base text-muted-foreground">{item.text}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-10">
+            <ActionLinkCta href="/resources">Browse Resources</ActionLinkCta>
+          </p>
+        </Section>
+      )}
 
       <ClosingCta
         className={band}

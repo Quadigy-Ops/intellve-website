@@ -31,14 +31,14 @@ export const assetHub: HubPage = {
   capabilities: {
     title: 'What You Can Do With AssetHub.',
     items: [
-      { stage: 'Monitors', art: 'register', title: 'Keep one asset register', text: 'Cameras, recorders and gateways with serial number, warranty and location, searchable by site and type.' },
-      { stage: 'Monitors', art: 'warranty', title: 'Watch warranties', text: 'Reports flag warranties expiring in the window you choose, such as the next 90 days.' },
-      { stage: 'Monitors', art: 'trend', title: 'Track maintenance cost', text: 'Asset age, open tickets and maintenance cost trends in one report.' },
-      { stage: 'Automates', art: 'import', title: 'Import in bulk', text: 'Load your existing asset list from a CSV template, with errors flagged before anything is saved.' },
+      { stage: 'Monitors', title: 'Keep one asset register', text: 'Cameras, recorders and gateways with serial number, warranty and location, searchable by site and type.', sample: ['Recorder, site 14', 'In warranty'] },
+      { stage: 'Monitors', title: 'Watch warranties', text: 'Reports flag warranties expiring in the window you choose, such as the next 90 days.', sample: ['Camera 12, warranty', '60 days left'] },
+      { stage: 'Monitors', title: 'Track maintenance cost', text: 'Asset age, open tickets and maintenance cost trends in one report.', sample: ['Recorder, 6 years old', '2 repairs'] },
+      { stage: 'Automates', title: 'Import in bulk', text: 'Load your existing asset list from a CSV template, with errors flagged before anything is saved.', sample: ['Row 18', 'Site missing'] },
       { stage: 'Automates', art: 'missing', title: 'Open tickets automatically', text: 'With PulseHub, a device that goes offline opens its own service ticket.' },
-      { stage: 'Resolves', art: 'ticket', title: 'Raise a ticket from anywhere', text: 'One action from any screen, including straight from a camera quality check.' },
-      { stage: 'Resolves', art: 'assign', title: 'Assign the right engineer', text: 'Set the priority, assign a technician and track each ticket to closure.' },
-      { stage: 'Resolves', art: 'close', title: 'Close with a reason', text: 'A ticket can’t be closed without a resolution note, so the history stays complete.' },
+      { stage: 'Resolves', title: 'Raise a ticket from anywhere', text: 'One action from any screen, including straight from a camera quality check.', sample: ['Camera 12, blurred', 'Ticket raised'] },
+      { stage: 'Resolves', title: 'Assign the right engineer', text: 'Set the priority, assign a technician and track each ticket to closure.', sample: ['Camera 12', 'Assigned'] },
+      { stage: 'Resolves', title: 'Close with a reason', text: 'A ticket can’t be closed without a resolution note, so the history stays complete.', sample: ['Lens cleaned', 'Closed'] },
     ],
   },
   how: {

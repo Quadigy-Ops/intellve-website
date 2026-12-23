@@ -108,6 +108,9 @@ export const warehousing: IndustryPage = {
   },
   estates: {
     ids: ['branches'],
+    captions: {
+      branches: ['Docks', 'Gates', 'Aisles', 'High-value zones', 'Intrusion alarm'],
+    },
   },
   story: {
     title: 'Where MonitoringHub Helps in Logistics.',

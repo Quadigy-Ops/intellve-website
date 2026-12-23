@@ -109,7 +109,8 @@ export const smartCity: IndustryPage = {
   estates: {
     ids: ['corridors', 'campuses'],
     captions: {
-      corridors: ['Zone 01 · Wards', 'Zone 02 · Properties'],
+      corridors: ['Wards', 'Properties', 'Camera offline'],
+      campuses: ['Township gates', 'Tower', 'Tower', 'Tower', 'Tower', 'Intrusion alarm'],
     },
   },
   story: {

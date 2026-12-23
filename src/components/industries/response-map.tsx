@@ -75,7 +75,7 @@ export function ResponseMap({ challenges, useCases, photo }: { challenges: reado
                 className={cn('flex w-full flex-col', photo ? 'relative gap-6' : 'justify-center gap-8')}
               >
                 {answers.map((answer, position) => (
-                  <Response key={answer} useCase={useCases[answer]} pair={answers.length > 1} tile={!!photo} className={cn(position > 0 && 'border-t border-border', position > 0 && (photo ? 'pt-6' : 'pt-8'))} />
+                  <Response key={answer} useCase={useCases[answer]} pair={answers.length > 1} drawn={!photo} className={cn(position > 0 && 'border-t border-border', position > 0 && (photo ? 'pt-6' : 'pt-8'))} />
                 ))}
               </motion.div>
             </div>
@@ -86,19 +86,13 @@ export function ResponseMap({ challenges, useCases, photo }: { challenges: reado
   )
 }
 
-/** `tile` frames the drawing and keeps it beside the words. */
-function Response({ useCase, pair, tile, className }: { useCase: UseCase; pair: boolean; tile: boolean; className?: string }) {
+/** Industry pages show a photo above the answers, so only the role pages, which have none, get a drawing. */
+function Response({ useCase, pair, drawn, className }: { useCase: UseCase; pair: boolean; drawn: boolean; className?: string }) {
   const { title, text, hubs, art = hubs[0] } = useCase
   return (
-    <div
-      className={cn(
-        'lights-up [--rest:var(--input)]',
-        tile ? 'sm:grid sm:grid-cols-[9.5rem_1fr] sm:items-center sm:gap-7' : pair && 'sm:grid sm:grid-cols-[11rem_1fr] sm:items-center sm:gap-8',
-        className,
-      )}
-    >
-      <HubArt fine={tile} hub={art} className={tile ? 'rounded-md border border-border bg-background p-2 max-sm:hidden' : pair ? 'max-w-44' : 'max-w-80 max-lg:max-w-56'} />
-      <div className={cn(tile ? undefined : pair ? 'mt-5 sm:mt-0' : 'mt-5 lg:mt-8')}>
+    <div className={cn('lights-up [--rest:var(--input)]', drawn && pair && 'sm:grid sm:grid-cols-[11rem_1fr] sm:items-center sm:gap-8', className)}>
+      {drawn && <HubArt hub={art} className={pair ? 'max-w-44' : 'max-w-80 max-lg:max-w-56'} />}
+      <div className={cn(drawn && (pair ? 'mt-5 sm:mt-0' : 'mt-5 lg:mt-8'))}>
         <h4 className={cn('font-heading font-semibold tracking-tight', pair ? 'text-h3' : 'text-[1.75rem] leading-tight max-sm:text-h3')}>{title}</h4>
         <p className="mt-2 max-w-[48ch] text-muted-foreground">{text}</p>
         {hubs.length > 0 ? (

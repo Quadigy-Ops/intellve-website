@@ -35,6 +35,19 @@ function ClientBadge({ name, file, art: [x, y, width, height] }: (typeof clients
   )
 }
 
+/** Named customers, standing still. */
+export function ClientBadges({ names }: { names: readonly string[] }) {
+  return (
+    <ul className="flex flex-wrap gap-3">
+      {names.map((name) => (
+        <li key={name}>
+          <ClientBadge {...clients.find((client) => client.name === name)!} />
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 /**
  * The approved client logos on a loop. The track holds the set four times and moves by half its
  * width, so there is no gap on wide screens. It pauses on hover, and on focus for keyboard and

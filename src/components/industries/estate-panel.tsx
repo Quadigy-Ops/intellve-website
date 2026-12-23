@@ -17,11 +17,15 @@ export function EstatePanel({ ids, captions }: IndustryPage['estates']) {
         <EstateDiagram estate={estate} captions={captions?.[estate.id]} />
       </div>
       <figcaption className="mt-4 flex min-h-11 flex-wrap items-center gap-x-5 gap-y-3 text-muted-foreground">
-        Typical deployment:
         {options.length > 1 ? (
-          <FilterPills preview label="Typical deployments" options={options.map((option) => option.tab)} value={tab} onChange={setTab} />
+          <>
+            Typical deployment:
+            <FilterPills preview label="Typical deployments" options={options.map((option) => option.tab)} value={tab} onChange={setTab} />
+          </>
         ) : (
-          <span className="-ml-3 font-medium text-foreground">{estate.tab}</span>
+          <span>
+            Typical deployment: <span className="font-medium text-foreground">{estate.tab}</span>
+          </span>
         )}
       </figcaption>
     </figure>

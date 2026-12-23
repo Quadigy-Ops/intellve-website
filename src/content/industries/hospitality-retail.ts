@@ -108,6 +108,9 @@ export const hospitality: IndustryPage = {
   },
   estates: {
     ids: ['branches'],
+    captions: {
+      branches: ['Hotels', 'Stores', 'Lobbies', 'Car parks', 'Intrusion alarm'],
+    },
   },
   story: {
     title: 'Where MonitoringHub Helps in Hospitality & Retail.',

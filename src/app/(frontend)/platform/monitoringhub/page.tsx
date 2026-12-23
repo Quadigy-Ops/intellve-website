@@ -4,14 +4,13 @@ import Image from 'next/image'
 import { CertificationStrip } from '@/components/home/certification-strip'
 import { ClientLogos } from '@/components/home/client-marquee'
 import { Counter } from '@/components/home/counter'
-import { ChainArt, DeployArt } from '@/components/home/enterprise-art'
-import { DeviceNetwork, SiteTopology } from '@/components/home/hero-stats'
 import { HubArt } from '@/components/home/hub-art'
 import { IntellveAiCard } from '@/components/home/intellve-ai-card'
 import { EventTicks } from '@/components/home/proof-bar'
 import { ResultsArt } from '@/components/home/results-art'
 import { Reveal } from '@/components/home/reveal'
 import { CtaBanner, DemoButton } from '@/components/site/cta'
+import { SampleNote, SampleRows } from '@/components/site/fact-panel'
 import { Faqs } from '@/components/site/faqs'
 import { GlideItem, GlideList } from '@/components/site/glide'
 import { band, Section, SectionHeading } from '@/components/site/section'
@@ -20,6 +19,7 @@ import type { RoleSlug } from '@/content/roles'
 import { photos } from '@/content/roles/photos'
 import { industryList } from '@/lib/industries'
 import { siteConfig } from '@/lib/site-config'
+import { isLive } from '@/lib/navigation'
 import { cn } from '@/lib/utils'
 
 import { CompatibilityTabs } from './compatibility-tabs'
@@ -137,24 +137,10 @@ function OverviewCta({ className }: { className?: string }) {
 }
 
 /** Ten marks on a rising line, one per year. */
-function YearsArt() {
-  const x = (year: number) => 8 + year * 12.4
-  const y = (year: number) => 60 - year * 5
-  return (
-    <svg aria-hidden viewBox="0 0 128 72" fill="none" strokeWidth={1} className="h-[4.5rem] w-32 shrink-0">
-      <path d={Array.from({ length: 10 }, (_, year) => `M${x(year)} 68V${y(year)}`).join('')} className="stroke-line-strong" />
-      <path d={`M${x(0)} ${y(0)}L${x(9)} ${y(9)}`} className="stroke-primary/60" />
-      {Array.from({ length: 10 }, (_, year) => (
-        <circle key={year} cx={x(year)} cy={y(year)} r={2.5} className={year === 9 ? 'fill-primary stroke-primary' : 'fill-card stroke-subtle-foreground'} />
-      ))}
-    </svg>
-  )
-}
-
 const totals = [
-  { value: 600000, label: 'cameras, sensors and devices', Art: DeviceNetwork },
-  { value: 20000, label: 'sites monitored, including remote and unmanned locations', Art: SiteTopology },
-  { value: 10, label: 'years building integrated intelligence platforms', Art: YearsArt },
+  { value: 600000, label: 'cameras, sensors and devices' },
+  { value: 20000, label: 'sites monitored, including remote and unmanned locations' },
+  { value: 10, label: 'years building integrated intelligence platforms' },
 ]
 
 export default function MonitoringHubPage() {
@@ -179,12 +165,10 @@ export default function MonitoringHubPage() {
             </div>
             <HeroDiagram />
           </div>
-          {/* data-paused holds the drawings still: this page has no pause button. */}
-          <div data-paused className={cn(card, 'group/hero mt-14 grid divide-border max-md:divide-y md:grid-cols-3 md:divide-x lg:mt-16')}>
-            {totals.map(({ value, label, Art }) => (
-              <div key={label} className="flex items-center justify-between gap-4 p-6 md:max-xl:flex-col-reverse md:max-xl:items-start xl:px-8">
+          <div className={cn(card, 'mt-14 grid divide-border max-md:divide-y md:grid-cols-3 md:divide-x lg:mt-16')}>
+            {totals.map(({ value, label }) => (
+              <div key={label} className="p-6 xl:px-8">
                 <Figure value={value} suffix="+" label={label} />
-                <Art />
               </div>
             ))}
           </div>
@@ -339,30 +323,12 @@ export default function MonitoringHubPage() {
               ))}
             </ul>
           </div>
-          <div className={cn(litCard, 'flex flex-col p-6 lg:col-span-4 lg:p-8')}>
-            <p className="text-muted-foreground">
-              Manage and monitor from the web or your phone,
-              <span className="my-1 block font-heading text-h3 text-foreground">no dedicated hardware needed</span>
-              to check in
-            </p>
-            <div className="mt-auto flex items-end justify-between gap-6 pt-8">
-              <LineIcon name="noServer" className="size-24 lg:size-28" />
-              <span aria-hidden className="mb-12 h-px flex-1 border-t border-dashed border-line-strong lg:mb-14" />
-              <LineIcon name="devices" className="size-24 lg:size-28" />
-            </div>
-          </div>
-
-          <div className={cn(litCard, 'flex flex-col p-6 lg:col-span-2 lg:p-8')}>
+          <div className={cn(litCard, 'group flex flex-col p-6 lg:col-span-2 lg:p-8')}>
             <p className="text-muted-foreground">
               <span className="text-foreground">Full audit trail on every alert,</span> built for compliance review.
             </p>
-            <div aria-hidden className="mt-auto flex items-center gap-5 pt-7">
-              <ChainArt className="h-[7.125rem] shrink-0" />
-              <span className="grid flex-1 gap-9">
-                {['w-full', 'w-2/3', 'w-5/6'].map((width) => (
-                  <span key={width} className={cn('h-px bg-line-strong', width)} />
-                ))}
-              </span>
+            <div className="mt-auto pt-6">
+              <SampleRows rows={[['02:14:21, live view checked', 'Operator'], ['02:14:34, siren sounded', 'Operator'], ['02:31:10, closure approved', 'Supervisor']]} />
             </div>
           </div>
           <div className={cn(litCard, 'flex flex-col p-6 lg:col-span-2 lg:p-8')}>
@@ -370,20 +336,22 @@ export default function MonitoringHubPage() {
               <span className="text-foreground">Flexible deployment —</span> on-premises, private cloud, or
               SaaS, whichever fits your IT policy.
             </p>
-            <ul className="mt-auto grid grid-cols-3 gap-4 pt-7 text-sm font-medium">
+            <ul className="mt-auto pt-6 font-heading text-[0.9375rem] font-semibold">
               {['On-premises', 'Private cloud', 'SaaS'].map((mode) => (
-                <li key={mode}>
-                  <DeployArt mode={mode} />
-                  <span className="mt-3 block">{mode}</span>
+                <li key={mode} className="border-t border-border py-3 last:pb-0">
+                  {mode}
                 </li>
               ))}
             </ul>
           </div>
-          <p className={cn(litCard, 'flex flex-col justify-between gap-7 p-6 font-heading text-h3 md:max-lg:col-span-2 lg:col-span-2 lg:p-8')}>
-            Platform upgrades included, always.
-            <LineIcon name="upgrades" className="size-24" />
+          <p className={cn(litCard, 'p-6 text-muted-foreground lg:col-span-3 lg:p-8')}>
+            Manage and monitor from the web or your phone,
+            <span className="my-1 block font-heading text-h3 text-foreground">no dedicated hardware needed</span>
+            to check in
           </p>
+          <p className={cn(litCard, 'flex items-center p-6 font-heading text-h3 md:col-span-2 lg:col-span-3 lg:p-8')}>Platform upgrades included, always.</p>
         </div>
+        <SampleNote />
       </Section>
 
       <Section id="hubs" className={cn(band, 'overflow-x-clip')}>
@@ -531,18 +499,20 @@ export default function MonitoringHubPage() {
             ['Lighthouse Learning', 'Education', 'Every campus on one screen, with real-time alerts instead of after-the-fact review.'],
             ['Bisleri', 'Manufacturing', 'One platform for every plant, replacing site-by-site visits with centralized oversight.'],
           ].map(([name, sector, text]) => (
-            <li key={name} className={cn(card, 'group relative flex flex-col overflow-hidden glow-edge card-link xl:flex-row-reverse')}>
+            <li key={name} className={cn(card, 'group relative flex flex-col overflow-hidden glow-edge xl:flex-row-reverse', isLive('/resources/case-studies') && 'card-link')}>
               <div aria-hidden className="h-56 shrink-0 p-5 [--line-strong:var(--input)] max-xl:pb-0 xl:h-auto xl:w-[42%] xl:pl-0">
                 <ResultsArt sector={sector} />
               </div>
               <div className="flex flex-1 flex-col p-7 lg:p-8">
                 <h3 className="text-h3">MonitoringHub × {name}</h3>
-                <p className="mt-3 mb-7 max-w-[55ch] text-muted-foreground">{text}</p>
-                <p className="mt-auto">
-                  <ActionLinkCta href="/resources/case-studies" stretched>
-                    Read the case study<span className="sr-only">: {name}</span>
-                  </ActionLinkCta>
-                </p>
+                <p className="mt-3 max-w-[55ch] text-muted-foreground">{text}</p>
+                {isLive('/resources/case-studies') && (
+                  <p className="mt-auto pt-7">
+                    <ActionLinkCta href="/resources/case-studies" stretched>
+                      Read the case study<span className="sr-only">: {name}</span>
+                    </ActionLinkCta>
+                  </p>
+                )}
               </div>
             </li>
           ))}

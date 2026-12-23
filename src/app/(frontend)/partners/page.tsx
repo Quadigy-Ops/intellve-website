@@ -1,12 +1,13 @@
 import type { Metadata } from 'next'
 
 import { CertificationStrip } from '@/components/home/certification-strip'
+import { ClientBadges } from '@/components/home/client-marquee'
 import { BrandTile } from '@/components/integrations/brand-tile'
 import { CertificationPath } from '@/components/partners/certification-path'
 import { PartnerRoutes } from '@/components/partners/partner-routes'
 import { PartnerTracks } from '@/components/partners/partner-tracks'
 import { CtaStrip } from '@/components/site/cta'
-import { type Drawn, DrawnPanel } from '@/components/site/drawn-panel'
+import { type Fact, FactPanel } from '@/components/site/fact-panel'
 import { EnquiryForm } from '@/components/site/enquiry-form'
 import { Faqs } from '@/components/site/faqs'
 import { GlideItem, GlideList } from '@/components/site/glide'
@@ -41,17 +42,16 @@ const brands = [
   ['Remote terminal units', ['RAX']],
 ] as const
 
-const inAction: Drawn[] = [
-  { title: 'Luxriot', text: 'See, replay and respond to every Luxriot camera from one screen.', art: 'wall', brand: true },
-  { title: 'Gallagher', text: 'Spot a door breach and lock it down without leaving MonitoringHub.', art: 'door', brand: true },
-  { title: 'Ajax', text: 'Arm, disarm and sound the siren on every Ajax panel from one view.', art: 'siren', brand: true },
+const inAction: Fact[] = [
+  { title: 'Luxriot', text: 'See, replay and respond to every Luxriot camera from one screen.', sample: ['Loading bay 2, live view', 'Playing'], brand: true },
+  { title: 'Gallagher', text: 'Spot a door breach and lock it down without leaving MonitoringHub.', sample: ['Rear entrance door', 'Locked'], brand: true },
+  { title: 'Ajax', text: 'Arm, disarm and sound the siren on every Ajax panel from one view.', sample: ['Panel, site 14', 'Armed'], brand: true },
 ]
 
-const record: Drawn[] = [
-  { title: 'Proven at scale', text: '600,000+ cameras, sensors and devices across 20,000+ sites.', art: 'estate' },
-  { title: 'Trusted by enterprises', text: '70+ enterprise customers, including Kotak, IndianOil, Vedanta and ITC.', art: 'enterprises' },
-  { title: 'Industry experience', text: '10+ years of building command centres and monitoring platforms.', art: 'wall' },
-]
+const record = [
+  ['Proven at scale', '600,000+ cameras, sensors and devices across 20,000+ sites.'],
+  ['Industry experience', '10+ years of building command centres and monitoring platforms.'],
+] as const
 
 const faqs = [
   ['Who can become an Intellve partner?', 'OEMs and technology companies, channel partners and distributors, and system integrators and consultants.'],
@@ -146,12 +146,26 @@ export default function PartnersPage() {
         </p>
 
         <h2 className="mt-20 text-h2 lg:mt-24">See Partner Integrations at Work.</h2>
-        <DrawnPanel items={inAction} className="mt-10" />
+        <FactPanel items={inAction} className="mt-10" />
       </Section>
 
       <Section alt className={band}>
         <SectionHeading title="A Partner With a Track Record." />
-        <DrawnPanel items={record} className="mb-6" />
+        <div className="mb-6 grid gap-px overflow-hidden rounded-lg border border-border bg-border lg:grid-cols-[1.5fr_1fr]">
+          <div className="flex flex-col justify-between gap-7 bg-card p-6 lg:row-span-2 lg:p-8">
+            <div>
+              <h3 className="text-h3">Trusted by enterprises</h3>
+              <p className="mt-1.5 max-w-[52ch] text-pretty text-muted-foreground">70+ enterprise customers, including Kotak, IndianOil, Vedanta and ITC.</p>
+            </div>
+            <ClientBadges names={['IndianOil', 'ITC Limited', 'Kotak']} />
+          </div>
+          {record.map(([title, text]) => (
+            <div key={title} className="bg-card p-6 lg:p-8">
+              <h3 className="text-h3">{title}</h3>
+              <p className="mt-1.5 max-w-[44ch] text-muted-foreground">{text}</p>
+            </div>
+          ))}
+        </div>
         <CertificationStrip />
       </Section>
 

@@ -1,6 +1,7 @@
 import { CertificationStrip } from '@/components/home/certification-strip'
-import { AccessArt, ChainArt, DeployArt, GovernArt, ScaleArt } from '@/components/home/enterprise-art'
+import { DeployArt, ScaleArt } from '@/components/home/enterprise-art'
 import { Reveal } from '@/components/home/reveal'
+import { SampleNote, SampleRows } from '@/components/site/fact-panel'
 import { cn } from '@/lib/utils'
 
 function Cell({
@@ -59,7 +60,7 @@ export function EnterpriseBento() {
         title="Governed by design"
         text="Role-based access, with data kept separate by region or business unit."
       >
-        <GovernArt />
+        <SampleRows rows={[['Security team, north zone', 'North zone'], ['Facilities team', 'View only'], ['Head office', 'All zones']]} />
       </Cell>
 
       <Cell
@@ -68,21 +69,7 @@ export function EnterpriseBento() {
         title="Every action on record"
         text="Audit logs that can’t be edited, for every alert and command."
       >
-        <div aria-hidden className="flex items-stretch gap-4">
-          <ChainArt className="h-[7.125rem] shrink-0" />
-          <ul className="flex-1 text-sm text-subtle-foreground tabular-nums">
-            {[
-              ['02:14:21', 'Live view checked'],
-              ['02:14:34', 'Siren sounded'],
-              ['02:14:52', 'Site guard reached'],
-            ].map(([time, entry]) => (
-              <li key={time} className="flex h-[2.375rem] items-center gap-5 not-first:border-t not-first:border-border">
-                {time}
-                <span className="text-muted-foreground">{entry}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <SampleRows rows={[['02:14:21, live view checked', 'Operator'], ['02:14:34, siren sounded', 'Operator'], ['02:31:10, closure approved', 'Supervisor']]} />
       </Cell>
 
       <Cell
@@ -91,10 +78,11 @@ export function EnterpriseBento() {
         title="Secure access"
         text="Encrypted credentials, one session per user and account lockout."
       >
-        <AccessArt />
+        <SampleRows rows={[['Second session', 'Refused'], ['Wrong passwords', 'Locked']]} />
       </Cell>
 
-      <CertificationStrip className="md:col-span-2 lg:col-span-12" />
+      <SampleNote className="mt-0 md:col-span-2 lg:col-span-12" />
+      <CertificationStrip className="mt-4 md:col-span-2 lg:col-span-12" />
     </div>
   )
 }

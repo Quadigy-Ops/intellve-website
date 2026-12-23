@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 import { TextLink } from '@/components/ui/intellve-ui'
-import { legalLinks, liveRoutes, navGroups, navLinks, type NavLink } from '@/lib/navigation'
+import { isLive, legalLinks, navGroups, navLinks, type NavLink } from '@/lib/navigation'
 
 export const metadata: Metadata = { title: 'Sitemap', alternates: { canonical: '/sitemap' } }
 
@@ -26,7 +26,7 @@ export default function SitemapPage() {
       <div className="mt-12 gap-12 sm:columns-2 lg:columns-3">
         {groups.map((group) => {
           // Only list pages that exist.
-          const links = group.links.filter((link) => liveRoutes.includes(link.href))
+          const links = group.links.filter(({ href }) => isLive(href))
           if (!links.length) return null
           return (
             <section key={group.title} className="mb-10 break-inside-avoid">

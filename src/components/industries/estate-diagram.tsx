@@ -10,8 +10,8 @@ import { cn } from '@/lib/utils'
 type Point = readonly [x: number, y: number]
 type Line = readonly [from: Point, to: Point]
 type Box = readonly [x: number, y: number, width: number, height: number]
-/** `detail` is dropped on phones, where two labels share a line. */
-type Label = { text: string; detail?: string; className: string }
+/** What a place is called, and where the name sits. The last label of a layout names its alert. */
+type Label = { text: string; className: string }
 export type EstateId = 'branches' | 'campuses' | 'corridors'
 
 type Estate = {
@@ -54,7 +54,13 @@ const corridor = (y: number, bend: number) =>
 const north = corridor(25, 12)
 const south = corridor(75, -12)
 
-const STREAM = 'Live event stream'
+// Above the upper two buildings, below the lower two.
+const besideBuildings = [
+  'top-[24%] left-[20%] max-sm:left-[23%] -translate-x-1/2 translate-y-[calc(-100%-0.5rem)]',
+  'top-[24%] left-[80%] max-sm:left-[77%] -translate-x-1/2 translate-y-[calc(-100%-0.5rem)]',
+  'top-[76%] left-[20%] max-sm:left-[23%] -translate-x-1/2 translate-y-2',
+  'top-[76%] left-[80%] max-sm:left-[77%] -translate-x-1/2 translate-y-2',
+]
 
 // Copy: the industry drafts in docs/client-brief/content (Banking, Hospitality & Retail, Data Centres,
 // Oil & Gas, Transport and Smart City).
@@ -76,11 +82,11 @@ export const estates: Estate[] = [
     ]),
     alert: { node: 11, route: [branchNodes[11], regions[1], CORE] },
     labels: [
-      { text: 'Region 01', detail: ' · Distributed nodes', className: 'top-3 left-4' },
-      { text: 'Region 02', className: 'top-3 right-4' },
-      { text: 'Region 03', className: 'bottom-3 left-4' },
-      { text: 'Region 04', className: 'right-4 bottom-3' },
-      { text: STREAM, className: 'top-[32%] left-[58%] -translate-1/2 max-xl:hidden' },
+      { text: 'Branches', className: 'top-3 left-4' },
+      { text: 'Stores', className: 'top-3 right-4' },
+      { text: 'ATMs', className: 'bottom-3 left-4' },
+      { text: 'Warehouses', className: 'right-4 bottom-3' },
+      { text: 'Intrusion alarm', className: 'top-[32%] left-[58%] -translate-1/2 max-xl:hidden' },
     ],
   },
   {
@@ -105,10 +111,9 @@ export const estates: Estate[] = [
     boxes: buildings,
     alert: { node: 13, route: [[94, 50], CORE] },
     labels: [
-      { text: 'Site 01 · Secured perimeter', className: 'top-3 left-4' },
-      { text: 'Access control', className: 'bottom-3 left-4' },
-      { text: 'Gate 04', className: 'right-4 bottom-3' },
-      { text: STREAM, className: 'top-[44.5%] left-[77%] -translate-1/2 max-xl:hidden' },
+      { text: 'Perimeter', className: 'top-3 left-4' },
+      ...['Halls', 'Cages', 'Power backup', 'Air-conditioning'].map((text, index) => ({ text, className: besideBuildings[index] })),
+      { text: 'Intrusion alarm', className: 'top-[44.5%] left-[77%] -translate-1/2 max-xl:hidden' },
     ],
   },
   {
@@ -125,19 +130,19 @@ export const estates: Estate[] = [
     lines: [...join(north), ...join(south), [north[2], CORE], [south[2], CORE], [south[9], CORE]],
     alert: { node: 8, route: [north[8], CORE] },
     labels: [
-      { text: 'Zone 01 · Stations', className: 'top-3 left-4' },
-      { text: 'Zone 02 · Pipeline', className: 'bottom-3 left-4' },
-      { text: STREAM, className: 'top-[31%] left-[49%] -translate-1/2 max-xl:hidden' },
+      { text: 'Stations', className: 'top-3 left-4' },
+      { text: 'Pipelines', className: 'bottom-3 left-4' },
+      { text: 'Perimeter alert', className: 'top-[31%] left-[49%] -translate-1/2 max-xl:hidden' },
     ],
   },
 ]
 
 const percent = (value: number) => `${value}%`
 const ends = ([[x1, y1], [x2, y2]]: Line) => ({ x1: percent(x1), y1: percent(y1), x2: percent(x2), y2: percent(y2) })
-const lettering = 'absolute font-heading text-[10px] leading-none font-medium tracking-[0.12em] whitespace-nowrap uppercase'
+const lettering = 'absolute text-sm leading-none font-medium whitespace-nowrap max-sm:text-xs'
 
 /** The platform stays where it is; the sites rearrange around it. */
-export function EstateDiagram({ estate, captions = [] }: { estate: Estate; /** Replaces the first corner labels, in order. */ captions?: readonly string[] }) {
+export function EstateDiagram({ estate, captions = [] }: { estate: Estate; /** The sector's own names for the places and the alert, in the order of `labels`. */ captions?: readonly string[] }) {
   const still = useReducedMotion()
   const fade = {
     initial: { opacity: 0 },
@@ -183,19 +188,15 @@ export function EstateDiagram({ estate, captions = [] }: { estate: Estate; /** R
       </svg>
       <AnimatePresence initial={false}>
         <motion.div key={estate.id} {...fade} className="absolute inset-0">
-          {estate.labels.map(({ text, detail, className }, index) => (
-            <span key={text} className={cn(lettering, text === STREAM ? 'text-primary' : 'text-subtle-foreground', className)}>
+          {estate.labels.map(({ text, className }, index) => (
+            <span key={index} className={cn(lettering, index === estate.labels.length - 1 ? 'text-primary' : 'text-muted-foreground', className)}>
               {captions[index] ?? text}
-              {detail && <span className="max-sm:hidden">{detail}</span>}
             </span>
           ))}
         </motion.div>
       </AnimatePresence>
       <span className="absolute top-1/2 left-1/2 grid h-11 -translate-1/2 place-items-center rounded-full border border-primary bg-background px-4 font-heading text-[0.9375rem] font-semibold">
         MonitoringHub
-      </span>
-      <span className={cn(lettering, 'top-[calc(50%+1.875rem)] left-1/2 -translate-x-1/2 bg-card py-0.5 text-muted-foreground max-sm:tracking-normal sm:px-1.5')}>
-        Central command
       </span>
     </div>
   )

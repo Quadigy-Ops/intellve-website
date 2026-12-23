@@ -109,7 +109,8 @@ export const energy: IndustryPage = {
   estates: {
     ids: ['campuses', 'corridors'],
     captions: {
-      corridors: ['Zone 01 · Pipeline', 'Zone 02 · Outlets'],
+      campuses: ['Refinery perimeter', 'Tank farm', 'Gantries', 'Jetties', 'Terminal', 'Perimeter breach'],
+      corridors: ['Pipelines', 'Outlets', 'Gas alarm'],
     },
   },
   story: {

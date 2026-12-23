@@ -198,10 +198,10 @@ const drawings: Record<string, () => React.JSX.Element> = {
 }
 
 /** Pass `fine` where the drawing is small: its lines stay 1px instead of thinning with it. */
-export function HubArt({ hub, fine, className }: { hub: string; fine?: boolean; className?: string }) {
+export function HubArt({ hub, className }: { hub: string; className?: string }) {
   const Drawing = drawings[hub]
   return (
-    <svg aria-hidden viewBox="0 0 240 136" fill="none" strokeWidth={1} className={cn('w-full', fine && '[&_*]:[vector-effect:non-scaling-stroke]', className)}>
+    <svg aria-hidden viewBox="0 0 240 136" fill="none" strokeWidth={1} className={cn('w-full', className)}>
       <Drawing />
     </svg>
   )

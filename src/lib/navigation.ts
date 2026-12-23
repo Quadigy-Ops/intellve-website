@@ -54,19 +54,14 @@ export const navGroups: { title: string; links: NavLink[] }[] = [
   { title: 'Roles', links: roles },
 ]
 
-export const navLinks: NavLink[] = [
-  { label: 'Resources', href: '/resources' },
-  { label: 'Partners', href: '/partners' },
-  { label: 'Contact Us', href: '/contact' },
-]
-
 export const legalLinks: NavLink[] = [
   { label: 'Privacy Policy', href: '/privacy-policy' },
   { label: 'Terms & Conditions', href: '/terms' },
   { label: 'Sitemap', href: '/sitemap' },
 ]
 
-// Pages that exist today. Add each route as it ships; search engines only see these.
+// Pages that exist today. Add each route as it ships: search engines only see these, and links to anything else stay hidden.
+// When the Resources hub ships, add '/resources' and '/resources/case-studies' and its links come back across the site.
 export const liveRoutes = [
   '/',
   '/platform/monitoringhub',
@@ -84,3 +79,11 @@ export const liveRoutes = [
   '/terms',
   '/sitemap',
 ]
+
+export const isLive = (href: string) => liveRoutes.includes(href)
+
+export const navLinks: NavLink[] = [
+  { label: 'Resources', href: '/resources' },
+  { label: 'Partners', href: '/partners' },
+  { label: 'Contact Us', href: '/contact' },
+].filter(({ href }) => isLive(href))

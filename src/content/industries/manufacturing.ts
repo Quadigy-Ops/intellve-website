@@ -109,6 +109,9 @@ export const manufacturing: IndustryPage = {
   },
   estates: {
     ids: ['campuses'],
+    captions: {
+      campuses: ['Gates and perimeter', 'Production lines', 'Loading bays', 'Weighbridges', 'Restricted zone', 'Intrusion alarm'],
+    },
   },
   story: {
     title: 'How Bisleri Runs 16 Plants on MonitoringHub.',

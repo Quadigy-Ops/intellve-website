@@ -164,8 +164,8 @@ Precision controls, not candy: small corners, a hard 1px light along the top edg
 - Icons are cyan when they label something and inherit the text colour inside a control. `ActionLinkCta` and `TitleLink` use `ChevronRight`, `PrimaryCta` and `BannerCta` use `ArrowRight`; `ArrowUpRight` is not used.
 - Schematics are geometric 1px SVG lines in `#252c5c`, turning `#1ba9d6` when their card is lit (`lights-up` and `--trace`). Where a schematic is the only content, its lines rest on the lighter `line-strong` or `input` so they stay visible.
 - A signal may run along a line three times, then stops. The exceptions are the client-requested looping schematics: `RoleSchematic` (the role pages and the roles overview switcher) and `HubSchematic` (beside the steps on the eight Hub pages). They are built from `src/components/site/schematic.tsx`, loop on the `loop` preset while on screen, have a pause button (WCAG 2.2.2) and hold a finished frame under reduced motion.
-- A Hub's capabilities each have a 240 x 120 drawing in `capability-art.tsx`. At rest its setting is `input` and its key lines are cyan at 70%, so it reads before anyone points at it; in the lit cell all of it is cyan and the key lines draw themselves.
-- A small drawing keeps 1px lines: `HubArt fine`, or `vector-effect: non-scaling-stroke`.
+- A Hub's lead capability has a 240 x 120 drawing in `capability-art.tsx`. At rest its setting is `input` and its key lines are cyan at 70%, so it reads before anyone points at it; in the lit cell all of it is cyan and the key lines draw themselves. The other capabilities show a line from the console (`sample` in the content file).
+- Site layouts (`estate-diagram.tsx`) name real places from the sector's own copy, such as ATMs or wards, in sentence case. No invented codes ("Region 01", "Gate 04") and no technical-sounding captions.
 
 ### Hub pages
 
@@ -178,23 +178,30 @@ Precision controls, not candy: small corners, a hard 1px light along the top edg
 
 No dead panels: a card is as tall as its words and drawing need. Where a panel must match a taller column, a photograph fills the difference.
 
-- **Proof panel** (`WhyIntellve`): six reasons in one ruled panel, each with an icon, and the compliance line along the bottom. The top edge of one cell is lit. It never lists certifications, because `CertificationStrip` shows them just below: "Open by design" takes that place.
+- **Proof panel** (`WhyIntellve`): six reasons in one ruled panel, each with an icon, then the compliance line and `CertificationLine` along the bottom. The top edge of one cell is lit. No cell repeats the certifications: "Open by design" takes that place.
+- **Certifications:** the full `CertificationStrip` is on Home, MonitoringHub, ICCC and Partners only. Every other page has `CertificationLine`: in the proof panel, or under the closing banner on the two overview pages.
 - **What connects** (`Compatibility`): one line per kind of equipment, with its brands as compact `BrandTile`s beside the words. Five brands go below them.
 - **What it means for you** (`RoleOutcomes`): a row per decision-maker, linked to the role page. Pointing at a row brings up that person's photograph.
 - **Sound Familiar?** on industry pages (`ResponseMap` with `photo`): a second photograph of the sector fades into the answer.
 - **Lit items:** `GlideItem light` is `card` (a whole card), `row` (a cyan left edge) or `top` (a cyan top edge).
 - Photographs fade into the panel with a `mask-*` utility, and text sits on the faded part only.
 
-### Short facts are drawn, not listed
+### Short facts show the real thing
 
-Never set a run of short facts as plain bold labels over grey sentences beside an empty column. Pick the treatment that fits, and don't use the same one twice in a row on a page:
+A drawing stays only if it explains something words can't: how signals flow, how a site is laid out, the one capability a Hub leads with. Never add one to fill a card. Never set a run of short facts as plain bold labels over grey sentences beside an empty column either. Pick the treatment that fits, and don't use the same one twice in a row on a page:
 
-- **`DrawnPanel`**: one ruled panel, a `CapabilityDrawing` per fact. `cells` side by side, `rows` down a narrow column. `brand` shows the maker's logo as the title. A new drawing goes in the `art` map in `capability-art.tsx`.
+- **`FactPanel`**: one ruled panel. Each fact can end in a line from the console, such as "Rear entrance door: Locked" (`SampleRows`). `cells` side by side, `rows` down a narrow column. `brand` shows the maker's logo as the title.
+- **Sample lines** use made-up but ordinary records: a camera, a door, a ticket. Never a performance figure or anything that reads as a claim. `SampleNote` goes under every panel that has them. They are hidden from screen readers.
+- **A checklist** (Integrations, "Before you start") for things to have ready.
+- **Customers' own logos** (`ClientBadges`, Partners) for who uses it. Cleared names only.
 - **`PhotoFacts`**: four facts beside a heading set on a photograph.
-- **`PlatformStack`** (Integrations only): the four layers, lit from the list beside them.
 - **`ReachPanel`** (Contact only): phone, email and office. The streets behind the office are a drawing, not a map.
 - **Links to other pages** are photo tiles with `card-link`, as at the end of the ICCC page.
 - **Brands** are `BrandTile`s, never typeset as a sentence.
+
+### Links to pages that don't exist yet
+
+Wrap them in `isLive(href)` from `navigation.ts`. They stay hidden until the route joins `liveRoutes`, and then come back everywhere at once. The header, footer and sitemap do this already.
 
 ### Motion
 
@@ -228,3 +235,4 @@ One curve, `ease` (0.16, 1, 0.3, 1). CSS hovers take 0.2s on controls and 0.3s o
 - **Don't** add glassmorphism, emoji or sparkle iconography.
 - **Don't** add effects to the logo, or render it under 150px wide.
 - **Don't** put the coloured logo (`intellve-logo-color.png`) on a dark surface: its navy letters disappear. It sits only on the `white/95` plate at the left of the footer bar, cut at the slant of its V. The header uses the white logo.
+- **Don't** set the company name as giant faded lettering behind the footer, or put a glow there.

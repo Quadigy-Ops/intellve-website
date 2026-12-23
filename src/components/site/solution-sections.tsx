@@ -1,3 +1,4 @@
+import { CertificationLine } from '@/components/home/certification-strip'
 import { Reveal } from '@/components/home/reveal'
 import { BrandTile } from '@/components/integrations/brand-tile'
 import { GlideItem, GlideList } from '@/components/site/glide'
@@ -71,7 +72,7 @@ export function Compatibility({ title, text, items, cta = 'Check Compatibility' 
   )
 }
 
-/** Six reasons in one ruled panel. The light along the top edge follows the pointer; the compliance line closes the panel. */
+/** Six reasons in one ruled panel. The light along the top edge follows the pointer; the compliance line and the certifications close the panel. */
 export function WhyIntellve({ title, text, items, compliance }: IndustryPage['why']) {
   return (
     <>
@@ -91,7 +92,10 @@ export function WhyIntellve({ title, text, items, compliance }: IndustryPage['wh
             )
           })}
         </GlideList>
-        <p className="border-t border-border bg-raised px-6 py-5 text-pretty lg:px-7">{compliance}</p>
+        <div className="space-y-3 border-t border-border bg-raised px-6 py-5 lg:px-7">
+          <p className="text-pretty">{compliance}</p>
+          <CertificationLine />
+        </div>
       </div>
     </>
   )

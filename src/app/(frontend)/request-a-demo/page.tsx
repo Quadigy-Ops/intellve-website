@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 
-import { type Drawn, DrawnPanel } from '@/components/site/drawn-panel'
+import { type Fact, FactPanel } from '@/components/site/fact-panel'
 import { Section } from '@/components/site/section'
 import { StepLine } from '@/components/site/step-line'
 import { TextLink } from '@/components/ui/intellve-ui'
@@ -15,10 +15,10 @@ export const metadata: Metadata = {
   alternates: { canonical: '/request-a-demo' },
 }
 
-const covered: Drawn[] = [
-  { title: 'Your equipment', text: 'the camera, alarm and access control brands you run, connected in MonitoringHub.', art: 'gateway' },
-  { title: 'Your alerts', text: 'how real alerts are filtered, handled to procedure and escalated.', art: 'funnel' },
-  { title: 'Your reports', text: 'the dashboards and records your role needs, from response times to uptime.', art: 'dashboard' },
+const covered: Fact[] = [
+  { title: 'Your equipment', text: 'the camera, alarm and access control brands you run, connected in MonitoringHub.' },
+  { title: 'Your alerts', text: 'how real alerts are filtered, handled to procedure and escalated.' },
+  { title: 'Your reports', text: 'the dashboards and records your role needs, from response times to uptime.' },
 ]
 
 const next = [
@@ -36,7 +36,7 @@ export default function RequestDemoPage() {
           <p className="mt-5 text-body-lg text-muted-foreground">
             A demo is built around the sites, equipment and role you tell us about.
           </p>
-          <DrawnPanel shape="rows" heading="h2" items={covered} className="mt-8" />
+          <FactPanel shape="rows" heading="h2" items={covered} className="mt-8" />
 
           <h2 className="mt-12 mb-6 text-h3">What Happens Next.</h2>
           <StepLine vertical steps={next} />

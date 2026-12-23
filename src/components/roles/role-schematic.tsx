@@ -51,7 +51,7 @@ function Command({ paused }: DrawingProps) {
   const closing = (time: number) => 1 - ramp(time, 0.86, 0.97)
   return (
     <Sheet ref={ref}>
-      {['Site 01', 'Site 02'].map((site, index) => (
+      {['Branch', 'Warehouse'].map((site, index) => (
         <g key={site}>
           <rect x={index ? 306 : 14} y={46} width={80} height={248} rx={14} strokeDasharray="3 4" className={wire} />
           <text x={index ? 346 : 54} y={34} textAnchor="middle" className={lettering}>{site}</text>
@@ -185,7 +185,7 @@ function Gateway({ paused }: DrawingProps) {
       {lanes.map((lane, index) => (
         <Lane key={lane.protocol} clock={clock} index={index} {...lane} />
       ))}
-      <text x={200} y={28} textAnchor="middle" className={lettering}>Unified edge gateway</text>
+      <text x={200} y={28} textAnchor="middle" className={lettering}>One gateway</text>
       <text x={8} y={304} className={lettering}>Your devices</text>
       <text x={392} y={304} textAnchor="end" className={lettering}>Device health</text>
     </Sheet>

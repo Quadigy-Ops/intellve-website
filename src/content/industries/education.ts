@@ -108,6 +108,9 @@ export const education: IndustryPage = {
   },
   estates: {
     ids: ['campuses'],
+    captions: {
+      campuses: ['Campus gates', 'Classrooms', 'Exam halls', '', '', 'After-hours alert'],
+    },
   },
   story: {
     title: 'How Lighthouse Learning Runs 20+ Campuses on MonitoringHub.',

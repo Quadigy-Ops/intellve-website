@@ -1,4 +1,4 @@
-import type { Drawn } from '@/components/site/drawn-panel'
+import type { Fact } from '@/components/site/fact-panel'
 import type { Challenge, IndustryPage, UseCase } from '@/content/industries'
 
 import { cfoCoo } from './cfo-coo'
@@ -17,7 +17,7 @@ export type RolePage = {
   challenges: { title: string; items: readonly Challenge[] }
   /** What the platform itself answers, whichever Hub is on. In `answers`, positions carry on from `useCases.items`. */
   platform: readonly UseCase[]
-  outcomes: readonly Drawn[]
+  outcomes: readonly Fact[]
   how: { title: string; text: string; steps: readonly Pair[] }
   useCases: { title: string; items: readonly UseCase[]; /** Names the Hubs to start with. */ start: string }
   /** Four approved results, lead figure first. */

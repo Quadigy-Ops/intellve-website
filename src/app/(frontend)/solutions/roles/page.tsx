@@ -1,11 +1,11 @@
 import type { Metadata } from 'next'
 
-import { CertificationStrip } from '@/components/home/certification-strip'
+import { CertificationLine } from '@/components/home/certification-strip'
 import { RoleCards } from '@/components/roles/role-cards'
 import { RoleSwitcher } from '@/components/roles/role-switcher'
 import { SharedAlert } from '@/components/roles/shared-alert'
 import { CtaBanner } from '@/components/site/cta'
-import { type Drawn, DrawnPanel } from '@/components/site/drawn-panel'
+import { type Fact, FactPanel } from '@/components/site/fact-panel'
 import { band, Section, SectionHeading } from '@/components/site/section'
 import { ActionLinkCta, PrimaryCta, SecondaryCta } from '@/components/ui/intellve-ui'
 
@@ -17,10 +17,10 @@ export const metadata: Metadata = {
   alternates: { canonical: '/solutions/roles' },
 }
 
-const governance: Drawn[] = [
-  { title: 'Role-based access', text: 'Each team sees only the sites and actions it is responsible for.', art: 'group' },
-  { title: 'Every action on record', text: 'Audit logs that can’t be edited.', art: 'log' },
-  { title: 'Deploy your way', text: 'On-premises, private cloud, software as a service (SaaS) or hybrid.', art: 'deploy' },
+const governance: Fact[] = [
+  { title: 'Role-based access', text: 'Each team sees only the sites and actions it is responsible for.', sample: ['Facilities team, north zone', 'View only'] },
+  { title: 'Every action on record', text: 'Audit logs that can’t be edited.', sample: ['02:14:34, siren sounded', 'Operator'] },
+  { title: 'Deploy your way', text: 'On-premises, private cloud, software as a service (SaaS) or hybrid.' },
 ]
 
 export default function RolesPage() {
@@ -74,17 +74,16 @@ export default function RolesPage() {
             </p>
             <ActionLinkCta href="/platform/integrations" className="mt-5">Check Compatibility</ActionLinkCta>
           </div>
-          <DrawnPanel shape="rows" heading="h4" items={governance} />
+          <FactPanel shape="rows" heading="h4" items={governance} />
         </div>
       </Section>
 
       <Section alt className={band}>
-        <CertificationStrip />
         <CtaBanner
-          className="mt-14 lg:mt-16"
           title="Find the Right MonitoringHub Setup for Your Team."
           text="Tell us your role and how many sites you oversee. We’ll show you how MonitoringHub fits."
         />
+        <CertificationLine className="mt-8" />
       </Section>
     </>
   )

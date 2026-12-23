@@ -1,12 +1,12 @@
+import { Check } from 'lucide-react'
 import type { Metadata } from 'next'
 import Image from 'next/image'
 
 import { Reveal } from '@/components/home/reveal'
 import { BrandDirectory } from '@/components/integrations/brand-directory'
-import { PlatformStack } from '@/components/integrations/platform-stack'
 import { SignalFlow } from '@/components/integrations/signal-flow'
 import { ClosingCta } from '@/components/site/cta'
-import { type Drawn, DrawnPanel } from '@/components/site/drawn-panel'
+import { type Fact, FactPanel } from '@/components/site/fact-panel'
 import { EnquiryForm } from '@/components/site/enquiry-form'
 import { Faqs } from '@/components/site/faqs'
 import { PhotoFacts } from '@/components/site/photo-facts'
@@ -25,12 +25,13 @@ export const metadata: Metadata = {
   alternates: { canonical: '/platform/integrations' },
 }
 
-const verbs = [
-  ['Aggregate', 'Video, alarms, device health and sensor data flow into one platform.'],
-  ['Align', 'Every brand’s events follow one alert model and one set of workflows.'],
-  ['Act', 'Arm panels, open doors, move cameras and sound sirens from one console.'],
-  ['Analyse', 'Every system feeds the same dashboards, reports and audit trail.'],
-] as const
+// One event, carried through the platform's four jobs.
+const verbs: Fact[] = [
+  { title: 'Aggregate', text: 'Video, alarms, device health and sensor data flow into one platform.', sample: ['Door forced', '02:14:05'] },
+  { title: 'Align', text: 'Every brand’s events follow one alert model and one set of workflows.', sample: ['Door forced', 'High priority'] },
+  { title: 'Act', text: 'Arm panels, open doors, move cameras and sound sirens from one console.', sample: ['Rear entrance siren', 'Sounded'] },
+  { title: 'Analyse', text: 'Every system feeds the same dashboards, reports and audit trail.', sample: ['Door forced, July', 'On record'] },
+]
 
 const steps = [
   ['Assess', 'We confirm the brands, models, firmware and network at your sites.'],
@@ -40,12 +41,12 @@ const steps = [
   ['Go live', 'Devices join your site hierarchy and are monitored from day one.'],
 ] as const
 
-const before: Drawn[] = [
-  { title: 'Model and firmware', text: 'integrations are validated per model and firmware version.', art: 'firmware' },
-  { title: 'Network access', text: 'devices must reach the MonitoringHub server, directly or over a virtual private network (VPN).', art: 'network' },
-  { title: 'Credentials', text: 'device logins, plus any manufacturer licences needed for deeper control.', art: 'login' },
-  { title: 'Bandwidth', text: 'alert-based video keeps usage low at remote sites.', art: 'bandwidth' },
-]
+const before = [
+  { title: 'Model and firmware', text: 'integrations are validated per model and firmware version.' },
+  { title: 'Network access', text: 'devices must reach the MonitoringHub server, directly or over a virtual private network (VPN).' },
+  { title: 'Credentials', text: 'device logins, plus any manufacturer licences needed for deeper control.' },
+  { title: 'Bandwidth', text: 'alert-based video keeps usage low at remote sites.' },
+] as const
 
 const benefits = [
   ['Protect your investment', 'Keep the cameras, panels and controllers you’ve installed, and build on them.'],
@@ -54,10 +55,10 @@ const benefits = [
   ['Lower running costs', 'Fewer systems to license, maintain and staff.'],
 ] as const
 
-const partners: Drawn[] = [
-  { title: 'Original equipment manufacturers (OEMs)', text: 'Camera, recorder, panel, access control, fire and sensor makers, with integration support and certification.', art: 'dial' },
-  { title: 'Technology partners', text: 'Analytics, AI, sensor and software platforms, with application programming interfaces (APIs), joint solutions and co-marketing.', art: 'webhook' },
-  { title: 'System integrators', text: 'Training, deployment support and MonitoringHub for your customer projects.', art: 'assign' },
+const partners: Fact[] = [
+  { title: 'Original equipment manufacturers (OEMs)', text: 'Camera, recorder, panel, access control, fire and sensor makers, with integration support and certification.' },
+  { title: 'Technology partners', text: 'Analytics, AI, sensor and software platforms, with application programming interfaces (APIs), joint solutions and co-marketing.' },
+  { title: 'System integrators', text: 'Training, deployment support and MonitoringHub for your customer projects.' },
 ]
 
 const certifiedGains = [
@@ -110,7 +111,7 @@ export default function IntegrationsPage() {
           Your cameras, panels and controllers came from different vendors, each with its own console and alerts.
           MonitoringHub takes in video and events from all of them and, where the device allows, sends commands back.
         </SectionHeading>
-        <PlatformStack layers={verbs} />
+        <FactPanel items={verbs} />
       </Section>
 
       <Section id="categories" className={cn(band, 'scroll-mt-16')}>
@@ -124,7 +125,15 @@ export default function IntegrationsPage() {
         <SectionHeading title="How a Device Joins MonitoringHub" />
         <StepLine steps={steps} />
         <h3 className="mt-16 mb-6 text-h3">Before you start</h3>
-        <DrawnPanel heading="h4" items={before} />
+        <ul className="overflow-hidden rounded-lg border border-border bg-card">
+          {before.map(({ title, text }) => (
+            <li key={title} className="grid grid-cols-[1.75rem_1fr] items-start gap-x-4 border-border p-5 not-first:border-t sm:px-7 md:grid-cols-[1.75rem_14rem_1fr] lg:items-center">
+              <Check aria-hidden className="mt-0.5 size-6 rounded-[4px] border border-input p-0.5 text-primary lg:mt-0" />
+              <h4 className="font-heading text-lg leading-snug font-semibold">{title}</h4>
+              <p className="max-w-[68ch] text-pretty text-muted-foreground first-letter:uppercase max-md:col-start-2 max-md:mt-1">{text}</p>
+            </li>
+          ))}
+        </ul>
       </Section>
 
       <Section id="request" className={cn(band, 'scroll-mt-16')}>
@@ -153,7 +162,7 @@ export default function IntegrationsPage() {
         </SectionHeading>
         <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
           <div>
-            <DrawnPanel shape="rows" items={partners} className="mb-6" />
+            <FactPanel shape="rows" items={partners} className="mb-6" />
             <ActionLinkCta href="/partners">Explore the Partner Program</ActionLinkCta>
           </div>
           <Reveal className="self-start rounded-lg bg-brand-tile p-7 text-brand-foreground sm:p-10">

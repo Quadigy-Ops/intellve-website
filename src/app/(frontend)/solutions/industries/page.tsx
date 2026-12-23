@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 
-import { CertificationStrip } from '@/components/home/certification-strip'
+import { CertificationLine } from '@/components/home/certification-strip'
 import { EstateExplorer } from '@/components/industries/estate-explorer'
 import { IndustryFinder } from '@/components/industries/industry-finder'
 import { CtaBanner } from '@/components/site/cta'
@@ -56,12 +56,11 @@ export default function IndustriesPage() {
       </Section>
 
       <Section className={band}>
-        <CertificationStrip />
         <CtaBanner
-          className="mt-14 lg:mt-16"
           title="Find the Right MonitoringHub Setup for Your Sites."
           text="Tell us your industry and how many sites you run. We’ll show you how MonitoringHub brings them together."
         />
+        <CertificationLine className="mt-8" />
       </Section>
     </>
   )

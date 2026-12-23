@@ -13,6 +13,7 @@ import { ClosingCta, CtaStrip, DemoButton } from '@/components/site/cta'
 import { Faqs } from '@/components/site/faqs'
 import { band, Section, SectionHeading } from '@/components/site/section'
 import { ActionLinkCta, PrimaryCta, SecondaryCta, TitleLink } from '@/components/ui/intellve-ui'
+import { isLive } from '@/lib/navigation'
 import { cn } from '@/lib/utils'
 
 // Copy: docs/client-brief/content/Intellve_ICCC_Website_Copy_Draft.docx. The refinery comes from
@@ -144,7 +145,7 @@ export default function IcccPage() {
           <p className="text-muted-foreground">
             Also trusted by: Thane Safe City, Aligarh Smart City and Dholera Smart City.
           </p>
-          <ActionLinkCta href="/resources/case-studies">Read the Case Study</ActionLinkCta>
+          {isLive('/resources/case-studies') && <ActionLinkCta href="/resources/case-studies">Read the Case Study</ActionLinkCta>}
         </div>
       </Section>
 

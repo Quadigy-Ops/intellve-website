@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
-import { CertificationStrip } from '@/components/home/certification-strip'
 import { BeforeAfter } from '@/components/hubs/before-after'
 import { CapabilityBento } from '@/components/hubs/capability-bento'
 import { CompanionHubs } from '@/components/hubs/companion-hubs'
@@ -146,8 +145,7 @@ export default async function HubDetailPage({ params }: Props) {
       </Section>
 
       <Section alt className={snugBand}>
-        <CertificationStrip />
-        <CtaBanner className="mt-14 lg:mt-16" title={closing.title} text={closing.text} />
+        <CtaBanner title={closing.title} text={closing.text} />
       </Section>
     </>
   )

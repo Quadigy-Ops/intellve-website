@@ -4,7 +4,6 @@ import { AnimatePresence, motion } from 'motion/react'
 import { useState } from 'react'
 
 import { FilterPills } from '@/components/home/filter-pills'
-import { HubArt } from '@/components/home/hub-art'
 import { ActionLinkCta } from '@/components/ui/intellve-ui'
 import type { UseCase } from '@/content/industries'
 import { filtered } from '@/lib/motion-presets'
@@ -52,12 +51,11 @@ export function HubGrid({ useCases, start }: { useCases: readonly UseCase[]; sta
                 {...filtered}
                 className={cn('flex min-w-0', span(index, shown.length))}
               >
-                <article className="group relative flex w-full flex-col rounded-lg border border-border bg-card glow-edge p-6 lights-up [--rest:var(--input)] card-link">
-                  <div className="flex items-start justify-between gap-4">
-                    <HubArt fine hub={hub.label} className="-ml-4 w-36" />
+                <article className="group relative flex w-full flex-col rounded-lg border border-border bg-card glow-edge p-6 card-link">
+                  <div className="flex items-baseline justify-between gap-4">
+                    <h3 className="text-h3">{hub.label}</h3>
                     {isFirst(hub.label) && <p className="text-sm font-medium whitespace-nowrap text-primary">{FIRST}</p>}
                   </div>
-                  <h3 className="mt-4 text-h3">{hub.label}</h3>
                   <p className="mt-1.5 text-base text-pretty text-muted-foreground">{hub.text}</p>
                   {jobs.length > 0 && (
                     <ul className="mt-4 space-y-1.5 border-t border-border pt-4 text-base">

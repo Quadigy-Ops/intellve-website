@@ -22,9 +22,9 @@ export const securityHead: RolePage = {
   },
   platform: [],
   outcomes: [
-    { title: 'Every site', text: 'One screen instead of separate apps for cameras, alarms and doors, whatever the brand.', art: 'wall' },
-    { title: 'Every alert', text: 'Verified with video and handled by the same SOP everywhere.', art: 'funnel' },
-    { title: 'Every response', text: 'On record, ready for investigators and auditors.', art: 'log' },
+    { title: 'Every site', text: 'One screen instead of separate apps for cameras, alarms and doors, whatever the brand.', sample: ['Rear entrance, camera and door', 'One screen'] },
+    { title: 'Every alert', text: 'Verified with video and handled by the same SOP everywhere.', sample: ['Door forced, rear entrance', 'Verified'] },
+    { title: 'Every response', text: 'On record, ready for investigators and auditors.', sample: ['02:14:52, site guard reached', 'Operator'] },
   ],
   how: {
     title: 'How MonitoringHub Works for Security Heads.',

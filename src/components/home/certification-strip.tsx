@@ -58,6 +58,7 @@ function Card({
 }
 
 /**
+ * On Home, MonitoringHub, ICCC and Partners only. Every other page has `CertificationLine`.
  * Two cards: what Intellve is certified for, and what it has been appraised at. Each hugs its
  * badges, which are all 136 x 78px, and both share a row from 768px. Phones too narrow for two such
  * badges side by side (110px goes on gutters, padding, borders and the gap) scale all six alike.
@@ -81,5 +82,22 @@ export function CertificationStrip({ className }: { className?: string }) {
         </p>
       </Reveal>
     </div>
+  )
+}
+
+const listed = (marks: Mark[]) => new Intl.ListFormat('en-GB').format(marks.map(({ name }) => name))
+
+/** The same facts in one line, for every page without the full strip. */
+export function CertificationLine({ className }: { className?: string }) {
+  return (
+    <p className={cn('flex gap-3 text-muted-foreground', className)}>
+      <ShieldCheck aria-hidden className="mt-0.5 size-5 shrink-0 text-primary" />
+      <span>
+        <span className="font-medium text-foreground">Certified:</span> {listed(certified)}.{' '}
+        <span className="whitespace-nowrap">
+          <span className="font-medium text-foreground">Appraised:</span> {listed(appraised)}.
+        </span>
+      </span>
+    </p>
   )
 }

@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
-import { CertificationStrip } from '@/components/home/certification-strip'
 import { Reveal } from '@/components/home/reveal'
 import { EstatePanel } from '@/components/industries/estate-panel'
 import { HeroPhoto } from '@/components/industries/hero-photo'
@@ -136,8 +135,7 @@ export default async function IndustryPage({ params }: Props) {
       </Section>
 
       <Section className={snugBand}>
-        <CertificationStrip />
-        <CtaBanner className="mt-14 lg:mt-16" title={closing.title} text={closing.text} />
+        <CtaBanner title={closing.title} text={closing.text} />
       </Section>
     </>
   )

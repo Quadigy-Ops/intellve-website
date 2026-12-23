@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 
 import { CtaStrip, DemoButton } from '@/components/site/cta'
 import { DepartmentList } from '@/components/site/department-list'
-import { type Drawn, DrawnPanel } from '@/components/site/drawn-panel'
+import { type Fact, FactPanel } from '@/components/site/fact-panel'
 import { EnquiryForm } from '@/components/site/enquiry-form'
 import { Faqs } from '@/components/site/faqs'
 import { ReachPanel } from '@/components/site/reach-panel'
@@ -19,10 +19,10 @@ export const metadata: Metadata = {
   alternates: { canonical: '/contact' },
 }
 
-const demo: Drawn[] = [
-  { title: 'Your equipment', text: 'the camera, alarm and access control brands you run, connected in MonitoringHub.', art: 'gateway' },
-  { title: 'Your alerts', text: 'how real alerts are filtered, handled to procedure and escalated.', art: 'funnel' },
-  { title: 'Your reports', text: 'the dashboards and records your role needs, from response times to uptime.', art: 'dashboard' },
+const demo: Fact[] = [
+  { title: 'Your equipment', text: 'the camera, alarm and access control brands you run, connected in MonitoringHub.', sample: ['Recorder, site 14', 'Connected'] },
+  { title: 'Your alerts', text: 'how real alerts are filtered, handled to procedure and escalated.', sample: ['Intrusion, rear entrance', 'Closed to SOP'] },
+  { title: 'Your reports', text: 'the dashboards and records your role needs, from response times to uptime.', sample: ['Response times, July', 'PDF'] },
 ]
 
 const next = [
@@ -97,7 +97,7 @@ export default function ContactPage() {
               <DemoButton />
             </div>
           </div>
-          <DrawnPanel shape="rows" items={demo} className="self-start" />
+          <FactPanel shape="rows" items={demo} className="self-start" />
         </div>
       </Section>
 
