@@ -1,6 +1,6 @@
 import type { IndustryPage } from '.'
 
-// Copy: docs/client-brief/content/Banking_Financial_Services_Website_Copy_Draft_v2.docx, unaltered.
+// Copy: docs/client-brief/content/Banking_Financial_Services_Website_Copy_Draft_v2.docx, unaltered except the `why` list (see `why` in index.ts).
 export const banking: IndustryPage = {
   name: 'Banking & Financial Services',
   description: 'Watch every branch and ATM, act on alarms in seconds and prove it to auditors, on the equipment you already have, with Intellve MonitoringHub.',
@@ -9,6 +9,7 @@ export const banking: IndustryPage = {
     text: 'Watch every branch and automated teller machine (ATM), act on alarms in seconds and prove it to auditors, on the equipment you already have. Banks and non-banking financial companies (NBFCs) do it with Intellve MonitoringHub, the Unified Operational Intelligence platform.',
     proof: ['3,500+ branches on one platform', '1 hour → 60 seconds alert response', 'No rip-and-replace'],
     image: '/home/vault.webp',
+    detail: { src: '/home/banking.webp', position: 'object-[50%_35%]' },
   },
   challenges: {
     title: 'Sound Familiar?',
@@ -144,7 +145,7 @@ export const banking: IndustryPage = {
     text: 'Trusted by leading banks and financial institutions, including Kotak.',
     items: [
       ['Proven at scale', '20,000+ sites monitored by Intellve across India.'],
-      ['Certified', 'ISO 9001, ISO 27001, CMMI ML3, STQC and OWASP.'],
+      ['Open by design', 'Open standards and a documented REST API that connects your own tools to MonitoringHub’s data and events.'],
       ['Data kept separate', 'Restrict cameras and branches by user, region or business unit.'],
       ['Every action on record', 'Audit logs that can’t be edited, plus supervisor review of closed alerts.'],
       ['Secure access', 'Encrypted credentials, one session per user and account lockout.'],

@@ -4,7 +4,7 @@ import { motion } from 'motion/react'
 import { createContext, use, useId, useState } from 'react'
 
 import { spring } from '@/lib/motion-presets'
-import { useHoverIntent } from '@/lib/use-hover-intent'
+import { type Side, useHoverIntent } from '@/lib/use-hover-intent'
 import { cn } from '@/lib/utils'
 
 const GlideContext = createContext<{ id: string; active: string; setActive: (name: string) => void } | null>(null)
@@ -22,11 +22,18 @@ export function GlideList({ initial, className, children }: { initial: string; c
   )
 }
 
-/** Line art inside the lit item turns cyan. With `onActive`, which switches a preview to the right, the light waits for hover intent. */
-export function GlideItem({ name, onActive, className, lightClassName, children }: { name: string; onActive?: () => void; className?: string; lightClassName?: string; children: React.ReactNode }) {
+// How a lit item looks: a whole card, a row of a ruled panel, or a cell of one, lit along its top edge.
+const lights = {
+  card: '-inset-px rounded-[inherit] border border-primary/60 glow-edge',
+  row: 'inset-0 border-l-2 border-primary bg-linear-to-r from-primary/10 to-transparent',
+  top: 'inset-0 border-t border-primary glow-edge',
+}
+
+/** Line art inside the lit item turns cyan. With `onActive`, which switches a preview on the `preview` side, the light waits for hover intent. */
+export function GlideItem({ name, onActive, preview = 'right', light: look = 'card', className, lightClassName, children }: { name: string; onActive?: () => void; preview?: Side; light?: keyof typeof lights; className?: string; lightClassName?: string; children: React.ReactNode }) {
   const { id, active, setActive } = use(GlideContext)!
   const on = active === name
-  const hover = useHoverIntent('right')
+  const hover = useHoverIntent(preview)
   const light = () => {
     setActive(name)
     onActive?.()
@@ -43,7 +50,7 @@ export function GlideItem({ name, onActive, className, lightClassName, children 
           layoutId={id}
           aria-hidden
           transition={spring}
-          className={cn('pointer-events-none absolute -inset-px -z-10 rounded-[inherit] border border-primary/60 glow-edge', lightClassName)}
+          className={cn('pointer-events-none absolute -z-10', lights[look], lightClassName)}
         />
       )}
       {children}

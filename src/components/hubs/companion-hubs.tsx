@@ -14,7 +14,7 @@ export function CompanionHubs({ companions }: { companions: readonly (readonly [
           See All Hubs
         </ActionLinkCta>
       </div>
-      <GlideList initial={companions[0][0]} className={cn('grid gap-4', companions.length === 3 ? 'md:grid-cols-3' : 'md:grid-cols-2')}>
+      <GlideList initial={companions[0][0]} className={cn('grid gap-4 [--rest:var(--input)]', companions.length === 3 ? 'md:grid-cols-3' : 'md:grid-cols-2')}>
         {companions.map(([name, text]) => (
           <GlideItem
             key={name}
@@ -22,9 +22,9 @@ export function CompanionHubs({ companions }: { companions: readonly (readonly [
             className="flex flex-col rounded-lg border border-border bg-card glow-edge p-6"
             lightClassName="border-primary bg-[radial-gradient(90%_60%_at_50%_0%,rgb(27_169_214/0.2),transparent)]"
           >
-            <HubArt hub={name} className="max-w-60" />
-            <h3 className="mt-5 text-h3">{name}</h3>
-            <p className="mt-2 mb-6 text-base text-muted-foreground">{text}</p>
+            <HubArt fine hub={name} className="-ml-4 w-36" />
+            <h3 className="mt-4 text-h3">{name}</h3>
+            <p className="mt-1.5 mb-5 text-base text-pretty text-muted-foreground">{text}</p>
             <p className="mt-auto">
               <ActionLinkCta href={hubs.find(({ label }) => label === name)!.href} stretched>
                 Explore {name}

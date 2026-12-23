@@ -87,7 +87,7 @@ export const watchHub: HubPage = {
     text: 'Trusted by 70+ enterprise customers, including Kotak, IndianOil, Vedanta and ITC.',
     items: [
       ['Proven at scale', '600,000+ cameras, sensors and devices across 20,000+ sites.'],
-      ['Certified', 'ISO 9001:2015, ISO 27001, CMMI ML3, STQC, OWASP and RDSO.'],
+      ['Open by design', 'Open standards and a documented REST API that connects your own tools to MonitoringHub’s data and events.'],
       ['Cameras by user', 'Device access groups restrict cameras and zones by user, region or business unit.'],
       ['Every action on record', 'Audit logs that can’t be edited, for every user and command.'],
       ['Secure access', 'Signed session tokens, encrypted credentials, one session per user and account lockout.'],

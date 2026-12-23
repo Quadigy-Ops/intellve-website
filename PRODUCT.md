@@ -98,6 +98,7 @@ WCAG 2.1 AA. Keyboard navigable, visible focus, reduced motion honoured, respons
 - 2026-12-22: Contact, partner and integration forms save to one Payload collection, `enquiries`; demo requests stay in `demo-requests`.
 - 2026-12-23: The official phone number is +91 91360 55712. The one in the Contact draft (+91 91850 59712) is out of date.
 - 2026-12-23: Fire panels only send events. No page offers to arm, disarm or control one, whatever the brochure and ControlHub draft say.
+- 2026-12-23: On Hub and industry pages, "Open by design" (open standards, documented REST API) replaces the drafts' "Certified" item, which repeated the certification logos below it. No approved source mentions failover or high availability, so neither is claimed.
 - 2026-12-22: Why Intellve and About stay out of navigation until the client sends content.
 
 ## Open Decisions

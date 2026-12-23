@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import { notFound } from 'next/navigation'
 
 import { CertificationStrip } from '@/components/home/certification-strip'
@@ -10,13 +11,15 @@ import { HubSchematic } from '@/components/hubs/hub-schematic'
 import { HubConsole } from '@/components/hubs/sim'
 import { CtaBanner, DemoButton } from '@/components/site/cta'
 import { Faqs } from '@/components/site/faqs'
-import { band, Section, SectionHeading } from '@/components/site/section'
-import { Compatibility, MeansForYou, Stats, WhyIntellve } from '@/components/site/solution-sections'
+import { Section, SectionHeading, snugBand } from '@/components/site/section'
+import { Compatibility, Stats, WhyIntellve } from '@/components/site/solution-sections'
+import { RoleOutcomes } from '@/components/site/role-outcomes'
 import { StepLine } from '@/components/site/step-line'
 import { ActionLinkCta, SecondaryCta, TextLink } from '@/components/ui/intellve-ui'
 import { hubPages, type HubPage, type HubSlug } from '@/content/hubs'
 import { industryPages } from '@/content/industries'
 import { industryList } from '@/lib/industries'
+import { cn } from '@/lib/utils'
 
 // One template for every Hub page. The words live in src/content/hubs.
 type Props = { params: Promise<{ hub: string }> }
@@ -47,6 +50,8 @@ export default async function HubDetailPage({ params }: Props) {
   const { hub } = await params
   if (!isHub(hub)) notFound()
   const page = hubPages[hub]
+  // Every other Hub sets its drawing on the left, so neighbours in the menu don't mirror each other.
+  const flipped = Object.keys(hubPages).indexOf(hub) % 2 === 1
   const { name, hero, challenges, compare, capabilities, how, companions, story, compatibility, why, faqs, closing } = page
 
   return (
@@ -87,55 +92,59 @@ export default async function HubDetailPage({ params }: Props) {
         </div>
       </section>
 
-      <Section alt className={band}>
+      <Section alt className={snugBand}>
         <h2 className="mb-6 text-h2">Sound Familiar?</h2>
         <BeforeAfter hub={name} challenges={challenges} compare={compare} />
       </Section>
 
-      <Section className={band}>
-        <SectionHeading title={capabilities.title} className="mb-10">
+      <Section className={snugBand}>
+        <SectionHeading split title={capabilities.title} className="mb-10">
           {how.text}
         </SectionHeading>
         <CapabilityBento hub={hub} items={capabilities.items} />
       </Section>
 
-      <Section alt className={band}>
-        <div className="mb-14 grid items-center gap-x-12 gap-y-10 lg:mb-16 lg:grid-cols-2 xl:gap-x-20">
-          <h2 className="text-h2">{how.title}</h2>
-          <HubSchematic hub={hub} caption={hero.schematic} />
+      <Section alt className={snugBand}>
+        <div className="grid items-center gap-x-12 gap-y-10 lg:grid-cols-2 xl:gap-x-20">
+          <div>
+            <h2 className="mb-8 text-h2 lg:mb-10">{how.title}</h2>
+            <StepLine vertical steps={how.steps} />
+          </div>
+          <div className={cn(flipped && 'lg:order-first')}>
+            <HubSchematic hub={hub} caption={hero.schematic} />
+          </div>
         </div>
-        <StepLine steps={how.steps} />
-        <MeansForYou roles={how.roles} />
+        <RoleOutcomes roles={how.roles} />
       </Section>
 
-      <Section className={band}>
+      <Section className={snugBand}>
         <div className="mb-8 flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
           <h2 className="text-h2">{name} in Your Industry.</h2>
           <ActionLinkCta href="/solutions/industries">See Industry Solutions</ActionLinkCta>
         </div>
         <HubIndustries industries={sectorsFor(page)} />
-        <div className="mt-20 lg:mt-24">
+        <div className="mt-16 lg:mt-20">
           <CompanionHubs companions={companions} />
         </div>
       </Section>
 
-      <Section alt className={band}>
-        <Story {...story} />
+      <Section alt className={snugBand}>
+        {story.situations ? <Situations title={story.title} situations={story.situations} photo={story.photo} note={story.note} /> : <Story {...story} />}
       </Section>
 
-      <Section className={band}>
+      <Section className={snugBand}>
         <Compatibility {...compatibility} />
       </Section>
 
-      <Section alt className={band}>
+      <Section alt className={snugBand}>
         <WhyIntellve {...why} />
       </Section>
 
-      <Section className={band}>
+      <Section className={snugBand}>
         <Faqs title="Quick Answers." items={faqs} />
       </Section>
 
-      <Section alt className={band}>
+      <Section alt className={snugBand}>
         <CertificationStrip />
         <CtaBanner className="mt-14 lg:mt-16" title={closing.title} text={closing.text} />
       </Section>
@@ -143,26 +152,41 @@ export default async function HubDetailPage({ params }: Props) {
   )
 }
 
-/** A published result where there is one, otherwise four places the Hub helps. */
-function Story({ title, text, stats, situations, note }: HubPage['story']) {
+/** A published result, lead figure first. */
+function Story({ title, text, stats, note }: HubPage['story']) {
   return (
     <>
       <div className="grid gap-x-16 gap-y-6 lg:grid-cols-[1fr_1.6fr]">
         <h2 className="text-h2">{title}</h2>
         {text && <p className="max-w-[62ch] text-body-lg text-muted-foreground lg:pt-1">{text}</p>}
-        {situations && (
-          <dl className="grid gap-x-12 sm:grid-cols-2">
-            {situations.map(([place, help]) => (
-              <div key={place} className="border-t border-border py-6">
-                <dt className="font-heading text-lg font-semibold">{place}</dt>
-                <dd className="mt-1.5 max-w-[44ch] text-muted-foreground">{help}</dd>
-              </div>
-            ))}
-          </dl>
-        )}
       </div>
       {stats && <Stats stats={stats} />}
       {note && <p className="mt-10 max-w-[75ch] text-body-lg">{note}</p>}
+    </>
+  )
+}
+
+/** Four places the Hub helps, where there is no published result yet, against a photograph of one of them. */
+function Situations({ title, situations, photo, note }: Pick<HubPage['story'], 'title' | 'situations' | 'photo' | 'note'>) {
+  return (
+    <>
+      <div className="relative isolate overflow-hidden rounded-lg border border-border bg-card lg:grid lg:grid-cols-[1fr_1.7fr] lg:gap-x-8">
+        {photo && (
+          <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-64 mask-b-from-0% lg:inset-y-0 lg:right-auto lg:h-auto lg:w-[42%] lg:mask-r-from-40% lg:mask-b-from-0%">
+            <Image src={photo} alt="" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
+          </div>
+        )}
+        <h2 className="flex items-end p-6 text-h2 max-lg:min-h-52 lg:p-9">{title}</h2>
+        <dl className="grid gap-x-10 px-6 pb-3 sm:grid-cols-2 lg:px-9 lg:py-5">
+          {situations!.map(([place, help], index) => (
+            <div key={place} className={cn('border-border py-6', index > 0 && 'border-t', index === 1 && 'sm:border-t-0')}>
+              <dt className="font-heading text-lg font-semibold">{place}</dt>
+              <dd className="mt-1.5 max-w-[44ch] text-pretty text-muted-foreground">{help}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+      {note && <p className="mt-8 max-w-[75ch] text-body-lg">{note}</p>}
     </>
   )
 }

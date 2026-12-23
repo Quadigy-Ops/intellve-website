@@ -6,11 +6,11 @@ const WAIT = 90
 // `lg`, where a list sits beside its preview. Below it a preview may open between the rows, and move them under the pointer.
 const DESKTOP = '(hover: hover) and (min-width: 64rem)'
 
-type Side = 'right' | 'below' | 'above'
+export type Side = 'left' | 'right' | 'below' | 'above'
 
 /** How far the pointer moved towards the preview, and how far across. */
 const travel = ({ movementX: x, movementY: y }: React.MouseEvent, side: Side) =>
-  side === 'right' ? [x, Math.abs(y)] : [side === 'below' ? y : -y, Math.abs(x)]
+  side === 'right' || side === 'left' ? [side === 'right' ? x : -x, Math.abs(y)] : [side === 'below' ? y : -y, Math.abs(x)]
 
 /**
  * Lets a row or tab be chosen by pointing at it: `{...hover(() => choose(index))}`. `side` is where the preview is.

@@ -1,6 +1,6 @@
 import type { IndustryPage } from '.'
 
-// Copy: docs/client-brief/content/Manufacturing_Website_Copy_Draft_v2.docx, unaltered.
+// Copy: docs/client-brief/content/Manufacturing_Website_Copy_Draft_v2.docx, unaltered except the `why` list (see `why` in index.ts).
 export const manufacturing: IndustryPage = {
   name: 'Manufacturing',
   description: 'Check every plant, act on alarms and report from anywhere. Intellve MonitoringHub brings each plant’s cameras, alarms and sensors into one view.',
@@ -9,6 +9,7 @@ export const manufacturing: IndustryPage = {
     text: 'Quality, safety and security teams can check every plant, act on alarms and report from anywhere. Intellve MonitoringHub, the Unified Operational Intelligence platform, brings each plant’s cameras, alarms and sensors into one browser-based view.',
     proof: ['16 plants on one platform', '120+ integrations', 'No rip-and-replace'],
     image: '/industries/manufacturing.webp',
+    detail: { src: '/home/manufacturing.webp', position: 'object-[50%_55%]' },
   },
   challenges: {
     title: 'Sound Familiar?',
@@ -150,7 +151,7 @@ export const manufacturing: IndustryPage = {
     text: 'Trusted by Vedanta, ITC and 70+ enterprises.',
     items: [
       ['Proven at scale', '20,000+ sites and 600,000+ devices monitored by Intellve.'],
-      ['Certified', 'ISO 9001, ISO 27001, CMMI ML3, STQC and OWASP.'],
+      ['Open by design', 'Open standards and a documented REST API that connects your own tools to MonitoringHub’s data and events.'],
       ['Data kept separate', 'Restrict cameras and plants by user, region or business unit.'],
       ['Every action on record', 'Audit logs that can’t be edited, and a record of every manual command.'],
       ['Room to grow', 'No software limit on sites or cameras.'],

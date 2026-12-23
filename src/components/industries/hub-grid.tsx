@@ -52,12 +52,15 @@ export function HubGrid({ useCases, start }: { useCases: readonly UseCase[]; sta
                 {...filtered}
                 className={cn('flex min-w-0', span(index, shown.length))}
               >
-                <article className="group relative flex w-full flex-col rounded-lg border border-border bg-card glow-edge p-6 lights-up card-link">
-                  <HubArt hub={hub.label} className="max-w-60" />
-                  <h3 className="mt-5 text-h3">{hub.label}</h3>
-                  <p className="mt-2 text-base text-muted-foreground">{hub.text}</p>
+                <article className="group relative flex w-full flex-col rounded-lg border border-border bg-card glow-edge p-6 lights-up [--rest:var(--input)] card-link">
+                  <div className="flex items-start justify-between gap-4">
+                    <HubArt fine hub={hub.label} className="-ml-4 w-36" />
+                    {isFirst(hub.label) && <p className="text-sm font-medium whitespace-nowrap text-primary">{FIRST}</p>}
+                  </div>
+                  <h3 className="mt-4 text-h3">{hub.label}</h3>
+                  <p className="mt-1.5 text-base text-pretty text-muted-foreground">{hub.text}</p>
                   {jobs.length > 0 && (
-                    <ul className="mt-5 space-y-2 border-t border-border pt-4 text-base">
+                    <ul className="mt-4 space-y-1.5 border-t border-border pt-4 text-base">
                       {jobs.map(({ title }) => (
                         <li key={title} className="relative pl-4 text-pretty before:absolute before:top-[0.65em] before:left-0 before:size-1.5 before:rounded-full before:bg-primary">
                           {title}

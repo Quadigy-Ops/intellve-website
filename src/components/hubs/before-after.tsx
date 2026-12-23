@@ -23,10 +23,10 @@ function Picture({ hub, scene, joined }: { hub: string; scene: HubPage['compare'
         return (
           <g key={y}>
             <motion.path d={d} initial={false} animate={{ d }} transition={spring} strokeDasharray={joined ? undefined : '4 5'} className={cn('transition-colors duration-300', joined ? 'stroke-primary' : 'stroke-input')} />
-            <path d={frame(18, y - 22, 44, 44)} className={cn(box, 'transition-colors duration-300', joined && 'stroke-primary/70')} />
+            <path d={frame(18, y - 22, 44, 44)} className={cn(box, 'stroke-input transition-colors duration-300', joined && 'stroke-primary/70')} />
             <path d={glyphs[scene.from[lane]]} transform={`translate(40 ${y})`} className={cn(glyph, 'transition-colors duration-300', joined && 'stroke-primary')} />
             <motion.g initial={false} animate={{ opacity: joined ? 0 : 1, x: joined ? 24 : 0 }} transition={swap}>
-              <path d={frame(158, y - 24, 264, 48)} strokeDasharray="4 5" className="fill-background stroke-line-strong" />
+              <path d={frame(158, y - 24, 264, 48)} strokeDasharray="4 5" className="fill-background stroke-input" />
               <text x={178} y={y + 5} className="fill-muted-foreground font-sans text-[15px] max-sm:text-[18px]">{scene.before[lane]}</text>
             </motion.g>
           </g>

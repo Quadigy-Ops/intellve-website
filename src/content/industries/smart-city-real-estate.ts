@@ -1,6 +1,6 @@
 import type { IndustryPage } from '.'
 
-// Copy: docs/client-brief/content/Smart_City_Real_Estate_Website_Copy_Draft_v2.docx, unaltered.
+// Copy: docs/client-brief/content/Smart_City_Real_Estate_Website_Copy_Draft_v2.docx, unaltered except the `why` list (see `why` in index.ts).
 export const smartCity: IndustryPage = {
   name: 'Smart City & Real Estate',
   description: 'Run cameras, alarms and field devices across wards, townships and properties from one browser-based console, on the systems already installed.',
@@ -9,6 +9,7 @@ export const smartCity: IndustryPage = {
     text: 'City authorities, township developers and property managers can run cameras, alarms and field devices from one browser-based console, using the systems already installed. That console is Intellve MonitoringHub, the Unified Operational Intelligence platform.',
     proof: ['20,000+ sites monitored', '120+ integrations', 'No rip-and-replace'],
     image: '/industries/city.webp',
+    detail: { src: '/home/city.webp', position: 'object-[50%_45%]' },
   },
   challenges: {
     title: 'Sound Familiar?',
@@ -156,7 +157,7 @@ export const smartCity: IndustryPage = {
     text: 'Trusted by Varanasi Smart City, Dholera Smart City, Thane Safe City and Aligarh Smart City.',
     items: [
       ['Proven at scale', '20,000+ sites and 600,000+ devices monitored by Intellve.'],
-      ['Tender-ready credentials', 'STQC, ISO 27001, CMMI ML3 and RDSO, plus ISO 9001 and OWASP.'],
+      ['Open by design', 'Open standards, manufacturer toolkits and a documented REST API, with no vendor lock-in.'],
       ['Your structure, your access', 'Mirror city, zone and ward, or portfolio, property and tower, and limit each user to their area.'],
       ['Every action on record', 'Audit logs that can’t be edited, and a record of every manual command.'],
       ['Room to grow', 'No software limit on sites or cameras.'],

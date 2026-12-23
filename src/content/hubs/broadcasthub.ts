@@ -63,6 +63,7 @@ export const broadcastHub: HubPage = {
   industries: ['healthcare', 'banking-financial-services', 'energy-oil-utilities', 'education'],
   story: {
     title: 'Where BroadcastHub Helps.',
+    photo: '/home/city.webp',
     situations: [
       ['Bank branches', 'An after-hours alarm reaches the branch manager by SMS while the operator checks the video.'],
       ['Plants and refineries', 'A fire alarm alerts the site safety team and management at the same moment.'],
@@ -86,7 +87,7 @@ export const broadcastHub: HubPage = {
     text: 'Trusted by 70+ enterprise customers, including Kotak, IndianOil, Vedanta and ITC.',
     items: [
       ['Proven at scale', '20,000+ sites and 600,000+ devices monitored by Intellve.'],
-      ['Certified', 'ISO 9001:2015, ISO 27001, CMMI ML3, STQC, OWASP and RDSO.'],
+      ['Open by design', 'Open standards and a documented REST API that connects your own tools to MonitoringHub’s data and events.'],
       ['Keeps running', 'Updates with no downtime, and automatic retries for notifications.'],
       ['Every action on record', 'Alerts, broadcasts and commands kept in audit logs that can’t be edited.'],
       ['Secure access', 'Signed session tokens, encrypted credentials, one session per user and account lockout.'],

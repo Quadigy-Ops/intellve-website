@@ -18,7 +18,7 @@ export function HubIndustries({ industries }: { industries: readonly HubIndustry
               order={index}
               className={cn(
                 'group relative isolate flex w-full flex-col overflow-hidden rounded-lg border border-border bg-card card-link',
-                lead ? 'lg:min-h-[33rem] lg:justify-end' : 'sm:grid sm:grid-cols-[13rem_1fr]',
+                lead ? 'lg:min-h-[27rem] lg:justify-end' : 'sm:grid sm:grid-cols-[13rem_1fr]',
               )}
             >
               <div className={cn('relative -z-10 h-48 overflow-hidden', lead ? 'mask-b-from-55% sm:h-72 lg:absolute lg:inset-0 lg:h-auto lg:mask-b-from-35% lg:mask-b-to-90%' : 'sm:h-full')}>

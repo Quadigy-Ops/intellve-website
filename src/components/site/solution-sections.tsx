@@ -1,5 +1,7 @@
 import { Reveal } from '@/components/home/reveal'
 import { BrandTile } from '@/components/integrations/brand-tile'
+import { GlideItem, GlideList } from '@/components/site/glide'
+import { accessIcon, equipmentIcons, proofIcons, sensorIcon } from '@/components/site/icons'
 import { SectionHeading } from '@/components/site/section'
 import { SecondaryCta } from '@/components/ui/intellve-ui'
 import type { IndustryPage } from '@/content/industries'
@@ -25,75 +27,72 @@ export function Stats({ stats: [lead, ...rest] }: { stats: readonly (readonly [f
   )
 }
 
-/** One line for each of the three decision-makers. */
-export function MeansForYou({ roles }: { roles: IndustryPage['how']['roles'] }) {
-  return (
-    <div className="mt-16 grid gap-x-20 gap-y-6 lg:mt-20 lg:grid-cols-[1fr_2fr]">
-      <h3 className="text-h3">What it means for you</h3>
-      <dl>
-        {roles.map(([role, text]) => (
-          <div key={role} className="grid gap-x-8 gap-y-1 border-t border-border py-5 last:border-b sm:grid-cols-[11rem_1fr]">
-            <dt className="font-heading font-semibold">{role}</dt>
-            <dd className="text-muted-foreground">{text}</dd>
-          </div>
-        ))}
-      </dl>
-    </div>
-  )
-}
-
-/** What connects, by type of equipment, with the brands the draft names. */
+/** What connects, one line per kind of equipment, with the brands the draft names. */
 export function Compatibility({ title, text, items, cta = 'Check Compatibility' }: IndustryPage['compatibility'] & { cta?: string }) {
   return (
-    <div className="grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-20">
+    <div className="grid gap-10 lg:grid-cols-[1fr_2.2fr] lg:gap-16">
       <div className="lg:sticky lg:top-32 lg:self-start">
         <h2 className="text-h2">{title}</h2>
         <p className="mt-5 text-body-lg text-muted-foreground">{text}</p>
         <SecondaryCta href="/platform/integrations" className="mt-8">{cta}</SecondaryCta>
       </div>
-      <ul>
-        {items.map(({ title, text, brands }) => (
-          <li
-            key={title}
-            className={cn('border-t border-border py-7 last:border-b', brands.length === 1 && 'sm:grid sm:grid-cols-[3fr_1fr] sm:items-center sm:gap-3')}
-          >
-            <div>
-              <h3 className="text-h3">{title}</h3>
-              <p className="mt-2 max-w-[68ch] text-muted-foreground">{text}</p>
-            </div>
-            {brands.length > 0 && (
-              <div
-                className={cn(
-                  'mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4',
-                  brands.length === 5 && 'sm:grid-cols-5',
-                  brands.length === 1 && 'sm:mt-0 sm:grid-cols-1',
-                )}
-              >
-                {brands.map((brand) => (
-                  <BrandTile key={brand} name={brand} />
-                ))}
+      <GlideList initial={items[0].title} className="self-start overflow-hidden rounded-lg border border-border bg-card">
+        {items.map(({ title, text, brands }) => {
+          const Icon = equipmentIcons[title] ?? sensorIcon
+          return (
+            <GlideItem
+              key={title}
+              name={title}
+              // Up to four brands sit beside the words. Five would squeeze them, so they go below.
+              className={cn('grid gap-x-8 gap-y-4 border-border p-5 not-first:border-t sm:px-7', brands.length < 5 && 'xl:min-h-[6.75rem] xl:grid-cols-[1fr_auto] xl:items-center')}
+              light="row"
+            >
+              <div className="grid grid-cols-[2.5rem_1fr] gap-x-4">
+                <Icon aria-hidden className="mt-0.5 size-6 text-subtle-foreground transition-colors duration-300 group-data-active:text-primary" />
+                <div>
+                  <h3 className="font-heading text-lg leading-snug font-semibold">{title}</h3>
+                  <p className="mt-1 max-w-[62ch] text-base text-pretty text-muted-foreground">{text}</p>
+                </div>
               </div>
-            )}
-          </li>
-        ))}
-      </ul>
+              {brands.length > 0 && (
+                <ul className={cn('flex flex-wrap gap-2', brands.length < 5 ? 'max-xl:pl-14' : 'pl-14')}>
+                  {brands.map((brand) => (
+                    <li key={brand}>
+                      <BrandTile compact name={brand} className="w-[6.25rem]" />
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </GlideItem>
+          )
+        })}
+      </GlideList>
     </div>
   )
 }
 
+/** Six reasons in one ruled panel. The light along the top edge follows the pointer; the compliance line closes the panel. */
 export function WhyIntellve({ title, text, items, compliance }: IndustryPage['why']) {
   return (
     <>
-      <SectionHeading title={title}>{text}</SectionHeading>
-      <dl className="grid gap-x-12 sm:grid-cols-2 xl:grid-cols-3">
-        {items.map(([title, text]) => (
-          <div key={title} className="border-t border-border py-6">
-            <dt className="font-heading text-lg font-semibold">{title}</dt>
-            <dd className="mt-1.5 max-w-[48ch] text-muted-foreground">{text}</dd>
-          </div>
-        ))}
-      </dl>
-      <p className="mt-6 max-w-[75ch] text-body-lg">{compliance}</p>
+      <SectionHeading split title={title} className="mb-10">
+        {text}
+      </SectionHeading>
+      <div className="overflow-hidden rounded-lg border border-border bg-card">
+        <GlideList initial={items[0][0]} className="grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-3">
+          {items.map(([title, text]) => {
+            const Icon = proofIcons[title] ?? accessIcon
+            return (
+              <GlideItem key={title} name={title} className="bg-card p-6 lg:p-7" light="top">
+                <Icon aria-hidden className="size-6 text-subtle-foreground transition-colors duration-300 group-data-active:text-primary" />
+                <h3 className="mt-4 font-heading text-lg leading-snug font-semibold">{title}</h3>
+                <p className="mt-1.5 max-w-[48ch] text-base text-pretty text-muted-foreground">{text}</p>
+              </GlideItem>
+            )
+          })}
+        </GlideList>
+        <p className="border-t border-border bg-raised px-6 py-5 text-pretty lg:px-7">{compliance}</p>
+      </div>
     </>
   )
 }

@@ -87,7 +87,7 @@ export const alarmHub: HubPage = {
     text: 'Trusted by 70+ enterprise customers, including IndianOil, Vedanta, ITC and Dholera Smart City.',
     items: [
       ['Proven at scale', '20,000+ sites and 600,000+ devices monitored by Intellve.'],
-      ['Certified', 'ISO 9001:2015, ISO 27001, CMMI ML3, STQC, OWASP and RDSO.'],
+      ['Open by design', 'Open standards and a documented REST API that connects your own tools to MonitoringHub’s data and events.'],
       ['Every step on record', 'Each action is time-stamped and attributed, in audit logs that can’t be edited.'],
       ['Alerts by user', 'Operators only receive alerts for the cameras and zones they’re allowed to see.'],
       ['Secure access', 'Signed session tokens, encrypted credentials, one session per user and account lockout.'],

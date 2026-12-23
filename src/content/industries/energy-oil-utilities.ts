@@ -1,6 +1,6 @@
 import type { IndustryPage } from '.'
 
-// Copy: docs/client-brief/content/Oil_Gas_Website_Copy_Draft_v2.docx, unaltered.
+// Copy: docs/client-brief/content/Oil_Gas_Website_Copy_Draft_v2.docx, unaltered except the `why` list (see `why` in index.ts).
 export const energy: IndustryPage = {
   name: 'Energy, Oil & Utilities',
   description: 'CCTV, fire alarms, sensors and video analytics from refineries, terminals, pipelines and outlets in one control room, with Intellve MonitoringHub.',
@@ -9,6 +9,7 @@ export const energy: IndustryPage = {
     text: 'When an alarm goes off at a refinery, terminal, pipeline or outlet, your control room sees it and handles it in time. Intellve MonitoringHub, the Unified Operational Intelligence platform, brings CCTV, fire alarms, sensors and video analytics from every site into one view.',
     proof: ['Refineries to city gas networks', '120+ integrations', 'No rip-and-replace'],
     image: '/industries/energy.webp',
+    detail: { src: '/home/energy.webp', position: 'object-[50%_55%]' },
   },
   challenges: {
     title: 'Sound Familiar?',
@@ -152,7 +153,7 @@ export const energy: IndustryPage = {
     text: 'Trusted by Vedanta and 70+ enterprises.',
     items: [
       ['Proven at scale', '20,000+ sites and 600,000+ devices monitored by Intellve.'],
-      ['Certified', 'ISO 9001, ISO 27001, CMMI ML3, STQC and OWASP.'],
+      ['Open by design', 'Open standards and a documented REST API that connects your own tools to MonitoringHub’s data and events.'],
       ['Ready for restricted networks', 'On-premises or private cloud, on Windows or Linux.'],
       ['Data kept separate', 'Restrict cameras and sites by user, region or business unit.'],
       ['Every action on record', 'Audit logs that can’t be edited, and a record of every manual command.'],

@@ -1,6 +1,6 @@
 import type { IndustryPage } from '.'
 
-// Copy: docs/client-brief/content/Transport_Infrastructure_Website_Copy_Draft.docx, unaltered.
+// Copy: docs/client-brief/content/Transport_Infrastructure_Website_Copy_Draft.docx, unaltered except the `why` list (see `why` in index.ts).
 export const transport: IndustryPage = {
   name: 'Transport & Infrastructure',
   description: 'Watch every station, depot and terminal, act on every alert and prove every response, with the cameras and alarms already in place.',
@@ -9,6 +9,7 @@ export const transport: IndustryPage = {
     text: 'Watch every site on your network, act on every alert and prove every response, with the cameras and alarms already in place. Intellve MonitoringHub, the Unified Operational Intelligence platform, is built for railways, metros, airports, ports and highways.',
     proof: ['75,000-camera railway network', 'RDSO-approved', 'No rip-and-replace'],
     image: '/industries/transport.webp',
+    detail: { src: '/home/transport.webp', position: 'object-[50%_50%]' },
   },
   challenges: {
     title: 'Sound Familiar?',
@@ -156,7 +157,7 @@ export const transport: IndustryPage = {
     text: 'Trusted by 70+ enterprise customers, including IndianOil, Vedanta and Dholera Smart City.',
     items: [
       ['Proven at scale', '20,000+ sites and 600,000+ devices monitored by Intellve.'],
-      ['Certified', 'ISO 9001, ISO 27001, CMMI ML3, STQC and OWASP, plus RDSO approval.'],
+      ['Open by design', 'Open standards and a documented REST API that connects your own tools to MonitoringHub’s data and events.'],
       ['Data kept separate', 'Restrict cameras and stations by user, zone or agency.'],
       ['Every action on record', 'Audit logs that can’t be edited, and a record of every command.'],
       ['Secure access', 'Encrypted credentials, one session per user and account lockout.'],

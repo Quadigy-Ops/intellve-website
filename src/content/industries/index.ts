@@ -31,7 +31,7 @@ export type IndustryPage = {
   /** Page name in the hero badge and browser tab. */
   name: string
   description: string
-  hero: { title: string; text: string; proof: readonly string[]; image: string }
+  hero: { title: string; text: string; proof: readonly string[]; image: string; /** A second view of the sector, beside the answers. */ detail: { src: string; position: string } }
   challenges: { title: string; items: readonly Challenge[] }
   how: { title: string; text: string; steps: readonly Pair[]; roles: readonly Pair[] }
   useCases: { title: string; items: readonly UseCase[]; /** "Start with ..., then add ..." */ start: string }
@@ -48,6 +48,7 @@ export type IndustryPage = {
   }
   /** Brands: names from the client's integration directory only. */
   compatibility: { title: string; text: string; items: readonly { title: string; text: string; brands: readonly string[] }[] }
+  /** "Open by design" stands in for the drafts' "Certified" item: the certification marks follow a section later. Words: the IT / Facilities and MonitoringHub drafts. */
   why: { title: string; text: string; items: readonly Pair[]; compliance: string }
   faqs: readonly (readonly [question: string, answer: string])[]
   closing: { title: string; text: string }

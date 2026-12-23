@@ -1,6 +1,7 @@
 'use client'
 
 import { motion } from 'motion/react'
+import Image from 'next/image'
 import { Fragment, useId, useState } from 'react'
 
 import { HubArt } from '@/components/home/hub-art'
@@ -12,9 +13,9 @@ import { cn } from '@/lib/utils'
 
 /**
  * Six problems from a sector or role draft, each opening the MonitoringHub use cases that answer it: under the problem on
- * phones, beside the list on desktop. All the text is in the HTML whichever one is open.
+ * phones, beside the list on desktop. All the text is in the HTML whichever one is open. `photo` tops each answer with the sector.
  */
-export function ResponseMap({ challenges, useCases }: { challenges: readonly Challenge[]; useCases: readonly UseCase[] }) {
+export function ResponseMap({ challenges, useCases, photo }: { challenges: readonly Challenge[]; useCases: readonly UseCase[]; photo?: { src: string; position: string } }) {
   const [active, setActive] = useState(0)
   const id = useId()
   const hover = useHoverIntent('right')
@@ -56,19 +57,25 @@ export function ResponseMap({ challenges, useCases }: { challenges: readonly Cha
             <div
               id={`${id}-${index}`}
               className={cn(
-                'mb-6 rounded-lg border border-border bg-card p-6 lg:col-start-2 lg:mb-0 lg:flex lg:p-10',
+                'mb-6 rounded-lg border border-border bg-card p-6 lg:col-start-2 lg:mb-0 lg:flex',
+                photo ? 'overflow-hidden lg:flex-col lg:p-8' : 'lg:p-10',
                 !on && 'max-lg:hidden lg:invisible',
               )}
               style={{ gridRow: `1 / span ${challenges.length}` }}
             >
+              {photo && (
+                <div aria-hidden className="relative -mx-6 -mt-6 -mb-3 h-48 mask-b-from-40% sm:h-60 lg:-mx-8 lg:-mt-8 lg:h-auto lg:min-h-44 lg:flex-1">
+                  <Image src={photo.src} alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" className={cn('object-cover', photo.position)} />
+                </div>
+              )}
               <motion.div
                 initial={false}
                 animate={on ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
                 transition={on ? swap : { duration: 0 }}
-                className="flex w-full flex-col justify-center gap-8"
+                className={cn('flex w-full flex-col', photo ? 'relative gap-6' : 'justify-center gap-8')}
               >
                 {answers.map((answer, position) => (
-                  <Response key={answer} useCase={useCases[answer]} pair={answers.length > 1} className={position > 0 ? 'border-t border-border pt-8' : undefined} />
+                  <Response key={answer} useCase={useCases[answer]} pair={answers.length > 1} tile={!!photo} className={cn(position > 0 && 'border-t border-border', position > 0 && (photo ? 'pt-6' : 'pt-8'))} />
                 ))}
               </motion.div>
             </div>
@@ -79,12 +86,19 @@ export function ResponseMap({ challenges, useCases }: { challenges: readonly Cha
   )
 }
 
-function Response({ useCase, pair, className }: { useCase: UseCase; pair: boolean; className?: string }) {
+/** `tile` frames the drawing and keeps it beside the words. */
+function Response({ useCase, pair, tile, className }: { useCase: UseCase; pair: boolean; tile: boolean; className?: string }) {
   const { title, text, hubs, art = hubs[0] } = useCase
   return (
-    <div className={cn('lights-up [--rest:var(--input)]', pair && 'sm:grid sm:grid-cols-[11rem_1fr] sm:items-center sm:gap-8', className)}>
-      <HubArt hub={art} className={pair ? 'max-w-44' : 'max-w-80 max-lg:max-w-56'} />
-      <div className={cn('mt-5', pair ? 'sm:mt-0' : 'lg:mt-8')}>
+    <div
+      className={cn(
+        'lights-up [--rest:var(--input)]',
+        tile ? 'sm:grid sm:grid-cols-[9.5rem_1fr] sm:items-center sm:gap-7' : pair && 'sm:grid sm:grid-cols-[11rem_1fr] sm:items-center sm:gap-8',
+        className,
+      )}
+    >
+      <HubArt fine={tile} hub={art} className={tile ? 'rounded-md border border-border bg-background p-2 max-sm:hidden' : pair ? 'max-w-44' : 'max-w-80 max-lg:max-w-56'} />
+      <div className={cn(tile ? undefined : pair ? 'mt-5 sm:mt-0' : 'mt-5 lg:mt-8')}>
         <h4 className={cn('font-heading font-semibold tracking-tight', pair ? 'text-h3' : 'text-[1.75rem] leading-tight max-sm:text-h3')}>{title}</h4>
         <p className="mt-2 max-w-[48ch] text-muted-foreground">{text}</p>
         {hubs.length > 0 ? (

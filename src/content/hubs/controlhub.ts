@@ -64,6 +64,7 @@ export const controlHub: HubPage = {
   industries: ['banking-financial-services', 'energy-oil-utilities', 'manufacturing', 'data-centres'],
   story: {
     title: 'Where ControlHub Helps.',
+    photo: '/home/banking.webp',
     situations: [
       ['Bank branches', 'Arm a branch that was left disarmed, without sending staff back.'],
       ['Plants and refineries', 'Sound a perimeter siren the moment an intrusion is confirmed on video.'],
@@ -87,7 +88,7 @@ export const controlHub: HubPage = {
     text: 'Trusted by 70+ enterprise customers, including Kotak, IndianOil, Vedanta and ITC.',
     items: [
       ['Proven at scale', '600,000+ cameras, sensors and devices monitored by Intellve.'],
-      ['Certified', 'ISO 9001:2015, ISO 27001, CMMI ML3, STQC, OWASP and RDSO.'],
+      ['Open by design', 'Open standards and a documented REST API that connects your own tools to MonitoringHub’s data and events.'],
       ['Control by role', 'Role-based permissions, down to individual actions, decide who can send which commands.'],
       ['Every command on record', 'Audit logs that can’t be edited, with the user, time, device and action.'],
       ['Secure access', 'Signed session tokens, encrypted credentials, one session per user and account lockout.'],

@@ -1,6 +1,6 @@
 import type { IndustryPage } from '.'
 
-// Copy: docs/client-brief/content/Education_Website_Copy_Draft.docx, unaltered.
+// Copy: docs/client-brief/content/Education_Website_Copy_Draft.docx, unaltered except the `why` list (see `why` in index.ts).
 export const education: IndustryPage = {
   name: 'Education',
   description: 'Watch every campus centrally, act on safety alerts and audit classrooms without travelling between sites, with Intellve MonitoringHub.',
@@ -9,6 +9,7 @@ export const education: IndustryPage = {
     text: 'Schools, colleges and education groups can watch every campus centrally, act on safety alerts and audit classrooms without travelling between sites. It all runs on Intellve MonitoringHub, the Unified Operational Intelligence platform.',
     proof: ['Any CCTV brand', 'Exam halls in view', 'No campus visits for audits'],
     image: '/industries/campus.webp',
+    detail: { src: '/home/campus.webp', position: 'object-[50%_60%]' },
   },
   challenges: {
     title: 'Sound Familiar?',
@@ -149,7 +150,7 @@ export const education: IndustryPage = {
     text: 'Trusted by 70+ enterprise customers, including Kotak, IndianOil, Vedanta and ITC.',
     items: [
       ['Proven at scale', '600,000+ cameras, sensors and devices across 20,000+ sites.'],
-      ['Certified', 'ISO 9001:2015, ISO 27001, CMMI ML3, STQC, OWASP and RDSO.'],
+      ['Open by design', 'Open standards and a documented REST API that connects your own tools to MonitoringHub’s data and events.'],
       ['Each campus, its own view', 'Device access groups let each campus team see only its own cameras.'],
       ['Every action on record', 'Audit logs that can’t be edited, for every user and command.'],
       ['Secure access', 'Signed session tokens, encrypted credentials, one session per user and account lockout.'],

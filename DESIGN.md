@@ -97,7 +97,7 @@ Eyebrows are part of the approved system; use one only where it names the produc
 
 ## Layout
 
-One container, `page-grid`: 1680px wide with 24/40/64/80px side padding (`--gutter`, stepping at 640, 1024 and 1280px). The header, hero, every section and the footer use it, so all left edges line up. The homepage hero artwork spans the full viewport under `hero-scrim`. Section rhythm 112 to 128px on desktop, about 64 to 80px on phones; pages from the homepage on use 96px and 80px (`band` in `src/components/site/section.tsx`). Alternate `bg-0` and `surface-alt` bands to separate sections. Bento grids lead with the strongest proof and collapse to one column below 900px. Vary section structure; not every section is a card grid.
+One container, `page-grid`: 1680px wide with 24/40/64/80px side padding (`--gutter`, stepping at 640, 1024 and 1280px). The header, hero, every section and the footer use it, so all left edges line up. The homepage hero artwork spans the full viewport under `hero-scrim`. Section rhythm 112 to 128px on desktop, about 64 to 80px on phones; pages from the homepage on use 96px and 80px (`band` in `src/components/site/section.tsx`). The long Hub and industry pages use 80px and 64px (`snugBand`). Alternate `bg-0` and `surface-alt` bands to separate sections. Bento grids lead with the strongest proof and collapse to one column below 900px. Vary section structure; not every section is a card grid.
 
 ## Elevation & Depth
 
@@ -163,14 +163,26 @@ Precision controls, not candy: small corners, a hard 1px light along the top edg
 - Icons are cyan when they label something and inherit the text colour inside a control. `ActionLinkCta` and `TitleLink` use `ChevronRight`, `PrimaryCta` and `BannerCta` use `ArrowRight`; `ArrowUpRight` is not used.
 - Schematics are geometric 1px SVG lines in `#252c5c`, turning `#1ba9d6` when their card is lit (`lights-up` and `--trace`). Where a schematic is the only content, its lines rest on the lighter `line-strong` or `input` so they stay visible.
 - A signal may run along a line three times, then stops. The exceptions are the client-requested looping schematics: `RoleSchematic` (the role pages and the roles overview switcher) and `HubSchematic` (beside the steps on the eight Hub pages). They are built from `src/components/site/schematic.tsx`, loop on the `loop` preset while on screen, have a pause button (WCAG 2.2.2) and hold a finished frame under reduced motion.
-- A Hub's capabilities each have a 240 x 120 drawing in `capability-art.tsx`. At rest its setting is `line` (`#252c5c`) and its key lines are `input`; in the lit cell all of it is cyan and the key lines draw themselves.
+- A Hub's capabilities each have a 240 x 120 drawing in `capability-art.tsx`. At rest its setting is `input` and its key lines are cyan at 70%, so it reads before anyone points at it; in the lit cell all of it is cyan and the key lines draw themselves.
+- A small drawing keeps 1px lines: `HubArt fine`, or `vector-effect: non-scaling-stroke`.
 
 ### Hub pages
 
 - **Sample console** (`src/components/hubs/sim/`): each Hub hero ends in its own playable screen inside `Console`, which adds the Hub's name, a status line and the pause button. `useDemo` plays it while it is on screen, waits while the pointer or focus is inside, and stops on a click. Under reduced motion it holds its first frame. Each console loads only on its own page.
 - Every console is captioned as a sample. It shows only what the Hub's approved copy says it does: BroadcastHub uses email, SMS, WhatsApp and webhooks, not public address; VaultHub's audit log "can't be edited"; fire panels only send events, and an operator confirms every command.
-- **Capability bento** (`capability-bento.tsx`): twelve columns, a different arrangement for each Hub, with its strongest capability in a lead cell. One cell is lit through `GlideList`. New arrangements must fill their rows exactly.
+- **Capability bento** (`capability-bento.tsx`): three rows on twelve columns, a different arrangement for each Hub, with its strongest capability in a lead cell. Cells hug their content; never give them a fixed height. One cell is lit through `GlideList`. New arrangements must fill their rows exactly.
 - **Without and with** (`before-after.tsx`): `ExplorerTabs` over the draft's "Sound Familiar?" questions, beside one drawing whose four loose lines join at the Hub.
+
+### Shared by the Hub and industry pages
+
+No dead panels: a card is as tall as its words and drawing need. Where a panel must match a taller column, a photograph fills the difference.
+
+- **Proof panel** (`WhyIntellve`): six reasons in one ruled panel, each with an icon, and the compliance line along the bottom. The top edge of one cell is lit. It never lists certifications, because `CertificationStrip` shows them just below: "Open by design" takes that place.
+- **What connects** (`Compatibility`): one line per kind of equipment, with its brands as compact `BrandTile`s beside the words. Five brands go below them.
+- **What it means for you** (`RoleOutcomes`): a row per decision-maker, linked to the role page. Pointing at a row brings up that person's photograph.
+- **Sound Familiar?** on industry pages (`ResponseMap` with `photo`): a second photograph of the sector fades into the answer.
+- **Lit items:** `GlideItem light` is `card` (a whole card), `row` (a cyan left edge) or `top` (a cyan top edge).
+- Photographs fade into the panel with a `mask-*` utility, and text sits on the faded part only.
 
 ### Motion
 

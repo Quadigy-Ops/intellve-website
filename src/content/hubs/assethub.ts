@@ -62,6 +62,7 @@ export const assetHub: HubPage = {
   industries: ['manufacturing', 'smart-city-real-estate', 'healthcare', 'banking-financial-services'],
   story: {
     title: 'Where AssetHub Helps.',
+    photo: '/home/logistics.webp',
     situations: [
       ['Branch networks', 'Thousands of devices in one register, with warranty expiries flagged before they lapse.'],
       ['Plants and campuses', 'Ticket history shows whether maintenance contracts are being honoured.'],
@@ -84,7 +85,7 @@ export const assetHub: HubPage = {
     text: 'Trusted by 70+ enterprise customers, including Kotak, IndianOil, Vedanta and ITC.',
     items: [
       ['Proven at scale', '600,000+ cameras, sensors and devices across 20,000+ sites.'],
-      ['Certified', 'ISO 9001:2015, ISO 27001, CMMI ML3, STQC, OWASP and RDSO.'],
+      ['Open by design', 'Open standards and a documented REST API that connects your own tools to MonitoringHub’s data and events.'],
       ['Access by role', 'Role-based access decides who can view assets, raise tickets or close them.'],
       ['Every action on record', 'Audit logs that can’t be edited, for every user and command.'],
       ['Secure access', 'Signed session tokens, encrypted credentials, one session per user and account lockout.'],

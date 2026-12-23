@@ -1,6 +1,6 @@
 import type { IndustryPage } from '.'
 
-// Copy: docs/client-brief/content/Warehousing_Logistics_Website_Copy_Draft.docx, unaltered.
+// Copy: docs/client-brief/content/Warehousing_Logistics_Website_Copy_Draft.docx, unaltered except the `why` list (see `why` in index.ts).
 export const warehousing: IndustryPage = {
   name: 'Warehousing & Logistics',
   description: 'Know what’s moving through every warehouse, from loading bay to dispatch, and act the moment something goes wrong after hours.',
@@ -9,6 +9,7 @@ export const warehousing: IndustryPage = {
     text: 'Know what’s moving through every warehouse, from loading bay to dispatch, and act the moment something goes wrong after hours. Intellve MonitoringHub, the Unified Operational Intelligence platform, brings the cameras, alarms and access control at every site into one view.',
     proof: ['Any CCTV brand', 'Video evidence for disputes', 'Fire and intrusion alerts in one queue'],
     image: '/industries/logistics.webp',
+    detail: { src: '/home/logistics.webp', position: 'object-[50%_70%]' },
   },
   challenges: {
     title: 'Sound Familiar?',
@@ -154,7 +155,7 @@ export const warehousing: IndustryPage = {
     text: 'Trusted by 70+ enterprise customers, including Kotak, IndianOil, Vedanta, ITC and Bisleri.',
     items: [
       ['Proven at scale', '600,000+ cameras, sensors and devices across 20,000+ sites.'],
-      ['Certified', 'ISO 9001:2015, ISO 27001, CMMI ML3, STQC, OWASP and RDSO.'],
+      ['Open by design', 'Open standards and a documented REST API that connects your own tools to MonitoringHub’s data and events.'],
       ['Each site, its own view', 'Device access groups let each warehouse team see only its own cameras.'],
       ['Every action on record', 'Audit logs that can’t be edited, for every user and command.'],
       ['Secure access', 'Signed session tokens, encrypted credentials, one session per user and account lockout.'],

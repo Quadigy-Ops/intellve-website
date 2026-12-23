@@ -63,6 +63,7 @@ export const insightHub: HubPage = {
   industries: ['transport-infrastructure', 'banking-financial-services', 'hospitality-retail', 'smart-city-real-estate'],
   story: {
     title: 'Where InsightHub Helps.',
+    photo: '/home/transport.webp',
     situations: [
       ['Monthly reviews', 'The same cross-Hub report reaches leadership on the same day each month.'],
       ['Audits and inspections', 'Uptime, response and retention evidence is ready before the auditor asks.'],
@@ -86,7 +87,7 @@ export const insightHub: HubPage = {
     text: 'Trusted by 70+ enterprise customers, including Kotak, IndianOil, Vedanta and ITC.',
     items: [
       ['Proven at scale', '20,000+ sites and 600,000+ devices monitored by Intellve.'],
-      ['Certified', 'ISO 9001:2015, ISO 27001, CMMI ML3, STQC, OWASP and RDSO.'],
+      ['Open by design', 'Open standards and a documented REST API that connects your own tools to MonitoringHub’s data and events.'],
       ['Data by role', 'Role-based access decides which dashboards and data each user can see.'],
       ['Every action on record', 'Audit logs that can’t be edited, for every user and command.'],
       ['Secure access', 'Signed session tokens, encrypted credentials, one session per user and account lockout.'],

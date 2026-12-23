@@ -1,6 +1,6 @@
 import type { IndustryPage } from '.'
 
-// Copy: docs/client-brief/content/Data_Centres_Critical_Facilities_Website_Copy_Draft.docx, unaltered.
+// Copy: docs/client-brief/content/Data_Centres_Critical_Facilities_Website_Copy_Draft.docx, unaltered except the `why` list (see `why` in index.ts).
 export const dataCentres: IndustryPage = {
   name: 'Data Centres & Critical Facilities',
   description: 'Know who entered which hall or cage, act on intrusion and equipment alerts at once, and prove every action to auditors and customers.',
@@ -9,6 +9,7 @@ export const dataCentres: IndustryPage = {
     text: 'Know who entered which hall or cage, act on intrusion and equipment alerts at once, and prove every action to auditors and customers. Intellve MonitoringHub, the Unified Operational Intelligence platform, brings access control, alarms, video and site sensors at every facility into one logged view.',
     proof: ['Access, intrusion and video together', 'Every action logged', 'Each customer’s cameras kept separate'],
     image: '/home/server-aisle.webp',
+    detail: { src: '/home/data-hall.webp', position: 'object-[50%_40%]' },
   },
   challenges: {
     title: 'Sound Familiar?',
@@ -154,7 +155,7 @@ export const dataCentres: IndustryPage = {
     text: 'Trusted by 70+ enterprise customers, including Kotak, IndianOil, Vedanta and ITC.',
     items: [
       ['Proven at scale', '600,000+ cameras, sensors and devices across 20,000+ sites.'],
-      ['Certified', 'ISO 9001:2015, ISO 27001, CMMI ML3, STQC, OWASP and RDSO.'],
+      ['Open by design', 'Open standards and manufacturer toolkits, with no vendor lock-in.'],
       ['Each customer kept separate', 'Device access groups keep every customer’s cameras and events apart.'],
       ['Every action on record', 'Audit logs that can’t be edited, for every user and command.'],
       ['Secure access', 'Signed session tokens, encrypted credentials, one session per user and account lockout.'],

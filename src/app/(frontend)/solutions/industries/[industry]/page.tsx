@@ -9,8 +9,9 @@ import { HubGrid } from '@/components/industries/hub-grid'
 import { ResponseMap } from '@/components/industries/response-map'
 import { CtaBanner, DemoButton } from '@/components/site/cta'
 import { Faqs } from '@/components/site/faqs'
-import { band, Section, SectionHeading } from '@/components/site/section'
-import { Compatibility, MeansForYou, Stats, WhyIntellve } from '@/components/site/solution-sections'
+import { Section, SectionHeading, snugBand } from '@/components/site/section'
+import { Compatibility, Stats, WhyIntellve } from '@/components/site/solution-sections'
+import { RoleOutcomes } from '@/components/site/role-outcomes'
 import { StepLine } from '@/components/site/step-line'
 import { ActionLinkCta, SecondaryCta, TextLink } from '@/components/ui/intellve-ui'
 import { industryPages } from '@/content/industries'
@@ -69,25 +70,25 @@ export default async function IndustryPage({ params }: Props) {
         </div>
       </section>
 
-      <Section alt className={band}>
+      <Section alt className={snugBand}>
         <SectionHeading title={challenges.title} className="mb-10" />
-        <ResponseMap challenges={challenges.items} useCases={useCases.items} />
+        <ResponseMap challenges={challenges.items} useCases={useCases.items} photo={hero.detail} />
       </Section>
 
-      <Section id="how" className={cn(band, 'scroll-mt-16')}>
-        <SectionHeading title={how.title}>{how.text}</SectionHeading>
+      <Section id="how" className={cn(snugBand, 'scroll-mt-16')}>
+        <SectionHeading split title={how.title}>{how.text}</SectionHeading>
         <StepLine steps={how.steps} />
-        <MeansForYou roles={how.roles} />
+        <RoleOutcomes roles={how.roles} site={{ src: hero.image, position: 'object-[35%_60%]' }} />
       </Section>
 
-      <Section alt className={band}>
-        <SectionHeading title={useCases.title} className="mb-8">
+      <Section alt className={snugBand}>
+        <SectionHeading split title={useCases.title} className="mb-8">
           {useCases.start}
         </SectionHeading>
         <HubGrid useCases={useCases.items} start={useCases.start} />
       </Section>
 
-      <Section className={band}>
+      <Section className={snugBand}>
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
           <div className="lg:py-4">
             <h2 className="text-h2">{story.title}</h2>
@@ -122,19 +123,19 @@ export default async function IndustryPage({ params }: Props) {
         )}
       </Section>
 
-      <Section alt className={band}>
+      <Section alt className={snugBand}>
         <Compatibility {...compatibility} />
       </Section>
 
-      <Section className={band}>
+      <Section className={snugBand}>
         <WhyIntellve {...why} />
       </Section>
 
-      <Section alt className={band}>
+      <Section alt className={snugBand}>
         <Faqs title="Quick Answers." items={faqs} />
       </Section>
 
-      <Section className={band}>
+      <Section className={snugBand}>
         <CertificationStrip />
         <CtaBanner className="mt-14 lg:mt-16" title={closing.title} text={closing.text} />
       </Section>

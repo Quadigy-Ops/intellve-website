@@ -1,6 +1,6 @@
 import type { IndustryPage } from '.'
 
-// Copy: docs/client-brief/content/Hospitality_Retail_Website_Copy_Draft.docx, unaltered.
+// Copy: docs/client-brief/content/Hospitality_Retail_Website_Copy_Draft.docx, unaltered except the `why` list (see `why` in index.ts).
 export const hospitality: IndustryPage = {
   name: 'Hospitality & Retail',
   description: 'See every store, hotel and common area from one place, find footage fast and protect closed stores overnight from a central team.',
@@ -9,6 +9,7 @@ export const hospitality: IndustryPage = {
     text: 'See every store, hotel and common area from one place, find footage fast and protect closed stores overnight from a central team. Intellve MonitoringHub, the Unified Operational Intelligence platform, brings the cameras and alarms at every location onto one screen.',
     proof: ['Any CCTV brand', 'Footage safe off the recorder', 'Standards checked on video'],
     image: '/industries/hospitality.webp',
+    detail: { src: '/home/hospitality.webp', position: 'object-[50%_30%]' },
   },
   challenges: {
     title: 'Sound Familiar?',
@@ -154,7 +155,7 @@ export const hospitality: IndustryPage = {
     text: 'Trusted by 70+ enterprise customers, including Kotak, IndianOil, Vedanta, ITC and Bisleri.',
     items: [
       ['Proven at scale', '600,000+ cameras, sensors and devices across 20,000+ sites.'],
-      ['Certified', 'ISO 9001:2015, ISO 27001, CMMI ML3, STQC, OWASP and RDSO.'],
+      ['Open by design', 'Open standards and a documented REST API that connects your own tools to MonitoringHub’s data and events.'],
       ['Each location, its own view', 'Device access groups let each store or property team see only its own cameras.'],
       ['Every action on record', 'Audit logs that can’t be edited, for every user and command.'],
       ['Secure access', 'Signed session tokens, encrypted credentials, one session per user and account lockout.'],

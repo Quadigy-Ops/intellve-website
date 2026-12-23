@@ -1,6 +1,6 @@
 import type { IndustryPage } from '.'
 
-// Copy: docs/client-brief/content/Healthcare_Website_Copy_Draft.docx, unaltered.
+// Copy: docs/client-brief/content/Healthcare_Website_Copy_Draft.docx, unaltered except the `why` list (see `why` in index.ts).
 export const healthcare: IndustryPage = {
   name: 'Healthcare',
   description: 'Keep restricted zones, maternity wards and entrances secure, get the right staff to an emergency fast, and show inspectors every incident was handled.',
@@ -9,6 +9,7 @@ export const healthcare: IndustryPage = {
     text: 'Keep restricted zones, maternity wards and entrances secure, get the right staff to an emergency fast, and show inspectors that every incident was handled. Intellve MonitoringHub, the Unified Operational Intelligence platform, brings the cameras, alarms and access control across every hospital building into one view.',
     proof: ['Restricted zones watched', 'Emergency alerts to the right staff', 'Every incident on record'],
     image: '/home/clinic-corridor.webp',
+    detail: { src: '/home/hospital.webp', position: 'object-[50%_60%]' },
   },
   challenges: {
     title: 'Sound Familiar?',
@@ -154,7 +155,7 @@ export const healthcare: IndustryPage = {
     text: 'Trusted by 70+ enterprise customers, including Kotak, IndianOil, Vedanta and ITC.',
     items: [
       ['Proven at scale', '600,000+ cameras, sensors and devices across 20,000+ sites.'],
-      ['Certified', 'ISO 9001:2015, ISO 27001, CMMI ML3, STQC, OWASP and RDSO.'],
+      ['Open by design', 'Open standards and a documented REST API that connects your own tools to MonitoringHub’s data and events.'],
       ['Access by role', 'Device access groups decide which cameras and zones each user can see.'],
       ['Every action on record', 'Audit logs that can’t be edited, for every user and command.'],
       ['Secure access', 'Signed session tokens, encrypted credentials, one session per user and account lockout.'],

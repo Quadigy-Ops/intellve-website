@@ -73,18 +73,18 @@ const art = {
 
 export type CapabilityArt = keyof typeof art
 
-/** The setting rests in the border colour and its key lines a step brighter, so the picture still reads. In a lit cell every line takes `--trace`, and the key ones draw themselves. */
+/** At rest the setting takes `--rest` and its key lines a quiet cyan, so the picture reads before anyone points at it. In a lit cell every line takes `--trace`, and the key ones draw themselves. */
 export function CapabilityDrawing({ name, className }: { name: CapabilityArt; className?: string }) {
   const [rest, lit] = art[name]
   return (
     <svg aria-hidden viewBox="0 0 240 120" fill="none" className={className}>
-      <path d={rest} className="stroke-(--trace) transition-[stroke,opacity] duration-300 group-data-active:opacity-60" />
-      <path d={lit} className="stroke-input transition-opacity duration-300 group-data-active:opacity-0" />
+      <path d={rest} vectorEffect="non-scaling-stroke" className="stroke-(--trace) transition-[stroke,opacity] duration-300 group-data-active:opacity-60" />
+      <path d={lit} vectorEffect="non-scaling-stroke" className="stroke-primary/70 transition-opacity duration-300 group-data-active:opacity-0" />
       <path
         d={lit}
         pathLength={1}
-        strokeWidth={1.5}
-        className="stroke-primary opacity-0 [stroke-dasharray:1_1] [stroke-dashoffset:1] group-data-active:animate-draw-in group-data-active:opacity-100 motion-reduce:[stroke-dashoffset:0]"
+        // This line scales with the drawing, because browsers can't draw in a non-scaling one: `--ink` evens it out in a large cell.
+        className="stroke-primary [stroke-width:var(--ink,2)] opacity-0 [stroke-dasharray:1_1] [stroke-dashoffset:1] motion-safe:group-data-active:animate-draw-in group-data-active:opacity-100 motion-reduce:[stroke-dashoffset:0]"
       />
     </svg>
   )

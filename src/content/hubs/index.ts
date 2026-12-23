@@ -44,7 +44,7 @@ export type HubPage = {
   /** Industry pages to point to, lead first. Each card shows that industry draft's own use of this Hub. */
   industries: readonly string[]
   /** Hubs with a published result show `stats`, lead figure first. The others show `situations`. */
-  story: { title: string; text?: string; stats?: readonly Pair[]; situations?: readonly Pair[]; note?: string }
+  story: { title: string; text?: string; stats?: readonly Pair[]; situations?: readonly Pair[]; /** Beside the situations. */ photo?: string; note?: string }
   compatibility: IndustryPage['compatibility'] & { cta: string }
   why: IndustryPage['why']
   faqs: IndustryPage['faqs']

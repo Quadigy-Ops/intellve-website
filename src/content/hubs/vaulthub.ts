@@ -63,6 +63,7 @@ export const vaultHub: HubPage = {
   industries: ['hospitality-retail', 'banking-financial-services', 'energy-oil-utilities', 'data-centres'],
   story: {
     title: 'Where VaultHub Helps.',
+    photo: '/home/data-hall.webp',
     situations: [
       ['Bank branches', 'If a recorder is taken in a break-in, the footage is already off site.'],
       ['Plants and refineries', 'Footage from critical areas is kept longer for safety investigations.'],
@@ -85,7 +86,7 @@ export const vaultHub: HubPage = {
     text: 'Trusted by 70+ enterprise customers, including Kotak, IndianOil, Vedanta and ITC.',
     items: [
       ['Proven at scale', '20,000+ sites and 600,000+ devices monitored by Intellve.'],
-      ['Certified', 'ISO 9001:2015, ISO 27001, CMMI ML3, STQC, OWASP and RDSO.'],
+      ['Open by design', 'Open standards and a documented REST API that connects your own tools to MonitoringHub’s data and events.'],
       ['Footage by user', 'Device access groups decide which cameras’ footage each user can see.'],
       ['Every action on record', 'Audit logs that can’t be edited, for every user and command.'],
       ['Secure access', 'Signed session tokens, encrypted credentials, one session per user and account lockout.'],
