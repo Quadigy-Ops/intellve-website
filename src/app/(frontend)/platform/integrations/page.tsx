@@ -13,6 +13,7 @@ import { ActionLinkCta, PrimaryCta, SecondaryCta } from '@/components/ui/intellv
 import { cn } from '@/lib/utils'
 
 // Copy: docs/client-brief/content/Integrations_Website_Copy_Draft_v2.docx.
+// Changed from the draft: "choose one or more categories", because the panel takes several at once.
 // Not on the page: "Download the Compatibility Sheet". The client has not supplied the sheet yet.
 export const metadata: Metadata = {
   title: 'Integrations',
@@ -124,7 +125,7 @@ export default function IntegrationsPage() {
 
       <Section id="categories" className={cn(band, 'scroll-mt-16')}>
         <SectionHeading title="What MonitoringHub Connects To">
-          Search for a brand, or choose a category to see what MonitoringHub does with it and which brands it already works with.
+          Search for a brand, or choose one or more categories to see what MonitoringHub does with them and which brands it already works with.
         </SectionHeading>
         <BrandDirectory />
       </Section>
