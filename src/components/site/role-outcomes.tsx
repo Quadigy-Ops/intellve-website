@@ -8,7 +8,7 @@ import { GlideItem, GlideList } from '@/components/site/glide'
 import { TitleLink } from '@/components/ui/intellve-ui'
 import type { IndustryPage } from '@/content/industries'
 import type { RoleSlug } from '@/content/roles'
-import { photos } from '@/content/roles/photos'
+import { photos, plantHeadPhoto } from '@/content/roles/photos'
 import { swap } from '@/lib/motion-presets'
 
 /** The role page behind a draft's own name for the job, such as "Command Centre / Security Head". */
@@ -18,15 +18,15 @@ function pageFor(role: string): RoleSlug | undefined {
   if (role === 'IT / Facilities') return 'it-facilities-lead'
 }
 
-/** One line for each decision-maker. Pointing at a row brings up that person's photograph; a job with no role page shows the site. */
-export function RoleOutcomes({ roles, site }: { roles: IndustryPage['how']['roles']; site?: { src: string; position: string } }) {
+/** One line for each decision-maker. Pointing at a row brings up that person's photograph. */
+export function RoleOutcomes({ roles }: { roles: IndustryPage['how']['roles'] }) {
   const [active, setActive] = useState(roles[0][0])
   return (
     <div className="mt-14 grid overflow-hidden rounded-lg border border-border bg-card lg:mt-16 lg:grid-cols-[1fr_1.7fr]">
       <div className="relative isolate flex min-h-56 items-end p-6 lg:p-8">
         {roles.map(([role]) => {
           const page = pageFor(role)
-          const photo = page ? photos[page] : site
+          const photo = page ? photos[page] : role === 'Plant / Safety Head' ? plantHeadPhoto : undefined
           return (
             photo && (
               <motion.div

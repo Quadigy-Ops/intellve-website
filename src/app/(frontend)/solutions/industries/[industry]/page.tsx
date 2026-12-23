@@ -77,7 +77,7 @@ export default async function IndustryPage({ params }: Props) {
       <Section id="how" className={cn(snugBand, 'scroll-mt-16')}>
         <SectionHeading split title={how.title}>{how.text}</SectionHeading>
         <StepLine steps={how.steps} />
-        <RoleOutcomes roles={how.roles} site={{ src: hero.image, position: 'object-[35%_60%]' }} />
+        <RoleOutcomes roles={how.roles} />
       </Section>
 
       <Section alt className={snugBand}>
