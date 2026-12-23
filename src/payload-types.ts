@@ -183,6 +183,10 @@ export interface DemoRequest {
   hubs?: string[] | null;
   brands?: string | null;
   message?: string | null;
+  /**
+   * If unticked, nobody was emailed about this one. Contact the visitor from here.
+   */
+  emailSent?: boolean | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -209,6 +213,10 @@ export interface Enquiry {
   model?: string | null;
   devices?: string | null;
   message?: string | null;
+  /**
+   * If unticked, nobody was emailed about this one. Contact the visitor from here.
+   */
+  emailSent?: boolean | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -351,6 +359,7 @@ export interface DemoRequestsSelect<T extends boolean = true> {
   hubs?: T;
   brands?: T;
   message?: T;
+  emailSent?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -376,6 +385,7 @@ export interface EnquiriesSelect<T extends boolean = true> {
   model?: T;
   devices?: T;
   message?: T;
+  emailSent?: T;
   updatedAt?: T;
   createdAt?: T;
 }

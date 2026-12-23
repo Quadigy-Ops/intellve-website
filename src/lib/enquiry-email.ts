@@ -58,7 +58,7 @@ export function enquiryEmail(type: string, answers: Answers, record: string) {
 
 /**
  * Tells the team about a saved enquiry. It never throws: the enquiry is already in the database, so a failed email is
- * logged with the record to look up, and the visitor is still thanked.
+ * logged, its "Email sent" box in the admin stays unticked, and the visitor is still thanked.
  */
 export async function notifyTeam(payload: Payload, collection: 'enquiries' | 'demo-requests', id: number | string, type: string, answers: Answers) {
   const record = `${siteConfig.url}/admin/collections/${collection}/${id}`
@@ -75,5 +75,11 @@ export async function notifyTeam(payload: Payload, collection: 'enquiries' | 'de
     })
   } catch (error) {
     console.error(`Email failed for ${record}`, error)
+    return
+  }
+  try {
+    await payload.update({ collection, id, data: { emailSent: true } })
+  } catch (error) {
+    console.error(`Email sent, but could not be marked as sent, for ${record}`, error)
   }
 }

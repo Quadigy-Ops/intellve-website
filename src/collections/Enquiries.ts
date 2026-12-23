@@ -1,5 +1,7 @@
 import type { CollectionConfig, Field } from 'payload'
 
+import { emailSent } from './emailSent'
+
 // Admin shows an optional field only when the visitor filled it in.
 const optional = (name: string): Field => ({
   name,
@@ -14,7 +16,7 @@ export const Enquiries: CollectionConfig = {
   labels: { singular: 'Enquiry', plural: 'Enquiries' },
   admin: {
     useAsTitle: 'company',
-    defaultColumns: ['type', 'company', 'name', 'email', 'createdAt'],
+    defaultColumns: ['type', 'company', 'name', 'email', 'emailSent', 'createdAt'],
   },
   access: {
     create: () => false,
@@ -29,5 +31,6 @@ export const Enquiries: CollectionConfig = {
     { name: 'company', type: 'text', required: true },
     ...['phone', 'role', 'industry', 'sites', 'hubs', 'brands', 'partnerType', 'country', 'systemType', 'brand', 'model', 'devices'].map(optional),
     { name: 'message', type: 'textarea' },
+    emailSent,
   ],
 }
