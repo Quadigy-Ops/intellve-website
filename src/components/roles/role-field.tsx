@@ -1,6 +1,7 @@
 'use client'
 
-import { AnimatePresence, motion } from 'motion/react'
+import { AnimatePresence, motion, useInView } from 'motion/react'
+import { useRef } from 'react'
 
 import type { RoleSlug } from '@/content/roles'
 import { captions } from '@/content/roles/captions'
@@ -89,25 +90,30 @@ const sheets: Record<RoleSlug, React.ReactNode> = {
   ),
 }
 
-/** `arrive` starts from an even grid and lets the role's question arrange it once, on load. */
-export function RoleField({ role, arrive, compact, className }: { role: RoleSlug; arrive?: boolean; /** A smaller drawing in the same frame. */ compact?: boolean; className?: string }) {
+/**
+ * `beside` is for a place that already states the result: it shows only how to read the drawing, and starts
+ * from an even grid that arranges itself once it scrolls into view.
+ */
+export function RoleField({ role, beside, className }: { role: RoleSlug; beside?: boolean; className?: string }) {
+  const drawing = useRef<SVGSVGElement>(null)
+  const seen = useInView(drawing, { once: true, amount: 0.4 })
+  const waiting = beside && !seen
   return (
     <figure className={className}>
       <div className="grid place-items-center rounded-lg border border-border bg-card glow-edge p-5 sm:p-8">
-        <svg aria-hidden viewBox="0 0 480 480" fill="none" className={cn('w-full overflow-visible', compact ? 'max-w-[21rem]' : 'max-w-[27rem]')}>
+        <svg ref={drawing} aria-hidden viewBox="0 0 480 480" fill="none" className="w-full max-w-[21rem] overflow-visible">
           <AnimatePresence>
             <motion.g key={role} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={swap}>
-              {sheets[role]}
+              {!waiting && sheets[role]}
             </motion.g>
           </AnimatePresence>
-          {layouts[role].map(({ x, y, rotate, scaleX, scaleY, opacity, tone }, index) => {
-            const from = plain[index]
+          {(waiting ? plain : layouts[role]).map(({ x, y, rotate, scaleX, scaleY, opacity, tone }, index) => {
             const transition = { ...spring, visualDuration: 0.7, delay: (index % 10) * 0.012 }
             return (
               // Two layers, because one element would be stretched after it is turned, and slant.
               <motion.g
                 key={index}
-                initial={arrive ? { x: from.x, y: from.y, rotate: 0 } : false}
+                initial={false}
                 animate={{ x, y, rotate, opacity }}
                 transition={transition}
               >
@@ -117,7 +123,7 @@ export function RoleField({ role, arrive, compact, className }: { role: RoleSlug
                   width={10}
                   height={10}
                   rx={1.5}
-                  initial={arrive ? { scaleX: from.scaleX, scaleY: from.scaleY } : false}
+                  initial={false}
                   animate={{ scaleX, scaleY }}
                   transition={transition}
                   className={cn('transition-[fill] duration-300', fills[tone])}
@@ -127,13 +133,17 @@ export function RoleField({ role, arrive, compact, className }: { role: RoleSlug
           })}
         </svg>
       </div>
-      <figcaption className="mt-5 grid gap-x-8 gap-y-2 sm:max-lg:grid-cols-[auto_1fr] sm:items-end xl:grid-cols-[auto_1fr]">
-        <span>
-          <span className="block font-heading text-4xl leading-none font-bold tracking-tight whitespace-nowrap">{captions[role].figure}</span>
-          <span className="mt-2 block text-base text-foreground">{captions[role].label}</span>
-        </span>
-        <span className="text-sm text-muted-foreground sm:max-lg:max-w-[32ch] sm:max-lg:justify-self-end sm:max-lg:text-right xl:max-w-[32ch] xl:justify-self-end xl:text-right">{captions[role].key}</span>
-      </figcaption>
+      {beside ? (
+        <figcaption className="mt-4 text-sm text-muted-foreground">{captions[role].key}</figcaption>
+      ) : (
+        <figcaption className="mt-5 grid gap-x-8 gap-y-2 sm:max-lg:grid-cols-[auto_1fr] sm:items-end xl:grid-cols-[auto_1fr]">
+          <span>
+            <span className="block font-heading text-4xl leading-none font-bold tracking-tight whitespace-nowrap">{captions[role].figure}</span>
+            <span className="mt-2 block text-base text-foreground">{captions[role].label}</span>
+          </span>
+          <span className="text-sm text-muted-foreground sm:max-lg:max-w-[32ch] sm:max-lg:justify-self-end sm:max-lg:text-right xl:max-w-[32ch] xl:justify-self-end xl:text-right">{captions[role].key}</span>
+        </figcaption>
+      )}
     </figure>
   )
 }

@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
 import { CertificationStrip } from '@/components/home/certification-strip'
+import { HeroPhoto } from '@/components/industries/hero-photo'
 import { HubGrid } from '@/components/industries/hub-grid'
 import { ResponseMap } from '@/components/industries/response-map'
 import { RoleField } from '@/components/roles/role-field'
@@ -14,6 +15,7 @@ import { StepLine } from '@/components/site/step-line'
 import { ActionLinkCta, SecondaryCta, TextLink } from '@/components/ui/intellve-ui'
 import { industryPages } from '@/content/industries'
 import { rolePages, type RolePage, type RoleSlug } from '@/content/roles'
+import { photos } from '@/content/roles/photos'
 import { industryList } from '@/lib/industries'
 
 // One template for every role page. The words live in src/content/roles.
@@ -46,40 +48,38 @@ export default async function RoleDetailPage({ params }: Props) {
 
   return (
     <>
-      <section className="pt-8 pb-14 lg:pt-12 lg:pb-16">
+      <section className="relative isolate flex flex-col overflow-hidden pb-14 lg:pt-14 lg:pb-16">
+        <HeroPhoto {...photos[role]} />
         <div className="page-grid">
-          <div className="grid gap-x-16 gap-y-12 lg:grid-cols-[1.25fr_1fr] lg:items-center xl:gap-x-24">
-            <div>
-              <nav aria-label="Breadcrumb">
-                <ol className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                  <li>
-                    <TextLink tone="quiet" href="/solutions/roles" className="inline-flex min-h-11 items-center text-sm">
-                      Roles
-                    </TextLink>
-                  </li>
-                  <li
-                    aria-current="page"
-                    className="rounded-full border border-primary/50 bg-background px-3.5 py-1.5 font-heading text-eyebrow text-primary"
-                  >
-                    {name}
-                  </li>
-                </ol>
-              </nav>
-              {/* A line for each sentence, where the column is wide enough. */}
-              <h1 className="mt-5 text-display lg:max-2xl:text-[clamp(2.5rem,3.6vw,3.75rem)]">
-                {hero.title.split(/(?<=\.) /).map((sentence) => (
-                  <span key={sentence} className="block">
-                    {sentence}{' '}
-                  </span>
-                ))}
-              </h1>
-              <p className="mt-6 max-w-[58ch] text-body-lg text-muted-foreground">{hero.text}</p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <DemoButton />
-                <SecondaryCta href="/platform/monitoringhub">Explore MonitoringHub</SecondaryCta>
-              </div>
+          <div className="lg:w-[52%] lg:py-10">
+            <nav aria-label="Breadcrumb">
+              <ol className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <li>
+                  <TextLink tone="quiet" href="/solutions/roles" className="inline-flex min-h-11 items-center text-sm">
+                    Roles
+                  </TextLink>
+                </li>
+                <li
+                  aria-current="page"
+                  className="rounded-full border border-primary/50 bg-background px-3.5 py-1.5 font-heading text-eyebrow text-primary"
+                >
+                  {name}
+                </li>
+              </ol>
+            </nav>
+            {/* A line for each sentence, where the column is wide enough. */}
+            <h1 className="mt-5 text-display lg:max-2xl:text-[clamp(2.5rem,3.6vw,3.75rem)]">
+              {hero.title.split(/(?<=\.) /).map((sentence) => (
+                <span key={sentence} className="block">
+                  {sentence}{' '}
+                </span>
+              ))}
+            </h1>
+            <p className="mt-6 max-w-[50ch] text-body-lg text-muted-foreground">{hero.text}</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <DemoButton />
+              <SecondaryCta href="/platform/monitoringhub">Explore MonitoringHub</SecondaryCta>
             </div>
-            <RoleField role={role} arrive className="w-full max-w-[34rem] lg:justify-self-end" />
           </div>
           <ul className="mt-12 flex flex-wrap gap-x-10 gap-y-2 border-t border-border pt-6 font-heading font-semibold lg:text-lg">
             {hero.proof.map((item) => (
@@ -116,14 +116,15 @@ export default async function RoleDetailPage({ params }: Props) {
       </Section>
 
       <Section className={band}>
-        <div className="grid gap-x-16 gap-y-6 lg:grid-cols-2">
-          <h2 className="max-w-[18ch] text-h2">{story.title}</h2>
+        <div className="grid gap-x-16 gap-y-10 lg:grid-cols-[1.25fr_1fr] lg:items-center xl:gap-x-24">
           <div>
-            <p className="max-w-[58ch] text-body-lg text-muted-foreground">{story.text}</p>
+            <h2 className="max-w-[18ch] text-h2">{story.title}</h2>
+            <p className="mt-6 max-w-[58ch] text-body-lg text-muted-foreground">{story.text}</p>
             <ActionLinkCta href="/resources/case-studies" className="mt-6">
               Read the Case Study
             </ActionLinkCta>
           </div>
+          <RoleField role={role} beside />
         </div>
         <Stats stats={story.stats} />
 

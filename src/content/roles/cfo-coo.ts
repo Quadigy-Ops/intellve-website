@@ -1,13 +1,13 @@
 import type { RolePage } from '.'
 
-// Copy: docs/client-brief/content/CFO_COO_Website_Copy_Draft.docx. Only the hero line its drawing states is left out.
+// Copy: docs/client-brief/content/CFO_COO_Website_Copy_Draft.docx, unaltered.
 export const cfoCoo: RolePage = {
   name: 'CFO / COO',
   description: 'Cover more sites with a leaner team, spend less on risk and get audit-ready reports, without replacing installed equipment, with Intellve MonitoringHub.',
   hero: {
     title: 'Lower Cost of Risk. Proof on Demand.',
     text: 'Cover more sites with a leaner team, spend less on risk and get audit-ready reports, without replacing installed equipment. Finance and operations leaders get there with Intellve MonitoringHub, the Unified Operational Intelligence platform.',
-    proof: ['~₹100 crore cost saving', 'No rip-and-replace'],
+    proof: ['40% lower insurance premiums', '~₹100 crore cost saving', 'No rip-and-replace'],
   },
   challenges: {
     title: 'Questions You Ask Every Quarter.',

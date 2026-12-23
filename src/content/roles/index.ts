@@ -12,7 +12,6 @@ export type RolePage = {
   /** Page name in the hero badge and browser tab. */
   name: string
   description: string
-  /** `proof` leaves out the draft's line that the hero drawing already states (captions.ts). */
   hero: { title: string; text: string; proof: readonly string[] }
   challenges: { title: string; items: readonly Challenge[] }
   /** What the platform itself answers, whichever Hub is on. In `answers`, positions carry on from `useCases.items`. */

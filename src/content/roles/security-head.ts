@@ -1,13 +1,13 @@
 import type { RolePage } from '.'
 
-// Copy: docs/client-brief/content/Security_Head_Website_Copy_Draft.docx. Only the hero line its drawing states is left out.
+// Copy: docs/client-brief/content/Security_Head_Website_Copy_Draft.docx, unaltered.
 export const securityHead: RolePage = {
   name: 'Security Head',
   description: 'One view of every site, the real alerts first and a record of every response, on the equipment already installed, with Intellve MonitoringHub.',
   hero: {
     title: 'Every Alert Answered. Every Response Proven.',
     text: 'Intellve MonitoringHub is a Unified Operational Intelligence platform that gives security heads one view of every site, the real alerts first and a record of every response, on the equipment already installed.',
-    proof: ['20,000+ sites monitored', 'Every action on record'],
+    proof: ['1 hour → 60 seconds alert response', '20,000+ sites monitored', 'Every action on record'],
   },
   challenges: {
     title: 'Questions You Ask Every Day.',
