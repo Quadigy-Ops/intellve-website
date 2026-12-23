@@ -196,9 +196,20 @@ A drawing stays only if it explains something words can't: how signals flow, how
 - **Customers' own logos** (`ClientBadges`, Partners) for who uses it. Cleared names only.
 - **`PhotoFacts`**: four facts beside a heading set on a photograph.
 - **Story note** (`StoryNote`): one line of proof on navy, never alone. Beside it are the five sectors it names, as linked photographs, or the equipment it lists over one photograph.
-- **`ReachPanel`** (Contact only): phone, email and office. The streets behind the office are a drawing, not a map.
 - **Links to other pages** are photo tiles with `card-link`, as at the end of the ICCC page.
 - **Brands** are `BrandTile`s, never typeset as a sentence.
+
+### Contact page
+
+The page draws what the visitor tells it. Code: `src/components/contact/`.
+
+- **`SiteField`**: one square for each site, like the squares in the logo, every one joined to the MonitoringHub mark. Outlined until a number is given, then cyan. Past 600 sites a square stands for several, and the caption says so. The ring has one arc per Hub, lit when that Hub is ticked. A signal runs in once when the number settles, and three times when the form is sent; nothing loops. It is hidden from screen readers, because the fields and caption say the same.
+- **`RouteChoice`**: the six enquiry types as radio cells in one ruled panel, marked by the gliding highlight. Use it when each option needs a line of explanation; otherwise use `Choice`.
+- **`SiteCount`**: the one field that isn't a pill. A large ruled number with a slider under it, because the number is the subject of the drawing.
+- The chosen industry's photograph appears behind the squares at 35%.
+- Partnership and Careers have no sites, so those fields go away.
+- **`DemoPath`**: two short steps, then the line turns and runs into the third, which opens to show the demo.
+- **`MumbaiPanel`**: phone and email at display size over a real photograph of Mumbai, captioned so nobody takes it for the office. Office hours are not stated, because the client hasn't given any; only the local time is.
 
 ### Links to pages that don't exist yet
 
