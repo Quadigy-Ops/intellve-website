@@ -2,7 +2,6 @@
 
 import { Pause, Play } from 'lucide-react'
 import { useInView, useReducedMotion } from 'motion/react'
-import Image from 'next/image'
 import { useEffect, useEffectEvent, useRef, useState, useSyncExternalStore } from 'react'
 
 import { IllustrationNote } from '@/components/site/illustration-note'
@@ -42,21 +41,16 @@ export function useDemo({ first = 0, steps = Infinity, seconds, live = false, on
 }
 export type Demo = ReturnType<typeof useDemo>
 
-/** The frame a Hub's playable illustration runs in: the Hub's name, its status line and the pause button WCAG 2.2.2 asks for. */
+/**
+ * The panel a Hub's playable illustration runs in. It has no title bar, logo or Hub name, so it can't pass for the product.
+ * Its status line and the pause button WCAG 2.2.2 asks for sit underneath, beside the note.
+ */
 export function Console({ hub, demo, status, caption, className, children }: { hub: string; demo: Demo; status: React.ReactNode; caption: string; className?: string; children: React.ReactNode }) {
   const { ref, live, paused, setPaused, setHeld } = demo
   const Icon = paused ? Play : Pause
   return (
     <figure ref={ref} aria-label={`${hub}, creative illustration`}>
       <div className="overflow-hidden rounded-lg border border-border bg-card glow-edge shadow-[0_24px_60px_rgb(0_0_0/0.45)]">
-        <div className="flex min-h-13 items-center gap-3 border-b border-border pr-1 pl-4 sm:pl-5">
-          <Image src="/monitoringhub/mark.png" alt="" width={34} height={18} />
-          <p className="font-heading text-sm font-semibold">{hub}</p>
-          <div className="ml-auto text-right text-xs text-muted-foreground tabular-nums motion-reduce:pr-3 sm:text-sm">{status}</div>
-          <IconButton bare aria-label={paused ? 'Play illustration' : 'Pause illustration'} onClick={() => setPaused(!paused)} className="motion-reduce:hidden">
-            <Icon aria-hidden className="size-4 opacity-60" />
-          </IconButton>
-        </div>
         <div
           onPointerEnter={(event) => event.pointerType === 'mouse' && setHeld(true)}
           onPointerLeave={() => setHeld(false)}
@@ -68,9 +62,18 @@ export function Console({ hub, demo, status, caption, className, children }: { h
           {children}
         </div>
       </div>
-      <figcaption className="mt-4 space-y-1 text-sm text-pretty text-muted-foreground">
-        <IllustrationNote />
-        <span className="block">{caption}</span>
+      {/* On phones the status and the button come straight under the illustration, above the note. */}
+      <figcaption className="mt-4 flex flex-col-reverse gap-x-10 gap-y-3 text-sm text-muted-foreground sm:flex-row sm:items-start sm:justify-between">
+        <div className="space-y-1 text-pretty">
+          <IllustrationNote />
+          <p>{caption}</p>
+        </div>
+        <div className="flex shrink-0 items-center justify-between gap-4 sm:justify-end">
+          <p className="tabular-nums">{status}</p>
+          <IconButton aria-label={paused ? 'Play illustration' : 'Pause illustration'} onClick={() => setPaused(!paused)} className="motion-reduce:hidden">
+            <Icon aria-hidden className="size-4" />
+          </IconButton>
+        </div>
       </figcaption>
     </figure>
   )
