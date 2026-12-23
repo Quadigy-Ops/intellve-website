@@ -171,19 +171,18 @@ export function TitleLink({ className, ...props }: LinkCtaProps) {
   return <ChevronLink {...props} chevron="size-5" className={cn('text-h3', stretch, className)} />
 }
 
-/** Links that aren't calls to action: `inline` inside a sentence, `quiet` in menus, footers and contact details. */
-export function TextLink({ tone = 'inline', className, ...props }: { href: string; tone?: 'inline' | 'quiet' } & React.ComponentProps<'a'>) {
-  const Tag = isPage(props.href) ? Link : 'a'
-  return (
-    <Tag
-      {...props}
-      className={cn(
-        'transition-colors duration-200',
-        tone === 'inline' ? 'text-primary underline underline-offset-4 hover:text-primary-hover' : 'text-muted-foreground hover:text-primary',
-        className,
-      )}
-    />
+type TextLinkProps = { tone?: 'inline' | 'quiet' } & ((React.ComponentProps<'a'> & { href: string }) | (React.ComponentProps<'button'> & { href?: undefined }))
+
+/** Links that aren't calls to action: `inline` inside a sentence, `quiet` in menus, footers and contact details. Without an `href` it is a button, for a small action such as "Clear all". */
+export function TextLink({ tone = 'inline', className, ...props }: TextLinkProps) {
+  const look = cn(
+    'transition-colors duration-200',
+    tone === 'inline' ? 'text-primary underline underline-offset-4 hover:text-primary-hover' : 'text-muted-foreground hover:text-primary',
+    className,
   )
+  if (props.href === undefined) return <button type="button" {...props} className={cn('cursor-pointer', look)} />
+  const Tag = isPage(props.href) ? Link : 'a'
+  return <Tag {...props} className={look} />
 }
 
 /** A round 44px control holding one icon. Give it an `aria-label` or sr-only text. `bare` drops the outline inside a field. */

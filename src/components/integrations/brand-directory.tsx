@@ -2,17 +2,16 @@
 
 import { Cable, Search, X } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 
-import { FilterPills } from '@/components/home/filter-pills'
 import { BrandTile } from '@/components/integrations/brand-tile'
 import { categories } from '@/components/integrations/categories'
-import { IconButton, PrimaryCta, SecondaryCta } from '@/components/ui/intellve-ui'
+import { SelectTiles } from '@/components/site/select-tiles'
+import { IconButton, PrimaryCta, SecondaryCta, TextLink } from '@/components/ui/intellve-ui'
 import { leave, swap } from '@/lib/motion-presets'
 import { useHash } from '@/lib/use-hash'
 import { cn } from '@/lib/utils'
 
-const ALL = 'All'
 // Facts: the ONVIF answer in the Integrations copy, and SIA on the client's live compatibility list.
 const standards = {
   id: 'standards',
@@ -24,89 +23,121 @@ const standards = {
 const groups = [...categories, standards]
 const brandCount = new Set(categories.flatMap(({ brands }) => brands)).size
 const PHONE_LIMIT = 6
+const names = new Intl.ListFormat('en-GB', { type: 'conjunction' })
 
-/** Every category with its brands. Search matches a brand or a category; #access-control and friends filter to one. */
+const plural = (count: number, one: string, many = `${one}s`) => `${count} ${count === 1 ? one : many}`
+const note = (id: string, count: number) => (count ? plural(count, id === standards.id ? 'standard' : 'brand') : 'No match')
+
+/**
+ * Every category with its brands. Ticked categories and the search narrow the list together, and each tile counts what
+ * the search finds in it. Search matches a brand or a category; #access-control and friends tick one.
+ */
 export function BrandDirectory() {
   const hash = useHash()
   const [seen, setSeen] = useState('')
-  const [filter, setFilter] = useState(ALL)
+  const [picked, setPicked] = useState<string[]>([])
   const [query, setQuery] = useState('')
   const [expanded, setExpanded] = useState<string[]>([])
+  const field = useRef<HTMLInputElement>(null)
+  const panel = useRef<HTMLDivElement>(null)
 
   if (hash !== seen) {
     setSeen(hash)
     const linked = groups.find(({ id }) => id === hash)
     if (linked) {
-      setFilter(linked.name)
+      setPicked([linked.id])
       setQuery('')
     }
   }
 
   // Drops the fragment, so the same link works again later.
   const forgetLink = () => window.history.replaceState(null, '', window.location.pathname)
+  // For a button that disappears once used: focus stays by the panel, without opening a phone's keyboard.
+  const keepPlace = () => panel.current?.focus({ preventScroll: true })
   const term = query.trim().toLowerCase()
-  const shown = groups
-    .filter(({ name }) => filter === ALL || name === filter)
-    .map((group) => ({
-      ...group,
-      brands: group.name.toLowerCase().includes(term) ? group.brands : group.brands.filter((brand) => brand.toLowerCase().includes(term)),
-    }))
-    .filter(({ brands }) => brands.length > 0)
+  const found = groups.map((group) => ({
+    ...group,
+    brands: group.name.toLowerCase().includes(term) ? group.brands : group.brands.filter((brand) => brand.toLowerCase().includes(term)),
+  }))
+  const matching = found.filter(({ brands }) => brands.length > 0)
+  const shown = matching.filter(({ id }) => !picked.length || picked.includes(id))
   const total = new Set(shown.flatMap(({ brands }) => brands)).size
+  const filtered = term !== '' || picked.length > 0
 
   return (
     <div className="relative">
       {groups.map(({ id }) => (
         <span key={id} id={id} className="absolute top-0 scroll-mt-28" />
       ))}
-      <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
-        <div className="relative w-full shrink-0 lg:order-2 lg:w-80">
-          <Search aria-hidden className="pointer-events-none absolute top-1/2 left-5 size-5 -translate-y-1/2 text-muted-foreground" />
-          <input
-            type="text"
-            role="searchbox"
-            aria-label="Search brands and systems"
-            placeholder="Search a brand or system"
-            autoComplete="off"
-            value={query}
-            onChange={(event) => {
-              setQuery(event.target.value)
-              setFilter(ALL)
-              forgetLink()
-            }}
-            className="h-12 w-full rounded-full border border-input bg-background pr-12 pl-13 text-base outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
-          />
-          {query && (
-            <IconButton
-              bare
-              aria-label="Clear search"
-              onClick={(event) => {
-                setQuery('')
-                event.currentTarget.parentElement?.querySelector('input')?.focus()
+      <div ref={panel} role="search" tabIndex={-1} className="overflow-hidden outline-none rounded-lg border border-border bg-card">
+        <div className="flex flex-col gap-x-8 gap-y-2 p-4 sm:p-5 lg:flex-row lg:items-center">
+          <div className="relative lg:flex-1">
+            <Search aria-hidden className="pointer-events-none absolute top-1/2 left-5 size-5 -translate-y-1/2 text-muted-foreground" />
+            <input
+              ref={field}
+              type="text"
+              role="searchbox"
+              aria-label="Search brands and systems"
+              placeholder="Search a brand or system"
+              autoComplete="off"
+              value={query}
+              onChange={(event) => {
+                setQuery(event.target.value)
+                forgetLink()
               }}
-              className="absolute top-0.5 right-0.5"
-            >
-              <X aria-hidden className="size-4" />
-            </IconButton>
-          )}
+              className="h-13 w-full rounded-md border border-input bg-background pr-13 pl-13 text-base outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+            />
+            {query && (
+              <IconButton
+                bare
+                aria-label="Clear search"
+                onClick={() => {
+                  setQuery('')
+                  field.current?.focus()
+                }}
+                className="absolute top-1 right-1"
+              >
+                <X aria-hidden className="size-4" />
+              </IconButton>
+            )}
+          </div>
+          {/* A fixed width, so the field keeps still while the count changes. */}
+          <div className="flex min-h-11 items-center justify-between gap-4 text-sm lg:w-76">
+            <p role="status" className="text-muted-foreground">
+              {!filtered
+                ? `${brandCount} brands listed here, from 120+ integrations`
+                : total
+                  ? `${plural(total, 'match', 'matches')} in ${plural(shown.length, 'system')}`
+                  : 'No matches'}
+            </p>
+            {filtered && (
+              <TextLink
+                onClick={() => {
+                  setPicked([])
+                  setQuery('')
+                  forgetLink()
+                  keepPlace()
+                }}
+                className="min-h-11 shrink-0 font-semibold"
+              >
+                Clear all
+              </TextLink>
+            )}
+          </div>
         </div>
-        <FilterPills
-          label="Filter by system"
-          options={[ALL, ...groups.map(({ name }) => name)]}
-          value={filter}
-          onChange={(next) => {
-            setFilter(next)
-            setQuery('')
+        <SelectTiles
+          label="Choose one or more systems"
+          options={found.map(({ id, name, icon, brands }) => ({ id, name, icon, note: note(id, brands.length), empty: !brands.length }))}
+          value={picked}
+          onToggle={(id) => {
+            setPicked(picked.includes(id) ? picked.filter((other) => other !== id) : [...picked, id])
             forgetLink()
           }}
+          className="border-t border-border"
         />
       </div>
 
-      <p role="status" className="mt-6 text-sm text-subtle-foreground">
-        {term || filter !== ALL ? `${total} ${total === 1 ? 'match' : 'matches'}` : `${brandCount} brands listed here, from 120+ integrations`}
-      </p>
-
-      <div className="mt-4">
+      <div className="mt-6 [&>section:first-child]:border-t-0">
         <AnimatePresence mode="popLayout" initial={false}>
           {shown.map(({ id, name, icon: Icon, text, brands }) => {
             const all = expanded.includes(id) || term !== ''
@@ -146,15 +177,32 @@ export function BrandDirectory() {
             )
           })}
         </AnimatePresence>
-        {shown.length === 0 && (
-          <div className="border-t border-border py-12">
-            <p className="text-h3 font-heading">“{query.trim()}” isn’t listed here.</p>
-            <p className="mt-3 max-w-[56ch] text-muted-foreground">
-              It may still work. Send us the brand and model, and our engineers will assess it.
-            </p>
-            <PrimaryCta href="#request" className="mt-7">Request an Integration</PrimaryCta>
-          </div>
-        )}
+        {shown.length === 0 &&
+          (matching.length > 0 ? (
+            <div className="py-10">
+              <p className="text-h3 font-heading">
+                No “{query.trim()}” in {names.format(groups.filter(({ id }) => picked.includes(id)).map(({ name }) => name))}.
+              </p>
+              <p className="mt-3 max-w-[56ch] text-muted-foreground">It’s listed under {names.format(matching.map(({ name }) => name))}.</p>
+              <SecondaryCta
+                className="mt-7"
+                onClick={() => {
+                  setPicked([])
+                  keepPlace()
+                }}
+              >
+                Search All Systems
+              </SecondaryCta>
+            </div>
+          ) : (
+            <div className="py-10">
+              <p className="text-h3 font-heading">“{query.trim()}” isn’t listed here.</p>
+              <p className="mt-3 max-w-[56ch] text-muted-foreground">
+                It may still work. Send us the brand and model, and our engineers will assess it.
+              </p>
+              <PrimaryCta href="#request" className="mt-7">Request an Integration</PrimaryCta>
+            </div>
+          ))}
       </div>
     </div>
   )

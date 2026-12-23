@@ -150,10 +150,11 @@ Precision controls, not candy: small corners, a hard 1px light along the top edg
 ### Links and controls
 
 - `TitleLink`: a heading that is the link, for lists where an `ActionLinkCta` would only repeat the title. Same white words, cyan hover and `ChevronRight` (20px here), including on touch screens.
-- `TextLink`: `inline` (cyan, underlined) inside a sentence; `quiet` (muted, cyan on hover) in menus, footer, sitemap and contact details.
+- `TextLink`: `inline` (cyan, underlined) inside a sentence; `quiet` (muted, cyan on hover) in menus, footer, sitemap and contact details. Without an `href` it is a button, for a small action such as "Clear all".
 - `IconButton`: a round 44px control with one icon. Always named with `aria-label` or sr-only text.
 - `ConsoleButton`: the control inside a sample console, flatter than a CTA. `key` is a small labelled button, `tile` a picture or cell, `line` a borderless row. `act` is the one cyan step that sends something. Never outside a console.
 - Choosing between views: `FilterPills`, `ExplorerTabs` or `GlideList`. Each marks its choice with one highlight that glides (`layoutId` and `spring`). Hover never looks the same as selected.
+- Choosing several at once: `SelectTiles`, tick boxes drawn as the cells of a ruled panel, each with an icon and a live count. Used with the search field on Integrations, where the two narrow the list together. If the ticked systems hold no match but others do, say which.
 - Pointing chooses too, wherever a row, tab or pill switches a preview: `useHoverIntent` waits 90ms, and waits again while the pointer is on its way to the preview. Click, tap and keys act at once. Rows rest clear and take `card` at 60% on hover. Filters stay click-only, because they move the page.
 - Focus is a 2px cyan outline everywhere, midnight on the cyan banner. It plays the hover movement too.
 
