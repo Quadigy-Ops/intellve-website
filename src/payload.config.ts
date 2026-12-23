@@ -1,4 +1,5 @@
 import { postgresAdapter } from '@payloadcms/db-postgres'
+import { resendAdapter } from '@payloadcms/email-resend'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { vercelBlobStorage } from '@payloadcms/storage-vercel-blob'
 import path from 'path'
@@ -22,6 +23,14 @@ export default buildConfig({
     },
   },
   collections: [Users, Media, DemoRequests, Enquiries],
+  // Without a key Payload only logs emails, so the site still runs locally. Who gets each form: src/lib/enquiry-email.ts
+  email: process.env.RESEND_API_KEY
+    ? resendAdapter({
+        apiKey: process.env.RESEND_API_KEY,
+        defaultFromName: 'Intellve website',
+        defaultFromAddress: process.env.EMAIL_FROM || 'website@intellve.com',
+      })
+    : undefined,
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {

@@ -1,8 +1,10 @@
 'use server'
 
 import config from '@payload-config'
+import { after } from 'next/server'
 import { getPayload } from 'payload'
 
+import { notifyTeam } from '@/lib/enquiry-email'
 import { siteConfig } from '@/lib/site-config'
 
 export type DemoState = {
@@ -36,21 +38,28 @@ export async function requestDemo(_previous: DemoState, form: FormData): Promise
 
   try {
     const payload = await getPayload({ config })
-    await payload.create({
+    const answers = {
+      name,
+      email,
+      company,
+      phone: text('phone', 30),
+      role: text('role'),
+      industry: text('industry'),
+      brands: text('brands', 500),
+      message: text('message', 3000),
+    }
+    const hubs = form.getAll('hubs').map(String).slice(0, 12)
+    const { id } = await payload.create({
       collection: 'demo-requests',
-      data: {
-        name,
-        email,
-        company,
-        phone: text('phone', 30),
-        role: text('role'),
-        industry: text('industry'),
-        sites: sites > 0 ? sites : undefined,
-        hubs: form.getAll('hubs').map(String).slice(0, 12),
-        brands: text('brands', 500),
-        message: text('message', 3000),
-      },
+      data: { ...answers, sites: sites > 0 ? sites : undefined, hubs },
     })
+    after(() =>
+      notifyTeam(payload, 'demo-requests', id, 'Request a demo', {
+        ...answers,
+        sites: sites > 0 ? String(sites) : '',
+        hubs: hubs.join(', '),
+      }),
+    )
   } catch (error) {
     console.error('Demo request could not be saved', error)
     return {

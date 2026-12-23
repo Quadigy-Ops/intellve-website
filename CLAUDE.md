@@ -40,7 +40,7 @@ src/payload.config.ts Payload config (Postgres adapter, Blob storage)
 
 ## Environment (`.env`, never committed)
 
-`DATABASE_URI` (used by Payload), `DATABASE_URL` (same Neon string, for tooling), `BLOB_READ_WRITE_TOKEN`, `PAYLOAD_SECRET`.
+`DATABASE_URI` (used by Payload), `DATABASE_URL` (same Neon string, for tooling), `BLOB_READ_WRITE_TOKEN`, `PAYLOAD_SECRET`, `RESEND_API_KEY` (form notification emails; recipients are in `src/lib/enquiry-email.ts`), optional `EMAIL_FROM` and `ENQUIRY_TEST_TO`.
 `.env.example` documents the keys without values. Never print, log or commit secrets.
 
 ## Database

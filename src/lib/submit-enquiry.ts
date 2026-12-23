@@ -1,9 +1,11 @@
 'use server'
 
 import config from '@payload-config'
+import { after } from 'next/server'
 import { getPayload } from 'payload'
 
 import { enquiryTypes, partnerTypes, type EnquiryKind, type EnquiryState } from '@/lib/enquiries'
+import { notifyTeam } from '@/lib/enquiry-email'
 import { siteConfig } from '@/lib/site-config'
 
 const sent: Record<EnquiryKind, string> = {
@@ -32,28 +34,26 @@ export async function submitEnquiry(kind: EnquiryKind, _previous: EnquiryState, 
 
   try {
     const payload = await getPayload({ config })
-    await payload.create({
-      collection: 'enquiries',
-      data: {
-        type,
-        name,
-        email,
-        company: company || 'Not given',
-        partnerType,
-        phone: text('phone', 30),
-        role: text('role'),
-        industry: text('industry'),
-        sites: text('sites', 12),
-        hubs: form.getAll('hubs').map(String).slice(0, 12).join(', ').slice(0, 200),
-        brands: text('brands', 500),
-        country: text('country'),
-        systemType: text('systemType'),
-        brand: text('brand'),
-        model: text('model'),
-        devices: text('devices', 12),
-        message: text('message', 3000),
-      },
-    })
+    const answers = {
+      name,
+      email,
+      company: company || 'Not given',
+      partnerType,
+      phone: text('phone', 30),
+      role: text('role'),
+      industry: text('industry'),
+      sites: text('sites', 12),
+      hubs: form.getAll('hubs').map(String).slice(0, 12).join(', ').slice(0, 200),
+      brands: text('brands', 500),
+      country: text('country'),
+      systemType: text('systemType'),
+      brand: text('brand'),
+      model: text('model'),
+      devices: text('devices', 12),
+      message: text('message', 3000),
+    }
+    const { id } = await payload.create({ collection: 'enquiries', data: { type, ...answers } })
+    after(() => notifyTeam(payload, 'enquiries', id, type, answers))
   } catch (error) {
     console.error('Enquiry could not be saved', error)
     return {
