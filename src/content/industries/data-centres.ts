@@ -119,6 +119,7 @@ export const dataCentres: IndustryPage = {
       ['Edge and unmanned sites', 'Small facilities raise alerts to a central team the moment something changes.'],
     ],
     note: 'Intellve already monitors UPS, air-conditioning and lights alongside security for a public sector bank’s 3,500+ ATMs and branches.',
+    kit: ['UPS', 'Air-conditioning', 'Lights', 'Security'],
     cta: {
       label: 'Talk to Our Experts',
       href: '/contact',

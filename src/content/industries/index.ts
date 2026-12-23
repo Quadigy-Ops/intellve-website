@@ -44,6 +44,8 @@ export type IndustryPage = {
     stats?: readonly Pair[]
     situations?: readonly Pair[]
     note?: string
+    /** What the note says is watched, shown over a photograph of a bank. Without it the note sits beside the five sectors. */
+    kit?: readonly string[]
     cta?: { label: string; href: string }
   }
   /** Brands: names from the client's integration directory only. */

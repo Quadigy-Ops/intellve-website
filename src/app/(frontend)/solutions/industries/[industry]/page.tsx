@@ -1,11 +1,11 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
-import { Reveal } from '@/components/home/reveal'
 import { EstatePanel } from '@/components/industries/estate-panel'
 import { HeroPhoto } from '@/components/industries/hero-photo'
 import { HubGrid } from '@/components/industries/hub-grid'
 import { ResponseMap } from '@/components/industries/response-map'
+import { StoryNote } from '@/components/industries/story-note'
 import { CtaBanner, DemoButton } from '@/components/site/cta'
 import { Faqs } from '@/components/site/faqs'
 import { Section, SectionHeading, snugBand } from '@/components/site/section'
@@ -115,11 +115,7 @@ export default async function IndustryPage({ params }: Props) {
           <EstatePanel {...estates} />
         </div>
         {story.stats && <Stats stats={story.stats} />}
-        {story.note && (
-          <Reveal className="mt-12 rounded-lg bg-brand-tile p-7 text-brand-foreground sm:p-10">
-            <p className="max-w-[44ch] font-heading text-2xl leading-snug font-semibold text-balance">{story.note}</p>
-          </Reveal>
-        )}
+        {story.note && <StoryNote text={story.note} kit={story.kit} />}
       </Section>
 
       <Section alt className={snugBand}>

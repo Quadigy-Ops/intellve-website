@@ -121,7 +121,7 @@ The cyan-to-violet gradient never fills text or a surface behind text. The one g
 - **Field:** pill, visible label above, `input` border, cyan focus ring.
 - **Choice** (`form-fields.tsx`): a short list as 44px chips, radio or checkbox. The chosen chip has a cyan border, a cyan tint and a filled mark. Use it for up to about nine options that shape the form; use a select for longer lists.
 - **Card:** `bg-1`, 1px `line`, 22px.
-- **Brand logos:** dark-ink artwork on a `white/95` badge (12px radius); white artwork (Axis, Dahua, Uniview, Texecom, Luxriot, Mirasys, ONVIF, SIA) straight on a dark `bg-1` card, never on white. `src/components/integrations/brands.ts` records which is which. Never recolour a mark.
+- **Brand logos:** dark-ink artwork on an opaque `zinc-100` badge (12px radius), so white-backed files blend in; white artwork (Axis, Dahua, Uniview, Texecom, Luxriot, Mirasys, ONVIF, SIA) straight on a dark `bg-1` card, never on white. In a compact `BrandTile` the white badge is the whole tile, so the artwork gets the height. Files with empty margins are cropped by `art`, not edited. `src/components/integrations/brands.ts` records which is which. Never recolour a mark.
 - Buttons, links, icons and motion: the next section.
 
 ## Component, CTA, Iconography & Motion System
@@ -195,6 +195,7 @@ A drawing stays only if it explains something words can't: how signals flow, how
 - **A checklist** (Integrations, "Before you start") for things to have ready.
 - **Customers' own logos** (`ClientBadges`, Partners) for who uses it. Cleared names only.
 - **`PhotoFacts`**: four facts beside a heading set on a photograph.
+- **Story note** (`StoryNote`): one line of proof on navy, never alone. Beside it are the five sectors it names, as linked photographs, or the equipment it lists over one photograph.
 - **`ReachPanel`** (Contact only): phone, email and office. The streets behind the office are a drawing, not a map.
 - **Links to other pages** are photo tiles with `card-link`, as at the end of the ICCC page.
 - **Brands** are `BrandTile`s, never typeset as a sentence.
