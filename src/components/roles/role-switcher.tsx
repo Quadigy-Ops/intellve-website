@@ -1,7 +1,7 @@
 'use client'
 
 import { ExplorerTabs } from '@/components/home/explorer-tabs'
-import { RoleField } from '@/components/roles/role-field'
+import { RoleSchematic } from '@/components/roles/role-schematic'
 import { ActionLinkCta, TextLink } from '@/components/ui/intellve-ui'
 import type { RoleSlug } from '@/content/roles'
 
@@ -45,7 +45,7 @@ export function RoleSwitcher() {
       tabs={slugs.map((slug) => ({ value: slug, label: views[slug].tab }))}
       panelClassName="pt-8 lg:pt-10"
       bodyClassName="lg:grid-cols-[1.25fr_1fr] xl:gap-x-24"
-      aside={(slug) => <RoleField role={slug as RoleSlug} className="mt-10" />}
+      aside={(slug) => <RoleSchematic result role={slug as RoleSlug} className="mt-10" />}
     >
       {(slug) => {
         const { tab, question, priority, workflow, measure, hubs } = views[slug as RoleSlug]

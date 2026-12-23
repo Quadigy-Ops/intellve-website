@@ -1,14 +1,14 @@
 'use client'
 
 import { Pause, Play } from 'lucide-react'
-import { animate, motion, useInView, useMotionValue, useReducedMotion, useTransform, type MotionValue } from 'motion/react'
+import { animate, AnimatePresence, motion, useInView, useMotionValue, useReducedMotion, useTransform, type MotionValue } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
 
 import { box, glyph, glyphs, lettering, wire } from '@/components/site/line-art'
 import { IconButton } from '@/components/ui/intellve-ui'
 import type { RoleSlug } from '@/content/roles'
 import { captions } from '@/content/roles/captions'
-import { eased, loop } from '@/lib/motion-presets'
+import { eased, loop, swap } from '@/lib/motion-presets'
 import { cn } from '@/lib/utils'
 
 // One drawing per role on a 400 x 320 sheet, shown at up to 400px so a line stays 1px. Every moving part reads the
@@ -254,20 +254,45 @@ function Sheet({ ref, children }: { ref: React.Ref<SVGSVGElement>; children: Rea
 
 const drawings: Record<RoleSlug, (props: DrawingProps) => React.ReactNode> = { 'security-head': Command, 'cfo-coo': Audit, 'it-facilities-lead': Gateway }
 
-/** The role's result as a working drawing. It loops while on screen until paused; under reduced motion it holds its finished frame. */
-export function RoleSchematic({ role }: { role: RoleSlug }) {
+/**
+ * The role's result as a working drawing. It loops while on screen until paused; under reduced motion it holds its finished frame.
+ * When `role` changes, the drawings cross-fade in the same card and a pause carries over. `result` puts the headline figure in the caption.
+ */
+export function RoleSchematic({ role, result = false, className }: { role: RoleSlug; result?: boolean; className?: string }) {
   const [paused, setPaused] = useState(false)
   const Drawing = drawings[role]
   const Icon = paused ? Play : Pause
+  const { figure, label, schematic } = captions[role]
   return (
-    <figure>
+    <figure className={className}>
       <div className="relative grid place-items-center rounded-lg border border-border bg-card glow-edge p-3 max-xl:pb-11 sm:p-8 lg:max-xl:p-5 lg:max-xl:pb-11">
-        <Drawing paused={paused} />
+        <AnimatePresence initial={false}>
+          <motion.div
+            key={role}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={swap}
+            className="grid w-full place-items-center [grid-area:1/1]"
+          >
+            <Drawing paused={paused} />
+          </motion.div>
+        </AnimatePresence>
         <IconButton bare aria-label={paused ? 'Play animation' : 'Pause animation'} onClick={() => setPaused(!paused)} className="absolute right-1 bottom-1 motion-reduce:hidden">
           <Icon aria-hidden className="size-4 opacity-60" />
         </IconButton>
       </div>
-      <figcaption className="mt-4 text-sm text-muted-foreground">{captions[role].schematic}</figcaption>
+      {result ? (
+        <figcaption className="mt-5 grid gap-x-8 gap-y-3 sm:max-lg:grid-cols-[auto_1fr] xl:grid-cols-[auto_1fr]">
+          <span>
+            <span className="block font-heading text-4xl leading-none font-bold tracking-tight whitespace-nowrap">{figure}</span>
+            <span className="mt-2 block text-base text-foreground">{label}</span>
+          </span>
+          <span className="text-sm text-muted-foreground max-sm:min-h-[4lh]">{schematic}</span>
+        </figcaption>
+      ) : (
+        <figcaption className="mt-4 text-sm text-muted-foreground">{schematic}</figcaption>
+      )}
     </figure>
   )
 }
