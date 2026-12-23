@@ -1,8 +1,12 @@
 // The site's only animation settings. See "Motion" in DESIGN.md. Reduced motion is handled site-wide by
 // MotionProvider, so nothing here needs to check for it.
 
+import { cubicBezier } from 'motion'
+
 /** Fast start, long settle. Every timed animation uses it. */
 export const ease = [0.16, 1, 0.3, 1] as const
+/** The same curve as a function, for values worked out from a clock. */
+export const eased = cubicBezier(...ease)
 
 /** Highlights that travel (`layoutId` tab lines, filter pills, lit cards) and layout changes. */
 export const spring = { type: 'spring', bounce: 0.14, visualDuration: 0.4 } as const
@@ -39,6 +43,9 @@ export const enter = (delay = 0) => ({ duration: 0.6, delay, ease })
 
 /** Line art drawing itself. `order` staggers its lines. */
 export const draw = (order = 0, delay = 0) => ({ duration: 1, delay: delay + order * 0.07, ease })
+
+/** The clock of a schematic that runs without end. Its parts add their own easing. */
+export const loop = (seconds: number) => ({ duration: seconds, ease: 'linear', repeat: Infinity }) as const
 
 /** Cards and panels rising into view once. Used through the `Reveal` component. */
 export const reveal = (order = 0) => ({

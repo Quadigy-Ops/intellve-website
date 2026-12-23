@@ -5,7 +5,7 @@ import { CertificationStrip } from '@/components/home/certification-strip'
 import { HeroPhoto } from '@/components/industries/hero-photo'
 import { HubGrid } from '@/components/industries/hub-grid'
 import { ResponseMap } from '@/components/industries/response-map'
-import { RoleField } from '@/components/roles/role-field'
+import { RoleSchematic } from '@/components/roles/role-schematic'
 import { RoleIndustries } from '@/components/roles/role-industries'
 import { CtaBanner, DemoButton } from '@/components/site/cta'
 import { Faqs } from '@/components/site/faqs'
@@ -124,7 +124,7 @@ export default async function RoleDetailPage({ params }: Props) {
               Read the Case Study
             </ActionLinkCta>
           </div>
-          <RoleField role={role} beside />
+          <RoleSchematic role={role} />
         </div>
         <Stats stats={story.stats} />
 

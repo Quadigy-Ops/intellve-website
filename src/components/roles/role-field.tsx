@@ -1,7 +1,6 @@
 'use client'
 
-import { AnimatePresence, motion, useInView } from 'motion/react'
-import { useRef } from 'react'
+import { AnimatePresence, motion } from 'motion/react'
 
 import type { RoleSlug } from '@/content/roles'
 import { captions } from '@/content/roles/captions'
@@ -20,9 +19,6 @@ const range = (length: number) => Array.from({ length }, (_, index) => index)
 const mark = (x: number, y: number, rest: Partial<Mark> = {}): Mark => ({
   x: round(x), y: round(y), rotate: 0, scaleX: 1, scaleY: 1, opacity: 1, tone: 'rest', ...rest,
 })
-
-/** The marks before any role has asked its question. */
-const plain = range(100).map((i) => mark(60 + (i % 10) * 40, 60 + Math.floor(i / 10) * 40, { scaleX: 0.8, scaleY: 0.8 }))
 
 /** One hour as a dial, a mark a minute, with one minute lit. The other forty wait at the centre. */
 const dial = range(100).map((i) => {
@@ -90,24 +86,17 @@ const sheets: Record<RoleSlug, React.ReactNode> = {
   ),
 }
 
-/**
- * `beside` is for a place that already states the result: it shows only how to read the drawing, and starts
- * from an even grid that arranges itself once it scrolls into view.
- */
-export function RoleField({ role, beside, className }: { role: RoleSlug; beside?: boolean; className?: string }) {
-  const drawing = useRef<SVGSVGElement>(null)
-  const seen = useInView(drawing, { once: true, amount: 0.4 })
-  const waiting = beside && !seen
+export function RoleField({ role, className }: { role: RoleSlug; className?: string }) {
   return (
     <figure className={className}>
       <div className="grid place-items-center rounded-lg border border-border bg-card glow-edge p-5 sm:p-8">
-        <svg ref={drawing} aria-hidden viewBox="0 0 480 480" fill="none" className="w-full max-w-[21rem] overflow-visible">
+        <svg aria-hidden viewBox="0 0 480 480" fill="none" className="w-full max-w-[21rem] overflow-visible">
           <AnimatePresence>
             <motion.g key={role} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={swap}>
-              {!waiting && sheets[role]}
+              {sheets[role]}
             </motion.g>
           </AnimatePresence>
-          {(waiting ? plain : layouts[role]).map(({ x, y, rotate, scaleX, scaleY, opacity, tone }, index) => {
+          {layouts[role].map(({ x, y, rotate, scaleX, scaleY, opacity, tone }, index) => {
             const transition = { ...spring, visualDuration: 0.7, delay: (index % 10) * 0.012 }
             return (
               // Two layers, because one element would be stretched after it is turned, and slant.
@@ -133,17 +122,13 @@ export function RoleField({ role, beside, className }: { role: RoleSlug; beside?
           })}
         </svg>
       </div>
-      {beside ? (
-        <figcaption className="mt-4 text-sm text-muted-foreground">{captions[role].key}</figcaption>
-      ) : (
-        <figcaption className="mt-5 grid gap-x-8 gap-y-2 sm:max-lg:grid-cols-[auto_1fr] sm:items-end xl:grid-cols-[auto_1fr]">
-          <span>
-            <span className="block font-heading text-4xl leading-none font-bold tracking-tight whitespace-nowrap">{captions[role].figure}</span>
-            <span className="mt-2 block text-base text-foreground">{captions[role].label}</span>
-          </span>
-          <span className="text-sm text-muted-foreground sm:max-lg:max-w-[32ch] sm:max-lg:justify-self-end sm:max-lg:text-right xl:max-w-[32ch] xl:justify-self-end xl:text-right">{captions[role].key}</span>
-        </figcaption>
-      )}
+      <figcaption className="mt-5 grid gap-x-8 gap-y-2 sm:max-lg:grid-cols-[auto_1fr] sm:items-end xl:grid-cols-[auto_1fr]">
+        <span>
+          <span className="block font-heading text-4xl leading-none font-bold tracking-tight whitespace-nowrap">{captions[role].figure}</span>
+          <span className="mt-2 block text-base text-foreground">{captions[role].label}</span>
+        </span>
+        <span className="text-sm text-muted-foreground sm:max-lg:max-w-[32ch] sm:max-lg:justify-self-end sm:max-lg:text-right xl:max-w-[32ch] xl:justify-self-end xl:text-right">{captions[role].key}</span>
+      </figcaption>
     </figure>
   )
 }
