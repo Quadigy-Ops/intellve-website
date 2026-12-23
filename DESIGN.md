@@ -73,6 +73,7 @@ The mockup is a reference for look, **not for copy**. Its headlines, customer na
 
 ### Neutral
 - `bg-0` page, `bg-alt` alternate bands (`surface-alt`), `bg-1` cards, `raised` hovered rows and round controls.
+- `popover` `#12183d` the navbar menus only, at 95% with a 24px blur, a `popover-border` `#3a478c` edge, `popover-line` `#2b356e` dividers and `popover-hover` `#182050` rows. The page behind dims to 70% `bg-0`. Client-requested. The only other blur is the homepage stat bar.
 - `line-subtle` band dividers, `line` borders, `line-strong` round-control outlines and resting line art.
 - `text-1` headings and body (15.8:1 on cards), `text-2` supporting copy (8.2:1, `muted-foreground`), `text-3` captions (5.9:1, `subtle-foreground`).
 - **Navy** `#093977` to `#121a52`: brand tiles for hero stats and lead bento cells only.

@@ -11,13 +11,16 @@ import {
   Landmark,
   Send,
   Server,
+  ServerCog,
+  ShieldCheck,
   SlidersHorizontal,
   TrainFront,
+  Wallet,
   Warehouse,
   type LucideIcon,
 } from 'lucide-react'
 
-/** One icon per Hub and industry, shared by the menu and the homepage. Keyed by navigation label. */
+/** One icon per Hub, industry and role, shared by the menu and the homepage. Keyed by navigation label. */
 export const icons: Record<string, LucideIcon> = {
   WatchHub: Cctv,
   AlarmHub: BellRing,
@@ -34,4 +37,7 @@ export const icons: Record<string, LucideIcon> = {
   'Smart City & Real Estate': Building2,
   'Data Centres & Critical Facilities': Server,
   'Warehousing & Logistics': Warehouse,
+  'Security Head': ShieldCheck,
+  'CFO / COO': Wallet,
+  'IT / Facilities Lead': ServerCog,
 }

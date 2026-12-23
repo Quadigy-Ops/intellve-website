@@ -175,6 +175,15 @@ export function SiteHeader() {
         </div>
       </nav>
 
+      {/* Dims the page under an open menu. It takes no pointer, so leaving the menu and clicking outside still close it. */}
+      <motion.div
+        aria-hidden
+        initial={false}
+        animate={{ opacity: open === null ? 0 : 1 }}
+        transition={swap}
+        className="pointer-events-none fixed inset-x-0 top-20 bottom-0 hidden bg-background/70 lg:block"
+      />
+
       <div
         className={cn(
           'page-grid absolute inset-x-0 top-full hidden pt-2 lg:block',
@@ -190,7 +199,7 @@ export function SiteHeader() {
           }
           // The panel resizes without overshoot: a bouncing edge would clip its links.
           transition={{ ...swap, height: reduceMotion ? { duration: 0 } : { ...spring, bounce: 0 } }}
-          className="relative overflow-hidden rounded-lg border border-border bg-popover shadow-[0_24px_60px_rgb(0_0_0/0.45)]"
+          className="relative overflow-hidden rounded-lg border border-popover-border bg-popover/95 backdrop-blur-xl shadow-[0_24px_60px_rgb(0_0_0/0.45)]"
         >
           {menus.map(({ label, Panel }, index) => (
             <motion.div

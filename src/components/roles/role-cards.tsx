@@ -7,19 +7,19 @@ import { captions } from '@/content/roles/captions'
 import { photos } from '@/content/roles/photos'
 import { cn } from '@/lib/utils'
 
-const cards: { slug: RoleSlug; source: string; hubs: readonly string[] }[] = [
-  { slug: 'security-head', source: 'at one financial network', hubs: ['WatchHub', 'AlarmHub', 'VaultHub', 'ControlHub'] },
-  { slug: 'cfo-coo', source: 'at one 3,500-branch network', hubs: ['AssetHub', 'VaultHub', 'InsightHub', 'PulseHub'] },
-  { slug: 'it-facilities-lead', source: 'across 16 Bisleri plants', hubs: ['PulseHub', 'VaultHub', 'AssetHub', 'ControlHub'] },
+const cards: { slug: RoleSlug; hubs: readonly string[] }[] = [
+  { slug: 'security-head', hubs: ['WatchHub', 'AlarmHub', 'VaultHub', 'ControlHub'] },
+  { slug: 'cfo-coo', hubs: ['AssetHub', 'VaultHub', 'InsightHub', 'PulseHub'] },
+  { slug: 'it-facilities-lead', hubs: ['PulseHub', 'VaultHub', 'AssetHub', 'ControlHub'] },
 ]
 
 /** The three role pages. Titles and questions come from the role drafts; Hubs from the overview draft. */
 export function RoleCards() {
   return (
     <ul className="grid gap-5 lg:grid-cols-3">
-      {cards.map(({ slug, source, hubs }, index) => {
+      {cards.map(({ slug, hubs }, index) => {
         const { name, hero, challenges } = rolePages[slug]
-        const { figure, label } = captions[slug]
+        const { figure, label, source } = captions[slug]
         const { src, position } = photos[slug]
         return (
           <li key={slug} className="flex">

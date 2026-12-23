@@ -36,6 +36,9 @@
     --color-primary: var(--primary);
     --color-popover-foreground: var(--popover-foreground);
     --color-popover: var(--popover);
+    --color-popover-hover: var(--popover-hover);
+    --color-popover-line: var(--popover-line);
+    --color-popover-border: var(--popover-border);
     --color-card-foreground: var(--card-foreground);
     --color-card: var(--card);
     --color-foreground: var(--foreground);
@@ -126,7 +129,11 @@
     --surface-alt: #0a0e27;
     --card: #0e1330;
     --raised: #141a3e; /* pills on a card, and hovered secondary buttons */
-    --popover: #0e1330;
+    /* The navbar menus: one step above every page surface. */
+    --popover: #12183d;
+    --popover-hover: #182050;
+    --popover-line: #2b356e;
+    --popover-border: #3a478c;
     --secondary: #0e1330;
     --muted: #0a0e27;
     --accent: #1a2048; /* shadcn hover surface, not a brand accent */

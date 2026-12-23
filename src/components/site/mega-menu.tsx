@@ -1,12 +1,15 @@
 'use client'
 
-import { motion } from 'motion/react'
+import { AnimatePresence, motion } from 'motion/react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useState } from 'react'
 
 import { icons } from '@/components/site/icons'
-import { ActionLinkCta, TextLink, TitleLink } from '@/components/ui/intellve-ui'
+import { ActionLinkCta, TextLink } from '@/components/ui/intellve-ui'
+import type { RoleSlug } from '@/content/roles'
+import { captions } from '@/content/roles/captions'
+import { photos } from '@/content/roles/photos'
 import { swap } from '@/lib/motion-presets'
 import { featuredIndustries, hubs, otherIndustries, platformLinks, roles, type NavItem } from '@/lib/navigation'
 import { useHoverIntent } from '@/lib/use-hover-intent'
@@ -15,18 +18,18 @@ import { cn } from '@/lib/utils'
 const titleClass = 'font-heading text-[0.9375rem] font-semibold'
 
 /** One destination in a menu: icon, name and a line about it. */
-function MenuRow({ link, ...props }: { link: NavItem } & Omit<React.ComponentProps<'a'>, 'href' | 'className' | 'ref'>) {
+function MenuRow({ link, large, ...props }: { link: NavItem; large?: boolean } & Omit<React.ComponentProps<'a'>, 'href' | 'className' | 'ref'>) {
   const Icon = icons[link.label]
   return (
     <Link
       {...props}
       href={link.href}
-      className="group -mx-3 flex gap-3.5 rounded-md px-3 py-2.5 transition-colors duration-200 hover:bg-raised"
+      className={cn('group -mx-3 flex gap-3.5 rounded-md px-3 py-2.5 transition-colors duration-200 hover:bg-popover-hover', large && 'items-center gap-5 px-4 py-4')}
     >
-      {Icon && <Icon aria-hidden className="mt-0.5 size-[1.125rem] shrink-0 text-primary" />}
+      {Icon && <Icon aria-hidden className={cn('shrink-0 text-primary', large ? 'size-7' : 'mt-0.5 size-[1.125rem]')} />}
       <span>
-        <span className={cn(titleClass, 'block transition-colors duration-200 group-hover:text-primary')}>{link.label}</span>
-        <span className="mt-0.5 block text-[0.8125rem] leading-snug text-muted-foreground">{link.text}</span>
+        <span className={cn(titleClass, large && 'text-lg', 'block transition-colors duration-200 group-hover:text-primary')}>{link.label}</span>
+        <span className={cn('mt-0.5 block text-[0.8125rem] leading-snug text-muted-foreground', large && 'mt-1 text-[0.9375rem]')}>{link.text}</span>
       </span>
     </Link>
   )
@@ -53,11 +56,11 @@ export function PlatformPanel() {
           </li>
         ))}
       </ul>
-      <div className="flex flex-col gap-3 border-l border-border px-7 py-7">
+      <div className="flex flex-col gap-3 border-l border-popover-line px-7 py-7">
         {rest.map((link) => (
           <MenuRow key={link.href} link={link} />
         ))}
-        <p className="mt-auto border-t border-border pt-5 text-sm text-ai-text">
+        <p className="mt-auto border-t border-popover-line pt-5 text-sm text-ai-text">
           <span className="block font-heading font-semibold">IntellveAI</span>
           Coming soon
         </p>
@@ -79,7 +82,7 @@ export function IndustriesPanel() {
             </li>
           ))}
         </ul>
-        <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-1 border-t border-border pt-4 text-sm">
+        <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-1 border-t border-popover-line pt-4 text-sm">
           {otherIndustries.map((industry) => (
             <TextLink key={industry.href} tone="quiet" href={industry.href} className="py-1.5">
               {industry.label}
@@ -90,7 +93,7 @@ export function IndustriesPanel() {
           Explore All Industries
         </ActionLinkCta>
       </div>
-      <div aria-hidden className="relative overflow-hidden">
+      <div aria-hidden className="relative overflow-hidden border-l border-popover-line">
         {featuredIndustries.map((industry, index) => (
           <motion.div
             key={industry.href}
@@ -99,33 +102,68 @@ export function IndustriesPanel() {
             animate={{ opacity: preview === index ? 1 : 0, scale: preview === index ? 1 : 1.05 }}
             transition={swap}
           >
-            <Image src={industry.image} alt="" fill sizes="352px" className="object-cover" />
+            <Image src={industry.image} alt="" fill sizes="352px" className="mask-l-from-55% object-cover" />
           </motion.div>
         ))}
-        <div className="absolute inset-0 bg-linear-to-r from-popover to-transparent to-45%" />
       </div>
     </div>
   )
 }
 
+/** The three roles, with the pointed-at role's portrait and headline result beside them. */
 export function RolesPanel() {
+  const [preview, setPreview] = useState(0)
+  const hover = useHoverIntent('right')
+  const { label, href } = roles[preview]
+  const slug = href.split('/').at(-1) as RoleSlug
+  const { figure, label: result, source } = captions[slug]
   return (
-    <div className="px-8 pt-8 pb-6">
-      <ul className="grid grid-cols-3 divide-x divide-border">
-        {roles.map((role) => (
-          <li key={role.href} className="px-7 first:pl-0 last:pr-0">
-            <div className="group relative py-1">
-              <TitleLink href={role.href}>
-                {role.label}
-              </TitleLink>
-              <p className="mt-3 max-w-[34ch] text-[0.9375rem] leading-relaxed text-muted-foreground">{role.text}</p>
-            </div>
-          </li>
-        ))}
-      </ul>
-      <div className="mt-6 border-t border-border pt-5">
-        <ActionLinkCta href="/solutions/roles">See Solutions for Your Role</ActionLinkCta>
+    <div className="grid grid-cols-[1fr_22rem] xl:grid-cols-[1fr_30rem]">
+      <div className="flex flex-col px-8 py-7">
+        <ul className="grid flex-1 auto-rows-fr">
+          {roles.map((role, index) => (
+            <li key={role.href} className="grid border-b border-popover-line py-1.5 first:pt-0">
+              <MenuRow large link={role} {...hover(() => setPreview(index))} onFocus={() => setPreview(index)} />
+            </li>
+          ))}
+        </ul>
+        <ActionLinkCta href="/solutions/roles" className="mt-6">
+          Explore All Roles
+        </ActionLinkCta>
       </div>
+      <div className="relative min-h-[23rem] overflow-hidden border-l border-popover-line">
+        {/* Loads every portrait with the menu, so a cross-fade never waits for one. */}
+        {roles.map((role) => (
+          <Portrait key={role.href} slug={role.href.split('/').at(-1) as RoleSlug} className="invisible" />
+        ))}
+        <AnimatePresence initial={false}>
+          <motion.div
+            key={slug}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={swap}
+            className="absolute inset-0 flex flex-col items-start justify-end p-8"
+          >
+            <Portrait slug={slug} />
+            <p className="relative rounded-full border border-primary/60 bg-popover px-3 py-1 font-heading text-[0.8125rem] font-semibold text-primary">{label}</p>
+            <p className="relative mt-3">
+              <span className="block font-heading text-4xl leading-none font-bold tracking-tight">{figure}</span>
+              <span className="mt-2 block text-[0.9375rem] leading-snug text-muted-foreground">{result}, {source}</span>
+            </p>
+          </motion.div>
+        </AnimatePresence>
+      </div>
+    </div>
+  )
+}
+
+/** A role portrait that melts into the menu on the left and below. */
+function Portrait({ slug, className }: { slug: RoleSlug; className?: string }) {
+  const { src, position } = photos[slug]
+  return (
+    <div aria-hidden className={cn('absolute inset-0 mask-b-from-45% mask-b-to-80%', className)}>
+      <Image src={src} alt="" fill sizes="(min-width: 80rem) 480px, 352px" className={cn('mask-l-from-60% object-cover', position)} />
     </div>
   )
 }
