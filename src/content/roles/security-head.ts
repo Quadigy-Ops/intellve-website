@@ -1,6 +1,6 @@
 import type { RolePage } from '.'
 
-// Copy: docs/client-brief/content/Security_Head_Website_Copy_Draft.docx, unaltered.
+// Copy: docs/client-brief/content/Security_Head_Website_Copy_Draft.docx, unaltered except the `why` list (see `why` in ../industries/index.ts).
 export const securityHead: RolePage = {
   name: 'Security Head',
   description: 'One view of every site, the real alerts first and a record of every response, on the equipment already installed, with Intellve MonitoringHub.',
@@ -86,7 +86,7 @@ export const securityHead: RolePage = {
     text: 'Trusted by 70+ enterprise customers, including Kotak, IndianOil, Vedanta and ITC.',
     items: [
       ['Proven at scale', '20,000+ sites and 600,000+ devices monitored by Intellve.'],
-      ['Certified', 'ISO 9001, ISO 27001, CMMI ML3, STQC and OWASP.'],
+      ['Open by design', 'Open standards and a documented REST API that connects your own tools to MonitoringHub’s data and events.'],
       ['Data kept separate', 'Restrict cameras and sites by user, region or business unit.'],
       ['Every action on record', 'Audit logs that can’t be edited, plus supervisor review of closed alerts.'],
       ['Secure access', 'Encrypted credentials, one session per user and account lockout.'],

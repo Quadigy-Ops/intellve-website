@@ -1,6 +1,6 @@
 import type { RolePage } from '.'
 
-// Copy: docs/client-brief/content/CFO_COO_Website_Copy_Draft.docx, unaltered.
+// Copy: docs/client-brief/content/CFO_COO_Website_Copy_Draft.docx, unaltered except the `why` list (see `why` in ../industries/index.ts).
 export const cfoCoo: RolePage = {
   name: 'CFO / COO',
   description: 'Cover more sites with a leaner team, spend less on risk and get audit-ready reports, without replacing installed equipment, with Intellve MonitoringHub.',
@@ -86,7 +86,7 @@ export const cfoCoo: RolePage = {
     text: 'Trusted by 70+ enterprise customers, including Kotak, IndianOil, Vedanta and ITC.',
     items: [
       ['Proven at scale', '20,000+ sites and 600,000+ devices monitored by Intellve.'],
-      ['Certified', 'ISO 9001, ISO 27001, CMMI ML3, STQC and OWASP.'],
+      ['Open by design', 'Open standards, manufacturer toolkits and a documented REST API, with no vendor lock-in.'],
       ['Start small, grow', 'License one Hub, a bundle or the full platform, and add sites as you go.'],
       ['Every action on record', 'Audit logs that can’t be edited, for auditors and insurers.'],
       ['Secure access', 'Encrypted credentials, one session per user and account lockout.'],

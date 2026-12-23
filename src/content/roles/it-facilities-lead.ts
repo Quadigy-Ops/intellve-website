@@ -1,6 +1,6 @@
 import type { RolePage } from '.'
 
-// Copy: docs/client-brief/content/IT_Facilities_Lead_Website_Copy_Draft.docx, unaltered.
+// Copy: docs/client-brief/content/IT_Facilities_Lead_Website_Copy_Draft.docx, unaltered except the `why` list (see `why` in ../industries/index.ts).
 export const itFacilitiesLead: RolePage = {
   name: 'IT / Facilities Lead',
   description: 'Run every brand of device from one browser, with no hardware refresh and no vendor lock-in, with Intellve MonitoringHub.',
@@ -90,7 +90,7 @@ export const itFacilitiesLead: RolePage = {
     text: 'Trusted by 70+ enterprise customers, including Bisleri, ITC, Vedanta and IndianOil.',
     items: [
       ['Proven at scale', '20,000+ sites monitored by Intellve.'],
-      ['Certified', 'ISO 9001, ISO 27001, CMMI ML3, STQC and OWASP.'],
+      ['Open by design', 'Open standards and manufacturer toolkits, with no vendor lock-in.'],
       ['Access by role', 'Restrict devices and sites by user, region or business unit.'],
       ['Every action on record', 'Audit logs that can’t be edited, for every user and command.'],
       ['Secure access', 'Encrypted credentials and connections, one session per user and account lockout.'],
