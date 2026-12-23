@@ -16,6 +16,8 @@ import { Faqs } from '@/components/site/faqs'
 import { GlideItem, GlideList } from '@/components/site/glide'
 import { band, Section, SectionHeading } from '@/components/site/section'
 import { ActionLinkCta, SecondaryCta } from '@/components/ui/intellve-ui'
+import type { RoleSlug } from '@/content/roles'
+import { photos } from '@/content/roles/photos'
 import { industryList } from '@/lib/industries'
 import { siteConfig } from '@/lib/site-config'
 import { cn } from '@/lib/utils'
@@ -85,10 +87,10 @@ const scenarios: Record<string, [icon: IconName, text?: string]> = {
 }
 
 // Button text and links: the homepage role cards.
-const roles = [
-  { role: 'Security Head', slug: 'security-head', position: 'object-[50%_18%]', text: 'One screen instead of four apps when something goes wrong.', cta: 'See Solutions for Security Heads' },
-  { role: 'CFO/COO', slug: 'cfo-coo', position: 'object-[40%_15%]', text: 'Lower OPEX through smaller headcount, longer asset life, and audit reports produced in minutes, not just a smaller camera bill.', cta: 'See Solutions for CFOs & COOs' },
-  { role: 'IT / Facilities Lead', slug: 'it-facilities-lead', position: 'object-[50%_12%]', text: 'Brand-agnostic and browser-based, with no hardware refresh and no vendor lock-in to plan around.', cta: 'See Solutions for IT & Facilities Leads' },
+const roles: { role: string; slug: RoleSlug; text: string; cta: string }[] = [
+  { role: 'Security Head', slug: 'security-head', text: 'One screen instead of four apps when something goes wrong.', cta: 'See Solutions for Security Heads' },
+  { role: 'CFO/COO', slug: 'cfo-coo', text: 'Lower OPEX through smaller headcount, longer asset life, and audit reports produced in minutes, not just a smaller camera bill.', cta: 'See Solutions for CFOs & COOs' },
+  { role: 'IT / Facilities Lead', slug: 'it-facilities-lead', text: 'Brand-agnostic and browser-based, with no hardware refresh and no vendor lock-in to plan around.', cta: 'See Solutions for IT & Facilities Leads' },
 ]
 
 const faqs = [
@@ -455,7 +457,7 @@ export default function MonitoringHubPage() {
           </Heading>
         </div>
         <ul className="grid gap-4 lg:grid-cols-3">
-          {roles.map(({ role, slug, position, text, cta }, index) => (
+          {roles.map(({ role, slug, text, cta }, index) => (
             <li key={role} className="flex">
               <Reveal
                 order={index}
@@ -463,11 +465,11 @@ export default function MonitoringHubPage() {
               >
                 <div className="relative -z-10 h-64 overflow-hidden md:max-lg:h-full lg:h-72">
                   <Image
-                    src={`/monitoringhub/${slug}.webp`}
+                    src={photos[slug].src}
                     alt=""
                     fill
-                    sizes="(min-width: 1024px) 33vw, (min-width: 768px) 42vw, 100vw"
-                    className={cn('object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none max-md:mask-b-from-45% md:max-lg:mask-r-from-60% lg:mask-b-from-45%', position)}
+                    sizes="(min-width: 1024px) 470px, (min-width: 768px) 380px, 100vw"
+                    className={cn('object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none max-md:mask-b-from-45% md:max-lg:mask-r-from-60% lg:mask-b-from-45%', photos[slug].position)}
                   />
                   <div aria-hidden className="absolute inset-0 glow-edge" />
                 </div>
