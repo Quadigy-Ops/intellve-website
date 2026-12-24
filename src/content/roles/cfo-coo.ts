@@ -22,9 +22,9 @@ export const cfoCoo: RolePage = {
   },
   platform: [{ title: 'Connect', text: 'Link the equipment you already own. No new hardware.', hubs: [], art: 'Connect' }],
   outcomes: [
-    { title: 'Cost', text: 'Smaller teams, fewer site visits and longer equipment life.', sample: ['Recorder, 6 years old', 'Repaired'] },
-    { title: 'Risk', text: 'Alerts handled in time and footage kept.', sample: ['Intrusion, rear entrance', 'Closed to SOP'] },
-    { title: 'Compliance', text: 'Audit trails and reports, without manual registers.', sample: ['Audit trail, July', 'PDF'] },
+    { title: 'Cost', text: 'Smaller teams, fewer site visits and longer equipment life.' },
+    { title: 'Risk', text: 'Alerts handled in time and footage kept.' },
+    { title: 'Compliance', text: 'Audit trails and reports, without manual registers.' },
   ],
   how: {
     title: 'How MonitoringHub Works for CFOs and COOs.',

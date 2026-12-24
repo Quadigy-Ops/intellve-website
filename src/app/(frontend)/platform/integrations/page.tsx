@@ -25,12 +25,11 @@ export const metadata: Metadata = {
   alternates: { canonical: '/platform/integrations' },
 }
 
-// One event, carried through the platform's four jobs.
 const verbs: Fact[] = [
-  { title: 'Aggregate', text: 'Video, alarms, device health and sensor data flow into one platform.', sample: ['Door forced', '02:14:05'] },
-  { title: 'Align', text: 'Every brand’s events follow one alert model and one set of workflows.', sample: ['Door forced', 'High priority'] },
-  { title: 'Act', text: 'Arm panels, open doors, move cameras and sound sirens from one console.', sample: ['Rear entrance siren', 'Sounded'] },
-  { title: 'Analyse', text: 'Every system feeds the same dashboards, reports and audit trail.', sample: ['Door forced, July', 'On record'] },
+  { title: 'Aggregate', text: 'Video, alarms, device health and sensor data flow into one platform.' },
+  { title: 'Align', text: 'Every brand’s events follow one alert model and one set of workflows.' },
+  { title: 'Act', text: 'Arm panels, open doors, move cameras and sound sirens from one console.' },
+  { title: 'Analyse', text: 'Every system feeds the same dashboards, reports and audit trail.' },
 ]
 
 const steps = [

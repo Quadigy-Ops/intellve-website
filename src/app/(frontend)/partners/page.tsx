@@ -43,9 +43,9 @@ const brands = [
 ] as const
 
 const inAction: Fact[] = [
-  { title: 'Luxriot', text: 'See, replay and respond to every Luxriot camera from one screen.', sample: ['Loading bay 2, live view', 'Playing'], brand: true },
-  { title: 'Gallagher', text: 'Spot a door breach and lock it down without leaving MonitoringHub.', sample: ['Rear entrance door', 'Locked'], brand: true },
-  { title: 'Ajax', text: 'Arm, disarm and sound the siren on every Ajax panel from one view.', sample: ['Panel, site 14', 'Armed'], brand: true },
+  { title: 'Luxriot', text: 'See, replay and respond to every Luxriot camera from one screen.', brand: true },
+  { title: 'Gallagher', text: 'Spot a door breach and lock it down without leaving MonitoringHub.', brand: true },
+  { title: 'Ajax', text: 'Arm, disarm and sound the siren on every Ajax panel from one view.', brand: true },
 ]
 
 const record = [

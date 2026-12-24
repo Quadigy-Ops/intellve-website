@@ -18,8 +18,8 @@ export const metadata: Metadata = {
 }
 
 const governance: Fact[] = [
-  { title: 'Role-based access', text: 'Each team sees only the sites and actions it is responsible for.', sample: ['Facilities team, north zone', 'View only'] },
-  { title: 'Every action on record', text: 'Audit logs that can’t be edited.', sample: ['02:14:34, siren sounded', 'Operator'] },
+  { title: 'Role-based access', text: 'Each team sees only the sites and actions it is responsible for.' },
+  { title: 'Every action on record', text: 'Audit logs that can’t be edited.' },
   { title: 'Deploy your way', text: 'On-premises, private cloud, software as a service (SaaS) or hybrid.' },
 ]
 

@@ -177,7 +177,7 @@ Precision controls, not candy: small corners, a hard 1px light along the top edg
 
 - **Playable illustration** (`src/components/hubs/sim/`): each Hub hero ends in its own playable illustration inside `Console`, a plain panel with no title bar, logo or Hub name. The note, a status line and the pause button sit underneath. `useDemo` plays it while it is on screen, waits while the pointer or focus is inside, and stops on a click. Under reduced motion it holds its first frame. Each one loads only on its own page.
 - Every one is captioned with `IllustrationNote` ("Creative illustration, not a product screen."), as is the alert on Home. The client does not show real screenshots, so nothing on the site is called a sample screen, a console or a demo of the product. It shows only what the Hub's approved copy says it does: BroadcastHub uses email, SMS, WhatsApp and webhooks, not public address; VaultHub's audit log "can't be edited"; fire panels only send events, and an operator confirms every command.
-- **Capability bento** (`capability-bento.tsx`): three rows on twelve columns, a different arrangement for each Hub, with its strongest capability in a lead cell. Cells hug their content; never give them a fixed height. One cell is lit through `GlideList`. Whether it monitors, automates or resolves goes under a rule at the foot of the cell, always grey, never cyan like a link under the pointer. No example entries here: the client found them confusing. New arrangements must fill their rows exactly.
+- **Capability bento** (`capability-bento.tsx`): three rows on twelve columns, a different arrangement for each Hub, with its strongest capability in a lead cell. Cells hug their content; never give them a fixed height. One cell is lit through `GlideList`. Whether it monitors, automates or resolves goes under a rule at the foot of the cell, always grey, never cyan like a link under the pointer. New arrangements must fill their rows exactly.
 - **Without and with** (`before-after.tsx`): `ExplorerTabs` over the draft's "Sound Familiar?" questions, beside one drawing whose four loose lines join at the Hub.
 
 ### Shared by the Hub and industry pages
@@ -196,8 +196,8 @@ No dead panels: a card is as tall as its words and drawing need. Where a panel m
 
 A drawing stays only if it explains something words can't: how signals flow, how a site is laid out, the one capability a Hub leads with. Never add one to fill a card. Never set a run of short facts as plain bold labels over grey sentences beside an empty column either. Pick the treatment that fits, and don't use the same one twice in a row on a page:
 
-- **`FactPanel`**: one ruled panel. Each fact can end in an example entry, such as "Rear entrance door: Locked" (`SampleRows`). `cells` side by side, `rows` down a narrow column. `brand` shows the maker's logo as the title.
-- **Example entries** use made-up but ordinary records: a camera, a door, a ticket. Never a performance figure or anything that reads as a claim. `SampleNote` goes under every panel that has them. They are hidden from screen readers.
+- **`FactPanel`**: one ruled panel. `cells` side by side, `rows` down a narrow column. `brand` shows the maker's logo as the title.
+- **No example entries.** Made-up records on cards ("Camera 12, car park: Blurred") were removed across the site: the client found them confusing. The playable illustrations are the only place for them.
 - **A checklist** (Integrations, "Before you start") for things to have ready.
 - **Customers' own logos** (`ClientLogos`, the loop on Home, MonitoringHub and Partners) for who uses it. Cleared names only.
 - **`PhotoFacts`**: four facts beside a heading set on a photograph.

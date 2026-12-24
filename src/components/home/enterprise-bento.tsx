@@ -1,7 +1,6 @@
 import { CertificationStrip } from '@/components/home/certification-strip'
 import { DeployArt, ScaleArt } from '@/components/home/enterprise-art'
 import { Reveal } from '@/components/home/reveal'
-import { SampleNote, SampleRows } from '@/components/site/fact-panel'
 import { cn } from '@/lib/utils'
 
 function Cell({
@@ -59,29 +58,22 @@ export function EnterpriseBento() {
         className="lg:col-span-4"
         title="Governed by design"
         text="Role-based access, with data kept separate by region or business unit."
-      >
-        <SampleRows rows={[['Security team, north zone', 'North zone'], ['Facilities team', 'View only'], ['Head office', 'All zones']]} />
-      </Cell>
+      />
 
       <Cell
         order={1}
         className="lg:col-span-5"
         title="Every action on record"
         text="Audit logs that can’t be edited, for every alert and command."
-      >
-        <SampleRows rows={[['02:14:21, live view checked', 'Operator'], ['02:14:34, siren sounded', 'Operator'], ['02:31:10, closure approved', 'Supervisor']]} />
-      </Cell>
+      />
 
       <Cell
         order={2}
         className="max-lg:md:col-span-2 lg:col-span-3"
         title="Secure access"
         text="Encrypted credentials, one session per user and account lockout."
-      >
-        <SampleRows rows={[['Second session', 'Refused'], ['Wrong passwords', 'Locked']]} />
-      </Cell>
+      />
 
-      <SampleNote className="mt-0 md:col-span-2 lg:col-span-12" />
       <CertificationStrip className="mt-4 md:col-span-2 lg:col-span-12" />
     </div>
   )

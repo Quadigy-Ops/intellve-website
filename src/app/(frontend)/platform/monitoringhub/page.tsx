@@ -10,7 +10,6 @@ import { EventTicks } from '@/components/home/proof-bar'
 import { ResultsArt } from '@/components/home/results-art'
 import { Reveal } from '@/components/home/reveal'
 import { CtaBanner, DemoButton } from '@/components/site/cta'
-import { SampleNote, SampleRows } from '@/components/site/fact-panel'
 import { Faqs } from '@/components/site/faqs'
 import { GlideCarousel } from '@/components/site/carousel'
 import { GlideItem, GlideList } from '@/components/site/glide'
@@ -294,7 +293,7 @@ export default function MonitoringHubPage() {
             </p>
           </div>
 
-          <div className={cn(litCard, 'group p-6 lg:col-span-2 lg:p-8')}>
+          <div className={cn(litCard, 'group p-6 lg:col-span-3 lg:p-8')}>
             <p className="text-muted-foreground">
               <span className="text-foreground">Alerts reach your team over email, SMS and WhatsApp,</span>{' '}
               not just inside the platform.
@@ -315,15 +314,7 @@ export default function MonitoringHubPage() {
               ))}
             </ul>
           </div>
-          <div className={cn(litCard, 'group flex flex-col p-6 lg:col-span-2 lg:p-8')}>
-            <p className="text-muted-foreground">
-              <span className="text-foreground">Full audit trail on every alert,</span> built for compliance review.
-            </p>
-            <div className="mt-auto pt-6">
-              <SampleRows rows={[['02:14:21, live view checked', 'Operator'], ['02:14:34, siren sounded', 'Operator'], ['02:31:10, closure approved', 'Supervisor']]} />
-            </div>
-          </div>
-          <div className={cn(litCard, 'flex flex-col p-6 lg:col-span-2 lg:p-8')}>
+          <div className={cn(litCard, 'flex flex-col p-6 lg:col-span-3 lg:p-8')}>
             <p className="text-muted-foreground">
               <span className="text-foreground">Flexible deployment —</span> on-premises, private cloud, or
               SaaS, whichever fits your IT policy.
@@ -336,14 +327,18 @@ export default function MonitoringHubPage() {
               ))}
             </ul>
           </div>
-          <p className={cn(litCard, 'p-6 text-muted-foreground lg:col-span-3 lg:p-8')}>
+          <div className={cn(litCard, 'flex items-center p-6 lg:col-span-2 lg:p-8')}>
+            <p className="text-muted-foreground">
+              <span className="text-foreground">Full audit trail on every alert,</span> built for compliance review.
+            </p>
+          </div>
+          <p className={cn(litCard, 'p-6 text-muted-foreground lg:col-span-2 lg:p-8')}>
             Manage and monitor from the web or your phone,
             <span className="my-1 block font-heading text-h3 text-foreground">no dedicated hardware needed</span>
             to check in
           </p>
-          <p className={cn(litCard, 'flex items-center p-6 font-heading text-h3 md:col-span-2 lg:col-span-3 lg:p-8')}>Platform upgrades included, always.</p>
+          <p className={cn(litCard, 'flex items-center p-6 font-heading text-h3 md:col-span-2 lg:p-8')}>Platform upgrades included, always.</p>
         </div>
-        <SampleNote />
       </Section>
 
       <Section id="hubs" className={cn(band, 'overflow-x-clip')}>
