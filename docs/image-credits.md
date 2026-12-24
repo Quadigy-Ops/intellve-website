@@ -2,6 +2,8 @@
 
 Real photographs from Unsplash (free commercial licence, credit optional), cropped and slightly darkened to sit with the client's six industry images, in their natural colour. They show no Intellve customer.
 
+Not photographs: `public/home/mumbai-day.webp` and `public/home/mumbai-night.webp` (Contact page) were made with ChatGPT, according to the content credentials in the original PNGs.
+
 | File | Photographer | Source |
 |---|---|---|
 | `public/home/data-hall.webp` | Tony Marinescu | https://images.unsplash.com/photo-1784652852605-6945598f2af3 |

@@ -215,7 +215,7 @@ The page draws what the visitor tells it. Code: `src/components/contact/`.
 - The chosen industry's photograph appears behind the squares at 35%.
 - Partnership and Careers have no sites, so those fields go away.
 - **`DemoPath`**: two short steps, then the line turns and runs into the third, which opens to show the demo.
-- **`MumbaiPanel`**: phone and email at display size over a real photograph of Mumbai, captioned so nobody takes it for the office. Office hours are not stated, because the client hasn't given any; only the local time is.
+- **`MumbaiPanel`**: phone and email at display size over the Gateway of India, by day from 6 am to 6 pm Mumbai time and by night otherwise, captioned so nobody takes it for the office. The two pictures are AI-generated, supplied by the client team. The day one is bright, so check text contrast against it after any change to the overlays. Office hours are not stated, because the client hasn't given any; only the local time is.
 
 ### MonitoringHub film
 
