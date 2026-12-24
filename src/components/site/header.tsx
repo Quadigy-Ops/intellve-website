@@ -161,7 +161,7 @@ export function SiteHeader() {
         </ul>
 
         <div {...closes} className="flex shrink-0 items-center gap-2">
-          <PrimaryCta href="/request-a-demo" showArrow={false}>
+          <PrimaryCta href="/request-a-demo" showArrow={false} className="max-sm:w-auto">
             <span>
               <span className="max-[28rem]:sr-only">Request a </span>Demo
             </span>

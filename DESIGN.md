@@ -133,7 +133,7 @@ Binding for every page, card, menu and dropdown. The code is the source of truth
 
 ### Calls to action
 
-Precision controls, not candy: small corners, a hard 1px light along the top edge, and one exact movement each. They are built on the shadcn button base. The three buttons are 46px tall with 12px corners, 20px side padding (16px on phones) and 14px Sora, so they line up side by side. A route renders a Next link; `#`, `mailto:`, `tel:` and downloads render a plain link; no `href` renders a button.
+Precision controls, not candy: small corners, a hard 1px light along the top edge, and one exact movement each. They are built on the shadcn button base. The three buttons are 46px tall with 12px corners, 20px side padding (16px on phones) and 14px Sora, so they line up side by side. On phones (below 640px) each fills its column, so stacked buttons are one width; only the navbar's Demo button hugs its label. A route renders a Next link; `#`, `mailto:`, `tel:` and downloads render a plain link; no `href` renders a button.
 
 | Primitive | Use it for | Look | Hover and keyboard focus |
 |---|---|---|---|

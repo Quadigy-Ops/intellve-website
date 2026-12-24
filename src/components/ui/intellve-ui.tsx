@@ -34,10 +34,11 @@ function Pressable(props: CtaProps) {
 
 // The shadcn button's base, machined: 12px corners (the `rounded-xl` token is 30px), 46px tall. Its CSS
 // press is switched off because the spring tap replaces it, and labels may wrap on a narrow phone.
+// On phones a button fills its column, so all of them are one width.
 const machined = (className: string, placement?: string) =>
   cn(
     buttonVariants({ variant: null, size: null }),
-    'group/cta relative min-h-[46px] max-w-full cursor-pointer gap-2 rounded-[12px] px-4 py-2.5 sm:px-5 font-heading whitespace-normal transition-colors duration-200 active:not-aria-[haspopup]:translate-y-0',
+    'group/cta relative min-h-[46px] max-w-full max-sm:w-full cursor-pointer gap-2 rounded-[12px] px-4 py-2.5 sm:px-5 font-heading whitespace-normal transition-colors duration-200 active:not-aria-[haspopup]:translate-y-0',
     'focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-ring focus-visible:outline-solid',
     className,
     placement,
