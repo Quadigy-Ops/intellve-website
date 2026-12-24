@@ -183,7 +183,7 @@ Precision controls, not candy: small corners, a hard 1px light along the top edg
 No dead panels: a card is as tall as its words and drawing need. Where a panel must match a taller column, a photograph fills the difference.
 
 - **Proof panel** (`WhyIntellve`): six reasons in one ruled panel, each with an icon, then the compliance line and `CertificationLine` along the bottom. The top edge of one cell is lit. No cell repeats the certifications: "Open by design" takes that place.
-- **Certifications:** the full `CertificationStrip` is on Home, MonitoringHub, ICCC and Partners only. Below 768px its two cards take the full width. Every other page has `CertificationLine`: in the proof panel, or under the closing banner on the two overview pages.
+- **Certifications:** the full `CertificationStrip` is on Home, MonitoringHub, ICCC and Partners only. Below 768px its two cards become one, so all six badges are the same size and every row is full. Every other page has `CertificationLine`: in the proof panel, or under the closing banner on the two overview pages.
 - **What connects** (`Compatibility`): one line per kind of equipment, with its brands as compact `BrandTile`s beside the words. Five brands go below them.
 - **What it means for you** (`RoleOutcomes`): a row per decision-maker, linked to the role page. Pointing at a row brings up that person's photograph.
 - **Sound Familiar?** on industry pages (`ResponseMap` with `photo`): a second photograph of the sector fades into the answer.

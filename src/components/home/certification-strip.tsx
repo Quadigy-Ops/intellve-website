@@ -21,23 +21,25 @@ function Card({
   icon: Icon,
   marks,
   order,
+  className,
   listClassName,
 }: {
   title: string
   icon: LucideIcon
   marks: Mark[]
   order: number
+  className?: string
   listClassName?: string
 }) {
   return (
-    <Reveal order={order} className="rounded-lg border border-border bg-card p-6 max-md:w-full">
+    <Reveal order={order} className={cn('rounded-lg border border-border bg-card p-6', className)}>
       <h3 className="flex items-center gap-2 font-heading text-lg leading-snug font-semibold">
         <Icon aria-hidden className="size-5 shrink-0 text-primary" />
         {title}
       </h3>
       <ul className={cn('mt-5 grid gap-3', listClassName)}>
         {marks.map(({ name, file, width, height }) => (
-          <li key={name} className="max-md:last:odd:col-span-full">
+          <li key={name}>
             <span className="flex h-24 items-center md:h-[78px] md:w-[136px] justify-center rounded-[12px] bg-white/95 p-2.5">
               {/* Multiply drops the white box some files carry, so each mark sits straight on the badge. */}
               <Image
@@ -60,20 +62,28 @@ function Card({
 /**
  * On Home, MonitoringHub, ICCC and Partners only. Every other page has `CertificationLine`.
  * Two cards: what Intellve is certified for, and what it has been appraised at. From 768px they share
- * a row and hug their badges, all 136 x 78px. Below that each card takes the full width, two badges to
- * a row, and a badge left over takes the whole of the last row.
+ * a row and hug their badges, all 136 x 78px. Below that all six share one card, so every row is full.
  */
 export function CertificationStrip({ className }: { className?: string }) {
   return (
     <div className={cn('flex flex-wrap items-stretch gap-5', className)}>
       <Card
         order={0}
+        title="Certified and Appraised"
+        icon={ShieldCheck}
+        marks={[...certified, ...appraised]}
+        className="w-full md:hidden"
+        listClassName="grid-cols-2 sm:grid-cols-3"
+      />
+      <Card
+        order={0}
         title="Certified"
         icon={ShieldCheck}
         marks={certified}
-        listClassName="grid-cols-2 md:grid-cols-[repeat(3,auto)] min-[70rem]:grid-cols-[repeat(5,auto)]"
+        className="max-md:hidden"
+        listClassName="grid-cols-[repeat(3,auto)] min-[70rem]:grid-cols-[repeat(5,auto)]"
       />
-      <Card order={1} title="Appraised" icon={Award} marks={appraised} />
+      <Card order={1} title="Appraised" icon={Award} marks={appraised} className="max-md:hidden" />
       {/* Beside the cards where there is room (from 88rem), otherwise a line of its own beneath them.
           Wording: CFO_COO_Website_Copy_Draft.docx. */}
       <Reveal order={2} className="flex-[1_1_15rem] self-center min-[88rem]:pl-5">
