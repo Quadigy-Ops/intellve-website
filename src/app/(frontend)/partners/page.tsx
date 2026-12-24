@@ -4,15 +4,16 @@ import { CertificationStrip } from '@/components/home/certification-strip'
 import { ClientLogos } from '@/components/home/client-marquee'
 import { BrandTile } from '@/components/integrations/brand-tile'
 import { CertificationPath } from '@/components/partners/certification-path'
+import { PartnerIntegrations } from '@/components/partners/partner-integrations'
 import { PartnerRoutes } from '@/components/partners/partner-routes'
 import { PartnerTracks } from '@/components/partners/partner-tracks'
 import { PartnerVoices } from '@/components/partners/partner-voices'
 import { CtaStrip } from '@/components/site/cta'
-import { type Fact, FactPanel } from '@/components/site/fact-panel'
 import { EnquiryForm } from '@/components/site/enquiry-form'
 import { Faqs } from '@/components/site/faqs'
 import { GlideItem, GlideList } from '@/components/site/glide'
 import { equipmentIcons, sensorIcon } from '@/components/site/icons'
+import { IllustrationNote } from '@/components/site/illustration-note'
 import { band, Section, SectionHeading } from '@/components/site/section'
 import { StepLine } from '@/components/site/step-line'
 import { ActionLinkCta, PrimaryCta, SecondaryCta } from '@/components/ui/intellve-ui'
@@ -20,7 +21,7 @@ import { cn } from '@/lib/utils'
 
 // Copy: docs/client-brief/content/Partners_Website_Copy_Draft.docx.
 // The certification section adds the badge copy from Integrations_Website_Copy_Draft_v2.docx.
-// The Luxriot, Gallagher and Ajax cards are not for videos: leave out the draft's "Watch the video" links.
+// "See Partner Integrations at Work." follows the client's Luxriot and Gallagher slides (October 2026) instead of the draft. It is not for videos.
 // Partners' videos have their own section, `PartnerVoices`, which is not in the draft.
 export const metadata: Metadata = {
   title: 'Partners',
@@ -43,12 +44,6 @@ const brands = [
   ['Video analytics', ['Ambicam', 'Trueview', 'Boparis', 'Blue']],
   ['Remote terminal units', ['RAX']],
 ] as const
-
-const inAction: Fact[] = [
-  { title: 'Luxriot', text: 'See, replay and respond to every Luxriot camera from one screen.', brand: true },
-  { title: 'Gallagher', text: 'Spot a door breach and lock it down without leaving MonitoringHub.', brand: true },
-  { title: 'Ajax', text: 'Arm, disarm and sound the siren on every Ajax panel from one view.', brand: true },
-]
 
 const record = [
   ['Proven at scale', '600,000+ cameras, sensors and devices across 20,000+ sites.'],
@@ -155,7 +150,14 @@ export default function PartnersPage() {
         </p>
 
         <h2 className="mt-20 text-h2 lg:mt-24">See Partner Integrations at Work.</h2>
-        <FactPanel items={inAction} className="mt-10" />
+        <p className="mt-5 max-w-[65ch] text-body-lg text-pretty text-muted-foreground">
+          Intellve built two-way integrations with Luxriot and Gallagher, and they meet on one alert. When a Gallagher door is forced, the Luxriot footage
+          opens with it, and the operator locks the door from there.
+        </p>
+        <PartnerIntegrations className="mt-10" />
+        <p className="mt-5 text-sm">
+          <IllustrationNote />
+        </p>
       </Section>
 
       <Section className={band}>

@@ -199,7 +199,7 @@ No dead panels: a card is as tall as its words and drawing need. Where a panel m
 
 A drawing stays only if it explains something words can't: how signals flow, how a site is laid out, the one capability a Hub leads with. Never add one to fill a card. Never set a run of short facts as plain bold labels over grey sentences beside an empty column either. Pick the treatment that fits, and don't use the same one twice in a row on a page:
 
-- **`FactPanel`**: one ruled panel. `cells` side by side, `rows` down a narrow column. `brand` shows the maker's logo as the title.
+- **`FactPanel`**: one ruled panel. `cells` side by side, `rows` down a narrow column.
 - **No example entries.** Made-up records on cards ("Camera 12, car park: Blurred") were removed across the site: the client found them confusing. The playable illustrations are the only place for them.
 - **A checklist** (Integrations, "Before you start") for things to have ready.
 - **Customers' own logos** (`ClientLogos`, the loop on Home, MonitoringHub and Partners) for who uses it. Cleared names only.
@@ -237,6 +237,7 @@ One idea runs through it: attention brings colour. A photograph rests in the sit
 - It plays muted while at least half of it is on screen, pauses when it is scrolled away, and picks up again on return unless the visitor paused it. Under reduced motion it waits for Play.
 - **Without `onEnd`** (the MonitoringHub film) it goes round and round.
 - **With `onEnd`** (partners' videos) the next one follows in the same player, with the sound as the visitor left it. Browsers only let a video start by itself muted, so "Turn sound on" sits on the picture until the visitor has chosen; a click anywhere on the picture does the same. If a browser refuses sound, the video goes on muted. YouTube reports a video it could not play as "ended", so an end only counts near the end.
+- **`PartnerIntegrations`** (Partners, "See Partner Integrations at Work."): Luxriot and Gallagher on either side of one forced-door alert. Solid cyan lanes come into MonitoringHub, dashed white ones go back, as in `ArchitectureDiagram`. They draw once, in the order things happen: door event, video, commands. Pointing lights a column. Below 1024px the columns stack and the lanes become two labelled arrows beside each logo. Captioned with `IllustrationNote`.
 - **`PartnerVoices`** (Partners, "Hear It From Our Partners."): one player and the list of everyone who can be played in it, sorted by company. After the last comes the first. Resting faces are `toned`, the chosen one is in colour. A click plays with sound. Pointing does nothing here, unlike other lists, because it would cut off whoever is talking. From `xl` the list is a column beside the player, below that a strip under it. To add a partner, add an entry to `voices`, a logo to `brands.ts` and two pictures to `public/partners`: a 1280 x 720 frame without captions on it, and a 160px square of the face.
 - In a frame narrower than 288px the slider has a line of its own above the other controls.
 - Our player cuts off YouTube's subtitles, so each partner's video also has a `YouTubeLink`: a 12px line over YouTube's own logo, at the side of the description. The logo is 14px tall, as the client team asked. Never recolour it.

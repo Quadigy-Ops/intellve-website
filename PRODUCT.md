@@ -103,12 +103,13 @@ WCAG 2.1 AA. Keyboard navigable, visible focus, reduced motion honoured, respons
 - 2026-12-23: On Hub, industry and role pages, "Open by design" (open standards, documented REST API) replaces the drafts' "Certified" item, which repeated the certification logos below it. No approved source mentions failover or high availability, so neither is claimed.
 - 2026-12-22: Why Intellve stays out of navigation until the client sends content.
 - 2026-12-24: About Us is built from the current site's About page, at `/about`, with Leadership (`/about#leaders`) under About in the navbar. Its copy is about the company: Intellve is the subject, and MonitoringHub is named once.
-- 2026-12-24: The Luxriot, Gallagher and Ajax cards on Partners ("See Partner Integrations at Work.") are not for videos. The draft's "Watch the video" links are dropped, not pending.
+- 2026-12-24: "See Partner Integrations at Work." on Partners is not for videos. The draft's "Watch the video" links are dropped, not pending.
 - 2026-12-24: Partners' videos have their own section on Partners, "Hear It From Our Partners.", with all eight from the client's YouTube playlist "The Intellve Partner Ecosystem". Names and titles follow the captions in the videos. The line about each video is ours, written from what the person says. They play by themselves, muted, when they come into view, one after another in order of company name.
 
 - 2026-12-23: Every form also emails the team through Resend, after it is saved. Careers goes to hr@intellve.com, the rest to info@intellve.com and 2020imaging2014@gmail.com, with the agency on BCC while the forms are tested (`src/lib/enquiry-email.ts`).
 - 2026-12-25: What the site says about the DPDP Act and personal data follows the client's note for customers, "MonitoringHub 4 and your data" (December 2026, https://drive.google.com/file/d/1WOuT5bYOQPsDjuhurqwNj-kkL6gFOm07/view). Its privacy roadmap is planned, not built, so the site claims none of it: encryption at rest, single sign-on and multi-factor login, a log of every view, automatic purge and legal hold, watermarked exports, consent APIs. The Act's main duties apply from "May 2027": sources differ by a day on the date.
 - 2026-12-25: "Hear It From Our Partners." comes third on Partners, straight after "Three Ways to Partner.": visitors find their kind of partner, hear from companies like theirs, then read the steps.
+- 2026-12-25: "See Partner Integrations at Work." on Partners shows Luxriot and Gallagher only. Ajax is out of this section but stays in the brand lists. The facts and headings follow the client's partner slides, October 2026: Luxriot (https://drive.google.com/file/d/1Q18taAR761h8TMSNeS-tUNNE2v6Dg1ZL/view) and Gallagher (https://drive.google.com/file/d/1v0CInp233m67VTcgAuC0jcZqWGn4pKF7/view). The sample figures in their dashboards are marked illustrative, so none is used.
 
 ## Open Decisions
 
