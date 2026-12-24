@@ -29,33 +29,41 @@ const next = [
 
 export default function RequestDemoPage() {
   return (
-    <Section className="lg:py-20">
-      <div className="grid gap-14 lg:grid-cols-[1fr_1.25fr] lg:gap-20">
+    <Section className="relative isolate overflow-clip lg:py-20">
+      <div aria-hidden className="pointer-events-none absolute -top-40 right-0 -z-10 h-[44rem] w-[60rem] max-w-full glow-cyan" />
+      {/* Up to tablets the form follows the introduction. On desktop it stands beside everything else. */}
+      <div className="grid gap-y-10 xl:grid-cols-[1fr_1.35fr] xl:grid-rows-[auto_1fr] xl:gap-x-16 xl:gap-y-8">
         <div>
           <h1 className="text-h2">See MonitoringHub on Your Own Systems.</h1>
           <p className="mt-5 text-body-lg text-muted-foreground">
             A demo is built around the sites, equipment and role you tell us about.
           </p>
-          <FactPanel shape="rows" heading="h2" items={covered} className="mt-8" />
-
-          <h2 className="mt-12 mb-6 text-h3">What Happens Next.</h2>
-          <StepLine vertical steps={next} />
-
-          <p className="mt-10 border-t border-border pt-5 text-muted-foreground">
-            Prefer to talk? Call{' '}
-            <TextLink href={siteConfig.phoneHref}>
-              {siteConfig.phone}
-            </TextLink>{' '}
-            or email{' '}
-            <TextLink href={`mailto:${siteConfig.email}`}>
-              {siteConfig.email}
-            </TextLink>
-            .
-          </p>
         </div>
 
-        <div className="self-start rounded-lg border border-border bg-card p-6 sm:p-10">
+        <div className="self-start rounded-xl edge-gradient p-6 sm:p-10 xl:col-start-2 xl:row-span-2 xl:row-start-1 xl:p-8 2xl:p-10">
           <DemoForm />
+        </div>
+
+        <div>
+          <FactPanel shape="rows" heading="h2" items={covered} />
+
+          {/* Stays beside the form while it is filled in, where the window is tall enough to show all of it. */}
+          <div className="pt-12 xl:[@media(min-height:44rem)]:sticky xl:[@media(min-height:44rem)]:top-16">
+            <h2 className="mb-6 text-h3">What Happens Next.</h2>
+            <StepLine vertical steps={next} />
+
+            <p className="mt-10 border-t border-border pt-5 text-muted-foreground">
+              Prefer to talk? Call{' '}
+              <TextLink href={siteConfig.phoneHref}>
+                {siteConfig.phone}
+              </TextLink>{' '}
+              or email{' '}
+              <TextLink href={`mailto:${siteConfig.email}`}>
+                {siteConfig.email}
+              </TextLink>
+              .
+            </p>
+          </div>
         </div>
       </div>
     </Section>

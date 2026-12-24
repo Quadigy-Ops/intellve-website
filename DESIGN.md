@@ -154,7 +154,7 @@ Precision controls, not candy: small corners, a hard 1px light along the top edg
 - `IconButton`: a round 44px control with one icon. Always named with `aria-label` or sr-only text.
 - `ConsoleButton`: the control inside a playable illustration, flatter than a CTA. `key` is a small labelled button, `tile` a picture or cell, `line` a borderless row. `act` is the one cyan step that sends something. Never outside one.
 - Choosing between views: `FilterPills`, `ExplorerTabs` or `GlideList`. Each marks its choice with one highlight that glides (`layoutId` and `spring`). Hover never looks the same as selected.
-- Choosing several at once: `SelectTiles`, tick boxes drawn as the cells of a ruled panel, each with an icon and a live count. Used with the search field on Integrations, where the two narrow the list together. If the ticked systems hold no match but others do, say which.
+- Choosing several at once: `SelectTiles`, tick boxes drawn as the cells of a ruled panel, each with an icon and a live count. Used with the search field on Integrations, where the two narrow the list together. If the ticked systems hold no match but others do, say which. With a `name` it is a form field: framed, one column until the form has room for two. The demo form uses it for the Hubs, each with a few words on what it does.
 - Pointing chooses too, wherever a row, tab or pill switches a preview: `useHoverIntent` waits 90ms, and waits again while the pointer is on its way to the preview. Click, tap and keys act at once. Rows rest clear and take `card` at 60% on hover. Filters stay click-only, because they move the page.
 - Focus is a 2px cyan outline everywhere, midnight on the cyan banner. It plays the hover movement too.
 
@@ -210,6 +210,13 @@ The page draws what the visitor tells it. Code: `src/components/contact/`.
 - Partnership and Careers have no sites, so those fields go away.
 - **`DemoPath`**: two short steps, then the line turns and runs into the third, which opens to show the demo.
 - **`MumbaiPanel`**: phone and email at display size over a real photograph of Mumbai, captioned so nobody takes it for the office. Office hours are not stated, because the client hasn't given any; only the local time is.
+
+### Request a Demo page
+
+- One form in an `edge-gradient` panel, headed by the MonitoringHub mark on a small dark tile. The three required fields come first, then the Hubs, then the visitor's role and sites.
+- **`HubPicker`**: "Not sure yet" has its own row. It and the Hubs clear each other.
+- Up to tablets the form comes straight after the introduction. On desktop "What Happens Next" stays beside it on the way down.
+- An error goes away as soon as its field is changed.
 
 ### Links to pages that don't exist yet
 
