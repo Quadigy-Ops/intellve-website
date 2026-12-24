@@ -22,7 +22,7 @@ function LogoArt({ name, logo, width, height }: { name: string; logo: Logo; widt
   )
 }
 
-/** `compact` is one line of a list: the logo alone, or the name where there is no logo file. There a dark logo's white plate is the whole tile. The plate is opaque so that white-backed files blend into it. */
+/** Every logo gets the same room, so the white plates are all one size. `compact` is one line of a list: the logo alone, or the name where there is no logo file. There a dark logo's white plate is the whole tile. The plate is opaque so that white-backed files blend into it. */
 export function BrandTile({ name, compact, className }: { name: string; compact?: boolean; className?: string }) {
   const logo = logos[name]
   const plate = logo?.ink === 'dark'
@@ -40,8 +40,8 @@ export function BrandTile({ name, compact, className }: { name: string; compact?
           <LogoArt name={name} logo={logo} width={100} height={42} />
         ) : (
           <>
-            <span className={cn('flex h-12 max-w-full items-center justify-center', plate && 'rounded-[12px] bg-zinc-100 px-3')}>
-              <LogoArt name={name} logo={logo} width={112} height={plate ? 36 : 42} />
+            <span className={cn('flex h-14 w-full max-w-[8.5rem] items-center justify-center', plate && 'rounded-[12px] bg-zinc-100 px-3')}>
+              <LogoArt name={name} logo={logo} width={112} height={42} />
             </span>
             <span className="text-sm text-muted-foreground">{name}</span>
           </>
