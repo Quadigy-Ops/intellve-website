@@ -108,6 +108,7 @@ WCAG 2.1 AA. Keyboard navigable, visible focus, reduced motion honoured, respons
 
 - 2026-12-23: Every form also emails the team through Resend, after it is saved. Careers goes to hr@intellve.com, the rest to info@intellve.com and 2020imaging2014@gmail.com, with the agency on BCC while the forms are tested (`src/lib/enquiry-email.ts`).
 - 2026-12-25: What the site says about the DPDP Act and personal data follows the client's note for customers, "MonitoringHub 4 and your data" (December 2026, https://drive.google.com/file/d/1WOuT5bYOQPsDjuhurqwNj-kkL6gFOm07/view). Its privacy roadmap is planned, not built, so the site claims none of it: encryption at rest, single sign-on and multi-factor login, a log of every view, automatic purge and legal hold, watermarked exports, consent APIs. The Act's main duties apply from "May 2027": sources differ by a day on the date.
+- 2026-12-25: "Hear It From Our Partners." comes third on Partners, straight after "Three Ways to Partner.": visitors find their kind of partner, hear from companies like theirs, then read the steps.
 
 ## Open Decisions
 

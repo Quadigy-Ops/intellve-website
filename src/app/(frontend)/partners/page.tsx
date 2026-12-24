@@ -93,7 +93,14 @@ export default function PartnersPage() {
         <PartnerTracks />
       </Section>
 
-      <Section id="certification" className={cn(band, 'scroll-mt-16')}>
+      <Section className={band}>
+        <SectionHeading title="Hear It From Our Partners.">
+          Partners from device makers to monitoring companies on what it’s like to work with Intellve.
+        </SectionHeading>
+        <PartnerVoices />
+      </Section>
+
+      <Section id="certification" alt className={cn(band, 'scroll-mt-16')}>
         <SectionHeading title="Intellve Certified Integration.">
           Have your product tested by Intellve’s integration team and listed on the Integrations page with a
           certification badge.
@@ -104,7 +111,7 @@ export default function PartnersPage() {
         </PrimaryCta>
       </Section>
 
-      <Section alt className={band}>
+      <Section className={band}>
         <SectionHeading title="How to Become a Partner." />
         <StepLine steps={steps} />
         <div className="mt-16 lg:mt-20">
@@ -117,7 +124,7 @@ export default function PartnersPage() {
         </div>
       </Section>
 
-      <Section className={band}>
+      <Section alt className={band}>
         <SectionHeading title="Works With Leading Brands.">
           MonitoringHub connects to products from OEM and technology partners across every category.
         </SectionHeading>
@@ -149,13 +156,6 @@ export default function PartnersPage() {
 
         <h2 className="mt-20 text-h2 lg:mt-24">See Partner Integrations at Work.</h2>
         <FactPanel items={inAction} className="mt-10" />
-      </Section>
-
-      <Section alt className={band}>
-        <SectionHeading title="Hear It From Our Partners.">
-          Partners from device makers to monitoring companies on what it’s like to work with Intellve.
-        </SectionHeading>
-        <PartnerVoices />
       </Section>
 
       <Section className={band}>
