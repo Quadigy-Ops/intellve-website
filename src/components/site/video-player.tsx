@@ -3,7 +3,7 @@
 import { LoaderCircle, Maximize, Pause, Play, Volume2, VolumeX } from 'lucide-react'
 import { useInView, useReducedMotion } from 'motion/react'
 import Image from 'next/image'
-import { useEffect, useEffectEvent, useRef, useState, useSyncExternalStore } from 'react'
+import { useEffect, useEffectEvent, useImperativeHandle, useRef, useState, useSyncExternalStore } from 'react'
 
 import { IconButton } from '@/components/ui/intellve-ui'
 import { cn } from '@/lib/utils'
@@ -18,73 +18,90 @@ const BUFFERING = 3
 const subscribeNever = () => () => {}
 const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`
 
+/** For a list beside the player. */
+export type VideoPlayerHandle = { playWithSound: () => void; pause: () => void }
+
 type VideoPlayerProps = {
-  /** The id in the video's YouTube address. */
+  /** The id in the video's YouTube address. Another one takes over in the same player, with the sound as the visitor left it. */
   video: string
   title: string
   poster: string
   sizes: string
   /** In seconds, to show before the video has loaded. */
   length?: number
-} & (
-  | { /** Plays by itself, muted, while on screen, round and round, until the visitor pauses it. */ loops: true; open?: undefined; onOpenChange?: undefined }
-  | { loops?: false; /** Plays once, with sound, while open. Closed, it is only the poster and nothing is asked of YouTube. */ open: boolean; onOpenChange: (open: boolean) => void }
-)
+  /** For videos of people talking: called when one is over, so the next can follow, and offers the sound. Without it the video goes round and round. */
+  onEnd?: () => void
+  ref?: React.Ref<VideoPlayerHandle>
+}
+
+type Info = { playerState?: number; currentTime?: number; duration?: number; size?: { width: number }; videoData?: { video_id?: string } }
 
 /**
- * A YouTube video with our controls.
+ * A YouTube video with our controls. It plays muted while it is on screen, until the visitor pauses it.
  *
  * YouTube offers "More videos" along the player's edge whenever it is pointed at, started, moved or finished, and has no
  * setting to stop it. So the player is inert, has our controls, and is three times as tall as its frame: the video fits the
  * frame exactly and the edges fall outside it. It leaves just before the end, ahead of YouTube's end screen.
  * The player is driven by the messages YouTube's own script sends; the script itself sets tracking cookies.
  */
-export function VideoPlayer({ video, title, poster, sizes, length = 0, loops = false, open = false, onOpenChange }: VideoPlayerProps) {
+export function VideoPlayer({ video, title, poster, sizes, length = 0, onEnd, ref }: VideoPlayerProps) {
   const figure = useRef<HTMLElement>(null)
   const player = useRef<HTMLIFrameElement>(null)
+  // The video YouTube last spoke about.
+  const heard = useRef('')
   const near = useInView(figure, { margin: '600px', once: true })
   const seen = useInView(figure, { amount: 0.5 })
   const hydrated = useSyncExternalStore(subscribeNever, () => true, () => false)
   const reduced = !!useReducedMotion() && hydrated
   const canFill = hydrated && document.fullscreenEnabled
 
+  const [first] = useState(video)
   const [ready, setReady] = useState(false)
   const [state, setState] = useState(UNSTARTED)
   const [started, setStarted] = useState(false)
-  const [muted, setMuted] = useState(loops)
   const [time, setTime] = useState(0)
   const [duration, setDuration] = useState(length)
-  // What the visitor last chose. Until then a looping video plays, unless they ask for reduced motion.
+  const [stretch, setStretch] = useState(1)
+  // What the visitor last chose. Until then it plays, unless they ask for reduced motion, and it is muted: browsers insist.
   const [choice, setChoice] = useState<'play' | 'pause'>()
-  const loaded = loops ? near : open
-  const wanted = loops ? seen && (choice ? choice === 'play' : !reduced) : open && choice !== 'pause'
+  const [sound, setSound] = useState<'on' | 'off'>()
+  const muted = sound !== 'on'
+  const wanted = seen && (choice ? choice === 'play' : !reduced)
   // A video waiting for its next few seconds still counts as playing.
   const playing = state === PLAYING || (state === BUFFERING && wanted)
 
-  const post = (message: object) => player.current?.contentWindow?.postMessage(JSON.stringify({ id: video, channel: 'widget', ...message }), HOST)
-  const tell = (func: string, ...args: unknown[]) => post({ event: 'command', func, args })
-
-  /** Back to the poster. */
-  const close = () => {
-    setReady(false)
+  const [current, setCurrent] = useState(video)
+  if (current !== video) {
+    setCurrent(video)
     setState(UNSTARTED)
     setStarted(false)
-    setMuted(loops)
     setTime(0)
-    setChoice(undefined)
-    onOpenChange?.(false)
+    setDuration(length)
   }
+
+  const post = (message: object) => player.current?.contentWindow?.postMessage(JSON.stringify({ id: first, channel: 'widget', ...message }), HOST)
+  const tell = (func: string, ...args: unknown[]) => post({ event: 'command', func, args })
 
   const hear = useEffectEvent((event: MessageEvent) => {
     if (event.origin !== HOST || event.source !== player.current?.contentWindow || typeof event.data !== 'string') return
-    const { info } = JSON.parse(event.data) as { info?: { playerState?: number; currentTime?: number; duration?: number } | null }
+    const { info } = JSON.parse(event.data) as { info?: Info | null }
     if (!info || typeof info !== 'object') return
-    if (info.playerState === ENDED || (duration && (info.currentTime ?? 0) > duration - 0.75)) {
-      if (!loops) return close()
+    // Chrome's device simulator draws embedded pages too small when it simulates a sharper screen than the computer's. No real device does. A larger frame makes up for it.
+    if (!ready && info.size?.width) {
+      const short = player.current.clientWidth / info.size.width
+      if (short > 1.02) setStretch(short)
+    }
+    setReady(true)
+    if (info.videoData?.video_id) heard.current = info.videoData.video_id
+    // After a change of video, the last words about the one before still arrive.
+    if (heard.current !== video) return
+    // YouTube also says "ended" about a video it has failed to play. That one stays, or the whole list would flash past.
+    const left = duration - (info.currentTime ?? time)
+    if (duration && (left < 0.75 || (info.playerState === ENDED && left < 3))) {
+      if (onEnd) return onEnd()
       tell('seekTo', 0, true)
       if (wanted) tell('playVideo')
     }
-    setReady(true)
     if (info.duration) setDuration(info.duration)
     if (info.playerState !== undefined) setState(info.playerState)
     if (info.playerState === PLAYING) setStarted(true)
@@ -98,68 +115,95 @@ export function VideoPlayer({ video, title, poster, sizes, length = 0, loops = f
   // The player answers once it has loaded, so keep asking until it does.
   const greet = useEffectEvent(() => post({ event: 'listening' }))
   useEffect(() => {
-    if (!loaded || ready) return
+    if (!near || ready) return
     const timer = setInterval(greet, 250)
     return () => clearInterval(timer)
-  }, [loaded, ready])
+  }, [near, ready])
 
-  const follow = useEffectEvent(() => tell(wanted ? 'playVideo' : 'pauseVideo'))
+  const change = useEffectEvent(() => {
+    if (heard.current !== video) tell(wanted ? 'loadVideoById' : 'cueVideoById', video)
+  })
+  useEffect(() => {
+    if (ready) change()
+  }, [ready, video])
+
+  const follow = useEffectEvent(() => {
+    if (!muted) tell('unMute')
+    tell(wanted ? 'playVideo' : 'pauseVideo')
+  })
   useEffect(() => {
     if (ready) follow()
   }, [ready, wanted])
 
-  // Some browsers won't start a video with sound from a click made outside its frame. It then starts muted, and the sound button says so.
-  const blocked = !loops && ready && wanted && !started && state !== BUFFERING
-  const startMuted = useEffectEvent(() => {
-    setMuted(true)
+  // A browser may refuse to start a video with sound, and a phone saving its battery may refuse altogether. Then try it muted, and after that wait for Play.
+  const refused = ready && wanted && !started && state !== BUFFERING
+  const settle = useEffectEvent(() => {
+    if (muted) return setChoice('pause')
+    setSound(undefined)
     tell('mute')
     tell('playVideo')
   })
   useEffect(() => {
-    if (!blocked) return
-    const timer = setTimeout(startMuted, 3000)
+    if (!refused) return
+    const timer = setTimeout(settle, 3000)
     return () => clearTimeout(timer)
-  }, [blocked])
+  }, [refused, muted])
 
-  // Sent straight from the click, because browsers only allow sound that a visitor has just asked for.
+  // Sound is asked for straight from the click, because browsers only allow what a visitor has just asked for.
+  const turnSound = (to: 'on' | 'off') => {
+    setSound(to)
+    tell(to === 'on' ? 'unMute' : 'mute')
+  }
+  const playWithSound = () => {
+    setChoice('play')
+    if (sound !== 'off') turnSound('on')
+    figure.current?.scrollIntoView({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' })
+  }
   const toggle = () => {
-    if (!loaded) return onOpenChange?.(true)
+    if (onEnd && !started) return playWithSound()
     setChoice(playing ? 'pause' : 'play')
     tell(playing ? 'pauseVideo' : 'playVideo')
   }
-  const sound = () => {
-    setMuted(!muted)
-    tell(muted ? 'unMute' : 'mute')
-  }
+  useImperativeHandle(ref, () => ({ playWithSound, pause: () => setChoice('pause') }))
+
+  // Nobody has said anything about the sound yet, and there is something to hear.
+  const offersSound = !!onEnd && started && playing && !sound
   const PlayIcon = playing ? Pause : Play
   const SoundIcon = muted ? VolumeX : Volume2
 
   return (
-    <figure ref={figure} aria-label={title} className="flex flex-col bg-card">
-      <div onClick={() => (ready || !loops) && toggle()} className="group/frame relative aspect-video w-full cursor-pointer overflow-hidden rounded-md bg-background in-[:fullscreen]:m-auto in-[:fullscreen]:w-[min(100%,(100dvh-3.25rem)*16/9)]">
-        {loaded && (
+    <figure ref={figure} aria-label={title} className="flex scroll-mt-24 flex-col bg-card">
+      <div onClick={() => (offersSound ? turnSound('on') : (ready || onEnd) && toggle())} className="group/frame relative aspect-video w-full cursor-pointer overflow-hidden rounded-md bg-background in-[:fullscreen]:m-auto in-[:fullscreen]:w-[min(100%,(100dvh-3.25rem)*16/9)]">
+        {near && (
           <iframe
             ref={player}
             inert
             title={title}
-            src={`${HOST}/embed/${video}?enablejsapi=1&mute=${loops ? 1 : 0}&controls=0&disablekb=1&fs=0&rel=0&playsinline=1&iv_load_policy=3&origin=${encodeURIComponent(window.location.origin)}`}
+            src={`${HOST}/embed/${first}?enablejsapi=1&mute=1&controls=0&disablekb=1&fs=0&rel=0&playsinline=1&iv_load_policy=3&origin=${encodeURIComponent(window.location.origin)}`}
             allow="autoplay; encrypted-media"
             referrerPolicy="strict-origin-when-cross-origin"
-            className="pointer-events-none absolute inset-x-0 -top-full h-[300%] w-full"
+            className="pointer-events-none absolute -top-full left-0 max-w-none"
+            style={{ width: `${stretch * 100}%`, height: `${stretch * 300}%` }}
           />
         )}
-        <Image src={poster} alt="" fill sizes={sizes} className={cn('object-cover transition-opacity duration-300', started && 'opacity-0')} />
-        {!loops && !started && (
+        <Image key={poster} src={poster} alt="" fill sizes={sizes} className={cn('object-cover transition-opacity duration-300', started && 'opacity-0')} />
+        {onEnd && !started && (
           <span aria-hidden className="absolute inset-0 m-auto grid size-12 place-items-center rounded-full bg-primary text-primary-foreground transition-colors duration-200 group-hover/frame:bg-primary-hover sm:size-20">
-            {open ? <LoaderCircle className="size-5 animate-spin sm:size-8" /> : <Play className="size-5 translate-x-0.5 fill-current sm:size-8" />}
+            {wanted ? <LoaderCircle className="size-5 animate-spin sm:size-8" /> : <Play className="size-5 translate-x-0.5 fill-current sm:size-8" />}
+          </span>
+        )}
+        {offersSound && (
+          <span aria-hidden className="absolute top-3 left-3 flex items-center gap-2 rounded-full bg-primary px-4 py-2 font-heading text-sm font-semibold text-primary-foreground transition-colors duration-200 group-hover/frame:bg-primary-hover sm:top-4 sm:left-4">
+            <VolumeX className="size-4" />
+            Turn sound on
           </span>
         )}
       </div>
       <div className="flex items-center gap-1 pt-2">
-        <IconButton bare disabled={loops && !ready} aria-label={playing ? 'Pause video' : 'Play video'} onClick={toggle}>
+        <IconButton bare disabled={!onEnd && !ready} aria-label={playing ? 'Pause video' : 'Play video'} onClick={toggle}>
           <PlayIcon aria-hidden className="size-5" />
         </IconButton>
-        <IconButton bare disabled={!ready} aria-label={muted ? 'Turn sound on' : 'Mute video'} onClick={sound}>
+        <IconButton bare disabled={!ready} aria-label={muted ? 'Turn sound on' : 'Mute video'} onClick={() => turnSound(muted ? 'on' : 'off')}>
           <SoundIcon aria-hidden className="size-5" />
         </IconButton>
         <input

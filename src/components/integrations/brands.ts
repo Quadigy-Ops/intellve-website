@@ -6,6 +6,12 @@
 export type Logo = { file: string; width: number; height: number; ink: 'dark' | 'light'; art?: readonly [left: number, top: number, width: number, height: number] }
 
 export const logos: Record<string, Logo> = {
+  // Partners in the video panel on the Partners page, from their own websites. They are not integrations.
+  'Allied Digital': { file: 'Partners/allied-digital.webp', width: 800, height: 451, ink: 'dark', art: [168, 48, 465, 356] },
+  'Capital Softs': { file: 'Partners/capital-softs.png', width: 220, height: 115, ink: 'dark', art: [0, 27, 220, 61] },
+  eTransit: { file: 'Partners/etransit.png', width: 413, height: 120, ink: 'dark' },
+  Mivanta: { file: 'Partners/mivanta-white.svg', width: 240, height: 80, ink: 'light' },
+
   Ajax: { file: 'IDS/ajax logo.jpg', width: 1200, height: 630, ink: 'light', art: [403, 274, 394, 83] },
   Ambicam: { file: 'Cameras & NVRs/ambicam.png', width: 200, height: 200, ink: 'dark', art: [2, 23, 195, 154] },
   Axis: { file: 'Cameras & NVRs/Axis Communication.webp', width: 770, height: 421, ink: 'light', art: [22, 79, 721, 260] },

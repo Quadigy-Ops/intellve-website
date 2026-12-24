@@ -162,7 +162,7 @@ const sections: LegalSection[] = [
         </p>
         <p>
           Our <TextLink href="/platform/monitoringhub">MonitoringHub page</TextLink> plays a film from YouTube, and our{' '}
-          <TextLink href="/partners">Partners page</TextLink> plays a partner’s video when you choose one. Both use YouTube’s privacy-enhanced mode. When a video loads,
+          <TextLink href="/partners">Partners page</TextLink> plays videos of our partners. Both use YouTube’s privacy-enhanced mode and load as you scroll to them. When a video loads,
           YouTube, which is part of Google, receives your IP address and browser details and may store information in your browser.{' '}
           <TextLink href="https://policies.google.com/privacy">Google’s Privacy Policy</TextLink> explains how it uses them.
         </p>

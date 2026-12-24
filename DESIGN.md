@@ -156,6 +156,7 @@ Precision controls, not candy: small corners, a hard 1px light along the top edg
 - `TextLink`: `inline` (cyan, underlined) inside a sentence; `quiet` (muted, cyan on hover) in menus, footer, sitemap and contact details. Without an `href` it is a button, for a small action such as "Clear all".
 - `IconButton`: a round 44px control with one icon. Always named with `aria-label` or sr-only text.
 - `LinkedInLink`: a profile on LinkedIn, as LinkedIn's own mark in a 46px square with 12px corners. In the footer for the company and on About for each person.
+- `YouTubeLink`: a video on YouTube, as a 12px line over YouTube's own logo. Beside the partners' videos.
 - `ConsoleButton`: the control inside a playable illustration, flatter than a CTA. `key` is a small labelled button, `tile` a picture or cell, `line` a borderless row. `act` is the one cyan step that sends something. Never outside one.
 - Choosing between views: `FilterPills`, `ExplorerTabs` or `GlideList`. Each marks its choice with one highlight that glides (`layoutId` and `spring`). Hover never looks the same as selected.
 - **Carousel** (`src/components/site/carousel.tsx`): the industry cards on Home, and on phones the Hub cards on Home and MonitoringHub (`GlideCarousel` there). `useCarousel` moves on one card every 4 seconds while on screen and goes back to the first after the last. It waits under the mouse or keyboard focus, and stops when a card is touched or an arrow is used. `CarouselControls` has the arrows and the pause button WCAG 2.2.2 asks for. Under reduced motion it never moves by itself.
@@ -232,10 +233,12 @@ One idea runs through it: attention brings colour. A photograph rests in the sit
 
 `VideoPlayer` (`src/components/site/video-player.tsx`) plays every YouTube video on the site. The controls are ours, under the picture, because YouTube's bring "More videos" with them. Never let the pointer or keyboard reach the YouTube player, and don't load YouTube's own script: it sets tracking cookies the privacy policy says the site doesn't use.
 
-- **`loops`** (the MonitoringHub film): plays muted while it is on screen, round and round, until the visitor pauses it. Under reduced motion it waits for Play.
-- **Without it** (partners' videos): only a poster until someone presses Play, and nothing is asked of YouTube before that. Then it plays once, with sound, and goes back to the poster. A browser that refuses sound gets it muted, with the sound button showing so.
-- **`PartnerVoices`** (Partners, "Hear It From Our Partners."): one player and the list of everyone who can be played in it. Resting faces are `toned`, the chosen one is in colour. A click plays; pointing only changes the poster, and never while a video is playing. From `xl` the list is a column beside the player, below that a strip under it. To add a partner, add an entry to `voices` and two pictures to `public/partners`: a 1280 x 720 frame without captions on it, and a 160px square of the face.
-- Our player cuts off YouTube's subtitles, so each partner's video also links to YouTube.
+- It plays muted while at least half of it is on screen, pauses when it is scrolled away, and picks up again on return unless the visitor paused it. Under reduced motion it waits for Play.
+- **Without `onEnd`** (the MonitoringHub film) it goes round and round.
+- **With `onEnd`** (partners' videos) the next one follows in the same player, with the sound as the visitor left it. Browsers only let a video start by itself muted, so "Turn sound on" sits on the picture until the visitor has chosen; a click anywhere on the picture does the same. If a browser refuses sound, the video goes on muted. YouTube reports a video it could not play as "ended", so an end only counts near the end.
+- **`PartnerVoices`** (Partners, "Hear It From Our Partners."): one player and the list of everyone who can be played in it, sorted by company. After the last comes the first. Resting faces are `toned`, the chosen one is in colour. A click plays with sound. Pointing does nothing here, unlike other lists, because it would cut off whoever is talking. From `xl` the list is a column beside the player, below that a strip under it. To add a partner, add an entry to `voices`, a logo to `brands.ts` and two pictures to `public/partners`: a 1280 x 720 frame without captions on it, and a 160px square of the face.
+- Our player cuts off YouTube's subtitles, so each partner's video also has a `YouTubeLink`: a 12px line over YouTube's own logo, at the side of the description. Never recolour that logo or set it under 20px tall.
+- Chrome's device simulator draws every embedded page at the wrong size when the simulated screen is sharper or softer than the computer's. The player makes up for a sharper one. Real phones and tablets are not affected.
 
 ### Menus
 

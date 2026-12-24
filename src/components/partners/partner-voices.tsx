@@ -3,21 +3,23 @@
 import { motion } from 'motion/react'
 import Image from 'next/image'
 import { Tabs } from 'radix-ui'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 
 import { pointerFocus } from '@/components/home/explorer-tabs'
-import { VideoPlayer } from '@/components/site/video-player'
-import { ActionLinkCta } from '@/components/ui/intellve-ui'
+import { BrandTile } from '@/components/integrations/brand-tile'
+import { VideoPlayer, type VideoPlayerHandle } from '@/components/site/video-player'
+import { YouTubeLink } from '@/components/ui/intellve-ui'
 import { spring, swap } from '@/lib/motion-presets'
-import { useHoverIntent } from '@/lib/use-hover-intent'
 import { cn } from '@/lib/utils'
 
-// The client's YouTube playlist "The Intellve Partner Ecosystem", in its order. Names, titles and companies are as captioned
+// The client's YouTube playlist "The Intellve Partner Ecosystem", sorted by company. Names, titles and companies are as captioned
 // in the videos, which differ here and there from the YouTube titles. `about` says what the person talks about; nobody is quoted.
 // `slug` names two pictures in public/partners: a frame of the video, and a 160px square of the face (`-face`).
+// `logo` is a name in src/components/integrations/brands.ts.
 const voices = [
   {
     slug: 'etransit',
+    logo: 'eTransit',
     video: 'kuCiPYRKkbk',
     length: 110,
     name: 'Jay Dipesh Dasadia',
@@ -27,6 +29,7 @@ const voices = [
   },
   {
     slug: 'gallagher',
+    logo: 'Gallagher',
     video: 'jnmlINL-jwA',
     length: 113,
     name: 'Harish Mani Mishra',
@@ -36,6 +39,7 @@ const voices = [
   },
   {
     slug: 'dahua',
+    logo: 'Dahua',
     video: 'uF7ibGXhnsE',
     length: 130,
     name: 'Lucas Wong',
@@ -45,6 +49,7 @@ const voices = [
   },
   {
     slug: 'capital-softs',
+    logo: 'Capital Softs',
     video: 'qZaJd6tPFmI',
     length: 72,
     name: 'Mohit Agarwal',
@@ -54,6 +59,7 @@ const voices = [
   },
   {
     slug: 'luxriot',
+    logo: 'Luxriot',
     video: '50qpigsoHWQ',
     length: 192,
     name: 'Sandesh Kaup',
@@ -63,6 +69,7 @@ const voices = [
   },
   {
     slug: 'texecom',
+    logo: 'Texecom',
     video: 'TSwE8MTilYU',
     length: 165,
     name: 'Sanskriti Dixit',
@@ -72,6 +79,7 @@ const voices = [
   },
   {
     slug: 'mivanta',
+    logo: 'Mivanta',
     video: 'MQgRaEA0lgs',
     length: 116,
     name: 'Shivaram Rampelli',
@@ -81,6 +89,7 @@ const voices = [
   },
   {
     slug: 'allied-digital',
+    logo: 'Allied Digital',
     video: 'dCyn3S8EH8c',
     length: 91,
     name: 'Parmeshwaran Iyer',
@@ -88,52 +97,54 @@ const voices = [
     company: 'Allied Digital',
     about: 'How governments check uptime on safe-city projects, and base payments on it.',
   },
-] as const
+].sort((a, b) => a.company.localeCompare(b.company, 'en'))
 
 const minutes = (seconds: number) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`
 
 /**
- * Partners on video: one player, and everyone who can be played in it. A click plays that person. Pointing only changes the
- * picture, and only while nothing is playing. The list is a strip under the player until `xl`, then a column beside it.
+ * Partners on video: one player, and everyone who can be played in it. It starts by itself, muted, when it comes into view, and
+ * goes on to the next partner when one has finished. A click plays that person, with sound; pointing does nothing, because it
+ * would cut off whoever is talking. The list is a strip under the player until `xl`, then a column beside it.
  */
 export function PartnerVoices() {
-  const [value, setValue] = useState<string>(voices[0].slug)
-  const [open, setOpen] = useState(false)
-  const hover = useHoverIntent('left')
-  const { slug, video, length, name, company } = voices.find((voice) => voice.slug === value)!
+  const [value, setValue] = useState(voices[0].slug)
+  const player = useRef<VideoPlayerHandle>(null)
+  const strip = useRef<HTMLDivElement>(null)
+  const active = voices.findIndex(({ slug }) => slug === value)
+  const { slug, video, length, name, company } = voices[active]
+
+  const show = (next: string) => {
+    setValue(next)
+    // Bring a half-hidden card into the strip without moving the page.
+    const card = strip.current?.querySelector<HTMLElement>(`[data-voice="${next}"]`)
+    if (strip.current && card) strip.current.scrollTo({ left: card.offsetLeft - (strip.current.clientWidth - card.offsetWidth) / 2, behavior: 'smooth' })
+  }
 
   return (
     // Arrow keys move along the list without stopping the video; Enter plays.
-    <Tabs.Root value={value} onValueChange={setValue} orientation="vertical" activationMode="manual" className="grid overflow-hidden rounded-lg border border-border bg-card xl:grid-cols-[1.75fr_1fr] xl:grid-rows-[auto_1fr]">
+    <Tabs.Root value={value} onValueChange={show} orientation="vertical" activationMode="manual" className="grid overflow-hidden rounded-lg border border-border bg-card xl:grid-cols-[1.75fr_1fr] xl:grid-rows-[auto_1fr]">
       <div className="min-w-0 p-3">
         <VideoPlayer
-          key={slug}
+          ref={player}
           video={video}
           length={length}
           title={`${name}, ${company}`}
           poster={`/partners/${slug}.webp`}
           sizes="(min-width: 80rem) 58vw, 100vw"
-          open={open}
-          onOpenChange={setOpen}
+          onEnd={() => show(voices[(active + 1) % voices.length].slug)}
         />
       </div>
 
-      <motion.div layoutScroll className="relative min-w-0 overflow-x-auto border-y border-border [scrollbar-width:none] xl:row-span-2 xl:border-y-0 xl:border-l">
+      <motion.div ref={strip} layoutScroll className="relative min-w-0 overflow-x-auto border-y border-border [scrollbar-width:none] xl:row-span-2 xl:border-y-0 xl:border-l">
         <Tabs.List aria-label="Partner videos" {...pointerFocus} className="group/list flex h-full w-max divide-x divide-border xl:w-full xl:flex-col xl:divide-x-0 xl:divide-y">
           {voices.map((voice) => {
             const on = voice.slug === value
-            const point = hover(() => !open && setValue(voice.slug))
             return (
               <Tabs.Trigger
                 key={voice.slug}
                 value={voice.slug}
-                {...point}
-                onClick={(event) => {
-                  point.onClick()
-                  setOpen(true)
-                  // Brings a half-hidden card into the strip without moving the page.
-                  event.currentTarget.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' })
-                }}
+                data-voice={voice.slug}
+                onClick={() => player.current?.playWithSound()}
                 className="group/voice relative isolate flex w-72 shrink-0 cursor-pointer items-center gap-3 px-3.5 py-3 text-left transition-colors outline-none hover:bg-raised/60 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset group-data-[pointer]/list:focus-visible:ring-0 xl:w-full xl:flex-1 xl:gap-4 xl:px-5"
               >
                 {on && <motion.span layoutId="voice-light" aria-hidden transition={spring} className="absolute inset-0 -z-10 border-l-2 border-primary bg-linear-to-r from-primary/10 to-transparent" />}
@@ -158,21 +169,20 @@ export function PartnerVoices() {
                 initial={false}
                 animate={on ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
                 transition={on ? swap : { duration: 0 }}
-                className="grid gap-x-10 gap-y-4 p-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:p-7"
+                className="grid grid-cols-[auto_1fr] items-start gap-5 p-6 md:grid-cols-[auto_1fr_auto] lg:gap-7 lg:p-7"
               >
-                <div>
+                <BrandTile compact name={voice.logo} alt="" className="w-[7.25rem]" />
+                <div className="max-md:order-last max-md:col-span-2">
                   <h3 className="text-h3">{voice.name}</h3>
                   <p className="mt-1 text-base text-pretty text-muted-foreground">
                     {voice.role}, {voice.company}
                   </p>
+                  <p className="mt-3 max-w-[56ch] text-pretty">{voice.about}</p>
                 </div>
-                <div>
-                  <p className="max-w-[56ch] text-pretty">{voice.about}</p>
-                  {/* Our player leaves out YouTube's automatic subtitles, so whoever needs them can watch there. */}
-                  <ActionLinkCta href={`https://www.youtube.com/watch?v=${voice.video}`} target="_blank" rel="noreferrer" onClick={() => setOpen(false)} className="mt-3">
-                    Watch With Subtitles on YouTube
-                  </ActionLinkCta>
-                </div>
+                {/* Our player leaves out YouTube's automatic subtitles, so whoever needs them can watch there. */}
+                <YouTubeLink video={voice.video} onClick={() => player.current?.pause()} className="justify-self-end">
+                  Watch with subtitles on
+                </YouTubeLink>
               </motion.div>
             </Tabs.Content>
           )

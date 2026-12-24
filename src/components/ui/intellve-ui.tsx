@@ -2,6 +2,7 @@
 
 import { ArrowRight, ChevronDown, ChevronRight, Download } from 'lucide-react'
 import { motion, type HTMLMotionProps } from 'motion/react'
+import Image from 'next/image'
 import Link from 'next/link'
 
 import { buttonVariants } from '@/components/ui/button'
@@ -200,6 +201,23 @@ export function LinkedInLink({ href, name, className }: { href: string; name: st
       <svg aria-hidden viewBox="0 0 24 24" fill="currentColor" className="size-6 p-0.5">
         <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.128 2.062 2.062 0 0 1 0 4.128zm1.782 13.019H3.555V9h3.564v11.452z" />
       </svg>
+    </a>
+  )
+}
+
+/** A video on YouTube, as a small line over YouTube's own logo. `children` is the line, up to the word "YouTube". Opens in a new tab. */
+export function YouTubeLink({ video, children, className, ...props }: { video: string; children: string } & Omit<React.ComponentProps<'a'>, 'href' | 'children'>) {
+  return (
+    <a
+      {...props}
+      href={`https://www.youtube.com/watch?v=${video}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`${children} YouTube (opens in a new tab)`}
+      className={cn('flex w-fit flex-col items-end gap-1.5 rounded-sm py-0.5 text-xs whitespace-nowrap text-muted-foreground outline-offset-4 transition-colors duration-200 hover:text-primary', className)}
+    >
+      {children}
+      <Image src="/brand/youtube.svg" alt="" width={93} height={20} />
     </a>
   )
 }

@@ -191,7 +191,6 @@ export default function MonitoringHubPage() {
         <div className={cn(card, 'mt-10 grid overflow-hidden lg:grid-cols-[1.27fr_1fr]')}>
           <div className="p-3 lg:self-center">
             <VideoPlayer
-              loops
               video="Sh2W72a1PhQ"
               title="MonitoringHub introduction film"
               poster="/monitoringhub/film-poster.jpg"
