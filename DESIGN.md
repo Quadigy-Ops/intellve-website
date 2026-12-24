@@ -233,6 +233,12 @@ On phones, Platform shows what belongs to what: MonitoringHub heads a panel on `
 - Up to tablets the form comes straight after the introduction. On desktop "What Happens Next" stays beside it on the way down.
 - An error goes away as soon as its field is changed.
 
+### Legal pages
+
+- `LegalPage` (`src/components/site/legal-page.tsx`) sets Privacy and Terms: numbered sections at 68ch, a contents list that stays beside them on desktop and folds into "On this page" up to tablets, and the company details at the end.
+- CIN, registered office and the contact person come from `site-config.ts`. An empty one stays hidden here and in the footer, so no placeholder is ever shown.
+- Privacy describes what the site really does. Change it in the same commit as any new form field, tracker, embed or service provider.
+
 ### Links to pages that don't exist yet
 
 Wrap them in `isLive(href)` from `navigation.ts`. They stay hidden until the route joins `liveRoutes`, and then come back everywhere at once. The header, footer and sitemap do this already.

@@ -84,6 +84,9 @@ export function SiteFooter() {
                   {line}
                 </span>
               ))}
+              {siteConfig.registeredOffice && <span className="mt-2 block">Registered office: {siteConfig.registeredOffice}</span>}
+              {siteConfig.cin && <span className="mt-2 block">CIN: {siteConfig.cin}</span>}
+              {siteConfig.grievanceContact && <span className="block">Queries and grievances: {siteConfig.grievanceContact}</span>}
             </p>
           </address>
           <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">

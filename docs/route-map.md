@@ -57,8 +57,8 @@ Integrations anchors: `#cctv-vms`, `#access-control`, `#fire-alarm`, `#intrusion
 | 31 | About Us (`#leaders`, `#careers`) | `/about` | Deferred |
 | 32 | Contact Us | `/contact` | ✅ |
 | 33 | Request a Demo | `/request-a-demo` | ✅ (Contact draft) |
-| 34 | Privacy Policy | `/privacy-policy` | Template, needs legal review |
-| 35 | Terms & Conditions | `/terms` | Template, needs legal review |
+| 34 | Privacy Policy | `/privacy-policy` | ✅ Drafted from what the site collects, needs legal review |
+| 35 | Terms & Conditions | `/terms` | ✅ Drafted, needs legal review |
 | 36 | HTML Sitemap | `/sitemap` | Generated from routes |
 | 37 | 404 | `not-found` | ⛔ (short, can be drafted) |
 

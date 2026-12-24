@@ -1,100 +1,246 @@
 import type { Metadata } from 'next'
 
 import { LegalPage, type LegalSection } from '@/components/site/legal-page'
+import { TextLink } from '@/components/ui/intellve-ui'
 
-// Template text. Needs review by Intellve's legal adviser before launch.
+// Drafted from what the site does today. Needs review by Intellve's legal adviser before launch.
+// Update it whenever a form, a tracker, an embed or a service provider changes.
 export const metadata: Metadata = {
   title: 'Privacy Policy',
+  description: 'What personal data Intellve Solutions collects through intellve.com, why, who sees it, how long it is kept and the rights you have over it.',
   alternates: { canonical: '/privacy-policy' },
 }
 
 const sections: LegalSection[] = [
   {
+    title: 'Who we are',
+    body: (
+      <>
+        <p>
+          Intellve Solutions Pvt. Ltd. (“Intellve”, “we” or “us”) runs intellve.com and decides how the personal data described here is used. India’s Digital Personal
+          Data Protection Act, 2023 (the “DPDP Act”) calls this role a data fiduciary.
+        </p>
+        <p>
+          The DPDP Act is coming into force in stages. Until it applies in full, we also follow the Information Technology Act, 2000 and its 2011 rules on sensitive
+          personal data.
+        </p>
+      </>
+    ),
+  },
+  {
     title: 'What this policy covers',
-    body: [
-      'This policy covers the personal data Intellve Solutions collects through intellve.com, and through enquiries you send us.',
-      'It does not cover video, alarm, access or other data processed inside a customer’s MonitoringHub deployment. There the customer decides why and how the data is used, and our agreement with that customer applies. If your question is about such data, contact the organisation that operates the site.',
-    ],
+    body: (
+      <>
+        <p>This policy covers personal data you give us through this website, by email or by phone, and the technical data recorded when you visit.</p>
+        <p>
+          It does not cover footage or other data in the systems we supply to customers. The next section explains that.
+        </p>
+      </>
+    ),
+  },
+  {
+    title: 'Footage and data in customers’ systems',
+    body: (
+      <>
+        <p>
+          Our customers use MonitoringHub to run their own cameras, alarms and access control. Each customer decides why footage and data are collected, who can see
+          them and how long they are kept. The customer is the data fiduciary for them.
+        </p>
+        <p>
+          Where we handle this data for a customer, for example when we host or support its system, we act on that customer’s instructions and under our agreement with
+          it.
+        </p>
+        <p>If you were recorded at a site that uses MonitoringHub and have a question or request about the footage, please contact the organisation that runs the site.</p>
+      </>
+    ),
   },
   {
     title: 'What we collect',
-    body: [
-      [
-        'Details you give us: name, work email, phone, company, role, industry, number of sites, equipment brands, product interests and your message.',
-        'Technical data our hosting provider records when you visit, such as IP address, browser type, pages requested and time of request.',
-      ],
-      'Please do not send us sensitive personal data, or footage of identifiable people, through website forms.',
-    ],
+    body: (
+      <>
+        <h3>Details you give us</h3>
+        <ul>
+          <li>
+            <strong>Contact details:</strong> your name, email, company and, if you give it, phone number.
+          </li>
+          <li>
+            <strong>Demo and sales enquiries:</strong> your role, industry, number of sites, camera and alarm brands, and the Hubs you are interested in.
+          </li>
+          <li>
+            <strong>Partner applications:</strong> the type of partnership and your country.
+          </li>
+          <li>
+            <strong>Integration requests:</strong> the system, brand, model, firmware and number of devices.
+          </li>
+          <li>
+            <strong>Job applications:</strong> what you tell us about yourself, and any CV you send us.
+          </li>
+          <li>
+            <strong>Messages:</strong> anything else you write to us.
+          </li>
+        </ul>
+        <h3>Details recorded when you visit</h3>
+        <p>Our hosting provider records technical data such as your IP address, browser type, the pages you request and the time.</p>
+        <h3>What not to send</h3>
+        <p>
+          Our forms do not ask for sensitive personal data such as passwords, financial or health information, or biometrics. Please do not send these, or footage of
+          people who can be identified.
+        </p>
+      </>
+    ),
   },
   {
     title: 'Why we use it',
-    body: [
-      [
-        'To respond to your enquiry and arrange a demo.',
-        'To prepare proposals and manage our relationship with you.',
-        'To keep the website secure and working.',
-        'To meet legal obligations.',
-      ],
-      'We process the details you submit on the basis of your consent, given when you send them, and where the law otherwise permits, including under the Digital Personal Data Protection Act, 2023. We do not sell personal data.',
-    ],
+    body: (
+      <>
+        <ul>
+          <li>To answer your enquiry, arrange a demo or prepare a proposal.</li>
+          <li>To assess a partner application, integration request or job application.</li>
+          <li>To support customers and partners, and manage our relationship with them.</li>
+          <li>To keep the website secure and block spam.</li>
+          <li>To meet our legal obligations and handle disputes.</li>
+        </ul>
+        <p>
+          You choose to give us these details, and we use them for the purpose you gave them for. We ask for your consent where the law requires it. If the law where you
+          live needs another legal basis, such as the EU’s General Data Protection Regulation (GDPR), we rely on our legitimate interest in answering business enquiries
+          and running a secure website, on steps you ask us to take before a contract, or on a legal obligation.
+        </p>
+        <p>We do not sell personal data. Sending us a form does not add you to a mailing list, and this website makes no automated decisions about you.</p>
+      </>
+    ),
   },
   {
     title: 'Who we share it with',
-    body: [
-      'We share personal data only with service providers that host and run our website and business systems, with professional advisers, and with authorities where the law requires it. Some providers may store data outside India, subject to applicable law.',
-    ],
+    body: (
+      <>
+        <p>We share personal data only with:</p>
+        <ul>
+          <li>
+            <strong>Service providers</strong> that host this website, store its data, deliver our email or help us build and run the site.
+          </li>
+          <li>
+            <strong>Professional advisers,</strong> such as lawyers and auditors, where they need it.
+          </li>
+          <li>
+            <strong>Courts, regulators and other authorities,</strong> where the law requires it.
+          </li>
+          <li>
+            <strong>A buyer or successor,</strong> if all or part of our business is sold or reorganised.
+          </li>
+        </ul>
+        <p>Service providers may use the data only to do their work for us.</p>
+      </>
+    ),
+  },
+  {
+    title: 'Where it is stored',
+    body: (
+      <p>
+        Some of our service providers may store or process personal data outside India. We allow this only as Indian law permits, and we remain responsible for the data.
+      </p>
+    ),
   },
   {
     title: 'How long we keep it',
-    body: [
-      'We keep enquiry details for as long as needed to respond and to manage any business relationship that follows, and longer only where the law requires. We then delete or anonymise them.',
-    ],
+    body: (
+      <>
+        <p>
+          We keep your details for as long as we need them to deal with your enquiry or application and any business relationship that follows, and for any longer period
+          the law requires. We then delete them or remove whatever identifies you.
+        </p>
+        <p>You can ask us to delete your details sooner.</p>
+      </>
+    ),
   },
   {
-    title: 'Cookies',
-    body: [
-      'This website does not set advertising or analytics cookies. If that changes, we will update this policy and ask for consent where required.',
-    ],
+    title: 'Cookies, videos and links',
+    body: (
+      <>
+        <p>
+          The public pages of this website set no cookies and use no analytics or advertising trackers. If that changes, we will update this policy and ask for your
+          consent where the law requires it.
+        </p>
+        <p>
+          Our <TextLink href="/platform/monitoringhub">MonitoringHub page</TextLink> plays a film from YouTube, in its privacy-enhanced mode. When the film loads,
+          YouTube, which is part of Google, receives your IP address and browser details and may store information in your browser.{' '}
+          <TextLink href="https://policies.google.com/privacy">Google’s Privacy Policy</TextLink> explains how it uses them.
+        </p>
+        <p>Links to other websites, such as Google Maps and LinkedIn, lead to services with their own privacy policies.</p>
+      </>
+    ),
   },
   {
-    title: 'Security',
-    body: [
-      'We use reasonable technical and organisational safeguards to protect personal data. No method of transmission or storage is completely secure.',
-    ],
+    title: 'How we protect it',
+    body: (
+      <>
+        <p>
+          We use reasonable technical and organisational safeguards. Data you send through this website travels over an encrypted connection, and the enquiries it
+          stores can be opened only with a staff login. Intellve is certified to ISO 27001, the international standard for information security management.
+        </p>
+        <p>
+          No website or storage system is completely secure. If a breach affects your personal data, we will inform you and the authorities as the law requires.
+        </p>
+      </>
+    ),
   },
   {
     title: 'Your rights',
-    body: [
-      'Subject to applicable law, you can:',
-      [
-        'Ask what personal data we hold about you and how we use it.',
-        'Ask us to correct, complete or erase it.',
-        'Withdraw your consent at any time.',
-        'Nominate someone to exercise your rights if you die or are incapacitated.',
-        'Raise a grievance with us, and complain to the Data Protection Board of India if it is not resolved.',
-      ],
-      'To use any of these rights, write to us using the details below.',
-    ],
+    body: (
+      <>
+        <p>Subject to the law that applies to you, you can ask us to:</p>
+        <ul>
+          <li>Tell you what personal data we hold about you, how we use it and who we have shared it with.</li>
+          <li>Correct, complete or update it.</li>
+          <li>Erase it, unless the law requires us to keep it.</li>
+          <li>Stop using it, by withdrawing your consent. This does not affect anything we did before you withdrew it.</li>
+          <li>Record someone you nominate to use your rights if you die or cannot act for yourself.</li>
+        </ul>
+        <p>
+          If you live outside India, your local law may give you other rights, such as objecting to how we use your data or receiving a copy to take elsewhere. We will
+          respect the rights that apply to you.
+        </p>
+        <p>To use any of these rights, email us with “Privacy” in the subject line. We may ask you to confirm who you are first.</p>
+      </>
+    ),
   },
   {
     title: 'Children',
-    body: [
-      'This website is for business users. We do not knowingly collect personal data from anyone under 18.',
-    ],
+    body: (
+      <p>
+        This website is for business users. We do not knowingly collect personal data from anyone under 18. If you think a child has sent us their details, tell us and we
+        will delete them.
+      </p>
+    ),
   },
   {
-    title: 'Changes',
-    body: ['We may update this policy. The date at the top shows the latest version.'],
+    title: 'Changes to this policy',
+    body: <p>We may update this policy when our website, our services or the law changes. The date at the top shows the latest version.</p>,
   },
 ]
+
+const contact: LegalSection = {
+  title: 'Questions and grievances',
+  body: (
+    <>
+      <p>
+        Write to us with any question or complaint about how we handle your personal data. We will answer a complaint within one month of receiving it. If you are not
+        satisfied, you can complain to the Data Protection Board of India, as the DPDP Act provides, or to the data protection authority where you live.
+      </p>
+      <p>
+        Our <TextLink href="/terms">Terms & Conditions</TextLink> cover your use of this website.
+      </p>
+    </>
+  ),
+}
 
 export default function PrivacyPolicyPage() {
   return (
     <LegalPage
       title="Privacy Policy"
-      updated="22 December 2026"
-      intro="This page explains what personal data we collect through this website, why, and what you can ask us to do with it."
+      updated="24 December 2026"
+      intro="This policy explains what personal data we collect through this website, why we collect it, who sees it and what you can ask us to do with it."
       sections={sections}
+      contact={contact}
     />
   )
 }

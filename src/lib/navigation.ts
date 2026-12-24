@@ -49,9 +49,9 @@ export const roles: NavItem[] = [
 
 export const navGroups: { title: string; links: NavLink[] }[] = [
   { title: 'Platform', links: platformLinks },
-  { title: 'The Hubs', links: hubs },
-  { title: 'Industries', links: industries },
-  { title: 'Roles', links: roles },
+  { title: 'Hubs', links: hubs },
+  { title: 'Industries', links: [{ label: 'Solutions by Industry', href: '/solutions/industries' }, ...industries] },
+  { title: 'Roles', links: [{ label: 'Solutions by Role', href: '/solutions/roles' }, ...roles] },
 ]
 
 export const legalLinks: NavLink[] = [

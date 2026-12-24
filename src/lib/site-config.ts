@@ -15,6 +15,12 @@ export const siteConfig = {
     'Off Tilak Road, Derasar Lane, Ghatkopar East',
     'Mumbai 400077, India',
   ],
+  // Still to come from the client. A company website must show all three (Companies (Incorporation) Rules, 2014, rule 26).
+  // Each appears on the legal pages and in the footer once filled in. Leave it empty rather than guess.
+  cin: '' as string,
+  registeredOffice: '' as string,
+  /** The person who answers queries and grievances. */
+  grievanceContact: '' as string,
   brochure: {
     href: '/downloads/MonitoringHub%20Brochure%202026.pdf',
     size: '2.7 MB',
