@@ -50,7 +50,10 @@ export type IndustryPage = {
   }
   /** Brands: names from the client's integration directory only. */
   compatibility: { title: string; text: string; items: readonly { title: string; text: string; brands: readonly string[] }[] }
-  /** "Open by design" stands in for the drafts' "Certified" item: the certification marks follow a section later. Words: the IT / Facilities and MonitoringHub drafts. */
+  /**
+   * "Open by design" stands in for the drafts' "Certified" item: the certification marks follow a section later. Words: the IT / Facilities and MonitoringHub drafts.
+   * `compliance` says MonitoringHub "helps" or "supports", never that it makes anyone compliant. It names the DPDP Act on the pages where that law matters most.
+   */
   why: { title: string; text: string; items: readonly Pair[]; compliance: string }
   faqs: readonly (readonly [question: string, answer: string])[]
   closing: { title: string; text: string }

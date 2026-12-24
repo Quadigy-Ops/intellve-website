@@ -154,7 +154,7 @@ export const banking: IndustryPage = {
       ['Secure access', 'Encrypted credentials, one session per user and account lockout.'],
       ['Deploy your way', 'On-premises, private cloud, software as a service (SaaS) or hybrid, to meet data-residency rules.'],
     ],
-    compliance: 'MonitoringHub helps banks show the controls that Reserve Bank of India (RBI) and Indian Banks’ Association (IBA) security guidelines expect: cameras recording, alarms handled, footage kept.',
+    compliance: 'MonitoringHub helps banks show the controls that Reserve Bank of India (RBI) and Indian Banks’ Association (IBA) security guidelines expect: cameras recording, alarms handled, footage kept. It also helps you protect footage of customers and staff under the Digital Personal Data Protection (DPDP) Act, by limiting who can see it.',
   },
   faqs: [
     ['Do we need to replace our branch cameras and panels?', 'No. MonitoringHub connects to the equipment you already have, from leading brands.'],

@@ -93,7 +93,7 @@ export function WhyIntellve({ title, text, items, compliance }: IndustryPage['wh
           })}
         </GlideList>
         <div className="space-y-3 border-t border-border bg-raised px-6 py-5 lg:px-7">
-          <p className="text-pretty">{compliance}</p>
+          <p className="max-w-[75ch] text-pretty">{compliance}</p>
           <CertificationLine />
         </div>
       </div>

@@ -238,6 +238,7 @@ On phones, Platform shows what belongs to what: MonitoringHub heads a panel on `
 - `LegalPage` (`src/components/site/legal-page.tsx`) sets Privacy and Terms: numbered sections at 68ch, a contents list that stays beside them on desktop and folds into "On this page" up to tablets, and the company details at the end.
 - CIN, registered office and the contact person come from `site-config.ts`. An empty one stays hidden here and in the footer, so no placeholder is ever shown.
 - Privacy describes what the site really does. Change it in the same commit as any new form field, tracker, embed or service provider.
+- The DPDP Act is named in the "Why Intellve" panel only where that law matters most: VaultHub, IT / Facilities Lead, Banking, Healthcare, Education, and Hospitality & Retail. MonitoringHub answers it in Quick Answers. Say that MonitoringHub "helps" or "supports", never that it is or makes anyone compliant.
 
 ### Links to pages that don't exist yet
 

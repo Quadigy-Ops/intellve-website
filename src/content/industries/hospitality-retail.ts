@@ -164,7 +164,7 @@ export const hospitality: IndustryPage = {
       ['Secure access', 'Signed session tokens, encrypted credentials, one session per user and account lockout.'],
       ['Deploy your way', 'On-premises, private cloud, software as a service (SaaS) or hybrid, with mobile access.'],
     ],
-    compliance: 'MonitoringHub helps you show insurers, auditors and brand teams that every location was watched and every incident handled.',
+    compliance: 'MonitoringHub helps you show insurers, auditors and brand teams that every location was watched and every incident handled. It also supports your duties under the Digital Personal Data Protection (DPDP) Act, by keeping footage of guests and shoppers to the teams that need it.',
   },
   faqs: [
     ['Do we need to replace the cameras at our stores or hotels?', 'No. MonitoringHub connects to the cameras and recorders you already have, from leading brands.'],

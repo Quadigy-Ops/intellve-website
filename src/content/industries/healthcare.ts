@@ -164,7 +164,7 @@ export const healthcare: IndustryPage = {
       ['Secure access', 'Signed session tokens, encrypted credentials, one session per user and account lockout.'],
       ['Deploy your way', 'On-premises, private cloud, software as a service (SaaS) or hybrid, with mobile access.'],
     ],
-    compliance: 'MonitoringHub helps you show inspectors and accreditation bodies that restricted areas were secured and every incident was handled.',
+    compliance: 'MonitoringHub helps you show inspectors and accreditation bodies that restricted areas were secured and every incident was handled. Footage of patients and visitors is personal data under the Digital Personal Data Protection (DPDP) Act, and you choose which users can see each camera.',
   },
   faqs: [
     ['Do we need to replace the cameras in our hospitals?', 'No. MonitoringHub connects to the cameras and recorders you already have, from leading brands.'],

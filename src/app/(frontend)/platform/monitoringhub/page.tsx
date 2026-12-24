@@ -99,6 +99,7 @@ const faqs = [
   ['Are you On-premises, private cloud, or SaaS?', 'Whichever fits your IT policy. All three are supported, with no specific conditions beyond meeting the environment’s requirements.'],
   ['Is there a limit to how many cameras or sites we can add?', 'No, as long as your server capacity and bandwidth can support it.'],
   ['Can we try it before committing?', 'Yes, a free trial is available on the SaaS version.'],
+  ['Does it help us follow the DPDP Act?', 'Yes. India’s Digital Personal Data Protection (DPDP) Act makes you responsible for footage that identifies people. MonitoringHub helps you protect it: you choose who sees each camera, audit logs record every command, and VaultHub keeps backups for the period you set.'],
   ['How is it licensed?', 'By individual Hub or as the full platform. Start small and license more as you add sites or capabilities.'],
 ] as const
 

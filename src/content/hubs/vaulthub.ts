@@ -92,7 +92,7 @@ export const vaultHub: HubPage = {
       ['Secure access', 'Signed session tokens, encrypted credentials, one session per user and account lockout.'],
       ['Storage you control', 'Backups stay in your own deployment, on-premises or in your private cloud.'],
     ],
-    compliance: 'MonitoringHub helps you show auditors and insurers that footage was kept for as long as your policy requires.',
+    compliance: 'MonitoringHub helps you show auditors and insurers that footage was kept for as long as your policy requires. The Digital Personal Data Protection (DPDP) Act also limits how long you can keep footage that identifies people, and retention set by site, zone or camera helps you apply that limit.',
   },
   faqs: [
     ['What happens if a recorder is stolen?', 'Footage that VaultHub has already backed up stays safe on your backup storage, so the evidence survives.'],

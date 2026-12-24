@@ -96,7 +96,7 @@ export const itFacilitiesLead: RolePage = {
       ['Secure access', 'Encrypted credentials and connections, one session per user and account lockout.'],
       ['Deploy your way', 'On-premises, private cloud, software as a service (SaaS) or hybrid, on Windows or Linux.'],
     ],
-    compliance: 'MonitoringHub helps IT teams show the controls that information security audits expect: access restricted, actions logged, devices accounted for.',
+    compliance: 'MonitoringHub helps IT teams show the controls that information security audits expect: access restricted, actions logged, devices accounted for. The same controls support the safeguards that the Digital Personal Data Protection (DPDP) Act asks for around footage that identifies people.',
   },
   faqs: [
     ['Do we need to replace our cameras and recorders?', 'No. MonitoringHub connects to the equipment you already have, from leading brands, through ONVIF or manufacturer toolkits.'],

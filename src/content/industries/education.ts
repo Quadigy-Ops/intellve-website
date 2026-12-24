@@ -159,7 +159,7 @@ export const education: IndustryPage = {
       ['Secure access', 'Signed session tokens, encrypted credentials, one session per user and account lockout.'],
       ['Deploy your way', 'On-premises, private cloud, software as a service (SaaS) or hybrid, with mobile access.'],
     ],
-    compliance: 'MonitoringHub helps you show parents, regulators and auditors that campus cameras are working, recording and watched.',
+    compliance: 'MonitoringHub helps you show parents, regulators and auditors that campus cameras are working, recording and watched. The Digital Personal Data Protection (DPDP) Act gives children’s data extra protection, and limiting each user to their own campus helps you provide it.',
   },
   faqs: [
     ['Do we need to replace the cameras at our campuses?', 'No. MonitoringHub connects to the cameras and recorders each campus already has, from leading brands.'],
