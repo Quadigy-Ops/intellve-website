@@ -151,8 +151,7 @@ export default function PartnersPage() {
 
         <h2 className="mt-20 text-h2 lg:mt-24">See Partner Integrations at Work.</h2>
         <p className="mt-5 max-w-[65ch] text-body-lg text-pretty text-muted-foreground">
-          Intellve built two-way integrations with Luxriot and Gallagher, and they meet on one alert. When a Gallagher door is forced, the Luxriot footage
-          opens with it, and the operator locks the door from there.
+          Two separate integrations, each working both ways. Your system stays as it is, and MonitoringHub works on top of it.
         </p>
         <PartnerIntegrations className="mt-10" />
         <p className="mt-5 text-sm">

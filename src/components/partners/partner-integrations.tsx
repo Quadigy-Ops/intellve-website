@@ -1,6 +1,6 @@
 'use client'
 
-import { ArrowLeft, ArrowRight, Check, DoorOpen, Lock } from 'lucide-react'
+import { DoorOpen, Lock, type LucideIcon, Play, ScanEye } from 'lucide-react'
 import { motion } from 'motion/react'
 import Image from 'next/image'
 
@@ -9,166 +9,151 @@ import { GlideItem, GlideList } from '@/components/site/glide'
 import { draw } from '@/lib/motion-presets'
 import { cn } from '@/lib/utils'
 
+const line = 'stroke-(--trace) transition-[stroke] duration-300'
+
+/** Three camera views. Something moves in the middle one. */
+const views = [
+  <path key="yard" d="M0 46H120M22 46V26H52V46M52 34H76V46M92 46V18M86 18H98" className={line} />,
+  <g key="motion">
+    <path d="M0 50H120" className={line} />
+    <path d="M42 46V30H66V46M66 35H75L80 41V46H42" className="stroke-primary" />
+    <circle cx={51} cy={47} r={3.5} className="fill-background stroke-primary" />
+    <circle cx={71} cy={47} r={3.5} className="fill-background stroke-primary" />
+    <path d="M32 28V21H39M83 21H90V28M90 49V56H83M39 56H32V49" className="stroke-primary" />
+  </g>,
+  <path key="corridor" d="M40 18H80V46H40ZM40 18L10 0M80 18L110 0M40 46L6 68M80 46L114 68" className={line} />,
+]
+
+const closed = (
+  <>
+    <path d="M0 60H120M44 60V14H76V60" className={line} />
+    <circle cx={70} cy={38} r={1.5} className="fill-(--trace) transition-[fill] duration-300" />
+    <path d="M86 32H92V42H86Z" className={line} />
+  </>
+)
+/** Three doors, each with its card reader. The middle one is open. */
+const doors = [
+  closed,
+  <g key="open">
+    <path d="M0 60H120" className={line} />
+    <path d="M44 14H76V60H44Z" className="fill-primary/20 stroke-primary" />
+    <path d="M44 14L64 8V68L44 60Z" className="fill-background stroke-primary" />
+    <circle cx={59} cy={39} r={1.5} className="fill-primary" />
+    <path d="M86 32H92V42H86Z" className="stroke-primary" />
+  </g>,
+  closed,
+]
+
 // Source: the client's partner slides for Luxriot and Gallagher, October 2026. The headings are their own closing lines.
-type Side = { name: string; title: string; text: string; into: string; back: string; points: string[] }
-const luxriot: Side = {
-  name: 'Luxriot',
-  title: 'Luxriot records it.',
-  text: 'It stays your video system, with no change to how footage is recorded.',
-  into: 'Video, events and health',
-  back: 'Alerts and camera control',
-  points: [
-    'Live view, playback and camera control open on the alert.',
-    'Camera and recorder faults are flagged before anyone needs the footage.',
-    'Operators can also handle MonitoringHub alerts from inside Luxriot.',
-  ],
-}
-const gallagher: Side = {
-  name: 'Gallagher',
-  title: 'Gallagher secures the door.',
-  text: 'It stays your access control system, with no change to how doors are controlled on site.',
-  into: 'Door events',
-  back: 'Lock and unlock',
-  points: [
-    'Forced doors, doors held open, passback and unauthorised access all raise alerts.',
-    'Operators lock or unlock the door from the same alert.',
-    'Dashboards show which doors and sites raise the most alerts, and when.',
-  ],
-}
-const handled = {
-  title: 'MonitoringHub gets it handled.',
-  text: 'Every event from either system becomes an alert with a priority, an owner and steps to follow.',
-  points: [
-    'Each Gallagher door is linked to the cameras that cover it.',
-    'An alert left waiting escalates by email, SMS and WhatsApp.',
-    'Every action and command goes into an audit log that can’t be edited.',
-  ],
-}
+// These are two separate integrations: never draw or describe the two partners as connected to each other.
+type Integration = { name: string; does: string; text: string; into: string; back: string; alert: [LucideIcon, string]; act: [LucideIcon, string]; scenes: React.ReactNode[] }
+const integrations: Integration[] = [
+  {
+    name: 'Luxriot',
+    does: 'Luxriot records it.',
+    text: 'Live view and playback open on the alert, and failing cameras are flagged early.',
+    into: 'Video and events',
+    back: 'Camera control',
+    alert: [ScanEye, 'Motion detected'],
+    act: [Play, 'Play footage'],
+    scenes: views,
+  },
+  {
+    name: 'Gallagher',
+    does: 'Gallagher secures the door.',
+    text: 'Operators lock or unlock the door from the alert, and every command is logged.',
+    into: 'Door events',
+    back: 'Lock and unlock',
+    alert: [DoorOpen, 'Forced door'],
+    act: [Lock, 'Lock door'],
+    scenes: doors,
+  },
+]
 
-/** One stretch of a lane. Solid cyan comes into MonitoringHub, dashed white goes back. `head` ends it in an arrow. */
-function Lane({ from, back, head, delay, className }: { from: 'left' | 'right'; back?: boolean; head?: boolean; delay: number; className?: string }) {
-  return (
-    <span aria-hidden className={cn('absolute h-0 max-lg:hidden', className)}>
-      <motion.span
-        variants={{ before: { scaleX: 0 }, after: { scaleX: 1 } }}
-        transition={draw(0, delay)}
-        className={cn('absolute inset-x-0 border-t', from === 'left' ? 'origin-left' : 'origin-right', back ? 'border-dashed border-foreground/70' : 'border-primary')}
-      />
-      {head && (
-        <svg viewBox="0 0 6 10" fill="none" className={cn('absolute -top-[4.5px] h-2.5 w-1.5', from === 'left' ? 'right-0' : 'left-0 -scale-x-100', back ? 'stroke-foreground' : 'stroke-primary')}>
-          <path d="M1 1L5 5L1 9" />
-        </svg>
-      )}
-    </span>
-  )
-}
-
-function Words({ title, text, points }: { title: string; text: string; points: string[] }) {
+/** Between the two layers: solid cyan goes up to MonitoringHub, dashed white comes back down. */
+function Lane({ back, label }: { back?: boolean; label: string }) {
   return (
     <>
-      <h3 className="text-h3">{title}</h3>
-      <p className="mt-2 text-pretty text-muted-foreground">{text}</p>
-      <ul className="mt-5 text-base">
-        {points.map((point) => (
-          <li key={point} className="border-t border-border py-3 leading-snug text-pretty last:pb-0">
-            {point}
-          </li>
-        ))}
-      </ul>
+      <span className={cn('absolute inset-y-0 w-0', back ? 'left-[calc(50%+9px)]' : 'left-[calc(50%-9px)]')}>
+        <motion.span
+          variants={{ before: { scaleY: 0 }, after: { scaleY: 1 } }}
+          transition={draw(0, back ? 0.9 : 0.2)}
+          className={cn('absolute inset-y-0 border-l', back ? 'origin-top border-dashed border-foreground/70' : 'origin-bottom border-primary')}
+        />
+        <svg viewBox="0 0 10 6" fill="none" className={cn('absolute -left-[4.5px] h-1.5 w-2.5', back ? 'bottom-0 -scale-y-100 stroke-foreground' : 'top-0 stroke-primary')}>
+          <path d="M1 5L5 1L9 5" />
+        </svg>
+      </span>
+      <span
+        className={cn(
+          'absolute top-10 w-28 -translate-y-1/2 text-sm leading-snug',
+          back ? 'left-[calc(50%+22px)] text-muted-foreground max-[375px]:w-16' : 'right-[calc(50%+22px)] text-right',
+        )}
+      >
+        {label}
+      </span>
     </>
   )
 }
 
-// Picture, heading, text and list are rows shared by all three columns, so each starts level with its neighbours.
-const column = 'min-w-0 bg-card p-6 lg:row-span-4 lg:grid lg:grid-rows-subgrid lg:gap-y-0 lg:p-7'
-
-/** A partner's system: its logo, and what passes between it and MonitoringHub. From 1024px the lanes run on into the alert beside it. */
-function Partner({ side, right }: { side: Side; right?: boolean }) {
-  const [start, end] = right ? (['right', 'left'] as const) : (['left', 'right'] as const)
-  const flow = 'flex items-start gap-2 lg:absolute lg:inset-x-0 lg:px-3'
+/** MonitoringHub on top, the partner's own system below it, and what passes between them. */
+function Layers({ name, into, back, alert: [AlertIcon, alert], act: [ActIcon, act], scenes }: Integration) {
   return (
-    <GlideItem name={side.name} light="top" className={column}>
-      <div className={cn('mb-7 flex items-center gap-4 lg:mb-6 lg:h-60 lg:gap-0', right && 'lg:flex-row-reverse')}>
-        <BrandTile compact name={side.name} className="w-[7.25rem] shrink-0 max-[360px]:w-24" />
-        <ul className={cn('min-w-0 flex-1 space-y-2 text-sm leading-snug lg:relative lg:space-y-0 lg:self-stretch', right ? 'lg:-ml-7 lg:text-right' : 'lg:-mr-7')}>
-          <li className={cn(flow, 'lg:bottom-[calc(50%+14px)] lg:pb-2')}>
-            <ArrowRight aria-hidden className="mt-px size-4 shrink-0 text-primary lg:hidden" />
-            <span className="lg:flex-1">
-              <span className="sr-only">To MonitoringHub: </span>
-              {side.into}
-            </span>
-            <Lane from={start} delay={right ? 0.1 : 0.7} className="inset-x-0 bottom-0" />
-          </li>
-          <li className={cn(flow, 'text-muted-foreground lg:top-[calc(50%+14px)] lg:pt-2')}>
-            <ArrowLeft aria-hidden className="mt-px size-4 shrink-0 text-foreground lg:hidden" />
-            <span className="lg:flex-1">
-              <span className="sr-only">From MonitoringHub: </span>
-              {side.back}
-            </span>
-            <Lane back head from={end} delay={1.8} className={cn('top-0', right ? 'right-1 left-0' : 'right-0 left-1')} />
-          </li>
-        </ul>
-      </div>
-      <Words {...side} />
-    </GlideItem>
-  )
-}
-
-const line = 'stroke-(--trace) transition-[stroke] duration-300'
-
-/** The alert both systems meet on: a forced door, the footage around it, and the lock. */
-function Alert() {
-  return (
-    <div aria-hidden className="flex h-full flex-col gap-3 rounded-md edge-gradient p-3.5 text-sm">
-      <p className="flex items-center gap-2 font-heading font-semibold">
-        <DoorOpen className="size-4.5 shrink-0 text-destructive" />
-        <span className="flex-1">Forced door</span>
-        <Image src="/monitoringhub/mark.png" alt="" width={34} height={18} />
-      </p>
-      <div className="relative min-h-0 flex-1 overflow-hidden rounded-sm bg-background">
-        {/* Sized by its height, so the whole room shows however wide the alert is. */}
-        <svg viewBox="0 0 320 120" fill="none" className="absolute inset-y-0 left-1/2 h-full max-w-none -translate-x-1/2 overflow-visible">
-          <path d="M84 22H236V92H84ZM84 22L28 -10M236 22L292 -10M84 92L36 130M236 92L284 130" className={line} />
-          <path d="M142 40H178V92H142Z" className="fill-primary/20 stroke-primary" />
-          <path d="M142 40L162 33V104L142 92Z" className="fill-card stroke-primary" />
-          <circle cx={157} cy={69} r={1.5} className="fill-primary" />
-        </svg>
-      </div>
-      {/* The recording around the event, with the moment itself marked. */}
-      <span className="relative block h-1.5 rounded-full bg-input/50">
-        <span className="absolute -inset-y-1 left-[56%] w-1 rounded-[2px] bg-primary" />
-      </span>
-      <p className="flex items-center justify-between gap-3 text-xs">
-        <span className="flex items-center gap-1.5 rounded-sm border border-primary/70 bg-primary/10 px-2.5 py-1.5 font-medium">
-          <Lock className="size-3.5" />
-          Lock door
+    <div role="img" aria-label={`${name} sends ${into.toLowerCase()} to MonitoringHub. MonitoringHub sends back: ${back.toLowerCase()}.`}>
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-3 rounded-md edge-gradient p-4">
+        <span className="mr-3 flex shrink-0 items-center gap-2 font-heading text-sm font-semibold max-sm:w-full lg:max-xl:w-full">
+          <Image src="/monitoringhub/mark.png" alt="" width={30} height={16} />
+          MonitoringHub
         </span>
-        <span className="flex items-center gap-1.5 text-muted-foreground">
-          <Check className="size-3.5 text-primary" />
-          Logged
+        <span className="flex min-w-0 flex-1 items-center gap-2 text-sm font-medium max-[375px]:basis-full">
+          <AlertIcon className="size-4.5 shrink-0 text-destructive" />
+          {alert}
         </span>
-      </p>
+        <span className="flex items-center gap-1.5 rounded-sm border border-primary/70 bg-primary/10 px-2.5 py-1.5 text-xs font-medium">
+          <ActIcon className="size-3.5" />
+          {act}
+        </span>
+      </div>
+      <div className="mt-20 flex items-center gap-3 rounded-md border border-border bg-background p-4 sm:gap-6">
+        <BrandTile compact name={name} className="w-24 shrink-0 sm:w-[7.25rem]" />
+        {/* As tall as the box, so the lanes always start from its edge. Narrow cards leave out the first scene. */}
+        <span className="flex min-h-[4.5rem] min-w-0 flex-1 gap-2.5 self-stretch sm:max-lg:h-24">
+          {scenes.map((scene, index) => (
+            <span key={index} className={cn('relative min-w-0 flex-1', index === 0 && 'max-sm:hidden lg:max-xl:hidden')}>
+              <span className={cn('absolute inset-0 overflow-hidden rounded-[6px] border bg-card', index === 1 ? 'border-primary' : 'border-border opacity-60')}>
+                <svg viewBox="0 0 120 68" fill="none" preserveAspectRatio="xMidYMid slice" className="size-full">
+                  {scene}
+                </svg>
+              </span>
+              {index === 1 && (
+                <span className="absolute inset-x-0 bottom-full h-24">
+                  <Lane label={into} />
+                  <Lane back label={back} />
+                </span>
+              )}
+            </span>
+          ))}
+        </span>
+      </div>
     </div>
   )
 }
 
-/** What Intellve built with Luxriot and Gallagher: two systems that stay as they are, meeting on one alert. */
+/** Two partners, two separate integrations with MonitoringHub. */
 export function PartnerIntegrations({ className }: { className?: string }) {
   return (
-    <motion.div initial="before" whileInView="after" viewport={{ once: true, amount: 0.3 }} className={cn('overflow-hidden rounded-lg border border-border bg-card', className)}>
-      <GlideList initial="MonitoringHub" className="grid gap-px bg-border lg:grid-cols-[1fr_1.1fr_1fr]">
-        <Partner side={luxriot} />
-        <GlideItem name="MonitoringHub" light="top" className={cn(column, '[--rest:var(--input)]')}>
-          <div className="relative mb-7 h-60 lg:mb-6 lg:px-5">
-            <Alert />
-            <Lane head from="left" delay={1.1} className="bottom-[calc(50%+14px)] -left-7 w-12" />
-            <Lane head from="right" delay={0.5} className="-right-7 bottom-[calc(50%+14px)] w-12" />
-            <Lane back from="right" delay={1.5} className="top-[calc(50%+14px)] -left-7 w-12" />
-            <Lane back from="left" delay={1.5} className="top-[calc(50%+14px)] -right-7 w-12" />
-          </div>
-          <Words {...handled} />
-        </GlideItem>
-        <Partner side={gallagher} right />
+    <motion.div initial="before" whileInView="after" viewport={{ once: true, amount: 0.3 }} className={className}>
+      <GlideList initial={integrations[0].name} className="grid gap-4 lg:grid-cols-2">
+        {integrations.map((integration) => (
+          <GlideItem key={integration.name} name={integration.name} className="min-w-0 rounded-lg border border-border bg-card p-5 [--rest:var(--input)] sm:p-7">
+            <Layers {...integration} />
+            <h3 className="mt-7 text-h3">
+              <span className="sm:block">{integration.does} </span>
+              <span className="sm:block">MonitoringHub gets it handled.</span>
+            </h3>
+            <p className="mt-2 max-w-[48ch] text-pretty text-muted-foreground">{integration.text}</p>
+          </GlideItem>
+        ))}
       </GlideList>
     </motion.div>
   )
