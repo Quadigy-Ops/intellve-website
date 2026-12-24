@@ -15,7 +15,7 @@ function LogoArt({ name, logo, width, height }: { name: string; logo: Logo; widt
         alt={`${name}, integrated with Intellve MonitoringHub`}
         width={Math.round(logo.width * scale)}
         height={Math.round(logo.height * scale)}
-        className={cn('absolute h-auto max-w-none', logo.ink === 'dark' && 'mix-blend-multiply')}
+        className={cn('absolute h-auto max-w-none', logo.ink === 'dark' ? 'mix-blend-multiply' : 'mix-blend-screen')}
         style={{ width: `${(logo.width / artWidth) * 100}%`, left: `${(-left / artWidth) * 100}%`, top: `${(-top / artHeight) * 100}%` }}
       />
     </span>

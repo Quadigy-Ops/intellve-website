@@ -124,7 +124,7 @@ The cyan-to-violet gradient never fills text or a surface behind text. The one g
 - **Rows in a form** are two equal cells. Only chips, tiles and message boxes take a whole row; a single-line field never does while there are two columns.
 - **Choice** (`form-fields.tsx`): a short list as 44px chips, radio or checkbox. The chosen chip has a cyan border, a cyan tint and a filled mark. Use it for up to about nine options that shape the form; use a select for longer lists.
 - **Card:** `bg-1`, 1px `line`, 22px.
-- **Brand logos:** dark-ink artwork on an opaque `zinc-100` badge (12px radius), so white-backed files blend in; white artwork (Axis, Dahua, Uniview, Texecom, Luxriot, Mirasys, ONVIF, SIA) straight on a dark `bg-1` card, never on white. In a compact `BrandTile` the white badge is the whole tile, so the artwork gets the height. Files with empty margins are cropped by `art`, not edited. `src/components/integrations/brands.ts` records which is which. Never recolour a mark.
+- **Brand logos:** dark-ink artwork on an opaque `zinc-100` badge (12px radius), so white-backed files blend in; white artwork (Ajax, Axis, Dahua, Uniview, Texecom, Luxriot, Mirasys, ONVIF, SIA) straight on a dark `bg-1` card, never on white. In a compact `BrandTile` the white badge is the whole tile, so the artwork gets the height. Files with empty margins are cropped by `art`, not edited. `src/components/integrations/brands.ts` records which is which. Never recolour a mark.
 - Buttons, links, icons and motion: the next section.
 
 ## Component, CTA, Iconography & Motion System
