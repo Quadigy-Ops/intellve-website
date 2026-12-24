@@ -169,6 +169,7 @@ Precision controls, not candy: small corners, a hard 1px light along the top edg
 - Schematics are geometric 1px SVG lines in `#252c5c`, turning `#1ba9d6` when their card is lit (`lights-up` and `--trace`). Where a schematic is the only content, its lines rest on the lighter `line-strong` or `input` so they stay visible.
 - A signal may run along a line three times, then stops. The exceptions are the client-requested looping schematics: `RoleSchematic` (the role pages and the roles overview switcher) and `HubSchematic` (beside the steps on the eight Hub pages). They are built from `src/components/site/schematic.tsx`, loop on the `loop` preset while on screen, have a pause button (WCAG 2.2.2) and hold a finished frame under reduced motion.
 - A Hub's lead capability has a 240 x 120 drawing in `capability-art.tsx`. At rest its setting is `input` and its key lines are cyan at 70%, so it reads before anyone points at it; in the lit cell all of it is cyan and the key lines draw themselves. The other capabilities show an example entry (`sample` in the content file).
+- **`CertificationPath`** (Partners): one line through four drawings. It runs across from 640px up. On phones it has its own drawings and runs down the left, unbroken, with each stage's words beside it.
 - Site layouts (`estate-diagram.tsx`) name real places from the sector's own copy, such as ATMs or wards, in sentence case. No invented codes ("Region 01", "Gate 04") and no technical-sounding captions.
 
 ### Hub pages
