@@ -13,6 +13,7 @@ export const logos: Record<string, Logo> = {
   'CP Plus': { file: 'Cameras & NVRs/CP plus logo.png', width: 709, height: 159, ink: 'dark', art: [31, 27, 647, 104] },
   'D-Link': { file: 'Cameras & NVRs/D-Link_wordmark.svg.webp', width: 3840, height: 772, ink: 'dark' },
   Dahua: { file: 'Cameras & NVRs/Adhua Technology.webp', width: 770, height: 421, ink: 'light', art: [96, 123, 575, 173] },
+  Digitals: { file: 'IDS/digitals.png', width: 3000, height: 1422, ink: 'dark', art: [172, 376, 2675, 696] },
   Gallagher: { file: 'ACS/Gallagher.webp', width: 1600, height: 663, ink: 'dark' },
   Hikvision: { file: 'Cameras & NVRs/Hikvision_logo.svg.webp', width: 3840, height: 514, ink: 'dark' },
   Infinova: { file: 'Cameras & NVRs/Infinova.webp', width: 1243, height: 415, ink: 'dark' },
