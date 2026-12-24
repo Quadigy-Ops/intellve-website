@@ -24,6 +24,7 @@ import { isLive } from '@/lib/navigation'
 import { cn } from '@/lib/utils'
 
 import { CompatibilityTabs } from './compatibility-tabs'
+import { DataFootprint } from './data-footprint'
 import { ArchitectureDiagram, IntegrationFlow, PartnerDiagram } from './diagrams'
 import { HeroDiagram } from './hero-diagram'
 import { LineIcon, type IconName } from './icons'
@@ -99,7 +100,8 @@ const faqs = [
   ['Are you On-premises, private cloud, or SaaS?', 'Whichever fits your IT policy. All three are supported, with no specific conditions beyond meeting the environment’s requirements.'],
   ['Is there a limit to how many cameras or sites we can add?', 'No, as long as your server capacity and bandwidth can support it.'],
   ['Can we try it before committing?', 'Yes, a free trial is available on the SaaS version.'],
-  ['Does it help us follow the DPDP Act?', 'Yes. India’s Digital Personal Data Protection (DPDP) Act makes you responsible for footage that identifies people. MonitoringHub helps you protect it: you choose who sees each camera, audit logs record every command, and VaultHub keeps backups for the period you set.'],
+  ['Does it help us follow the DPDP Act?', 'Yes. India’s Digital Personal Data Protection (DPDP) Act makes you responsible for footage that identifies people, with its main duties applying from May 2027. MonitoringHub helps you protect that footage: you choose who sees each camera, logins, exports and commands go into an audit log that can’t be edited, and VaultHub keeps backups for the period you set.'],
+  ['Do we need a Consent Manager?', 'Not to use MonitoringHub. A Consent Manager is a company registered with the Data Protection Board of India, through which people can give, review and withdraw their consent. MonitoringHub reads from systems you already run, so your notices and consents stay in your own process.'],
   ['How is it licensed?', 'By individual Hub or as the full platform. Start small and license more as you add sites or capabilities.'],
 ] as const
 
@@ -451,6 +453,15 @@ export default function MonitoringHubPage() {
         </ul>
 
         <CtaBanner className="mt-16 lg:mt-20" title="See MonitoringHub working on your systems." />
+      </Section>
+
+      <Section id="your-data" alt className={band}>
+        <Heading title="Your Recordings Stay Where They Are.">
+          India’s Digital Personal Data Protection (DPDP) Act treats footage of a recognisable person as personal data.
+          MonitoringHub reads from the systems you already run, and keeps its own record of what happened.
+        </Heading>
+        <DataFootprint />
+        <p className="mt-5 text-sm text-muted-foreground">MonitoringHub supports your compliance with the Act. The compliance itself remains your responsibility.</p>
       </Section>
 
       <Section className={band}>

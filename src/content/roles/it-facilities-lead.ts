@@ -103,6 +103,7 @@ export const itFacilitiesLead: RolePage = {
     ['What if our model isn’t listed?', 'Ask us. New integrations are added on request, and many devices connect through open standards.'],
     ['Does it need special hardware?', 'No. It runs in a browser, with a small client component for video streaming.'],
     ['Can we connect our own systems?', 'Yes. A documented REST API connects your own tools to MonitoringHub’s data and events.'],
+    ['What personal data does it store?', 'Alarm and event records, alert evidence such as snapshots and clips, user accounts and audit logs. Full recordings stay in your own VMS and recorders, unless you back them up with VaultHub.'],
     ['Can it run on an isolated network?', 'Yes. MonitoringHub can be deployed on-premises or in a private cloud, on Windows or Linux.'],
     ['How long does it take to bring our devices on board?', 'It depends on your device count and brands. Bulk import and network scan speed it up, and sites can be added in phases.'],
   ],
