@@ -94,15 +94,14 @@ export function ProofBar() {
       className="border-y border-line-subtle bg-surface-alt py-20 lg:py-24"
     >
       <div className="page-grid">
-        <div className="mb-8 grid gap-x-16 gap-y-10 lg:mb-16 lg:grid-cols-[1fr_auto] lg:items-end">
-          <div>
-            <h2 id="proof-heading" className="text-h2">Built in India. Proven at Scale.</h2>
-            <p className="mt-5 max-w-[52ch] text-body-lg text-muted-foreground">
-              Banks, manufacturers, energy companies, transport networks and smart cities run their operations on
-              Intellve.
-            </p>
-          </div>
-          <dl className="grid grid-cols-[1fr_1fr_auto] gap-4 sm:grid-cols-3 sm:gap-10">
+        {/* Tablets set the text beside the title, so the space above the figures isn't left empty. */}
+        <div className="mb-8 grid md:grid-cols-2 md:gap-x-10 lg:mb-16 lg:grid-cols-[22rem_1fr] xl:grid-cols-[1fr_auto] xl:gap-x-16">
+          <h2 id="proof-heading" className="text-h2 lg:max-xl:row-span-2 xl:self-end">Built in India. Proven at Scale.</h2>
+          <p className="max-w-[52ch] text-body-lg text-muted-foreground max-md:mt-5 xl:mt-5">
+            Banks, manufacturers, energy companies, transport networks and smart cities run their operations on
+            Intellve.
+          </p>
+          <dl className="mt-10 grid grid-cols-[1fr_1fr_auto] gap-4 sm:grid-cols-3 sm:gap-10 md:max-lg:col-span-2 lg:max-xl:gap-8 xl:col-start-2 xl:row-span-2 xl:row-start-1 xl:mt-0 xl:self-end">
             {scale.map(([figure, label]) => (
               <div key={label} className="flex flex-col-reverse justify-end">
                 <dt className="mt-2 max-w-[17ch] text-sm leading-snug text-muted-foreground">{label}</dt>
