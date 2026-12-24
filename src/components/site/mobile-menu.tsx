@@ -2,21 +2,86 @@
 
 import { ChevronDown } from 'lucide-react'
 import { motion } from 'motion/react'
+import Image from 'next/image'
 import { useEffect, useId, useState } from 'react'
 
-import { TextLink } from '@/components/ui/intellve-ui'
+import { icons } from '@/components/site/icons'
+import { MenuRow } from '@/components/site/mega-menu'
+import { ActionLinkCta, TextLink, TitleLink } from '@/components/ui/intellve-ui'
 import { leave, swap } from '@/lib/motion-presets'
 import { industries, hubs, navLinks, platformLinks, roles, type NavLink } from '@/lib/navigation'
 import { siteConfig } from '@/lib/site-config'
 import { cn } from '@/lib/utils'
 
-const groups: { label: string; links: NavLink[] }[] = [
-  { label: 'Platform', links: [...platformLinks, ...hubs] },
-  { label: 'Industries', links: industries },
-  { label: 'Roles', links: roles },
-]
+const noteClass = 'text-sm text-subtle-foreground'
 
-function Accordion({ label, links }: { label: string; links: NavLink[] }) {
+/** MonitoringHub with its Hubs inside one panel, then the pages that stand apart from it. */
+function PlatformLinks() {
+  const [monitoringHub, ...rest] = platformLinks
+  return (
+    <>
+      <div className="overflow-hidden rounded-lg border border-border bg-card">
+        <div className="group relative flex items-center gap-4 bg-brand-tile p-4 text-brand-foreground">
+          <Image src="/monitoringhub/mark.png" alt="" width={52} height={27} loading="eager" className="shrink-0" />
+          <div>
+            <TitleLink href={monitoringHub.href}>{monitoringHub.label}</TitleLink>
+            <p className="mt-1 text-sm leading-snug text-brand-foreground/85">{monitoringHub.text}</p>
+          </div>
+        </div>
+        <div className="px-4 pt-4 pb-2">
+          <p id="menu-hubs" className={noteClass}>
+            The Hubs inside MonitoringHub
+          </p>
+          <ul aria-labelledby="menu-hubs" className="mt-1 grid grid-cols-2 gap-x-2">
+            {hubs.map(({ label, href }) => {
+              const Icon = icons[label]
+              return (
+                <li key={href}>
+                  <TextLink tone="quiet" href={href} className="flex min-h-11 items-center gap-2 text-foreground">
+                    {Icon && <Icon aria-hidden className="size-[1.125rem] shrink-0 text-primary" />}
+                    {label}
+                  </TextLink>
+                </li>
+              )
+            })}
+          </ul>
+        </div>
+      </div>
+      <p id="menu-also" className={cn('mt-6 mb-1', noteClass)}>
+        Also from Intellve
+      </p>
+      <ul aria-labelledby="menu-also">
+        {rest.map((link) => (
+          <li key={link.href}>
+            <MenuRow link={link} />
+          </li>
+        ))}
+      </ul>
+    </>
+  )
+}
+
+/** The section's own page first, then the pages under it. */
+function SectionLinks({ all, href, links }: { all: string; href: string; links: NavLink[] }) {
+  return (
+    <>
+      <ActionLinkCta href={href} className="my-3">
+        {all}
+      </ActionLinkCta>
+      <ul>
+        {links.map((link) => (
+          <li key={link.href}>
+            <TextLink tone="quiet" href={link.href} className="block py-2.5">
+              {link.label}
+            </TextLink>
+          </li>
+        ))}
+      </ul>
+    </>
+  )
+}
+
+function Accordion({ label, children }: { label: string; children: React.ReactNode }) {
   const [open, setOpen] = useState(false)
   const id = useId()
   return (
@@ -41,15 +106,10 @@ function Accordion({ label, links }: { label: string; links: NavLink[] }) {
           open ? 'visible grid-rows-[1fr]' : 'invisible grid-rows-[0fr]',
         )}
       >
-        <ul className="overflow-hidden">
-          {links.map((link) => (
-            <li key={link.href} className="last:pb-4">
-              <TextLink tone="quiet" href={link.href} className="block py-2.5">
-                {link.label}
-              </TextLink>
-            </li>
-          ))}
-        </ul>
+        {/* A little wider than its links, so their focus rings and highlights aren't cut off. */}
+        <div className="-mx-3 overflow-hidden px-3">
+          <div className="pb-4">{children}</div>
+        </div>
       </div>
     </div>
   )
@@ -76,9 +136,15 @@ export function MobileMenu() {
       transition={swap}
       className="absolute inset-x-0 top-full h-[calc(100dvh-5rem)] overflow-y-auto border-t border-line-subtle bg-background px-(--gutter) pt-4 pb-10 lg:hidden"
     >
-      {groups.map((group) => (
-        <Accordion key={group.label} {...group} />
-      ))}
+      <Accordion label="Platform">
+        <PlatformLinks />
+      </Accordion>
+      <Accordion label="Industries">
+        <SectionLinks all="Explore All Industries" href="/solutions/industries" links={industries} />
+      </Accordion>
+      <Accordion label="Roles">
+        <SectionLinks all="Explore All Roles" href="/solutions/roles" links={roles} />
+      </Accordion>
       {navLinks.map((link) => (
         <TextLink
           tone="quiet"

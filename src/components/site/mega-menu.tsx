@@ -18,7 +18,7 @@ import { cn } from '@/lib/utils'
 const titleClass = 'font-heading text-[0.9375rem] font-semibold'
 
 /** One destination in a menu: icon, name and a line about it. */
-function MenuRow({ link, large, ...props }: { link: NavItem; large?: boolean } & Omit<React.ComponentProps<'a'>, 'href' | 'className' | 'ref'>) {
+export function MenuRow({ link, large, ...props }: { link: NavItem; large?: boolean } & Omit<React.ComponentProps<'a'>, 'href' | 'className' | 'ref'>) {
   const Icon = icons[link.label]
   return (
     <Link

@@ -219,6 +219,10 @@ The page draws what the visitor tells it. Code: `src/components/contact/`.
 
 `Film` (`monitoringhub/film.tsx`) plays the client's YouTube film muted while it is on screen, and loops until the visitor pauses it. Under reduced motion it waits for Play. The controls are ours, under the picture, because YouTube's bring "More videos" with them. Never let the pointer or keyboard reach the YouTube player, and don't load YouTube's own script: it sets tracking cookies the privacy policy says the site doesn't use.
 
+### Mobile menu
+
+Platform shows what belongs to what: MonitoringHub heads a panel on `brand-tile`, its eight Hubs sit inside the same panel, and Integrations and Intellve ICCC stand apart below it. Industries and Roles each start with the link to their overview page, worded as in the desktop menu.
+
 ### Request a Demo page
 
 - One form in an `edge-gradient` panel, headed by the MonitoringHub mark on a small dark tile. The three required fields come first, then the Hubs, then the visitor's role and sites.
