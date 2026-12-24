@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 import { CertificationStrip } from '@/components/home/certification-strip'
-import { ClientBadges } from '@/components/home/client-marquee'
+import { ClientLogos } from '@/components/home/client-marquee'
 import { BrandTile } from '@/components/integrations/brand-tile'
 import { CertificationPath } from '@/components/partners/certification-path'
 import { PartnerRoutes } from '@/components/partners/partner-routes'
@@ -152,12 +152,12 @@ export default function PartnersPage() {
       <Section alt className={band}>
         <SectionHeading title="A Partner With a Track Record." />
         <div className="mb-6 grid gap-px overflow-hidden rounded-lg border border-border bg-border lg:grid-cols-[1.5fr_1fr]">
-          <div className="flex flex-col justify-between gap-7 bg-card p-6 lg:row-span-2 lg:p-8">
+          <div className="flex min-w-0 flex-col justify-between gap-7 bg-card p-6 lg:row-span-2 lg:p-8">
             <div>
               <h3 className="text-h3">Trusted by enterprises</h3>
               <p className="mt-1.5 max-w-[52ch] text-pretty text-muted-foreground">70+ enterprise customers, including Kotak, IndianOil, Vedanta and ITC.</p>
             </div>
-            <ClientBadges names={['IndianOil', 'ITC Limited', 'Kotak']} />
+            <ClientLogos />
           </div>
           {record.map(([title, text]) => (
             <div key={title} className="bg-card p-6 lg:p-8">

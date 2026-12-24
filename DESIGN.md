@@ -197,7 +197,7 @@ A drawing stays only if it explains something words can't: how signals flow, how
 - **`FactPanel`**: one ruled panel. Each fact can end in an example entry, such as "Rear entrance door: Locked" (`SampleRows`). `cells` side by side, `rows` down a narrow column. `brand` shows the maker's logo as the title.
 - **Example entries** use made-up but ordinary records: a camera, a door, a ticket. Never a performance figure or anything that reads as a claim. `SampleNote` goes under every panel that has them. They are hidden from screen readers.
 - **A checklist** (Integrations, "Before you start") for things to have ready.
-- **Customers' own logos** (`ClientBadges`, Partners) for who uses it. Cleared names only.
+- **Customers' own logos** (`ClientLogos`, the loop on Home, MonitoringHub and Partners) for who uses it. Cleared names only.
 - **`PhotoFacts`**: four facts beside a heading set on a photograph.
 - **Story note** (`StoryNote`): one line of proof on navy, never alone. Beside it are the five sectors it names, as linked photographs, or the equipment it lists over one photograph.
 - **Links to other pages** are photo tiles with `card-link`, as at the end of the ICCC page.
