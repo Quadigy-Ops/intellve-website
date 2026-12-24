@@ -4,13 +4,14 @@ import { AnimatePresence, motion } from 'motion/react'
 import Image from 'next/image'
 import { useState } from 'react'
 
-import { hubOptions, roleOptions } from '@/app/(frontend)/request-a-demo/demo-form'
+import { roleOptions } from '@/app/(frontend)/request-a-demo/demo-form'
 import { NextSteps } from '@/components/contact/next-steps'
 import { RouteChoice } from '@/components/contact/route-choice'
 import { MOST, SiteField } from '@/components/contact/site-field'
 import { SiteCount } from '@/components/contact/site-count'
 import { SendRow } from '@/components/site/enquiry-form'
 import { Choice, Field, Honeypot, Select, TextArea } from '@/components/site/form-fields'
+import { HubPicker, hubNames } from '@/components/site/hub-picker'
 import { PhoneField } from '@/components/site/phone-field'
 import { useEnquiry } from '@/components/site/use-enquiry'
 import { SecondaryCta } from '@/components/ui/intellve-ui'
@@ -20,7 +21,6 @@ import { featuredIndustries, otherIndustries } from '@/lib/navigation'
 
 const industries = [...featuredIndustries, ...otherIndustries]
 const anchors = Object.fromEntries(contactRoutes.map(({ id, type }) => [id, type]))
-const hubNames = hubOptions.slice(0, 8)
 const grow = { initial: { height: 0, opacity: 0 }, animate: { height: 'auto', opacity: 1 }, exit: { height: 0, opacity: 0 }, transition: swap }
 
 function estate(count: number, company: string) {
@@ -32,7 +32,8 @@ function estate(count: number, company: string) {
 export function ContactForm() {
   const { state, errors, pending, type, pick, sentRef, form } = useEnquiry('contact', anchors)
   const [sites, setSites] = useState('')
-  const [told, setTold] = useState({ company: '', industry: '', hubs: [] as string[] })
+  const [told, setTold] = useState({ company: '', industry: '' })
+  const [hubs, setHubs] = useState<string[]>([])
 
   const sent = state.status === 'sent'
   const demo = type === 'Request a demo'
@@ -55,7 +56,7 @@ export function ContactForm() {
       {...form}
       onChange={(event) => {
         const data = new FormData(event.currentTarget)
-        setTold({ company: String(data.get('company') ?? ''), industry: String(data.get('industry') ?? ''), hubs: data.getAll('hubs').map(String) })
+        setTold({ company: String(data.get('company') ?? ''), industry: String(data.get('industry') ?? '') })
       }}
       className="relative grid overflow-clip rounded-xl edge-gradient lg:grid-cols-[1.08fr_1fr] xl:max-[90rem]:grid-cols-[1.2fr_1fr] lg:grid-rows-[auto_1fr]"
     >
@@ -92,7 +93,7 @@ export function ContactForm() {
                 </motion.div>
               )}
             </AnimatePresence>
-            <SiteField sites={count} hubs={hubNames.map((hub) => demo && told.hubs.includes(hub))} sent={sent} />
+            <SiteField sites={count} hubs={hubNames.map((hub) => demo && hubs.includes(hub))} sent={sent} />
             <Image src="/monitoringhub/mark.png" alt="" width={48} height={25} className="absolute top-1/2 left-1/2 -translate-1/2" />
           </div>
 
@@ -143,7 +144,7 @@ export function ContactForm() {
               <AnimatePresence initial={false}>
                 {demo && (
                   <motion.div {...grow} className="-mx-1 overflow-hidden px-1 @[31rem]:col-span-2">
-                    <Choice type="checkbox" label="Which Hubs interest you?" name="hubs" options={hubOptions} />
+                    <HubPicker inline value={hubs} onChange={setHubs} />
                   </motion.div>
                 )}
               </AnimatePresence>

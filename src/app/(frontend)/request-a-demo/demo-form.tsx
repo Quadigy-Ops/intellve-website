@@ -4,25 +4,14 @@ import Image from 'next/image'
 import { startTransition, useActionState, useEffect, useRef, useState } from 'react'
 
 import { Field, Honeypot, Select, TextArea } from '@/components/site/form-fields'
+import { HubPicker } from '@/components/site/hub-picker'
 import { PhoneField } from '@/components/site/phone-field'
 import { PrimaryCta, TextLink } from '@/components/ui/intellve-ui'
 import { industries } from '@/lib/navigation'
 
 import { requestDemo, type DemoState } from './actions'
-import { HubPicker } from './hub-picker'
 
 export const roleOptions = ['Security Head', 'CFO / COO', 'IT / Facilities', 'Other']
-export const hubOptions = [
-  'WatchHub',
-  'AlarmHub',
-  'ControlHub',
-  'BroadcastHub',
-  'VaultHub',
-  'InsightHub',
-  'PulseHub',
-  'AssetHub',
-  'Not sure yet',
-]
 
 /** The MonitoringHub emblem on a small dark tile, so the form is plainly about the product. */
 function Emblem() {
@@ -42,6 +31,7 @@ export function DemoForm() {
   // Fields changed since the last try. Their errors go away at once, not on the next send.
   const [edited, setEdited] = useState<string[]>([])
   const [email, setEmail] = useState('')
+  const [hubs, setHubs] = useState<string[]>([])
   const formRef = useRef<HTMLFormElement>(null)
   const sentRef = useRef<HTMLHeadingElement>(null)
 
@@ -109,7 +99,7 @@ export function DemoForm() {
       </div>
 
       <div className="mt-8 border-t border-border pt-7">
-        <HubPicker />
+        <HubPicker value={hubs} onChange={setHubs} />
       </div>
 
       <div className="mt-8 border-t border-border pt-7">

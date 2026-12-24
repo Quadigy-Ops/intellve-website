@@ -119,6 +119,7 @@ The cyan-to-violet gradient never fills text or a surface behind text. The one g
 ## Components
 
 - **Field:** pill, visible label above, `input` border, cyan focus ring. An empty field shows a short example in `text-3`, dimmer than a real answer; the common ones are in `form-fields.tsx`. The label always says what is wanted, never the example alone. Forms go to two columns by their own width (`@container`, 31rem), not the window's, so a whole email address always fits.
+- **HubPicker** (`hub-picker.tsx`): the eight Hubs as `SelectTiles`, each with a few words on what it does, on Request a Demo and Contact. "Not sure yet" has its own row. It and the Hubs clear each other.
 - **PhoneField** (`phone-field.tsx`): country code (India first), then at most 10 digits, in one cell of the grid. Closed, the list shows only the code. `wide` gives each half its own cell, where that evens out the rows. The server checks it again (`src/lib/phone.ts`).
 - **Rows in a form** are two equal cells. Only chips, tiles and message boxes take a whole row; a single-line field never does while there are two columns.
 - **Choice** (`form-fields.tsx`): a short list as 44px chips, radio or checkbox. The chosen chip has a cyan border, a cyan tint and a filled mark. Use it for up to about nine options that shape the form; use a select for longer lists.
@@ -156,7 +157,7 @@ Precision controls, not candy: small corners, a hard 1px light along the top edg
 - `IconButton`: a round 44px control with one icon. Always named with `aria-label` or sr-only text.
 - `ConsoleButton`: the control inside a playable illustration, flatter than a CTA. `key` is a small labelled button, `tile` a picture or cell, `line` a borderless row. `act` is the one cyan step that sends something. Never outside one.
 - Choosing between views: `FilterPills`, `ExplorerTabs` or `GlideList`. Each marks its choice with one highlight that glides (`layoutId` and `spring`). Hover never looks the same as selected.
-- Choosing several at once: `SelectTiles`, tick boxes drawn as the cells of a ruled panel, each with an icon and a live count. Used with the search field on Integrations, where the two narrow the list together. If the ticked systems hold no match but others do, say which. With a `name` it is a form field: framed, one column until the form has room for two. The demo form uses it for the Hubs, each with a few words on what it does.
+- Choosing several at once: `SelectTiles`, tick boxes drawn as the cells of a ruled panel, each with an icon and a live count. Used with the search field on Integrations, where the two narrow the list together. If the ticked systems hold no match but others do, say which. With a `name` it is a form field: framed, one column until the form has room for two. `HubPicker` is built on it.
 - Pointing chooses too, wherever a row, tab or pill switches a preview: `useHoverIntent` waits 90ms, and waits again while the pointer is on its way to the preview. Click, tap and keys act at once. Rows rest clear and take `card` at 60% on hover. Filters stay click-only, because they move the page.
 - Focus is a 2px cyan outline everywhere, midnight on the cyan banner. It plays the hover movement too.
 
@@ -216,7 +217,6 @@ The page draws what the visitor tells it. Code: `src/components/contact/`.
 ### Request a Demo page
 
 - One form in an `edge-gradient` panel, headed by the MonitoringHub mark on a small dark tile. The three required fields come first, then the Hubs, then the visitor's role and sites.
-- **`HubPicker`**: "Not sure yet" has its own row. It and the Hubs clear each other.
 - Up to tablets the form comes straight after the introduction. On desktop "What Happens Next" stays beside it on the way down.
 - An error goes away as soon as its field is changed.
 
