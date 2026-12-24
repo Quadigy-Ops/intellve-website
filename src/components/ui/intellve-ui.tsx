@@ -186,6 +186,24 @@ export function TextLink({ tone = 'inline', className, ...props }: TextLinkProps
   return <Tag {...props} className={look} />
 }
 
+/** A LinkedIn profile, as LinkedIn's own mark in a 46px square. `name` is whose profile it is. Opens in a new tab. */
+export function LinkedInLink({ href, name, className }: { href: string; name: string; className?: string }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`${name} on LinkedIn (opens in a new tab)`}
+      className={cn('block w-fit rounded-[12px] border border-border p-2.5 text-foreground transition-colors duration-200 hover:border-primary/60 hover:text-primary', className)}
+    >
+      {/* lucide no longer ships brand marks. */}
+      <svg aria-hidden viewBox="0 0 24 24" fill="currentColor" className="size-6 p-0.5">
+        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.128 2.062 2.062 0 0 1 0 4.128zm1.782 13.019H3.555V9h3.564v11.452z" />
+      </svg>
+    </a>
+  )
+}
+
 /** A round 44px control holding one icon. Give it an `aria-label` or sr-only text. `bare` drops the outline inside a field. */
 export function IconButton({ bare, className, ...props }: { bare?: boolean } & React.ComponentProps<'button'>) {
   return (

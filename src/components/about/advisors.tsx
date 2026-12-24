@@ -1,5 +1,5 @@
 import { ColourIn } from '@/components/about/colour-in'
-import { ActionLinkCta } from '@/components/ui/intellve-ui'
+import { LinkedInLink } from '@/components/ui/intellve-ui'
 import { advisors } from '@/content/about'
 import { cn } from '@/lib/utils'
 
@@ -33,9 +33,7 @@ export function Advisors() {
           </div>
           <div className="flex flex-1 flex-col px-6 pt-4 pb-7 sm:border-t sm:border-border sm:pt-7 lg:px-8">
             <p className="mb-6 max-w-[62ch] text-pretty">{bio}</p>
-            <ActionLinkCta href={linkedin} target="_blank" rel="noopener noreferrer" className="mt-auto">
-              LinkedIn<span className="sr-only"> profile of {name} (opens in a new tab)</span>
-            </ActionLinkCta>
+            <LinkedInLink href={linkedin} name={name} className="mt-auto" />
           </div>
         </li>
       ))}

@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ColourIn } from '@/components/about/colour-in'
 import { Counter } from '@/components/home/counter'
 import { pointerFocus } from '@/components/home/explorer-tabs'
-import { ActionLinkCta } from '@/components/ui/intellve-ui'
+import { LinkedInLink } from '@/components/ui/intellve-ui'
 import { leaders } from '@/content/about'
 import { reveal, spring, swap } from '@/lib/motion-presets'
 import { useHoverIntent } from '@/lib/use-hover-intent'
@@ -16,9 +16,12 @@ import { cn } from '@/lib/utils'
 /** How far a neighbour steps aside, in px: the nearest two make the most room. */
 const aside = (distance: number) => (distance === 0 ? 0 : Math.sign(distance) * (Math.abs(distance) === 1 ? 16 : 7))
 
+/** How far the pointer travels along the line, in px, before pointing chooses anyone. */
+const DELIBERATE = 40
+
 /**
  * The leaders side by side behind a ledge. The chosen one steps forward in full colour, the others make room, and the ledge shows
- * their background. Chosen by pointing, clicking or arrow keys; below `lg` the line scrolls, and whoever stops in the middle is chosen.
+ * their background. The first, the CEO, is chosen until the visitor picks someone else. Chosen by pointing, clicking or arrow keys; below `lg` the line scrolls, and whoever stops in the middle is chosen.
  */
 export function LeaderLineup() {
   const [value, setValue] = useState(leaders[0].slug)
@@ -26,6 +29,7 @@ export function LeaderLineup() {
   const strip = useRef<HTMLDivElement>(null)
   const timer = useRef(0)
   const hover = useHoverIntent('below')
+  const enteredAt = useRef<{ x: number; y: number } | null>(null)
 
   useEffect(() => () => window.clearTimeout(timer.current), [])
 
@@ -34,6 +38,21 @@ export function LeaderLineup() {
     const list = strip.current
     const person = list?.querySelector<HTMLElement>(`[data-leader="${next}"]`)
     if (list && person) list.scrollTo({ left: person.offsetLeft - (list.clientWidth - person.offsetWidth) / 2, behavior: 'smooth' })
+  }
+
+  // A link to this section, or a scroll, can bring the line up under a resting pointer. A small movement then must not
+  // replace the first person, so pointing starts to count once the pointer has clearly moved. Clicks always count.
+  const point = (slug: string) => {
+    const intent = hover(() => setValue(slug))
+    return {
+      ...intent,
+      onMouseMove: (event: React.MouseEvent) => {
+        const from = enteredAt.current
+        if (from && Math.hypot(event.clientX - from.x, event.clientY - from.y) < DELIBERATE) return
+        enteredAt.current = null
+        intent.onMouseMove(event)
+      },
+    }
   }
 
   // Only a swipe scrolls the line, or `change` bringing someone to the middle.
@@ -61,6 +80,9 @@ export function LeaderLineup() {
         <Tabs.List
           aria-label="Leaders"
           {...pointerFocus}
+          onMouseEnter={(event) => {
+            enteredAt.current = { x: event.clientX, y: event.clientY }
+          }}
           className="group/list relative isolate flex w-max px-[calc(50vw-var(--slot)/2)] [--slot:44vw] sm:[--slot:12rem] lg:w-full lg:px-6"
         >
           {/* The ledge everyone stands behind. */}
@@ -84,7 +106,7 @@ export function LeaderLineup() {
                 key={slug}
                 value={slug}
                 data-leader={slug}
-                {...hover(() => setValue(slug))}
+                {...point(slug)}
                 style={{ zIndex: 10 - Math.abs(index - active) }}
                 className="group/leader relative flex w-(--slot) shrink-0 cursor-pointer snap-center flex-col text-left outline-none lg:w-auto lg:min-w-0 lg:flex-1 lg:shrink"
               >
@@ -130,9 +152,7 @@ export function LeaderLineup() {
                 <span className="mt-2 block max-w-[24ch] text-pretty text-muted-foreground">years in {field}</span>
               </p>
               <p className="max-w-[62ch] text-body-lg text-pretty">{bio}</p>
-              <ActionLinkCta href={linkedin} target="_blank" rel="noopener noreferrer" className="mt-1 self-start md:max-lg:col-start-2">
-                LinkedIn<span className="sr-only"> profile of {name} (opens in a new tab)</span>
-              </ActionLinkCta>
+              <LinkedInLink href={linkedin} name={name} className="self-start md:max-lg:col-start-2" />
             </motion.div>
           </Tabs.Content>
         ))}

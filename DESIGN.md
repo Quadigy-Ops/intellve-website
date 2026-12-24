@@ -155,6 +155,7 @@ Precision controls, not candy: small corners, a hard 1px light along the top edg
 - `TitleLink`: a heading that is the link, for lists where an `ActionLinkCta` would only repeat the title. Same white words, cyan hover and `ChevronRight` (20px here), including on touch screens.
 - `TextLink`: `inline` (cyan, underlined) inside a sentence; `quiet` (muted, cyan on hover) in menus, footer, sitemap and contact details. Without an `href` it is a button, for a small action such as "Clear all".
 - `IconButton`: a round 44px control with one icon. Always named with `aria-label` or sr-only text.
+- `LinkedInLink`: a profile on LinkedIn, as LinkedIn's own mark in a 46px square with 12px corners. In the footer for the company and on About for each person.
 - `ConsoleButton`: the control inside a playable illustration, flatter than a CTA. `key` is a small labelled button, `tile` a picture or cell, `line` a borderless row. `act` is the one cyan step that sends something. Never outside one.
 - Choosing between views: `FilterPills`, `ExplorerTabs` or `GlideList`. Each marks its choice with one highlight that glides (`layoutId` and `spring`). Hover never looks the same as selected.
 - **Carousel** (`src/components/site/carousel.tsx`): the industry cards on Home, and on phones the Hub cards on Home and MonitoringHub (`GlideCarousel` there). `useCarousel` moves on one card every 4 seconds while on screen and goes back to the first after the last. It waits under the mouse or keyboard focus, and stops when a card is touched or an arrow is used. `CarouselControls` has the arrows and the pause button WCAG 2.2.2 asks for. Under reduced motion it never moves by itself.
@@ -221,7 +222,7 @@ The page draws what the visitor tells it. Code: `src/components/contact/`.
 
 One idea runs through it: attention brings colour. A photograph rests in the site's indigo (`toned`) and fills with its own colour when it is looked at (`ColourIn`). The team photo fills once from the left, a portrait from below.
 
-- **`LeaderLineup`**: the seven leaders stand shoulder to shoulder behind a ledge. The chosen one steps forward in colour, the others move aside, one soft light follows, and the ledge shows that person's background. It is a tab list like `ExplorerTabs`: point, click or arrow keys. Below `lg` the line scrolls sideways, and whoever stops in the middle is chosen.
+- **`LeaderLineup`**: the seven leaders stand shoulder to shoulder behind a ledge. The CEO is chosen on arrival, and pointing changes that only after the pointer has moved 40px along the line. The chosen one steps forward in colour, the others move aside, one soft light follows, and the ledge shows that person's background. It is a tab list like `ExplorerTabs`: point, click or arrow keys. Below `lg` the line scrolls sideways, and whoever stops in the middle is chosen.
 - **`Advisors`**: two bookends, each standing behind the ledge of a panel with the head above its top edge.
 - **`SignalBraid`**: three kinds of data run into one line. The kind being pointed at draws itself through to the end.
 - A new portrait is a cut-out of 440 x 510 with a transparent background: the top of the head 12px from the top, the head about 150px tall, the body centred and cropped above the belt. Add the person to `src/content/about.ts`, and the page and the About menu both pick it up.

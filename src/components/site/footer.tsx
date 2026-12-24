@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 
-import { PrimaryCta, TextLink } from '@/components/ui/intellve-ui'
+import { LinkedInLink, PrimaryCta, TextLink } from '@/components/ui/intellve-ui'
 import { hubs, isLive, legalLinks, platformLinks, type NavLink } from '@/lib/navigation'
 import { siteConfig } from '@/lib/site-config'
 import { cn } from '@/lib/utils'
@@ -114,19 +114,7 @@ export function SiteFooter() {
           <p className="text-sm text-balance text-muted-foreground max-md:order-last max-md:col-span-2 max-md:border-t max-md:border-border max-md:px-6 max-md:py-4 md:text-center">
             © {new Date().getFullYear()} {siteConfig.legalName} All rights reserved.
           </p>
-          <a
-            href={siteConfig.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Intellve on LinkedIn (opens in a new tab)"
-            // eslint-disable-next-line no-restricted-syntax -- a social mark, the only one, not a call to action
-            className="mr-4 justify-self-end sm:mr-6 rounded-[12px] border border-border p-2.5 text-foreground transition-colors duration-200 hover:border-primary/60 hover:text-primary"
-          >
-            {/* lucide no longer ships brand marks. */}
-            <svg aria-hidden viewBox="0 0 24 24" fill="currentColor" className="size-6 p-0.5">
-              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.128 2.062 2.062 0 0 1 0 4.128zm1.782 13.019H3.555V9h3.564v11.452z" />
-            </svg>
-          </a>
+          <LinkedInLink href={siteConfig.linkedin} name="Intellve" className="mr-4 justify-self-end sm:mr-6" />
         </div>
       </div>
     </footer>
