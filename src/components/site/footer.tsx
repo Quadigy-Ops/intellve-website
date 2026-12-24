@@ -22,9 +22,9 @@ const headingClass = 'mb-3 font-heading text-[0.9375rem] font-semibold tracking-
 // Full 44px targets on touch layouts, tighter rows beside a pointer.
 const linkClass = 'inline-flex min-h-11 items-center lg:min-h-9'
 
-function Links({ links, label, className }: { links: NavLink[]; label?: string; className?: string }) {
+function Links({ links, className }: { links: NavLink[]; className?: string }) {
   return (
-    <ul aria-label={label} className={className}>
+    <ul className={className}>
       {links.map((link) => (
         <li key={link.href}>
           <TextLink tone="quiet" href={link.href} className={linkClass}>
@@ -47,14 +47,17 @@ export function SiteFooter() {
             liveHubs.length ? 'md:grid-cols-[2.6fr_1fr_1.3fr] lg:max-xl:grid-cols-2' : 'md:grid-cols-3',
           )}
         >
-          <div className={cn('max-md:col-span-2', liveHubs.length > 0 && 'lg:max-xl:col-span-2')}>
-            <h2 className={headingClass}>Platform</h2>
-            <div className={cn('grid gap-x-8', liveHubs.length > 0 && 'sm:grid-cols-3')}>
+          <div className={cn('grid gap-x-8 gap-y-12 max-md:col-span-2', liveHubs.length > 0 && 'sm:grid-cols-3 lg:max-xl:col-span-2')}>
+            <div>
+              <h2 className={headingClass}>Platform</h2>
               <Links links={platform} className="max-sm:grid max-sm:grid-cols-2 max-sm:gap-x-6" />
-              {liveHubs.length > 0 && (
-                <Links links={liveHubs} label="The Hubs" className="grid grid-cols-2 gap-x-6 sm:col-span-2 sm:gap-x-8 sm:grid-flow-col sm:grid-rows-4" />
-              )}
             </div>
+            {liveHubs.length > 0 && (
+              <div className="sm:col-span-2">
+                <h2 className={headingClass}>Hubs</h2>
+                <Links links={liveHubs} className="grid grid-cols-2 gap-x-6 sm:gap-x-8 sm:grid-flow-col sm:grid-rows-4" />
+              </div>
+            )}
           </div>
           <div>
             <h2 className={headingClass}>Solutions</h2>
