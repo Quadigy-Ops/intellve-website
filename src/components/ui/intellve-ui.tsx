@@ -214,7 +214,7 @@ export function YouTubeLink({ video, children, className, ...props }: { video: s
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`${children} YouTube (opens in a new tab)`}
-      className={cn('flex w-fit flex-col items-end gap-1.5 rounded-sm py-0.5 text-xs whitespace-nowrap text-muted-foreground outline-offset-4 transition-colors duration-200 hover:text-primary', className)}
+      className={cn('flex w-fit flex-col items-end gap-1.5 rounded-sm py-0.5 text-right text-xs text-balance text-muted-foreground outline-offset-4 transition-colors duration-200 hover:text-primary', className)}
     >
       {children}
       <Image src="/brand/youtube.svg" alt="" width={65} height={14} />

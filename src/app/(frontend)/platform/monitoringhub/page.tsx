@@ -189,7 +189,7 @@ export default function MonitoringHubPage() {
         </div>
 
         <div className={cn(card, 'mt-10 grid overflow-hidden lg:grid-cols-[1.27fr_1fr]')}>
-          <div className="p-3 lg:self-center">
+          <div className="min-w-0 p-3 lg:self-center">
             <VideoPlayer
               video="Sh2W72a1PhQ"
               title="MonitoringHub introduction film"
@@ -197,7 +197,7 @@ export default function MonitoringHubPage() {
               sizes="(min-width: 1024px) 50vw, 100vw"
             />
           </div>
-          <div className="flex flex-col p-7 lg:border-l lg:border-border lg:p-8">
+          <div className="flex min-w-0 flex-col p-7 lg:border-l lg:border-border lg:p-8">
             <h3 className="text-h3">Built for Scale. Proven at Complexity.</h3>
             <ul className="mt-6 grid flex-1">
               {scale.map(([icon, text]) => (

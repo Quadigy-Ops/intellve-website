@@ -112,7 +112,7 @@ export function AlarmConsole() {
         </div>
         <ul className="mt-3 grid h-[10.5rem] content-start gap-2 overflow-hidden">
           {queue.slice(0, 3).map((event) => (
-            <li key={event.index}>
+            <li key={event.index} className="min-w-0">
               <ConsoleButton shape="tile" pressed={event.index === current.index} onClick={() => setPicked(event.index)} className="flex min-h-12 w-full items-center gap-3 px-3 py-1.5">
                 <TriangleAlert aria-hidden className={cn('size-4 shrink-0', event.rule ? 'text-warning' : 'text-destructive')} />
                 <span className="min-w-0 flex-1 truncate text-foreground">{event.text}</span>

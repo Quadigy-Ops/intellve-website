@@ -101,11 +101,11 @@ export function ProofBar() {
             Banks, manufacturers, energy companies, transport networks and smart cities run their operations on
             Intellve.
           </p>
-          <dl className="mt-10 grid grid-cols-[1fr_1fr_auto] gap-4 sm:grid-cols-3 sm:gap-10 md:max-lg:col-span-2 lg:max-xl:gap-8 xl:col-start-2 xl:row-span-2 xl:row-start-1 xl:mt-0 xl:self-end">
+          <dl className="mt-10 grid grid-cols-[1fr_1fr_auto] gap-4 max-[360px]:gap-3 sm:grid-cols-3 sm:gap-10 md:max-lg:col-span-2 lg:max-xl:gap-8 xl:col-start-2 xl:row-span-2 xl:row-start-1 xl:mt-0 xl:self-end">
             {scale.map(([figure, label]) => (
               <div key={label} className="flex flex-col-reverse justify-end">
                 <dt className="mt-2 max-w-[17ch] text-sm leading-snug text-muted-foreground">{label}</dt>
-                <dd className="font-heading text-2xl leading-none font-bold whitespace-nowrap sm:text-3xl">{figure}</dd>
+                <dd className="font-heading text-2xl leading-none font-bold whitespace-nowrap max-[360px]:text-xl sm:text-3xl">{figure}</dd>
               </div>
             ))}
           </dl>

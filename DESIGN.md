@@ -25,8 +25,8 @@ colors:
   warning: "#f5a623"
   success: "#2fcb8a"
 typography:
-  display: { fontFamily: "Sora, sans-serif", fontSize: "clamp(2.5rem, 1.6rem + 3.6vw, 3.75rem)", fontWeight: 700, lineHeight: 1.08, letterSpacing: "-0.03em" }
-  h2: { fontFamily: "Sora, sans-serif", fontSize: "clamp(1.875rem, 1.3rem + 2.3vw, 2.75rem)", fontWeight: 700, lineHeight: 1.12, letterSpacing: "-0.02em" }
+  display: { fontFamily: "Sora, sans-serif", fontSize: "min(15vw - 0.875rem, clamp(2.5rem, 1.6rem + 3.6vw, 3.75rem))", fontWeight: 700, lineHeight: 1.08, letterSpacing: "-0.03em" }
+  h2: { fontFamily: "Sora, sans-serif", fontSize: "min(5vw + 0.75rem, clamp(1.875rem, 1.3rem + 2.3vw, 2.75rem))", fontWeight: 700, lineHeight: 1.12, letterSpacing: "-0.02em" }
   h3: { fontFamily: "Sora, sans-serif", fontSize: "1.375rem", fontWeight: 600, lineHeight: 1.3 }
   eyebrow: { fontFamily: "Sora, sans-serif", fontSize: "0.8125rem", fontWeight: 500, lineHeight: 1.4, letterSpacing: "0.1em" }
   body-lg: { fontFamily: "Manrope, sans-serif", fontSize: "1.1875rem", fontWeight: 400, lineHeight: 1.6 }
@@ -187,7 +187,7 @@ Precision controls, not candy: small corners, a hard 1px light along the top edg
 No dead panels: a card is as tall as its words and drawing need. Where a panel must match a taller column, a photograph fills the difference.
 
 - **Proof panel** (`WhyIntellve`): six reasons in one ruled panel, each with an icon, then the compliance line and `CertificationLine` along the bottom. The top edge of one cell is lit. No cell repeats the certifications: "Open by design" takes that place.
-- **Certifications:** the full `CertificationStrip` is on Home, MonitoringHub, ICCC and Partners only. Below 768px its two cards become one, so all six badges are the same size and every row is full. Every other page has `CertificationLine`: in the proof panel, or under the closing banner on the two overview pages.
+- **Certifications:** the full `CertificationStrip` is on Home, MonitoringHub, ICCC and Partners only. Below 1024px its two cards become one, so all six badges are the same size and every row is full. From 1024px to 1407px the two cards fill the row and share it by their number of badges. From 1408px they hug their badges and the line about records sits beside them. Every other page has `CertificationLine`: in the proof panel, or under the closing banner on the two overview pages.
 - **What connects** (`Compatibility`): one line per kind of equipment, with its brands as compact `BrandTile`s beside the words. Five brands go below them.
 - **What it means for you** (`RoleOutcomes`): a row per decision-maker, linked to the role page. Pointing at a row brings up that person's photograph.
 - **Sound Familiar?** on industry pages (`ResponseMap` with `photo`): a second photograph of the sector fades into the answer.
@@ -237,6 +237,7 @@ One idea runs through it: attention brings colour. A photograph rests in the sit
 - **Without `onEnd`** (the MonitoringHub film) it goes round and round.
 - **With `onEnd`** (partners' videos) the next one follows in the same player, with the sound as the visitor left it. Browsers only let a video start by itself muted, so "Turn sound on" sits on the picture until the visitor has chosen; a click anywhere on the picture does the same. If a browser refuses sound, the video goes on muted. YouTube reports a video it could not play as "ended", so an end only counts near the end.
 - **`PartnerVoices`** (Partners, "Hear It From Our Partners."): one player and the list of everyone who can be played in it, sorted by company. After the last comes the first. Resting faces are `toned`, the chosen one is in colour. A click plays with sound. Pointing does nothing here, unlike other lists, because it would cut off whoever is talking. From `xl` the list is a column beside the player, below that a strip under it. To add a partner, add an entry to `voices`, a logo to `brands.ts` and two pictures to `public/partners`: a 1280 x 720 frame without captions on it, and a 160px square of the face.
+- In a frame narrower than 288px the slider has a line of its own above the other controls.
 - Our player cuts off YouTube's subtitles, so each partner's video also has a `YouTubeLink`: a 12px line over YouTube's own logo, at the side of the description. The logo is 14px tall, as the client team asked. Never recolour it.
 - Chrome's device simulator draws every embedded page at the wrong size when the simulated screen is sharper or softer than the computer's. The player makes up for a sharper one. Real phones and tablets are not affected.
 

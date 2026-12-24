@@ -83,7 +83,7 @@ Not on hand: customer logo files, case-study documents, compatibility sheet, tes
 
 ## Accessibility & Inclusion
 
-WCAG 2.1 AA. Keyboard navigable, visible focus, reduced motion honoured, responsive from 360px.
+WCAG 2.1 AA. Keyboard navigable, visible focus, reduced motion honoured, responsive from 320px: a phone set to a larger display size, or Chrome zoomed in, gives a page only that much.
 
 ## Product Specs (brochure 2026)
 

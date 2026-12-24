@@ -15,7 +15,7 @@ const routes = [
 /** Three kinds of partner, one platform between them and the customer's sites. */
 export function PartnerRoutes() {
   return (
-    <div className="relative rounded-lg border border-border bg-card glow-edge p-5 sm:p-8">
+    <div className="relative rounded-lg border border-border bg-card glow-edge p-5 max-[360px]:p-3 sm:p-8">
       <div className="absolute inset-y-5 left-1/2 z-10 grid w-14 -translate-x-1/2 place-items-center rounded-full edge-gradient sm:inset-y-8 sm:w-20">
         <p className="flex flex-col items-center gap-4">
           <Image src="/monitoringhub/mark.png" alt="" width={48} height={25} className="w-9 sm:w-11" />
@@ -37,7 +37,7 @@ export function PartnerRoutes() {
               />
             </div>
             <span />
-            <div className="relative h-full content-center pb-5 pl-5 sm:pl-8">
+            <div className="relative h-full content-center pb-5 pl-5 max-[360px]:pl-3 sm:pl-8">
               <p className="font-heading font-semibold sm:text-lg">{what}</p>
               <motion.span
                 aria-hidden

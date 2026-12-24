@@ -10,7 +10,7 @@ export function Advisors() {
       {advisors.map(({ slug, name, role, years, field, bio, linkedin }, index) => (
         <li key={slug} className="group relative flex flex-col rounded-lg border border-border bg-card transition-colors duration-300 hover:border-line-strong">
           <div className={cn('flex flex-col px-6 sm:flex-row sm:items-end sm:gap-4 lg:px-8', index === 1 && 'sm:flex-row-reverse sm:justify-between')}>
-            <div className={cn('-mt-20 h-72 w-60 shrink-0 overflow-hidden max-sm:mx-auto', index === 1 ? 'sm:-mr-4' : 'sm:-ml-4')}>
+            <div className={cn('-mt-20 h-72 w-60 shrink-0 overflow-hidden max-[360px]:-mx-3 min-[360px]:max-sm:mx-auto', index === 1 ? 'sm:-mr-4' : 'sm:-ml-4')}>
               <ColourIn
                 from="below"
                 src={`/about/${slug}.webp`}

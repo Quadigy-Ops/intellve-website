@@ -107,7 +107,7 @@ export function SiteFooter() {
           <div className="relative isolate justify-self-start py-4 pr-11 pl-6 sm:pr-14">
             <span aria-hidden className="absolute inset-0 -z-10 bg-white/95 [clip-path:polygon(0_0,100%_0,calc(100%-1.75rem)_100%,0_100%)]" />
             <span aria-hidden className="absolute inset-y-0 left-[calc(100%-1.375rem)] -z-10 w-[calc(1.75rem+3px)] bg-primary [clip-path:polygon(1.75rem_0,100%_0,3px_100%,0_100%)]" />
-            <Link href="/" className="block w-40 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-background">
+            <Link href="/" className="block w-40 max-[360px]:w-30 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-background">
               <Image src="/brand/intellve-logo-color.png" alt={`Intellve, ${siteConfig.tagline}: home`} width={160} height={56} />
             </Link>
           </div>

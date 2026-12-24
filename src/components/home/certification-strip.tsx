@@ -40,15 +40,15 @@ function Card({
       <ul className={cn('mt-5 grid gap-3', listClassName)}>
         {marks.map(({ name, file, width, height }) => (
           <li key={name}>
-            <span className="flex h-24 items-center md:h-[78px] md:w-[136px] justify-center rounded-[12px] bg-white/95 p-2.5">
+            <span className="flex h-24 items-center justify-center lg:h-[78px] min-[88rem]:w-[136px] rounded-[12px] bg-white/95 p-2.5">
               {/* Multiply drops the white box some files carry, so each mark sits straight on the badge. */}
               <Image
                 src={`/brand/certifications/${file}`}
                 alt=""
                 width={width}
                 height={height}
-                sizes="(min-width: 768px) 136px, 45vw"
-                className="h-full w-full object-contain mix-blend-multiply"
+                sizes="(min-width: 1024px) 180px, 45vw"
+                className="h-full w-full max-w-36 object-contain mix-blend-multiply lg:max-w-[116px]"
               />
             </span>
             <span className="mt-2.5 block text-center font-heading text-sm font-medium text-muted-foreground">{name}</span>
@@ -61,8 +61,9 @@ function Card({
 
 /**
  * On Home, MonitoringHub, ICCC and Partners only. Every other page has `CertificationLine`.
- * Two cards: what Intellve is certified for, and what it has been appraised at. From 768px they share
- * a row and hug their badges, all 136 x 78px. Below that all six share one card, so every row is full.
+ * Two cards: what Intellve is certified for, and what it has been appraised at. From 88rem they hug their
+ * badges, all 136 x 78px. From 1024px they fill the row between them, and the badges share it equally.
+ * Below that all six share one card, so every row is full.
  */
 export function CertificationStrip({ className }: { className?: string }) {
   return (
@@ -72,7 +73,7 @@ export function CertificationStrip({ className }: { className?: string }) {
         title="Certified and Appraised"
         icon={ShieldCheck}
         marks={[...certified, ...appraised]}
-        className="w-full md:hidden"
+        className="w-full lg:hidden"
         listClassName="grid-cols-2 sm:grid-cols-3"
       />
       <Card
@@ -80,13 +81,14 @@ export function CertificationStrip({ className }: { className?: string }) {
         title="Certified"
         icon={ShieldCheck}
         marks={certified}
-        className="max-md:hidden"
-        listClassName="grid-cols-[repeat(3,auto)] min-[70rem]:grid-cols-[repeat(5,auto)]"
+        // Each card starts from its padding and gaps alone and grows by its number of badges, so all six badges are one width.
+        className="min-w-0 max-lg:hidden max-[88rem]:flex-[5_1_calc(6rem+2px)]"
+        listClassName="grid-cols-5 min-[88rem]:grid-cols-[repeat(5,auto)]"
       />
-      <Card order={1} title="Appraised" icon={Award} marks={appraised} className="max-md:hidden" />
+      <Card order={1} title="Appraised" icon={Award} marks={appraised} className="min-w-0 max-lg:hidden max-[88rem]:flex-[1_1_calc(3rem+2px)]" />
       {/* Beside the cards where there is room (from 88rem), otherwise a line of its own beneath them.
           Wording: CFO_COO_Website_Copy_Draft.docx. */}
-      <Reveal order={2} className="flex-[1_1_15rem] self-center min-[88rem]:pl-5">
+      <Reveal order={2} className="self-center max-[88rem]:basis-full min-[88rem]:flex-[1_1_15rem] min-[88rem]:pl-5">
         <p className="font-heading text-lg leading-snug font-medium text-balance text-muted-foreground min-[88rem]:text-xl">
           Auditors, regulators and insurers want <span className="text-foreground">records, not paper registers.</span>
         </p>

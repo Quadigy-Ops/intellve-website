@@ -24,7 +24,7 @@ export function MumbaiPanel() {
           <ul className="mt-6 grid gap-2">
             {lines.map(({ name, href, text }) => (
               <li key={name} className="flex items-center gap-2 sm:gap-5">
-                <TextLink tone="quiet" href={href} className="py-1 font-heading text-h2 whitespace-nowrap max-[380px]:text-[1.625rem] text-foreground tabular-nums sm:text-display">
+                <TextLink tone="quiet" href={href} className="py-1 font-heading text-h2 whitespace-nowrap max-[380px]:text-[min(1.625rem,7.2vw)] text-foreground tabular-nums sm:text-display">
                   {text}
                 </TextLink>
                 <CopyButton text={text} name={name} />

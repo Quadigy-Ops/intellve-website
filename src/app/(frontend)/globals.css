@@ -68,12 +68,12 @@
     --color-warning: var(--warning);
     --color-success: var(--success);
 
-    /* Type scale. Display and H2 shrink fluidly to 40px and 30px on phones. */
-    --text-display: clamp(2.5rem, 1.6rem + 3.6vw, 3.75rem);
+    /* Type scale. Display and H2 shrink fluidly to 40px and 30px on phones. Below 360px they go on to 34px and 28px at 320px, so that "MonitoringHub" fits. */
+    --text-display: min(15vw - 0.875rem, clamp(2.5rem, 1.6rem + 3.6vw, 3.75rem));
     --text-display--line-height: 1.08;
     --text-display--letter-spacing: -0.03em;
     --text-display--font-weight: 700;
-    --text-h2: clamp(1.875rem, 1.3rem + 2.3vw, 2.75rem);
+    --text-h2: min(5vw + 0.75rem, clamp(1.875rem, 1.3rem + 2.3vw, 2.75rem));
     --text-h2--line-height: 1.12;
     --text-h2--letter-spacing: -0.02em;
     --text-h2--font-weight: 700;

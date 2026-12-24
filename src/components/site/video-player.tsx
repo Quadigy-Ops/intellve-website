@@ -172,7 +172,7 @@ export function VideoPlayer({ video, title, poster, sizes, length = 0, onEnd, re
   const SoundIcon = muted ? VolumeX : Volume2
 
   return (
-    <figure ref={figure} aria-label={title} className="flex scroll-mt-24 flex-col bg-card">
+    <figure ref={figure} aria-label={title} className="@container flex scroll-mt-24 flex-col bg-card">
       <div onClick={() => (offersSound ? turnSound('on') : (ready || onEnd) && toggle())} className="group/frame relative aspect-video w-full cursor-pointer overflow-hidden rounded-md bg-background in-[:fullscreen]:m-auto in-[:fullscreen]:w-[min(100%,(100dvh-3.25rem)*16/9)]">
         {near && (
           <iframe
@@ -199,7 +199,8 @@ export function VideoPlayer({ video, title, poster, sizes, length = 0, onEnd, re
           </span>
         )}
       </div>
-      <div className="flex items-center gap-1 pt-2">
+      {/* In a frame under 288px the slider has a line of its own, or it would be only its thumb. */}
+      <div className="flex flex-wrap items-center gap-1 pt-2">
         <IconButton bare disabled={!onEnd && !ready} aria-label={playing ? 'Pause video' : 'Play video'} onClick={toggle}>
           <PlayIcon aria-hidden className="size-5" />
         </IconButton>
@@ -218,9 +219,9 @@ export function VideoPlayer({ video, title, poster, sizes, length = 0, onEnd, re
             setTime(Number(event.target.value))
             tell('seekTo', Number(event.target.value), true)
           }}
-          className="mx-2 h-11 min-w-0 flex-1 touch-pan-y console-range"
+          className="mx-2 h-11 min-w-0 flex-1 touch-pan-y console-range @max-[18rem]:-order-1 @max-[18rem]:basis-full"
         />
-        <p aria-hidden className="shrink-0 px-1 text-sm text-muted-foreground tabular-nums">
+        <p aria-hidden className="shrink-0 px-1 text-sm text-muted-foreground tabular-nums @max-[18rem]:ml-auto">
           {clock(time)} / {clock(duration)}
         </p>
         {canFill && (

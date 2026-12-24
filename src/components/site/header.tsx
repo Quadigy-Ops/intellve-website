@@ -130,6 +130,7 @@ export function SiteHeader() {
             width={150}
             height={53}
             loading="eager"
+            className="max-[340px]:w-32"
           />
         </Link>
 

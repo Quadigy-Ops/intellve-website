@@ -145,7 +145,7 @@ export function PartnerVoices() {
                 value={voice.slug}
                 data-voice={voice.slug}
                 onClick={() => player.current?.playWithSound()}
-                className="group/voice relative isolate flex w-72 shrink-0 cursor-pointer items-center gap-3 px-3.5 py-3 text-left transition-colors outline-none hover:bg-raised/60 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset group-data-[pointer]/list:focus-visible:ring-0 xl:w-full xl:flex-1 xl:gap-4 xl:px-5"
+                className="group/voice relative isolate flex w-72 shrink-0 cursor-pointer max-[360px]:w-64 items-center gap-3 px-3.5 py-3 text-left transition-colors outline-none hover:bg-raised/60 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset group-data-[pointer]/list:focus-visible:ring-0 xl:w-full xl:flex-1 xl:gap-4 xl:px-5"
               >
                 {on && <motion.span layoutId="voice-light" aria-hidden transition={spring} className="absolute inset-0 -z-10 border-l-2 border-primary bg-linear-to-r from-primary/10 to-transparent" />}
                 <Image src={`/partners/${voice.slug}-face.webp`} alt="" width={48} height={48} className={cn('size-12 shrink-0 rounded-sm transition-[filter] duration-300 group-hover/voice:filter-none', !on && 'toned')} />
@@ -169,9 +169,9 @@ export function PartnerVoices() {
                 initial={false}
                 animate={on ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
                 transition={on ? swap : { duration: 0 }}
-                className="grid grid-cols-[auto_1fr] items-start gap-5 p-6 md:grid-cols-[auto_1fr_auto] lg:gap-7 lg:p-7"
+                className="grid grid-cols-[7.25rem_1fr] items-start gap-5 p-6 md:grid-cols-[7.25rem_1fr_auto] lg:gap-7 lg:p-7"
               >
-                <BrandTile compact name={voice.logo} alt="" className="w-[7.25rem]" />
+                <BrandTile compact name={voice.logo} alt="" />
                 <div className="max-md:order-last max-md:col-span-2">
                   <h3 className="text-h3">{voice.name}</h3>
                   <p className="mt-1 text-base text-pretty text-muted-foreground">
