@@ -25,6 +25,7 @@ import { cn } from '@/lib/utils'
 
 import { CompatibilityTabs } from './compatibility-tabs'
 import { ArchitectureDiagram, IntegrationFlow, PartnerDiagram } from './diagrams'
+import { Film } from './film'
 import { HeroDiagram } from './hero-diagram'
 import { LineIcon, type IconName } from './icons'
 import { QuickDemoForm } from './quick-demo-form'
@@ -189,17 +190,7 @@ export default function MonitoringHubPage() {
 
         <div className={cn(card, 'mt-10 grid overflow-hidden lg:grid-cols-[1.27fr_1fr]')}>
           <div className="p-3 lg:self-center">
-            <video
-              controls
-              playsInline
-              preload="none"
-              controlsList="nodownload"
-              poster="/brand/Monitoring%20Hub%20Final%20CC-04.png"
-              aria-label="MonitoringHub introduction film"
-              className="aspect-video w-full rounded-md bg-black object-contain"
-            >
-              <source src="/monitoringhub/monitoringhub-intro.mp4" type="video/mp4" />
-            </video>
+            <Film />
           </div>
           <div className="flex flex-col p-7 lg:border-l lg:border-border lg:p-8">
             <h3 className="text-h3">Built for Scale. Proven at Complexity.</h3>
