@@ -10,12 +10,12 @@ import { cn } from '@/lib/utils'
 const GlideContext = createContext<{ id: string; active: string; setActive: (name: string) => void } | null>(null)
 
 /** A list with one lit item. The light glides to whichever item the pointer or keyboard focus is on. */
-export function GlideList({ initial, className, children }: { initial: string; className?: string; children: React.ReactNode }) {
+export function GlideList({ initial, children, ...list }: { initial: string; children: React.ReactNode } & React.ComponentProps<typeof motion.ul>) {
   const [active, setActive] = useState(initial)
   const id = useId()
   return (
     <GlideContext value={{ id, active, setActive }}>
-      <motion.ul layoutScroll className={className}>
+      <motion.ul layoutScroll {...list}>
         {children}
       </motion.ul>
     </GlideContext>

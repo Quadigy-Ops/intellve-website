@@ -12,6 +12,7 @@ import { Reveal } from '@/components/home/reveal'
 import { CtaBanner, DemoButton } from '@/components/site/cta'
 import { SampleNote, SampleRows } from '@/components/site/fact-panel'
 import { Faqs } from '@/components/site/faqs'
+import { GlideCarousel } from '@/components/site/carousel'
 import { GlideItem, GlideList } from '@/components/site/glide'
 import { band, Section, SectionHeading } from '@/components/site/section'
 import { ActionLinkCta, SecondaryCta } from '@/components/ui/intellve-ui'
@@ -362,8 +363,10 @@ export default function MonitoringHubPage() {
           Start with the one you need today and add more as you grow, with no switching systems and
           no starting over.
         </Heading>
-        {/* A swipeable track on phones, as on the homepage. */}
-        <GlideList
+        {/* A carousel on phones, as on the homepage. */}
+        <GlideCarousel
+          noun="Hub"
+          count={hubs.length}
           initial={hubs[0][0]}
           className="relative flex gap-4 max-md:-mx-(--gutter) max-md:snap-x max-md:snap-mandatory max-md:scroll-px-(--gutter) max-md:overflow-x-auto max-md:px-(--gutter) max-md:py-1 max-md:[scrollbar-width:none] md:grid md:grid-cols-2 lg:grid-cols-4"
         >
@@ -384,7 +387,7 @@ export default function MonitoringHubPage() {
               </p>
             </GlideItem>
           ))}
-        </GlideList>
+        </GlideCarousel>
         <IntellveAiCard text="The intelligence engine that correlates events across every module, so your team verifies faster and acts on what matters." />
       </Section>
 

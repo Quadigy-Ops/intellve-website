@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, Pause, Play } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
 import { useDemo } from '@/components/hubs/sim/console'
+import { GlideList } from '@/components/site/glide'
 import { IconButton } from '@/components/ui/intellve-ui'
 import { cn } from '@/lib/utils'
 
@@ -97,5 +98,18 @@ export function CarouselControls({ noun, controls, className }: { noun: string; 
         <ArrowRight aria-hidden className="size-5" />
       </IconButton>
     </div>
+  )
+}
+
+/** A `GlideList` of `count` cards that is a carousel on phones and whatever grid `className` sets from tablet up. */
+export function GlideCarousel({ noun, count, initial, className, children }: { noun: string; count: number; initial: string; className?: string; children: React.ReactNode }) {
+  const { track, hold, controls } = useCarousel(count, initial)
+  return (
+    <>
+      <GlideList ref={track} {...hold} initial={initial} className={className}>
+        {children}
+      </GlideList>
+      <CarouselControls noun={noun} controls={controls} className="mt-4 justify-end md:hidden" />
+    </>
   )
 }
