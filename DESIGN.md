@@ -157,6 +157,7 @@ Precision controls, not candy: small corners, a hard 1px light along the top edg
 - `IconButton`: a round 44px control with one icon. Always named with `aria-label` or sr-only text.
 - `ConsoleButton`: the control inside a playable illustration, flatter than a CTA. `key` is a small labelled button, `tile` a picture or cell, `line` a borderless row. `act` is the one cyan step that sends something. Never outside one.
 - Choosing between views: `FilterPills`, `ExplorerTabs` or `GlideList`. Each marks its choice with one highlight that glides (`layoutId` and `spring`). Hover never looks the same as selected.
+- **Carousel** (`src/components/site/carousel.tsx`): the industry cards on Home, and the Hub cards on phones. `useCarousel` moves on one card every 4 seconds while on screen and goes back to the first after the last. It waits under the mouse or keyboard focus, and stops when a card is touched or an arrow is used. `CarouselControls` has the arrows and the pause button WCAG 2.2.2 asks for. Under reduced motion it never moves by itself.
 - Choosing several at once: `SelectTiles`, tick boxes drawn as the cells of a ruled panel, each with an icon and a live count. Used with the search field on Integrations, where the two narrow the list together. If the ticked systems hold no match but others do, say which. With a `name` it is a form field: framed, one column until the form has room for two. `HubPicker` is built on it.
 - Pointing chooses too, wherever a row, tab or pill switches a preview: `useHoverIntent` waits 90ms, and waits again while the pointer is on its way to the preview. Click, tap and keys act at once. Rows rest clear and take `card` at 60% on hover. Filters stay click-only, because they move the page.
 - Focus is a 2px cyan outline everywhere, midnight on the cyan banner. It plays the hover movement too.
@@ -182,7 +183,7 @@ Precision controls, not candy: small corners, a hard 1px light along the top edg
 No dead panels: a card is as tall as its words and drawing need. Where a panel must match a taller column, a photograph fills the difference.
 
 - **Proof panel** (`WhyIntellve`): six reasons in one ruled panel, each with an icon, then the compliance line and `CertificationLine` along the bottom. The top edge of one cell is lit. No cell repeats the certifications: "Open by design" takes that place.
-- **Certifications:** the full `CertificationStrip` is on Home, MonitoringHub, ICCC and Partners only. Every other page has `CertificationLine`: in the proof panel, or under the closing banner on the two overview pages.
+- **Certifications:** the full `CertificationStrip` is on Home, MonitoringHub, ICCC and Partners only. Below 768px its two cards take the full width. Every other page has `CertificationLine`: in the proof panel, or under the closing banner on the two overview pages.
 - **What connects** (`Compatibility`): one line per kind of equipment, with its brands as compact `BrandTile`s beside the words. Five brands go below them.
 - **What it means for you** (`RoleOutcomes`): a row per decision-maker, linked to the role page. Pointing at a row brings up that person's photograph.
 - **Sound Familiar?** on industry pages (`ResponseMap` with `photo`): a second photograph of the sector fades into the answer.

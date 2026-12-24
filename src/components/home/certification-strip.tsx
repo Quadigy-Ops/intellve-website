@@ -30,22 +30,22 @@ function Card({
   listClassName?: string
 }) {
   return (
-    <Reveal order={order} className="rounded-lg border border-border bg-card p-6">
+    <Reveal order={order} className="rounded-lg border border-border bg-card p-6 max-md:w-full">
       <h3 className="flex items-center gap-2 font-heading text-lg leading-snug font-semibold">
         <Icon aria-hidden className="size-5 shrink-0 text-primary" />
         {title}
       </h3>
       <ul className={cn('mt-5 grid gap-3', listClassName)}>
         {marks.map(({ name, file, width, height }) => (
-          <li key={name}>
-            <span className="flex aspect-[136/78] w-[min(136px,calc((100vw-110px)/2))] shrink-0 items-center justify-center rounded-[12px] bg-white/95 p-2.5">
+          <li key={name} className="max-md:last:odd:col-span-full">
+            <span className="flex h-24 items-center md:h-[78px] md:w-[136px] justify-center rounded-[12px] bg-white/95 p-2.5">
               {/* Multiply drops the white box some files carry, so each mark sits straight on the badge. */}
               <Image
                 src={`/brand/certifications/${file}`}
                 alt=""
                 width={width}
                 height={height}
-                sizes="136px"
+                sizes="(min-width: 768px) 136px, 45vw"
                 className="h-full w-full object-contain mix-blend-multiply"
               />
             </span>
@@ -59,9 +59,9 @@ function Card({
 
 /**
  * On Home, MonitoringHub, ICCC and Partners only. Every other page has `CertificationLine`.
- * Two cards: what Intellve is certified for, and what it has been appraised at. Each hugs its
- * badges, which are all 136 x 78px, and both share a row from 768px. Phones too narrow for two such
- * badges side by side (110px goes on gutters, padding, borders and the gap) scale all six alike.
+ * Two cards: what Intellve is certified for, and what it has been appraised at. From 768px they share
+ * a row and hug their badges, all 136 x 78px. Below that each card takes the full width, two badges to
+ * a row, and a badge left over takes the whole of the last row.
  */
 export function CertificationStrip({ className }: { className?: string }) {
   return (
@@ -71,7 +71,7 @@ export function CertificationStrip({ className }: { className?: string }) {
         title="Certified"
         icon={ShieldCheck}
         marks={certified}
-        listClassName="grid-cols-[repeat(2,auto)] sm:grid-cols-[repeat(3,auto)] min-[70rem]:grid-cols-[repeat(5,auto)]"
+        listClassName="grid-cols-2 md:grid-cols-[repeat(3,auto)] min-[70rem]:grid-cols-[repeat(5,auto)]"
       />
       <Card order={1} title="Appraised" icon={Award} marks={appraised} />
       {/* Beside the cards where there is room (from 88rem), otherwise a line of its own beneath them.

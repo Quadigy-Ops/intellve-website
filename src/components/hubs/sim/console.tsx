@@ -15,8 +15,8 @@ const subscribeNever = () => () => {}
  * pointer or focus is inside, and a click stops it. `live` consoles keep their own time, so there only the pause button stops them.
  * Under reduced motion it stays on the first tick, which must be a frame worth reading.
  */
-export function useDemo({ first = 0, steps = Infinity, seconds, live = false, onTick }: { first?: number; steps?: number; seconds: number; live?: boolean; onTick?: (tick: number) => void }) {
-  const ref = useRef<HTMLElement>(null)
+export function useDemo<T extends HTMLElement = HTMLElement>({ first = 0, steps = Infinity, seconds, live = false, onTick }: { first?: number; steps?: number; seconds: number; live?: boolean; onTick?: (tick: number) => void }) {
+  const ref = useRef<T>(null)
   const seen = useInView(ref, { amount: 0.25 })
   // False while the page hydrates, so the first render matches the server's.
   const hydrated = useSyncExternalStore(subscribeNever, () => true, () => false)

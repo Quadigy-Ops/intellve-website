@@ -103,7 +103,7 @@ export function ContactForm() {
                 <p className="font-heading text-h3">{estate(count, told.company.trim())}</p>
                 <p className="mt-1.5 text-muted-foreground">{caption}</p>
                 {!sent && (
-                  <div className="mt-6 grid gap-x-8 gap-y-6 sm:grid-cols-[1fr_1.55fr] xl:max-[90rem]:grid-cols-[1fr_1.1fr] sm:items-end lg:max-xl:grid-cols-1">
+                  <div className="mt-6 grid gap-x-8 gap-y-6 sm:grid-cols-[1fr_1.55fr] xl:max-[90rem]:grid-cols-[1fr_1.1fr] lg:max-xl:grid-cols-1">
                     <SiteCount value={sites} onChange={setSites} />
                     <Select label="Industry" name="industry" options={[...industries.map(({ label }) => label), 'Other']} />
                     <AnimatePresence initial={false}>

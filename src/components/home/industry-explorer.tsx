@@ -1,17 +1,15 @@
 'use client'
 
-import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
 import Image from 'next/image'
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 
 import { FilterPills } from '@/components/home/filter-pills'
-import { ActionLinkCta, IconButton } from '@/components/ui/intellve-ui'
+import { CarouselControls, useCarousel } from '@/components/site/carousel'
+import { ActionLinkCta } from '@/components/ui/intellve-ui'
 import { industryList as industries } from '@/lib/industries'
 import { filtered } from '@/lib/motion-presets'
-import { cn } from '@/lib/utils'
 
-const GAP = 20 // gap-5
 const ALL = 'All sectors'
 const PLANTS = 'Plants and warehouses'
 const NETWORKS = 'Branches, cities and transport'
@@ -32,50 +30,8 @@ const details: Record<string, { sector: string; cta: string }> = {
 
 export function IndustryExplorer() {
   const [sector, setSector] = useState(ALL)
-  // First and last card in view: the arrows switch off at either end.
-  const [range, setRange] = useState([0, 0])
-  const track = useRef<HTMLUListElement>(null)
   const shown = industries.filter(({ label }) => sector === ALL || details[label].sector === sector)
-
-  // The controls follow the track's real scroll position, however it was moved.
-  useEffect(() => {
-    const element = track.current
-    if (!element) return
-    // Scroll snapping follows the old first card when the list changes; start from the new first card.
-    element.scrollLeft = 0
-    const measure = () => {
-      const card = element.querySelector('li')
-      if (!card) return
-      const size = card.offsetWidth + GAP
-      const { scrollLeft, clientWidth, scrollWidth } = element
-      const inset = parseFloat(getComputedStyle(element).paddingLeft)
-      const visible = Math.max(1, Math.floor((clientWidth - inset + GAP) / size))
-      const atEnd = scrollLeft + clientWidth > scrollWidth - 8
-      const last = shown.length - 1
-      const first = atEnd ? Math.max(0, last - visible + 1) : Math.min(last, Math.round(scrollLeft / size))
-      setRange([first, Math.min(last, first + visible - 1)])
-    }
-    measure()
-    element.addEventListener('scroll', measure, { passive: true })
-    const observer = new ResizeObserver(measure)
-    observer.observe(element)
-    return () => {
-      element.removeEventListener('scroll', measure)
-      observer.disconnect()
-    }
-  }, [sector, shown.length])
-
-  const show = (index: number) => {
-    const element = track.current
-    const card = element?.querySelector('li')
-    if (!element || !card) return
-    element.scrollTo({
-      left: index * (card.offsetWidth + GAP),
-      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
-    })
-  }
-
-  const [first, last] = range
+  const { track, hold, controls } = useCarousel(shown.length, sector)
 
   return (
     <div>
@@ -83,14 +39,12 @@ export function IndustryExplorer() {
         label="Filter industries by sector"
         options={[ALL, NETWORKS, PLANTS, CAMPUSES]}
         value={sector}
-        onChange={(next) => {
-          setSector(next)
-          track.current?.scrollTo({ left: 0 })
-        }}
+        onChange={setSector}
       />
 
       <motion.ul
         ref={track}
+        {...hold}
         layoutScroll
         className="relative mt-8 flex snap-x snap-mandatory gap-5 overflow-x-auto py-1 [scrollbar-width:none] track-bleed"
       >
@@ -134,16 +88,9 @@ export function IndustryExplorer() {
         </AnimatePresence>
       </motion.ul>
 
-      <div className="mt-6 flex items-center justify-between gap-4">
+      <div className="mt-6 flex items-center justify-between gap-2">
         <ActionLinkCta href="/solutions/industries">Find Your Industry</ActionLinkCta>
-        <div className={cn('flex gap-2', first === 0 && last === shown.length - 1 && 'invisible')}>
-          <IconButton aria-label="Previous industry" aria-disabled={first === 0} onClick={() => show(first - 1)}>
-            <ArrowLeft aria-hidden className="size-5" />
-          </IconButton>
-          <IconButton aria-label="Next industry" aria-disabled={last === shown.length - 1} onClick={() => show(first + 1)}>
-            <ArrowRight aria-hidden className="size-5" />
-          </IconButton>
-        </div>
+        <CarouselControls noun="industry" controls={controls} />
       </div>
     </div>
   )

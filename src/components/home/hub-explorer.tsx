@@ -5,6 +5,7 @@ import { useState } from 'react'
 
 import { FilterPills } from '@/components/home/filter-pills'
 import { HubArt } from '@/components/home/hub-art'
+import { CarouselControls, useCarousel } from '@/components/site/carousel'
 import { ActionLinkCta } from '@/components/ui/intellve-ui'
 import { filtered } from '@/lib/motion-presets'
 import { hubs } from '@/lib/navigation'
@@ -16,14 +17,17 @@ const groups: Record<string, string[]> = {
   'Record and report': ['VaultHub', 'InsightHub', 'PulseHub', 'AssetHub'],
 }
 
-/** A grid from tablet up, a swipeable track on phones. */
+/** A grid from tablet up, a carousel on phones. */
 export function HubExplorer() {
   const [group, setGroup] = useState('All Hubs')
+  const { track, hold, controls } = useCarousel(groups[group].length, group)
 
   return (
     <div>
       <FilterPills label="Filter Hubs" options={Object.keys(groups)} value={group} onChange={setGroup} />
       <motion.ul
+        ref={track}
+        {...hold}
         layoutScroll
         className="relative mt-8 flex gap-4 max-md:-mx-(--gutter) max-md:snap-x max-md:snap-mandatory max-md:scroll-px-(--gutter) max-md:overflow-x-auto max-md:px-(--gutter) max-md:py-1 max-md:[scrollbar-width:none] md:grid md:grid-cols-2 lg:grid-cols-4"
       >
@@ -51,6 +55,7 @@ export function HubExplorer() {
             ))}
         </AnimatePresence>
       </motion.ul>
+      <CarouselControls noun="Hub" controls={controls} className="mt-4 justify-end md:hidden" />
     </div>
   )
 }
