@@ -27,7 +27,7 @@ const details: Record<string, { slug: RoleSlug; figure: string; caption: string;
     slug: 'it-facilities-lead',
     figure: '120+',
     caption: 'integrations, with no hardware refresh',
-    outcomes: ['Service tickets raised automatically', 'Warranties and contracts in one register'],
+    outcomes: ['Service tickets raised automatically', 'Warranties and contracts in one register', 'Controls that support DPDP Act compliance'],
     cta: 'See Solutions for IT & Facilities Leads',
   },
 }

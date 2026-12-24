@@ -6,7 +6,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 
 import { buttonVariants } from '@/components/ui/button'
-import { nudge, sheen, tap, tapSpring } from '@/lib/motion-presets'
+import { nudge, sheen, spring, tap, tapSpring } from '@/lib/motion-presets'
 import { cn } from '@/lib/utils'
 
 // The site's only buttons and call-to-action links. Which one to use: "Calls to action" in DESIGN.md.
@@ -234,6 +234,24 @@ export function IconButton({ bare, className, ...props }: { bare?: boolean } & R
         className,
       )}
     />
+  )
+}
+
+/** An option that is on or off, with its name. The whole row is the target. For options in an illustration, not for forms. */
+export function Switch({ on, onChange, children }: { on: boolean; onChange: (on: boolean) => void; children: string }) {
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={on}
+      onClick={() => onChange(!on)}
+      className="group/switch flex min-h-11 w-full cursor-pointer items-center justify-between gap-4 rounded-sm text-left font-heading leading-snug font-semibold"
+    >
+      {children}
+      <span aria-hidden className={cn('w-11 shrink-0 rounded-full border p-[3px] transition-colors duration-200', on ? 'border-primary bg-primary' : 'border-input bg-background group-hover/switch:border-primary')}>
+        <motion.span initial={false} animate={{ x: on ? 20 : 0 }} transition={spring} className={cn('block size-4 rounded-full transition-colors duration-200', on ? 'bg-primary-foreground' : 'bg-muted-foreground')} />
+      </span>
+    </button>
   )
 }
 

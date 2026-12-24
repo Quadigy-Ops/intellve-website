@@ -21,7 +21,8 @@ import { isLive } from '@/lib/navigation'
 import { cn } from '@/lib/utils'
 
 // Copy: docs/client-brief/content/Homepage_Website_Copy_Draft_04.docx, word for word. The roles
-// heading is the client's own later wording.
+// heading is the client's own later wording, and the two mentions of the DPDP Act (the IT / Facilities Lead card and the panel
+// in "Why Enterprises Choose Intellve.") follow the client's data note, December 2026.
 export const metadata: Metadata = { alternates: { canonical: '/' } }
 
 const insights = [

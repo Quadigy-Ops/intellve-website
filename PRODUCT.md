@@ -116,7 +116,7 @@ WCAG 2.1 AA. Keyboard navigable, visible focus, reduced motion honoured, respons
 - Copy not yet supplied for Why Intellve and Resources.
 - **[VERIFY WITH CLIENT]** The Gallagher video on Partners shows a real MonitoringHub screen and says AI prioritises alarms, while the site shows no product screens and calls IntellveAI "Coming soon".
 - **[VERIFY WITH CLIENT]** The logos of Allied Digital, Capital Softs, eTransit and Mivanta on Partners come from those companies' own websites. The client has not supplied or approved them.
-- **[VERIFY WITH CLIENT]** The "Your Recordings Stay Where They Are." section and the two DPDP answers on MonitoringHub, plus the one on IT / Facilities Lead. The client's legal adviser should read them.
+- **[VERIFY WITH CLIENT]** The "Your Recordings Stay Where They Are." section and the two DPDP answers on MonitoringHub, plus the one on IT / Facilities Lead and the two mentions on Home. The client's legal adviser should read them.
 - **File to supply:** corrected subtitles for the eight partner videos. YouTube's automatic ones write Intellve as "Intel".
 - **[VERIFY WITH CLIENT]** The leaders and advisors on `/about`: titles and years of experience are as published on the current site, and the portraits there date from 2022.
 - Whether customers named only in the design mockup (SBI, ICICI Bank, HDFC Bank, NHAI, DRDO, GMR) may be published. MRPL is cleared (23 December 2026).

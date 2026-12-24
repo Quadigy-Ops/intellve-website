@@ -11,6 +11,7 @@ import { ResultsArt } from '@/components/home/results-art'
 import { Reveal } from '@/components/home/reveal'
 import { CtaBanner, DemoButton } from '@/components/site/cta'
 import { Faqs } from '@/components/site/faqs'
+import { IllustrationNote } from '@/components/site/illustration-note'
 import { GlideCarousel } from '@/components/site/carousel'
 import { GlideItem, GlideList } from '@/components/site/glide'
 import { band, Section, SectionHeading } from '@/components/site/section'
@@ -456,12 +457,14 @@ export default function MonitoringHubPage() {
       </Section>
 
       <Section id="your-data" alt className={band}>
-        <Heading title="Your Recordings Stay Where They Are.">
+        <SectionHeading split title="Your Recordings Stay Where They Are." className="lg:max-xl:grid">
           India’s Digital Personal Data Protection (DPDP) Act treats footage of a recognisable person as personal data.
           MonitoringHub reads from the systems you already run, and keeps its own record of what happened.
-        </Heading>
+        </SectionHeading>
         <DataFootprint />
-        <p className="mt-5 text-sm text-muted-foreground">MonitoringHub supports your compliance with the Act. The compliance itself remains your responsibility.</p>
+        <p className="mt-5 text-sm text-muted-foreground">
+          <IllustrationNote /> MonitoringHub supports your compliance with the Act. The compliance itself remains your responsibility.
+        </p>
       </Section>
 
       <Section className={band}>
