@@ -269,6 +269,42 @@
   }
 }
 
+/* A stronger answer than `card-link`, for a grid of large cards with no link of their own: the one under the pointer lifts and
+   brightens. The strip below it keeps the pointer inside once it has moved up, so its bottom edge doesn't flicker. */
+@utility card-pop {
+  position: relative;
+  transition:
+    translate 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.3s,
+    background-color 0.3s,
+    box-shadow 0.3s;
+  @media (hover: hover) {
+    &:hover {
+      translate: 0 -6px;
+      border-color: var(--primary);
+      background-color: var(--popover-hover);
+      background-image:
+        linear-gradient(to right, transparent, var(--primary-hover), transparent),
+        radial-gradient(90% 70% at 50% 0%, rgb(27 169 214 / 0.28), transparent);
+      box-shadow:
+        0 0 0 1px var(--primary),
+        0 22px 44px -18px rgb(27 169 214 / 0.45);
+      --border: var(--popover-border);
+    }
+    &:hover::after {
+      content: '';
+      position: absolute;
+      inset: 100% 0 auto;
+      height: 8px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &:hover {
+      translate: none;
+    }
+  }
+}
+
 /* Raycast-style light along a card's top edge: a 1px highlight and a soft cyan fall-off. */
 @utility glow-edge {
   background-image:

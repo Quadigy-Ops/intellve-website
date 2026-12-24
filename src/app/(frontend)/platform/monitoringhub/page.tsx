@@ -105,7 +105,7 @@ const faqs = [
 
 const card = 'rounded-lg border border-border bg-card'
 /** A card whose line art lights up with it. Its icons rest a step brighter than the card's edge. */
-const litCard = cn(card, 'glow-edge lights-up card-link [--rest:var(--input)]')
+const litCard = cn(card, 'glow-edge lights-up card-pop [--rest:var(--input)]')
 
 function Heading({ eyebrow, title, children }: { eyebrow?: string; title: string; children?: React.ReactNode }) {
   return (
