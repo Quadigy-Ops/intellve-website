@@ -217,7 +217,7 @@ export function YouTubeLink({ video, children, className, ...props }: { video: s
       className={cn('flex w-fit flex-col items-end gap-1.5 rounded-sm py-0.5 text-xs whitespace-nowrap text-muted-foreground outline-offset-4 transition-colors duration-200 hover:text-primary', className)}
     >
       {children}
-      <Image src="/brand/youtube.svg" alt="" width={93} height={20} />
+      <Image src="/brand/youtube.svg" alt="" width={65} height={14} />
     </a>
   )
 }
