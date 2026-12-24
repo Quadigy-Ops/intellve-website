@@ -25,6 +25,8 @@ export function DayTrack({ className, children }: { className?: string; children
     <div className={className}>
       <div className="relative">
         <DayBar className="h-11" />
+        {/* Line art: takes the hover colour of a card with `lights-up`. */}
+        <span aria-hidden className="absolute inset-0 rounded-sm border border-(--trace,var(--border)) transition-colors duration-300" />
         {moments.map((left) => (
           <span key={left} aria-hidden style={{ left: `${left}%` }} className="absolute -inset-y-1 w-[5px] -translate-x-1/2 rounded-[2px] bg-primary" />
         ))}

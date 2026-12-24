@@ -78,7 +78,7 @@ export function EnterpriseBento() {
         text="Encrypted credentials, one session per user and account lockout."
       />
 
-      <Reveal className="grid items-center gap-x-16 gap-y-10 rounded-lg border border-border bg-card p-7 md:col-span-2 lg:col-span-12 lg:grid-cols-[1fr_1.15fr] lg:p-8">
+      <Reveal className="grid items-center gap-x-16 gap-y-10 rounded-lg border border-border bg-card p-7 lights-up card-link md:col-span-2 lg:col-span-12 lg:grid-cols-[1fr_1.15fr] lg:p-8">
         <div>
           <h3 className="text-h3">Your footage stays in your systems</h3>
           <p className="mt-2.5 text-pretty text-muted-foreground">
