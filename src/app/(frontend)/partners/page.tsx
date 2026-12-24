@@ -6,6 +6,7 @@ import { BrandTile } from '@/components/integrations/brand-tile'
 import { CertificationPath } from '@/components/partners/certification-path'
 import { PartnerRoutes } from '@/components/partners/partner-routes'
 import { PartnerTracks } from '@/components/partners/partner-tracks'
+import { PartnerVoices } from '@/components/partners/partner-voices'
 import { CtaStrip } from '@/components/site/cta'
 import { type Fact, FactPanel } from '@/components/site/fact-panel'
 import { EnquiryForm } from '@/components/site/enquiry-form'
@@ -20,6 +21,7 @@ import { cn } from '@/lib/utils'
 // Copy: docs/client-brief/content/Partners_Website_Copy_Draft.docx.
 // The certification section adds the badge copy from Integrations_Website_Copy_Draft_v2.docx.
 // The Luxriot, Gallagher and Ajax cards are not for videos: leave out the draft's "Watch the video" links.
+// Partners' videos have their own section, `PartnerVoices`, which is not in the draft.
 export const metadata: Metadata = {
   title: 'Partners',
   description:
@@ -150,6 +152,13 @@ export default function PartnersPage() {
       </Section>
 
       <Section alt className={band}>
+        <SectionHeading title="Hear It From Our Partners.">
+          Partners from device makers to monitoring companies on what it’s like to work with Intellve.
+        </SectionHeading>
+        <PartnerVoices />
+      </Section>
+
+      <Section className={band}>
         <SectionHeading title="A Partner With a Track Record." />
         <div className="mb-6 grid gap-px overflow-hidden rounded-lg border border-border bg-border lg:grid-cols-[1.5fr_1fr]">
           <div className="flex min-w-0 flex-col justify-between gap-7 bg-card p-6 lg:row-span-2 lg:p-8">
@@ -169,11 +178,11 @@ export default function PartnersPage() {
         <CertificationStrip />
       </Section>
 
-      <Section className={band}>
+      <Section alt className={band}>
         <Faqs items={faqs} />
       </Section>
 
-      <Section alt id="apply" className={cn(band, 'scroll-mt-16')}>
+      <Section id="apply" className={cn(band, 'scroll-mt-16')}>
         <div className="relative grid gap-12 lg:grid-cols-[1fr_1.35fr] lg:gap-20">
           {/* Targets for the "Partner as…" links; the form reads which one was followed. */}
           {['apply-oem', 'apply-reseller', 'apply-integrator'].map((id) => (

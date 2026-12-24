@@ -228,9 +228,14 @@ One idea runs through it: attention brings colour. A photograph rests in the sit
 - A new portrait is a cut-out of 440 x 510 with a transparent background: the top of the head 12px from the top, the head about 150px tall, the body centred and cropped above the belt. Add the person to `src/content/about.ts`, and the page and the About menu both pick it up.
 - The team photo is 800px wide, the largest the client has published, so it is never set wider than that.
 
-### MonitoringHub film
+### Videos
 
-`Film` (`monitoringhub/film.tsx`) plays the client's YouTube film muted while it is on screen, and loops until the visitor pauses it. Under reduced motion it waits for Play. The controls are ours, under the picture, because YouTube's bring "More videos" with them. Never let the pointer or keyboard reach the YouTube player, and don't load YouTube's own script: it sets tracking cookies the privacy policy says the site doesn't use.
+`VideoPlayer` (`src/components/site/video-player.tsx`) plays every YouTube video on the site. The controls are ours, under the picture, because YouTube's bring "More videos" with them. Never let the pointer or keyboard reach the YouTube player, and don't load YouTube's own script: it sets tracking cookies the privacy policy says the site doesn't use.
+
+- **`loops`** (the MonitoringHub film): plays muted while it is on screen, round and round, until the visitor pauses it. Under reduced motion it waits for Play.
+- **Without it** (partners' videos): only a poster until someone presses Play, and nothing is asked of YouTube before that. Then it plays once, with sound, and goes back to the poster. A browser that refuses sound gets it muted, with the sound button showing so.
+- **`PartnerVoices`** (Partners, "Hear It From Our Partners."): one player and the list of everyone who can be played in it. Resting faces are `toned`, the chosen one is in colour. A click plays; pointing only changes the poster, and never while a video is playing. From `xl` the list is a column beside the player, below that a strip under it. To add a partner, add an entry to `voices` and two pictures to `public/partners`: a 1280 x 720 frame without captions on it, and a 160px square of the face.
+- Our player cuts off YouTube's subtitles, so each partner's video also links to YouTube.
 
 ### Menus
 

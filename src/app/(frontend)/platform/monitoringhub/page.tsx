@@ -14,6 +14,7 @@ import { Faqs } from '@/components/site/faqs'
 import { GlideCarousel } from '@/components/site/carousel'
 import { GlideItem, GlideList } from '@/components/site/glide'
 import { band, Section, SectionHeading } from '@/components/site/section'
+import { VideoPlayer } from '@/components/site/video-player'
 import { ActionLinkCta, SecondaryCta } from '@/components/ui/intellve-ui'
 import type { RoleSlug } from '@/content/roles'
 import { photos } from '@/content/roles/photos'
@@ -24,7 +25,6 @@ import { cn } from '@/lib/utils'
 
 import { CompatibilityTabs } from './compatibility-tabs'
 import { ArchitectureDiagram, IntegrationFlow, PartnerDiagram } from './diagrams'
-import { Film } from './film'
 import { HeroDiagram } from './hero-diagram'
 import { LineIcon, type IconName } from './icons'
 import { QuickDemoForm } from './quick-demo-form'
@@ -190,7 +190,13 @@ export default function MonitoringHubPage() {
 
         <div className={cn(card, 'mt-10 grid overflow-hidden lg:grid-cols-[1.27fr_1fr]')}>
           <div className="p-3 lg:self-center">
-            <Film />
+            <VideoPlayer
+              loops
+              video="Sh2W72a1PhQ"
+              title="MonitoringHub introduction film"
+              poster="/monitoringhub/film-poster.jpg"
+              sizes="(min-width: 1024px) 50vw, 100vw"
+            />
           </div>
           <div className="flex flex-col p-7 lg:border-l lg:border-border lg:p-8">
             <h3 className="text-h3">Built for Scale. Proven at Complexity.</h3>

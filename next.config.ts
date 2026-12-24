@@ -27,6 +27,9 @@ const nextConfig: NextConfig = {
       {
         pathname: '/monitoringhub/**',
       },
+      {
+        pathname: '/partners/**',
+      },
     ],
   },
   async redirects() {

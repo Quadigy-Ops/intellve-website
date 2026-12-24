@@ -104,6 +104,7 @@ WCAG 2.1 AA. Keyboard navigable, visible focus, reduced motion honoured, respons
 - 2026-12-22: Why Intellve stays out of navigation until the client sends content.
 - 2026-12-24: About Us is built from the current site's About page, at `/about`, with Leadership (`/about#leaders`) under About in the navbar. Its copy is about the company: Intellve is the subject, and MonitoringHub is named once.
 - 2026-12-24: The Luxriot, Gallagher and Ajax cards on Partners ("See Partner Integrations at Work.") are not for videos. The draft's "Watch the video" links are dropped, not pending.
+- 2026-12-24: Partners' videos have their own section on Partners, "Hear It From Our Partners.", with all eight from the client's YouTube playlist "The Intellve Partner Ecosystem". Names and titles follow the captions in the videos. The line about each video is ours, written from what the person says.
 
 - 2026-12-23: Every form also emails the team through Resend, after it is saved. Careers goes to hr@intellve.com, the rest to info@intellve.com and 2020imaging2014@gmail.com, with the agency on BCC while the forms are tested (`src/lib/enquiry-email.ts`).
 
@@ -112,6 +113,8 @@ WCAG 2.1 AA. Keyboard navigable, visible focus, reduced motion honoured, respons
 - **[VERIFY WITH CLIENT]** Modbus, BACnet and OSDP support. No client document confirms them, so pages list ONVIF, RTSP, SIA and REST API only. OSDP still labels the sample access console in the homepage 4-step section (`src/components/home/response-preview.tsx`).
 - **File to supply:** compatibility sheet (Integrations). Its button is left off until then.
 - Copy not yet supplied for Why Intellve and Resources.
+- **[VERIFY WITH CLIENT]** The Gallagher video on Partners shows a real MonitoringHub screen and says AI prioritises alarms, while the site shows no product screens and calls IntellveAI "Coming soon".
+- **File to supply:** corrected subtitles for the eight partner videos. YouTube's automatic ones write Intellve as "Intel".
 - **[VERIFY WITH CLIENT]** The leaders and advisors on `/about`: titles and years of experience are as published on the current site, and the portraits there date from 2022.
 - Whether customers named only in the design mockup (SBI, ICICI Bank, HDFC Bank, NHAI, DRDO, GMR) may be published. MRPL is cleared (23 December 2026).
 - **[VERIFY WITH CLIENT]** Whether the unnamed 15 million-tonne refinery with the 23 km perimeter is MRPL. Until then its figures are not tied to the name.
