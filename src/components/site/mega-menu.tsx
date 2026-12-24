@@ -35,10 +35,26 @@ export function MenuRow({ link, large, ...props }: { link: NavItem; large?: bool
   )
 }
 
+/** A page that stands apart from the rows beside it: raised, with its icon on a dark tile. */
+function MenuCard({ link: { label, href, text } }: { link: NavItem }) {
+  const Icon = icons[label]
+  return (
+    <Link href={href} className="group block rounded-md border border-popover-border bg-popover-hover p-4 card-link">
+      <span className="flex items-center gap-3">
+        <span className="grid size-9 shrink-0 place-items-center rounded-sm border border-popover-border bg-background">
+          <Icon aria-hidden className="size-[1.125rem] text-primary" />
+        </span>
+        <span className={cn(titleClass, 'transition-colors duration-200 group-hover:text-primary')}>{label}</span>
+      </span>
+      <span className="mt-2.5 block text-[0.8125rem] leading-snug text-pretty text-muted-foreground">{text}</span>
+    </Link>
+  )
+}
+
 export function PlatformPanel() {
   const [monitoringHub, ...rest] = platformLinks
   return (
-    <div className="grid grid-cols-[17rem_1fr_15rem]">
+    <div className="grid grid-cols-[17rem_1fr_15rem] min-[88rem]:grid-cols-[17rem_1fr_18rem]">
       <div className="group relative flex flex-col justify-between gap-10 bg-brand-tile p-8 text-brand-foreground">
         <Image src="/monitoringhub/mark.png" alt="" width={72} height={38} />
         <div>
@@ -56,9 +72,9 @@ export function PlatformPanel() {
           </li>
         ))}
       </ul>
-      <div className="flex flex-col gap-3 border-l border-popover-line px-7 py-7">
+      <div className="flex flex-col gap-3 border-l border-popover-line px-5 py-7">
         {rest.map((link) => (
-          <MenuRow key={link.href} link={link} />
+          <MenuCard key={link.href} link={link} />
         ))}
         <p className="mt-auto border-t border-popover-line pt-5 text-sm text-ai-text">
           <span className="block font-heading font-semibold">IntellveAI</span>

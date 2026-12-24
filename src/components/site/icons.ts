@@ -20,7 +20,9 @@ import {
   Megaphone,
   MessageSquare,
   MonitorPlay,
+  Plug,
   Radio,
+  RadioTower,
   RefreshCw,
   Router,
   ScanEye,
@@ -41,8 +43,10 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 
-/** One icon per Hub, industry and role, shared by the menu and the homepage. Keyed by navigation label. */
+/** One icon per platform page, Hub, industry and role, shared by the menu and the homepage. Keyed by navigation label. */
 export const icons: Record<string, LucideIcon> = {
+  Integrations: Plug,
+  'Intellve ICCC': RadioTower,
   WatchHub: Cctv,
   AlarmHub: BellRing,
   ControlHub: SlidersHorizontal,
