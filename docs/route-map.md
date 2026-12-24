@@ -2,7 +2,7 @@
 
 Source: `client-brief/final_Intellve_Sitemap_Tree.pdf`. 44 pages: **37 core** (hand-coded) and **7 Resources** (Payload). 29 core pages have copy.
 
-Deferred (not built, not in navigation): IntellveAI page, Why Intellve, About Us.
+Deferred (not built, not in navigation): IntellveAI page, Why Intellve.
 
 Status: ✅ copy in `client-brief/content/` · ⛔ no copy yet
 
@@ -54,7 +54,7 @@ Integrations anchors: `#cctv-vms`, `#access-control`, `#fire-alarm`, `#intrusion
 |---|---|---|---|
 | 29 | Partners | `/partners` | ✅ |
 | 30 | Why Intellve (`#clients`, `#certifications`) | `/why-intellve` | Deferred |
-| 31 | About Us (`#leaders`, `#careers`) | `/about` | Deferred |
+| 31 | About Us (`#leaders`; `#careers` not built) | `/about` | ✅ From the current site's About page |
 | 32 | Contact Us | `/contact` | ✅ |
 | 33 | Request a Demo | `/request-a-demo` | ✅ (Contact draft) |
 | 34 | Privacy Policy | `/privacy-policy` | ✅ Drafted from what the site collects, needs legal review |
@@ -78,7 +78,7 @@ Each listing also needs a detail template at `…/[slug]` (not counted in the 44
 
 ## Navigation
 
-Platform · Industries · Roles · Resources · Partners · Contact Us · **Request a Demo**. Why Intellve and Company join when their pages are built. Platform, Industries and Roles are menus, not pages. `/platform` and `/solutions` redirect to `/platform/monitoringhub` and `/solutions/industries`.
+Platform · Industries · Roles · About · Resources · Partners · Contact Us · **Request a Demo**. Why Intellve joins when its page is built. Platform, Industries, Roles and About are menus; About holds About Intellve (`/about`) and Leadership (`/about#leaders`). `/platform` and `/solutions` redirect to `/platform/monitoringhub` and `/solutions/industries`.
 
 ## Build shape
 
@@ -86,4 +86,4 @@ One template each for Hubs (8), industries (10) and roles (3), fed by typed cont
 
 ## Redirects
 
-`/monitoringhub` → `/platform/monitoringhub` (301, `next.config.ts`). The other current WordPress URLs still need a crawl of the live site before launch.
+`/monitoringhub` → `/platform/monitoringhub` and `/about-intellve` → `/about` (301, `next.config.ts`). The other current WordPress URLs still need a crawl of the live site before launch.

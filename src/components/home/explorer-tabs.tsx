@@ -8,6 +8,18 @@ import { spring, swap } from '@/lib/motion-presets'
 import { useHoverIntent } from '@/lib/use-hover-intent'
 import { cn } from '@/lib/utils'
 
+/**
+ * For a `Tabs.List` whose triggers draw their own focus ring. Radix focuses tabs from script, which browsers treat as
+ * keyboard focus, so a click marks the list `data-pointer` and the ring stays off until a key is used.
+ */
+export const pointerFocus = {
+  onPointerDown: (event: React.PointerEvent) => event.currentTarget.setAttribute('data-pointer', ''),
+  onKeyDown: (event: React.KeyboardEvent) => event.currentTarget.removeAttribute('data-pointer'),
+  onBlur: (event: React.FocusEvent) => {
+    if (!event.currentTarget.contains(event.relatedTarget)) event.currentTarget.removeAttribute('data-pointer')
+  },
+}
+
 export type ExplorerTab = { value: string; label: string }
 
 /**
@@ -55,12 +67,7 @@ export function ExplorerTabs({
       >
         <Tabs.List
           aria-label={label}
-          // Radix focuses tabs from script, which browsers treat as keyboard focus. Drop the ring for clicks.
-          onPointerDown={(event) => event.currentTarget.setAttribute('data-pointer', '')}
-          onKeyDown={(event) => event.currentTarget.removeAttribute('data-pointer')}
-          onBlur={(event) => {
-            if (!event.currentTarget.contains(event.relatedTarget)) event.currentTarget.removeAttribute('data-pointer')
-          }}
+          {...pointerFocus}
           className={cn('group/list flex w-max min-w-full gap-1', tabs.length > 5 && 'lg:justify-between')}>
           {tabs.map((tab) => (
             <Tabs.Trigger

@@ -47,11 +47,17 @@ export const roles: NavItem[] = [
   { label: 'IT / Facilities Lead', href: '/solutions/roles/it-facilities-lead', text: 'Works with what you own, with device health tracked automatically.' },
 ]
 
+export const aboutLinks: NavItem[] = [
+  { label: 'About Intellve', href: '/about', text: 'What we build, and the team behind it.' },
+  { label: 'Leadership', href: '/about#leaders', text: 'The people who lead Intellve, and their advisors.' },
+]
+
 export const navGroups: { title: string; links: NavLink[] }[] = [
   { title: 'Platform', links: platformLinks },
   { title: 'Hubs', links: hubs },
   { title: 'Industries', links: [{ label: 'Solutions by Industry', href: '/solutions/industries' }, ...industries] },
   { title: 'Roles', links: [{ label: 'Solutions by Role', href: '/solutions/roles' }, ...roles] },
+  { title: 'About', links: aboutLinks },
 ]
 
 export const legalLinks: NavLink[] = [
@@ -72,6 +78,7 @@ export const liveRoutes = [
   ...industries.map(({ href }) => href),
   '/solutions/roles',
   ...roles.map(({ href }) => href),
+  '/about',
   '/partners',
   '/contact',
   '/request-a-demo',
@@ -80,7 +87,8 @@ export const liveRoutes = [
   '/sitemap',
 ]
 
-export const isLive = (href: string) => liveRoutes.includes(href)
+/** A link to a section, such as `/about#leaders`, is live when its page is. */
+export const isLive = (href: string) => liveRoutes.includes(href.split('#')[0])
 
 export const navLinks: NavLink[] = [
   { label: 'Resources', href: '/resources' },

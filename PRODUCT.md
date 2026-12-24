@@ -71,7 +71,7 @@ Sources for claims: `docs/client-brief/MonitoringHub Brochure 2026.pdf` (officia
 
 **No real product screenshots.** MonitoringHub does not want them on the site (client decision, 23 December 2026). Interface-like visuals are creative illustrations and must say so, without implying they resemble the product.
 
-Not on hand: customer logo files, case-study documents, compatibility sheet, leader bios, testimonials.
+Not on hand: customer logo files, case-study documents, compatibility sheet, testimonials. Leader and advisor bios and portraits come from the current site's About page (`src/content/about.ts`).
 
 ## Product Principles
 
@@ -101,7 +101,8 @@ WCAG 2.1 AA. Keyboard navigable, visible focus, reduced motion honoured, respons
 - 2026-12-23: The official phone number is +91 91360 55712. The one in the Contact draft (+91 91850 59712) is out of date.
 - 2026-12-23: Fire panels only send events. No page offers to arm, disarm or control one, whatever the brochure and ControlHub draft say.
 - 2026-12-23: On Hub, industry and role pages, "Open by design" (open standards, documented REST API) replaces the drafts' "Certified" item, which repeated the certification logos below it. No approved source mentions failover or high availability, so neither is claimed.
-- 2026-12-22: Why Intellve and About stay out of navigation until the client sends content.
+- 2026-12-22: Why Intellve stays out of navigation until the client sends content.
+- 2026-12-24: About Us is built from the current site's About page, at `/about`, with Leadership (`/about#leaders`) under About in the navbar.
 
 - 2026-12-23: Every form also emails the team through Resend, after it is saved. Careers goes to hr@intellve.com, the rest to info@intellve.com and 2020imaging2014@gmail.com, with the agency on BCC while the forms are tested (`src/lib/enquiry-email.ts`).
 
@@ -109,6 +110,7 @@ WCAG 2.1 AA. Keyboard navigable, visible focus, reduced motion honoured, respons
 
 - **[VERIFY WITH CLIENT]** Modbus, BACnet and OSDP support. No client document confirms them, so pages list ONVIF, RTSP, SIA and REST API only. OSDP still labels the sample access console in the homepage 4-step section (`src/components/home/response-preview.tsx`).
 - **Files to supply:** compatibility sheet (Integrations), and the Luxriot, Gallagher and Ajax videos (Partners). Their buttons are left off until then.
-- Copy not yet supplied for Why Intellve, About Us and Resources.
+- Copy not yet supplied for Why Intellve and Resources.
+- **[VERIFY WITH CLIENT]** The leaders and advisors on `/about`: titles and years of experience are as published on the current site, and the portraits there date from 2022.
 - Whether customers named only in the design mockup (SBI, ICICI Bank, HDFC Bank, NHAI, DRDO, GMR) may be published. MRPL is cleared (23 December 2026).
 - **[VERIFY WITH CLIENT]** Whether the unnamed 15 million-tonne refinery with the 23 km perimeter is MRPL. Until then its figures are not tied to the name.

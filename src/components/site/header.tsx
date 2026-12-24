@@ -7,7 +7,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 
-import { IndustriesPanel, PlatformPanel, RolesPanel } from '@/components/site/mega-menu'
+import { AboutPanel, IndustriesPanel, PlatformPanel, RolesPanel } from '@/components/site/mega-menu'
 import { MobileMenu } from '@/components/site/mobile-menu'
 import { IconButton, PrimaryCta, TextLink } from '@/components/ui/intellve-ui'
 import { spring, swap } from '@/lib/motion-presets'
@@ -19,6 +19,7 @@ const menus = [
   { label: 'Platform', Panel: PlatformPanel },
   { label: 'Industries', Panel: IndustriesPanel },
   { label: 'Roles', Panel: RolesPanel },
+  { label: 'About', Panel: AboutPanel },
 ]
 
 const itemClass =
@@ -96,6 +97,18 @@ export function SiteHeader() {
   return (
     <header
       ref={headerRef}
+      // A link within this page changes no route, so the menus close here instead. The scrolling is done by hand too:
+      // the router remembers the last section it went to, and would return there from a link to the top.
+      onClickCapture={(event) => {
+        const link = (event.target as Element).closest('a')
+        if (link?.pathname !== pathname || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+        event.preventDefault()
+        hide()
+        setMobileOpen(false)
+        if (link.href !== window.location.href) window.history.pushState(null, '', link.href)
+        if (link.hash) document.getElementById(link.hash.slice(1))?.scrollIntoView()
+        else window.scrollTo(0, 0)
+      }}
       onPointerEnter={() => window.clearTimeout(timer.current)}
       onPointerLeave={(event) => {
         if (event.pointerType !== 'mouse' || pinned.current) return

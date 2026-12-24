@@ -10,6 +10,9 @@ const nextConfig: NextConfig = {
   images: {
     localPatterns: [
       {
+        pathname: '/about/**',
+      },
+      {
         pathname: '/api/media/file/**',
       },
       {
@@ -29,6 +32,7 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: '/monitoringhub', destination: '/platform/monitoringhub', statusCode: 301 },
+      { source: '/about-intellve', destination: '/about', statusCode: 301 },
       // Platform is a menu, not a page.
       { source: '/platform', destination: '/platform/monitoringhub', permanent: false },
     ]

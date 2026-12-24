@@ -14,9 +14,12 @@ const liveHubs = live(hubs)
 const solutions = live([
   { label: 'Industries', href: '/solutions/industries' },
   { label: 'Roles', href: '/solutions/roles' },
-  { label: 'Partners', href: '/partners' },
 ])
-const resources = live([{ label: 'Resources Hub', href: '/resources' }])
+const company = live([
+  { label: 'About Intellve', href: '/about' },
+  { label: 'Partners', href: '/partners' },
+  { label: 'Resources Hub', href: '/resources' },
+])
 
 const headingClass = 'mb-3 font-heading text-[0.9375rem] font-semibold tracking-tight text-foreground sm:text-base'
 // Full 44px targets on touch layouts, tighter rows beside a pointer.
@@ -64,8 +67,8 @@ export function SiteFooter() {
             <Links links={solutions} />
           </div>
           <div>
-            <h2 className={headingClass}>{resources.length ? 'Resources & Legal' : 'Legal'}</h2>
-            <Links links={[...resources, ...legalLinks]} />
+            <h2 className={headingClass}>Company & Legal</h2>
+            <Links links={[...company, ...legalLinks]} />
           </div>
         </nav>
 

@@ -358,6 +358,12 @@
   }
 }
 
+/* A photograph at rest on the About page: the same picture in the site's indigo. The full-colour copy wipes in over it. */
+@utility toned {
+  /* Darkened first, so a white shirt has room to take the tint. */
+  filter: grayscale(1) brightness(0.52) sepia(0.75) hue-rotate(187deg) saturate(1.15);
+}
+
 /* The one page container: header, hero, every section and the footer share it, so left edges line up. */
 @utility page-grid {
   width: 100%;

@@ -4,6 +4,8 @@ Real photographs from Unsplash (free commercial licence, credit optional), cropp
 
 Not photographs: `public/home/mumbai-day.webp` and `public/home/mumbai-night.webp` (Contact page) were made with ChatGPT, according to the content credentials in the original PNGs.
 
+From the client's current website, supplied there as their own photographs: `public/about/team.webp` (800 x 532, the largest size published) and the nine portraits beside it, from https://intellve.com/about-intellve/. The portraits were scaled to one head size and cropped above the belt; nothing else was changed.
+
 | File | Photographer | Source |
 |---|---|---|
 | `public/home/data-hall.webp` | Tony Marinescu | https://images.unsplash.com/photo-1784652852605-6945598f2af3 |

@@ -7,11 +7,12 @@ import { useState } from 'react'
 
 import { icons } from '@/components/site/icons'
 import { ActionLinkCta, TextLink } from '@/components/ui/intellve-ui'
+import { leaders } from '@/content/about'
 import type { RoleSlug } from '@/content/roles'
 import { captions } from '@/content/roles/captions'
 import { photos } from '@/content/roles/photos'
 import { swap } from '@/lib/motion-presets'
-import { featuredIndustries, hubs, otherIndustries, platformLinks, roles, type NavItem } from '@/lib/navigation'
+import { aboutLinks, featuredIndustries, hubs, otherIndustries, platformLinks, roles, type NavItem } from '@/lib/navigation'
 import { useHoverIntent } from '@/lib/use-hover-intent'
 import { cn } from '@/lib/utils'
 
@@ -169,6 +170,33 @@ export function RolesPanel() {
             </p>
           </motion.div>
         </AnimatePresence>
+      </div>
+    </div>
+  )
+}
+
+/** The company and its leaders, with the whole team or the seven leaders pictured beside them. */
+export function AboutPanel() {
+  const [preview, setPreview] = useState(0)
+  const hover = useHoverIntent('right')
+  return (
+    <div className="grid grid-cols-[1fr_24rem] xl:grid-cols-[1fr_34rem]">
+      <ul className="grid auto-rows-fr px-8 py-7">
+        {aboutLinks.map((link, index) => (
+          <li key={link.href} className="grid border-b border-popover-line py-1.5 last:border-0">
+            <MenuRow large link={link} {...hover(() => setPreview(index))} onFocus={() => setPreview(index)} />
+          </li>
+        ))}
+      </ul>
+      <div aria-hidden className="relative min-h-[17rem] overflow-hidden border-l border-popover-line">
+        <motion.div initial={false} animate={{ opacity: preview === 0 ? 1 : 0, scale: preview === 0 ? 1 : 1.05 }} transition={swap} className="absolute inset-0">
+          <Image src="/about/team.webp" alt="" fill sizes="(min-width: 80rem) 544px, 384px" className="mask-l-from-60% object-cover object-[50%_80%]" />
+        </motion.div>
+        <motion.div initial={false} animate={{ opacity: preview === 1 ? 1 : 0, y: preview === 1 ? 0 : 16 }} transition={swap} className="absolute inset-x-4 bottom-0 flex justify-center">
+          {leaders.map(({ slug }) => (
+            <Image key={slug} src={`/about/${slug}.webp`} alt="" width={440} height={510} sizes="160px" className="-mx-[4.5%] w-[23%] shrink-0" />
+          ))}
+        </motion.div>
       </div>
     </div>
   )

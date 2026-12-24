@@ -217,6 +217,16 @@ The page draws what the visitor tells it. Code: `src/components/contact/`.
 - **`DemoPath`**: two short steps, then the line turns and runs into the third, which opens to show the demo.
 - **`MumbaiPanel`**: phone and email at display size over the Gateway of India, by day from 6 am to 6 pm Mumbai time and by night otherwise (the time comes from our server, at `/contact/time`, never from the visitor's device), captioned so nobody takes it for the office. The two pictures are AI-generated, supplied by the client team. The day one is bright, so check text contrast against it after any change to the overlays. Office hours are not stated, because the client hasn't given any; only the local time is.
 
+### About page
+
+One idea runs through it: attention brings colour. A photograph rests in the site's indigo (`toned`) and fills with its own colour when it is looked at (`ColourIn`). The team photo fills once from the left, a portrait from below.
+
+- **`LeaderLineup`**: the seven leaders stand shoulder to shoulder behind a ledge. The chosen one steps forward in colour, the others move aside, one soft light follows, and the ledge shows that person's background. It is a tab list like `ExplorerTabs`: point, click or arrow keys. Below `lg` the line scrolls sideways, and whoever stops in the middle is chosen.
+- **`Advisors`**: two bookends, each standing behind the ledge of a panel with the head above its top edge.
+- **`SignalBraid`**: three kinds of data run into one line. The kind being pointed at draws itself through to the end.
+- A new portrait is a cut-out of 440 x 510 with a transparent background: the top of the head 12px from the top, the head about 150px tall, the body centred and cropped above the belt. Add the person to `src/content/about.ts`, and the page and the About menu both pick it up.
+- The team photo is 800px wide, the largest the client has published, so it is never set wider than that.
+
 ### MonitoringHub film
 
 `Film` (`monitoringhub/film.tsx`) plays the client's YouTube film muted while it is on screen, and loops until the visitor pauses it. Under reduced motion it waits for Play. The controls are ours, under the picture, because YouTube's bring "More videos" with them. Never let the pointer or keyboard reach the YouTube player, and don't load YouTube's own script: it sets tracking cookies the privacy policy says the site doesn't use.
@@ -225,7 +235,7 @@ The page draws what the visitor tells it. Code: `src/components/contact/`.
 
 In the desktop Platform menu the Hubs are plain rows, and Integrations and Intellve ICCC are raised cards (`MenuCard`) beside them, so they don't read as two more Hubs.
 
-On phones, Platform shows what belongs to what: MonitoringHub heads a panel on `brand-tile`, its eight Hubs sit inside the same panel, and Integrations and Intellve ICCC stand apart below it. Industries and Roles each start with the link to their overview page, worded as in the desktop menu.
+On phones, Platform shows what belongs to what: MonitoringHub heads a panel on `brand-tile`, its eight Hubs sit inside the same panel, and Integrations and Intellve ICCC stand apart below it. Industries and Roles each start with the link to their overview page, worded as in the desktop menu, and About starts with About Intellve.
 
 ### Request a Demo page
 

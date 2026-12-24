@@ -13,6 +13,7 @@ import {
   Flame,
   HardDrive,
   HeartPulse,
+  Info,
   KeyRound,
   Landmark,
   Layers,
@@ -65,6 +66,8 @@ export const icons: Record<string, LucideIcon> = {
   'Security Head': ShieldCheck,
   'CFO / COO': Wallet,
   'IT / Facilities Lead': ServerCog,
+  'About Intellve': Info,
+  Leadership: UsersRound,
 }
 
 /** Kinds of equipment and channel in the "What connects" rows, by title. */

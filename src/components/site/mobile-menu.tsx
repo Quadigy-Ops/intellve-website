@@ -9,7 +9,7 @@ import { icons } from '@/components/site/icons'
 import { MenuRow } from '@/components/site/mega-menu'
 import { ActionLinkCta, TextLink, TitleLink } from '@/components/ui/intellve-ui'
 import { leave, swap } from '@/lib/motion-presets'
-import { industries, hubs, navLinks, platformLinks, roles, type NavLink } from '@/lib/navigation'
+import { aboutLinks, industries, hubs, navLinks, platformLinks, roles, type NavLink } from '@/lib/navigation'
 import { siteConfig } from '@/lib/site-config'
 import { cn } from '@/lib/utils'
 
@@ -144,6 +144,9 @@ export function MobileMenu() {
       </Accordion>
       <Accordion label="Roles">
         <SectionLinks all="Explore All Roles" href="/solutions/roles" links={roles} />
+      </Accordion>
+      <Accordion label="About">
+        <SectionLinks all={aboutLinks[0].label} href={aboutLinks[0].href} links={aboutLinks.slice(1)} />
       </Accordion>
       {navLinks.map((link) => (
         <TextLink
