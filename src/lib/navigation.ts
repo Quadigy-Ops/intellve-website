@@ -48,7 +48,7 @@ export const roles: NavItem[] = [
 ]
 
 export const aboutLinks: NavItem[] = [
-  { label: 'About Intellve', href: '/about', text: 'What we build, and the team behind it.' },
+  { label: 'About Intellve', href: '/about', text: 'Who we are, what we do and our story so far.' },
   { label: 'Leadership', href: '/about#leaders', text: 'The people who lead Intellve, and their advisors.' },
 ]
 

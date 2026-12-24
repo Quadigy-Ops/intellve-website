@@ -102,7 +102,7 @@ WCAG 2.1 AA. Keyboard navigable, visible focus, reduced motion honoured, respons
 - 2026-12-23: Fire panels only send events. No page offers to arm, disarm or control one, whatever the brochure and ControlHub draft say.
 - 2026-12-23: On Hub, industry and role pages, "Open by design" (open standards, documented REST API) replaces the drafts' "Certified" item, which repeated the certification logos below it. No approved source mentions failover or high availability, so neither is claimed.
 - 2026-12-22: Why Intellve stays out of navigation until the client sends content.
-- 2026-12-24: About Us is built from the current site's About page, at `/about`, with Leadership (`/about#leaders`) under About in the navbar.
+- 2026-12-24: About Us is built from the current site's About page, at `/about`, with Leadership (`/about#leaders`) under About in the navbar. Its copy is about the company: Intellve is the subject, and MonitoringHub is named once.
 
 - 2026-12-23: Every form also emails the team through Resend, after it is saved. Careers goes to hr@intellve.com, the rest to info@intellve.com and 2020imaging2014@gmail.com, with the agency on BCC while the forms are tested (`src/lib/enquiry-email.ts`).
 

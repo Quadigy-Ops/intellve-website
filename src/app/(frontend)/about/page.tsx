@@ -12,10 +12,11 @@ import { cn } from '@/lib/utils'
 
 // Copy: https://intellve.com/about-intellve/, edited to the site's style. The current page's "ISO 9001:2005" is out of date, so the
 // certifications come from CertificationLine. The track record is from the Partners and Intellve ICCC drafts.
+// This page is about the company, so Intellve is the subject and MonitoringHub is named once, in the story.
 export const metadata: Metadata = {
   title: 'About Us',
   description:
-    'Intellve builds MonitoringHub, the platform that brings video, alarms, access control and sensors into one view. Meet our leaders and advisors.',
+    'Intellve is a Mumbai software company with 10+ years of experience in command centres and monitoring platforms. Read our story and meet our leaders and advisors.',
   alternates: { canonical: '/about' },
 }
 
@@ -25,11 +26,10 @@ export default function AboutPage() {
       <section className="pt-10 pb-20 lg:pt-16 lg:pb-24">
         <div className="page-grid grid gap-x-16 gap-y-12 lg:grid-cols-[1fr_1.1fr] lg:items-center">
           <div>
-            <h1 className="text-display">The People Behind MonitoringHub.</h1>
+            <h1 className="text-display">The People Behind Intellve.</h1>
             <p className="mt-7 max-w-[52ch] text-body-lg text-pretty text-muted-foreground">
-              We build software that gathers what a site’s cameras, alarms and sensors pick up, shows it in one place and
-              helps you act on it. All of it goes into Intellve MonitoringHub, the Unified Operational Intelligence
-              platform.
+              Intellve is a software company based in Mumbai. We build products that gather, show and analyse the
+              information a facility produces, so the people who run it can keep it secure and productive.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <PrimaryCta href="#leaders">Meet Our Leaders</PrimaryCta>
@@ -54,30 +54,30 @@ export default function AboutPage() {
       <Section alt id="story" className={band}>
         <div className="grid gap-x-16 gap-y-12 lg:grid-cols-[1fr_1.25fr] lg:items-center">
           <div>
-            <h2 className="text-h2">Many Kinds of Data. One Common View.</h2>
+            <h2 className="text-h2">Our Story.</h2>
             <div className="mt-6 max-w-[56ch] space-y-5 text-body-lg text-pretty text-muted-foreground">
               <p>
-                A site produces video, audio, text and sensor readings, usually on separate systems. We put them under
-                one roof, so it takes less work to keep a facility secure and productive, and anything out of the
-                ordinary shows up as it happens.
+                We have 10+ years of experience in building command centres and monitoring platforms. Our Integrated
+                Command and Control Centre (ICCC) software has gone into critical infrastructure and smart cities across
+                India, including Varanasi, Thane, Aligarh and Dholera.
               </p>
               <p>
-                We learnt this in command centres. Intellve has delivered Integrated Command and Control Centre (ICCC)
-                software for India’s smart cities and critical infrastructure, and MonitoringHub is built on that
-                experience.
+                One idea runs through all of it. A site’s video, audio, text and sensor readings belong under one roof,
+                where anything out of the ordinary shows up as it happens. Today we bring that idea to cities,
+                campuses and enterprises with Intellve MonitoringHub, our Unified Operational Intelligence platform.
               </p>
             </div>
             <div className="mt-8 flex flex-wrap gap-x-8 gap-y-6">
-              <ActionLinkCta href="/platform/monitoringhub">Explore MonitoringHub</ActionLinkCta>
-              <ActionLinkCta href="/platform/intellve-iccc">Read About Intellve ICCC</ActionLinkCta>
+              <ActionLinkCta href="/platform/intellve-iccc">Read About Our ICCC Work</ActionLinkCta>
+              <ActionLinkCta href="/platform/monitoringhub">See What We Build</ActionLinkCta>
             </div>
           </div>
           <SignalBraid />
         </div>
         <div className="mt-16 border-t border-border pt-10 lg:mt-20 lg:pt-12">
           <p className="max-w-[34ch] font-heading text-[clamp(1.5rem,1.1rem+1.7vw,2.375rem)] leading-[1.25] font-semibold tracking-tight text-pretty text-muted-foreground lg:max-w-[44ch]">
-            MonitoringHub brings together <Fact>600,000+ cameras, sensors and devices</Fact> across{' '}
-            <Fact>20,000+ sites</Fact>, for <Fact>70+ enterprise customers</Fact>.
+            We work with <Fact>70+ enterprise customers</Fact>. Our software connects{' '}
+            <Fact>600,000+ cameras, sensors and devices</Fact> across <Fact>20,000+ sites</Fact>.
           </p>
           <CertificationLine className="mt-8" />
         </div>
@@ -101,7 +101,7 @@ export default function AboutPage() {
       <Section className={band}>
         <CtaBanner
           title="See How Intellve Can Help You."
-          text="Tell us how many sites you run and what you already own. We’ll show you MonitoringHub on systems like yours."
+          text="Tell us how many sites you run and what you already own. We’ll take it from there."
         />
       </Section>
     </>
