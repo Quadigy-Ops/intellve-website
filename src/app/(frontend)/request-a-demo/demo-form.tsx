@@ -4,6 +4,7 @@ import Image from 'next/image'
 import { startTransition, useActionState, useEffect, useRef, useState } from 'react'
 
 import { Field, Honeypot, Select, TextArea } from '@/components/site/form-fields'
+import { PhoneField } from '@/components/site/phone-field'
 import { PrimaryCta, TextLink } from '@/components/ui/intellve-ui'
 import { industries } from '@/lib/navigation'
 
@@ -70,8 +71,8 @@ export function DemoForm() {
     )
   }
 
-  const error = (name: 'name' | 'email' | 'company') => (edited.includes(name) ? undefined : state.errors?.[name])
-  const unresolved = !state.errors || error('name') || error('email') || error('company')
+  const error = (name: keyof NonNullable<DemoState['errors']>) => (edited.includes(name) ? undefined : state.errors?.[name])
+  const unresolved = !state.errors || error('name') || error('email') || error('company') || error('phone')
 
   return (
     <form
@@ -104,7 +105,7 @@ export function DemoForm() {
         <Field label="Full name" name="name" autoComplete="name" required error={error('name')} />
         <Field label="Company" name="company" autoComplete="organization" required error={error('company')} />
         <Field label="Work email" name="email" type="email" autoComplete="email" required error={error('email')} />
-        <Field label="Phone" name="phone" type="tel" autoComplete="tel" />
+        <PhoneField error={edited.includes('phoneCode') ? undefined : error('phone')} />
       </div>
 
       <div className="mt-8 border-t border-border pt-7">

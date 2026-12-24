@@ -1,6 +1,7 @@
 'use client'
 
-import { Choice, Field, Honeypot, Select, TextArea } from '@/components/site/form-fields'
+import { Choice, Field, Honeypot, TextArea } from '@/components/site/form-fields'
+import { PhoneField } from '@/components/site/phone-field'
 import { useEnquiry } from '@/components/site/use-enquiry'
 import { PrimaryCta, TextLink } from '@/components/ui/intellve-ui'
 import { partnerTypes, systemTypes } from '@/lib/enquiries'
@@ -27,6 +28,7 @@ export function EnquiryForm({ kind }: { kind: 'partner' | 'integration' }) {
         {kind === 'partner' && (
           <Choice type="radio" label="Partner type" name="partnerType" options={partnerTypes} required error={errors.partnerType} value={type} onChange={pick} className="@[31rem]:col-span-2" />
         )}
+        {kind === 'integration' && <Choice type="radio" label="System type" name="systemType" options={systemTypes} className="@[31rem]:col-span-2" />}
 
         <Field label={kind === 'integration' ? 'Name' : 'Full name'} name="name" autoComplete="name" required error={errors.name} />
         <Field label="Company" name="company" autoComplete="organization" required error={errors.company} />
@@ -34,16 +36,15 @@ export function EnquiryForm({ kind }: { kind: 'partner' | 'integration' }) {
 
         {kind === 'integration' ? (
           <>
-            <Select label="System type" name="systemType" options={systemTypes} />
             <Field label="Brand" name="brand" />
             <Field label="Model and firmware" name="model" />
-            <Field label="Number of devices" name="devices" type="number" min={1} inputMode="numeric" className="@[31rem]:col-span-2" />
+            <Field label="Number of devices" name="devices" type="number" min={1} inputMode="numeric" />
             <TextArea label="Requirement" name="message" placeholder="What you’d like this system to do in MonitoringHub" className="@[31rem]:col-span-2" />
           </>
         ) : (
           <>
-            <Field label="Phone" name="phone" type="tel" autoComplete="tel" />
-            <Field label="Country" name="country" autoComplete="country-name" className="@[31rem]:col-span-2" />
+            <Field label="Country" name="country" autoComplete="country-name" />
+            <PhoneField wide error={errors.phone} />
             <TextArea label="Tell us about your business" name="message" placeholder="What you sell or install, and where you work" className="@[31rem]:col-span-2" />
           </>
         )}

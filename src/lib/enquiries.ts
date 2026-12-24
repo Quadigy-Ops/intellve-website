@@ -20,5 +20,5 @@ export type EnquiryKind = 'contact' | 'partner' | 'integration'
 export type EnquiryState = {
   status: 'idle' | 'sent' | 'error'
   message?: string
-  errors?: Partial<Record<'type' | 'name' | 'email' | 'company' | 'partnerType', string>>
+  errors?: Partial<Record<'type' | 'name' | 'email' | 'company' | 'phone' | 'partnerType', string>>
 }

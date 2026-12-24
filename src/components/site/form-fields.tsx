@@ -2,7 +2,7 @@ import { Check, ChevronDown } from 'lucide-react'
 
 import { cn } from '@/lib/utils'
 
-const control =
+export const control =
   'w-full min-h-12 rounded-full border border-input bg-background px-5 text-foreground placeholder:text-subtle-foreground placeholder:opacity-100 placeholder:text-base aria-invalid:border-destructive'
 
 /** The example shown in an empty field, by field name, so every form gives the same one. A `placeholder` replaces it. */
@@ -10,7 +10,6 @@ const hints: Record<string, string> = {
   name: 'Priya Sharma',
   company: 'Your company’s name',
   email: 'name@company.com',
-  phone: 'With country code',
   sites: 'Such as 12',
   brands: 'Axis, Dahua, Texecom',
   brand: 'Such as Axis',
@@ -29,6 +28,7 @@ export function Choice({
   required,
   value,
   onChange,
+  even,
   className,
 }: {
   type: 'radio' | 'checkbox'
@@ -39,6 +39,8 @@ export function Choice({
   required?: boolean
   value?: string
   onChange?: (value: string) => void
+  /** For four chips: two and two where the `@container` form can't hold them in one row. */
+  even?: boolean
   className?: string
 }) {
   return (
@@ -47,7 +49,7 @@ export function Choice({
         {label}
         {!required && <span className="font-normal text-subtle-foreground"> (optional)</span>}
       </legend>
-      <div className="flex flex-wrap gap-2">
+      <div className={cn('flex flex-wrap gap-2', even && '@[20rem]:@max-[34rem]:grid @[20rem]:@max-[34rem]:grid-cols-2')}>
         {options.map((option, index) => (
           <label
             key={option}

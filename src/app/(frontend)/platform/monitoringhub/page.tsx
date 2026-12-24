@@ -547,7 +547,7 @@ export default function MonitoringHubPage() {
             </p>
             <OverviewCta className="mt-8" />
           </div>
-          <div className="border-border bg-background max-sm:contents sm:rounded-lg sm:border sm:p-8">
+          <div className="border-border bg-background max-sm:contents sm:rounded-lg sm:border sm:p-7">
             <QuickDemoForm />
           </div>
         </div>

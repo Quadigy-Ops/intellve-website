@@ -5,12 +5,13 @@ import { after } from 'next/server'
 import { getPayload } from 'payload'
 
 import { notifyTeam } from '@/lib/enquiry-email'
+import { readPhone } from '@/lib/phone'
 import { siteConfig } from '@/lib/site-config'
 
 export type DemoState = {
   status: 'idle' | 'sent' | 'error'
   message?: string
-  errors?: Partial<Record<'name' | 'email' | 'company', string>>
+  errors?: Partial<Record<'name' | 'email' | 'company' | 'phone', string>>
 }
 
 export async function requestDemo(_previous: DemoState, form: FormData): Promise<DemoState> {
@@ -23,6 +24,7 @@ export async function requestDemo(_previous: DemoState, form: FormData): Promise
   const name = [text('name'), text('lastName')].filter(Boolean).join(' ')
   const email = text('email')
   const company = text('company')
+  const { phone, error: phoneError } = readPhone(form)
 
   const errors: DemoState['errors'] = {}
   if (!text('name')) errors.name = 'Enter your name.'
@@ -30,6 +32,7 @@ export async function requestDemo(_previous: DemoState, form: FormData): Promise
     errors.email = 'Enter an email address, such as name@company.com.'
   }
   if (!company) errors.company = 'Enter your company name.'
+  if (phoneError) errors.phone = phoneError
   if (Object.keys(errors).length) {
     return { status: 'error', message: 'Check the highlighted fields.', errors }
   }
@@ -42,7 +45,7 @@ export async function requestDemo(_previous: DemoState, form: FormData): Promise
       name,
       email,
       company,
-      phone: text('phone', 30),
+      phone,
       role: text('role'),
       industry: text('industry'),
       brands: text('brands', 500),

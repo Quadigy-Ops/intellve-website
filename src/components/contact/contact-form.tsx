@@ -11,6 +11,7 @@ import { MOST, SiteField } from '@/components/contact/site-field'
 import { SiteCount } from '@/components/contact/site-count'
 import { SendRow } from '@/components/site/enquiry-form'
 import { Choice, Field, Honeypot, Select, TextArea } from '@/components/site/form-fields'
+import { PhoneField } from '@/components/site/phone-field'
 import { useEnquiry } from '@/components/site/use-enquiry'
 import { SecondaryCta } from '@/components/ui/intellve-ui'
 import { contactRoutes } from '@/lib/enquiries'
@@ -82,7 +83,7 @@ export function ContactForm() {
       )}
 
       <div className="relative isolate border-border bg-background max-lg:border-y lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:border-l">
-        <div className="lg:[@media(min-height:47rem)]:sticky lg:[@media(min-height:47rem)]:top-20">
+        <div className="lg:top-20 lg:max-xl:[@media(min-height:53rem)]:sticky xl:[@media(min-height:47rem)]:sticky">
           <div className="relative isolate h-[19rem] sm:h-[24rem] lg:h-[clamp(19rem,40svh,27rem)]">
             <AnimatePresence>
               {photo && (
@@ -104,6 +105,13 @@ export function ContactForm() {
                   <div className="mt-6 grid gap-x-8 gap-y-6 sm:grid-cols-[1fr_1.55fr] xl:max-[90rem]:grid-cols-[1fr_1.1fr] sm:items-end lg:max-xl:grid-cols-1">
                     <SiteCount value={sites} onChange={setSites} />
                     <Select label="Industry" name="industry" options={[...industries.map(({ label }) => label), 'Other']} />
+                    <AnimatePresence initial={false}>
+                      {demo && (
+                        <motion.div {...grow} className="-mx-1 -mb-1 overflow-hidden px-1 pb-1 sm:col-span-full">
+                          <Field label="Which camera and alarm brands do you run?" name="brands" />
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
                   </div>
                 )}
               </>
@@ -130,13 +138,12 @@ export function ContactForm() {
               <Field label="Full name" name="name" autoComplete="name" required error={errors.name} />
               <Field label="Company" name="company" autoComplete="organization" required={type !== 'Careers'} error={errors.company} />
               <Field label="Work email" name="email" type="email" autoComplete="email" required error={errors.email} />
-              <Field label="Phone" name="phone" type="tel" autoComplete="tel" />
-              {hasSites && <Select label="Your role" name="role" options={roleOptions} className="@[31rem]:col-span-2" />}
+              <PhoneField error={errors.phone} />
+              {hasSites && <Choice even type="radio" label="Your role" name="role" options={roleOptions} className="@[31rem]:col-span-2" />}
               <AnimatePresence initial={false}>
                 {demo && (
                   <motion.div {...grow} className="-mx-1 overflow-hidden px-1 @[31rem]:col-span-2">
                     <Choice type="checkbox" label="Which Hubs interest you?" name="hubs" options={hubOptions} />
-                    <Field label="Which camera and alarm brands do you run?" name="brands" className="mt-5 pb-1" />
                   </motion.div>
                 )}
               </AnimatePresence>

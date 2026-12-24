@@ -37,34 +37,36 @@ export function QuickDemoForm() {
         startTransition(() => action(data))
       }}
       noValidate
-      className="grid gap-4 sm:grid-cols-2"
+      className="@container"
     >
-      <Field label="First name" name="name" placeholder="Priya" autoComplete="given-name" required error={state.errors?.name} />
-      <Field label="Last name" name="lastName" placeholder="Sharma" autoComplete="family-name" />
-      <Field label="Work email" name="email" type="email" autoComplete="email" required error={state.errors?.email} className="sm:col-span-2" />
-      <Field label="Organization" name="company" placeholder="Company or site" autoComplete="organization" required error={state.errors?.company} className="sm:col-span-2" />
+      <div className="grid gap-4 @[26rem]:grid-cols-2">
+        <Field label="First name" name="name" placeholder="Priya" autoComplete="given-name" required error={state.errors?.name} />
+        <Field label="Last name" name="lastName" placeholder="Sharma" autoComplete="family-name" />
+        <Field label="Work email" name="email" type="email" autoComplete="email" required error={state.errors?.email} />
+        <Field label="Organization" name="company" placeholder="Company or site" autoComplete="organization" required error={state.errors?.company} />
 
-      <div hidden aria-hidden>
-        <label htmlFor="website">Leave this empty</label>
-        <input id="website" name="website" tabIndex={-1} autoComplete="off" />
-      </div>
+        <div hidden aria-hidden>
+          <label htmlFor="website">Leave this empty</label>
+          <input id="website" name="website" tabIndex={-1} autoComplete="off" />
+        </div>
 
-      <div className="sm:col-span-2">
-        {state.status === 'error' && (
-          <p role="alert" className="mb-4 text-critical">
-            {state.message}
+        <div className="@[26rem]:col-span-2">
+          {state.status === 'error' && (
+            <p role="alert" className="mb-4 text-critical">
+              {state.message}
+            </p>
+          )}
+          <PrimaryCta type="submit" disabled={pending}>
+            {pending ? 'Sending…' : 'Request a Demo'}
+          </PrimaryCta>
+          <p className="mt-4 text-sm text-subtle-foreground">
+            We use these details to arrange your demo. See our{' '}
+            <TextLink href="/privacy-policy">
+              Privacy Policy
+            </TextLink>
+            .
           </p>
-        )}
-        <PrimaryCta type="submit" disabled={pending}>
-          {pending ? 'Sending…' : 'Request a Demo'}
-        </PrimaryCta>
-        <p className="mt-4 text-sm text-subtle-foreground">
-          We use these details to arrange your demo. See our{' '}
-          <TextLink href="/privacy-policy">
-            Privacy Policy
-          </TextLink>
-          .
-        </p>
+        </div>
       </div>
     </form>
   )

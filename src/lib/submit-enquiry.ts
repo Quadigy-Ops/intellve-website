@@ -6,6 +6,7 @@ import { getPayload } from 'payload'
 
 import { enquiryTypes, partnerTypes, type EnquiryKind, type EnquiryState } from '@/lib/enquiries'
 import { notifyTeam } from '@/lib/enquiry-email'
+import { readPhone } from '@/lib/phone'
 import { siteConfig } from '@/lib/site-config'
 
 const sent: Record<EnquiryKind, string> = {
@@ -24,11 +25,14 @@ export async function submitEnquiry(kind: EnquiryKind, _previous: EnquiryState, 
   const type = kind === 'contact' ? text('type') : kind === 'partner' ? 'Partner application' : 'Integration request'
   const [name, email, company, partnerType] = ['name', 'email', 'company', 'partnerType'].map((key) => text(key))
 
+  const { phone, error: phoneError } = readPhone(form)
+
   const errors: EnquiryState['errors'] = {}
   if (kind === 'contact' && !isOneOf(enquiryTypes, type)) errors.type = 'Choose what you’re contacting us about.'
   if (!name) errors.name = 'Enter your name.'
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.email = 'Enter an email address, such as name@company.com.'
   if (!company && type !== 'Careers') errors.company = 'Enter your company name.'
+  if (phoneError) errors.phone = phoneError
   if (kind === 'partner' && !isOneOf(partnerTypes, partnerType)) errors.partnerType = 'Choose how you want to partner.'
   if (Object.keys(errors).length) return { status: 'error', message: 'Check the highlighted fields.', errors }
 
@@ -39,7 +43,7 @@ export async function submitEnquiry(kind: EnquiryKind, _previous: EnquiryState, 
       email,
       company: company || 'Not given',
       partnerType,
-      phone: text('phone', 30),
+      phone,
       role: text('role'),
       industry: text('industry'),
       sites: text('sites', 12),
