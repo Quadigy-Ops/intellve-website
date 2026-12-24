@@ -31,14 +31,14 @@ export const vaultHub: HubPage = {
   capabilities: {
     title: 'What You Can Do With VaultHub.',
     items: [
-      { stage: 'Monitors', title: 'Watch backups run', text: 'Progress, last successful backup and storage use for every job.', sample: ['Backup, north zone', 'Running'] },
-      { stage: 'Monitors', title: 'Spot failed jobs', text: 'Failed backups stand out, so they’re fixed before the footage is needed.', sample: ['Backup, camera 12', 'Failed'] },
+      { stage: 'Monitors', title: 'Watch backups run', text: 'Progress, last successful backup and storage use for every job.' },
+      { stage: 'Monitors', title: 'Spot failed jobs', text: 'Failed backups stand out, so they’re fixed before the footage is needed.' },
       { stage: 'Automates', art: 'backup', title: 'Choose how footage is copied', text: 'Continuous, scheduled or event-based backup, set for each plan.' },
-      { stage: 'Automates', title: 'Set retention your way', text: 'Retention by site, zone or camera, with overrides for individual cameras.', sample: ['Strong-room cameras', '90 days'] },
-      { stage: 'Automates', title: 'Plan your storage', text: 'Choose the destination and compression for each plan, so critical cameras keep footage longest.', sample: ['Critical cameras', 'Kept longest'] },
-      { stage: 'Automates', title: 'Keep alert clips', text: 'Clips from before and after an alert, kept for the period you set.', sample: ['Loading bay 2, alert clip', 'Saved'] },
-      { stage: 'Resolves', title: 'Play back from the backup', text: 'Review backed-up footage for one camera, or four in sync.', sample: ['Loading bay 2, 4 views', 'In sync'] },
-      { stage: 'Resolves', title: 'Report on compliance', text: 'Completions, failures, storage use and retention targets in one report.', sample: ['Retention, July', 'On target'] },
+      { stage: 'Automates', title: 'Set retention your way', text: 'Retention by site, zone or camera, with overrides for individual cameras.' },
+      { stage: 'Automates', title: 'Plan your storage', text: 'Choose the destination and compression for each plan, so critical cameras keep footage longest.' },
+      { stage: 'Automates', title: 'Keep alert clips', text: 'Clips from before and after an alert, kept for the period you set.' },
+      { stage: 'Resolves', title: 'Play back from the backup', text: 'Review backed-up footage for one camera, or four in sync.' },
+      { stage: 'Resolves', title: 'Report on compliance', text: 'Completions, failures, storage use and retention targets in one report.' },
     ],
   },
   how: {

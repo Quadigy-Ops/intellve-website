@@ -1,5 +1,4 @@
 import type { CapabilityArt } from '@/components/hubs/capability-art'
-import type { SampleRow } from '@/components/site/fact-panel'
 import type { glyphs } from '@/components/site/line-art'
 import type { IndustryPage } from '@/content/industries'
 
@@ -22,9 +21,8 @@ export type Capability = {
   title: string
   text: string
   stage: (typeof stages)[number]
-  /** The strongest capability is drawn large. The others show an example entry instead. */
+  /** The strongest capability is drawn large. */
   art?: CapabilityArt
-  sample?: SampleRow
 }
 
 /** One approved Hub copy draft, section by section. */
