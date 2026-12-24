@@ -20,36 +20,39 @@ export function EnquiryForm({ kind }: { kind: 'partner' | 'integration' }) {
     )
   }
 
+  // Two columns only where a whole email address fits in one.
   return (
-    <form {...form} className="grid gap-5 sm:grid-cols-2">
-      {kind === 'partner' && (
-        <Choice type="radio" label="Partner type" name="partnerType" options={partnerTypes} required error={errors.partnerType} value={type} onChange={pick} className="sm:col-span-2" />
-      )}
+    <form {...form} className="@container">
+      <div className="grid gap-5 @[31rem]:grid-cols-2">
+        {kind === 'partner' && (
+          <Choice type="radio" label="Partner type" name="partnerType" options={partnerTypes} required error={errors.partnerType} value={type} onChange={pick} className="@[31rem]:col-span-2" />
+        )}
 
-      <Field label={kind === 'integration' ? 'Name' : 'Full name'} name="name" autoComplete="name" required error={errors.name} />
-      <Field label="Company" name="company" autoComplete="organization" required error={errors.company} />
-      <Field label={kind === 'integration' ? 'Email' : 'Work email'} name="email" type="email" autoComplete="email" required error={errors.email} />
+        <Field label={kind === 'integration' ? 'Name' : 'Full name'} name="name" autoComplete="name" required error={errors.name} />
+        <Field label="Company" name="company" autoComplete="organization" required error={errors.company} />
+        <Field label={kind === 'integration' ? 'Email' : 'Work email'} name="email" type="email" autoComplete="email" required error={errors.email} />
 
-      {kind === 'integration' ? (
-        <>
-          <Select label="System type" name="systemType" options={systemTypes} />
-          <Field label="Brand" name="brand" />
-          <Field label="Model and firmware" name="model" />
-          <Field label="Number of devices" name="devices" type="number" min={1} inputMode="numeric" className="sm:col-span-2" />
-          <TextArea label="Requirement" name="message" className="sm:col-span-2" />
-        </>
-      ) : (
-        <>
-          <Field label="Phone" name="phone" type="tel" autoComplete="tel" />
-          <Field label="Country" name="country" autoComplete="country-name" className="sm:col-span-2" />
-          <TextArea label="Tell us about your business" name="message" className="sm:col-span-2" />
-        </>
-      )}
+        {kind === 'integration' ? (
+          <>
+            <Select label="System type" name="systemType" options={systemTypes} />
+            <Field label="Brand" name="brand" />
+            <Field label="Model and firmware" name="model" />
+            <Field label="Number of devices" name="devices" type="number" min={1} inputMode="numeric" className="@[31rem]:col-span-2" />
+            <TextArea label="Requirement" name="message" placeholder="What you’d like this system to do in MonitoringHub" className="@[31rem]:col-span-2" />
+          </>
+        ) : (
+          <>
+            <Field label="Phone" name="phone" type="tel" autoComplete="tel" />
+            <Field label="Country" name="country" autoComplete="country-name" className="@[31rem]:col-span-2" />
+            <TextArea label="Tell us about your business" name="message" placeholder="What you sell or install, and where you work" className="@[31rem]:col-span-2" />
+          </>
+        )}
 
-      <Honeypot />
-      <SendRow error={state.status === 'error' ? state.message : undefined} pending={pending} className="sm:col-span-2">
-        {kind === 'partner' ? 'Apply Now' : 'Request an Integration'}
-      </SendRow>
+        <Honeypot />
+        <SendRow error={state.status === 'error' ? state.message : undefined} pending={pending} className="@[31rem]:col-span-2">
+          {kind === 'partner' ? 'Apply Now' : 'Request an Integration'}
+        </SendRow>
+      </div>
     </form>
   )
 }

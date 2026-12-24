@@ -56,7 +56,7 @@ export function ContactForm() {
         const data = new FormData(event.currentTarget)
         setTold({ company: String(data.get('company') ?? ''), industry: String(data.get('industry') ?? ''), hubs: data.getAll('hubs').map(String) })
       }}
-      className="relative grid overflow-clip rounded-xl edge-gradient lg:grid-cols-[1.08fr_1fr] lg:grid-rows-[auto_1fr]"
+      className="relative grid overflow-clip rounded-xl edge-gradient lg:grid-cols-[1.08fr_1fr] xl:max-[90rem]:grid-cols-[1.2fr_1fr] lg:grid-rows-[auto_1fr]"
     >
       {/* Where links such as /contact#demo land. The form reads which one was followed. */}
       {contactRoutes.map(({ id }) => (
@@ -101,7 +101,7 @@ export function ContactForm() {
                 <p className="font-heading text-h3">{estate(count, told.company.trim())}</p>
                 <p className="mt-1.5 text-muted-foreground">{caption}</p>
                 {!sent && (
-                  <div className="mt-6 grid gap-x-8 gap-y-6 sm:grid-cols-[1fr_1.55fr] sm:items-end lg:max-xl:grid-cols-1">
+                  <div className="mt-6 grid gap-x-8 gap-y-6 sm:grid-cols-[1fr_1.55fr] xl:max-[90rem]:grid-cols-[1fr_1.1fr] sm:items-end lg:max-xl:grid-cols-1">
                     <SiteCount value={sites} onChange={setSites} />
                     <Select label="Industry" name="industry" options={[...industries.map(({ label }) => label), 'Other']} />
                   </div>
@@ -124,25 +124,29 @@ export function ContactForm() {
       </div>
 
       {!sent && (
-        <div className="grid content-start gap-5 p-6 sm:grid-cols-2 sm:p-10 lg:p-12 lg:pt-10">
-          <Field label="Full name" name="name" autoComplete="name" required error={errors.name} />
-          <Field label="Company" name="company" autoComplete="organization" required={type !== 'Careers'} error={errors.company} />
-          <Field label="Work email" name="email" type="email" autoComplete="email" required error={errors.email} />
-          <Field label="Phone" name="phone" type="tel" autoComplete="tel" />
-          {hasSites && <Select label="Your role" name="role" options={roleOptions} className="sm:col-span-2" />}
-          <AnimatePresence initial={false}>
-            {demo && (
-              <motion.div {...grow} className="-mx-1 overflow-hidden px-1 sm:col-span-2">
-                <Choice type="checkbox" label="Which Hubs interest you?" name="hubs" options={hubOptions} />
-                <Field label="Which camera and alarm brands do you run?" name="brands" className="mt-5 pb-1" />
-              </motion.div>
-            )}
-          </AnimatePresence>
-          <TextArea label="Message" name="message" className="sm:col-span-2" />
-          <Honeypot />
-          <SendRow error={state.status === 'error' ? state.message : undefined} pending={pending} className="sm:col-span-2">
-            Send My Request
-          </SendRow>
+        <div className="p-6 sm:p-10 lg:p-12 lg:pt-10">
+          <div className="@container">
+            <div className="grid gap-5 @[31rem]:grid-cols-2">
+              <Field label="Full name" name="name" autoComplete="name" required error={errors.name} />
+              <Field label="Company" name="company" autoComplete="organization" required={type !== 'Careers'} error={errors.company} />
+              <Field label="Work email" name="email" type="email" autoComplete="email" required error={errors.email} />
+              <Field label="Phone" name="phone" type="tel" autoComplete="tel" />
+              {hasSites && <Select label="Your role" name="role" options={roleOptions} className="@[31rem]:col-span-2" />}
+              <AnimatePresence initial={false}>
+                {demo && (
+                  <motion.div {...grow} className="-mx-1 overflow-hidden px-1 @[31rem]:col-span-2">
+                    <Choice type="checkbox" label="Which Hubs interest you?" name="hubs" options={hubOptions} />
+                    <Field label="Which camera and alarm brands do you run?" name="brands" className="mt-5 pb-1" />
+                  </motion.div>
+                )}
+              </AnimatePresence>
+              <TextArea label="Message" name="message" placeholder={contactRoutes.find((route) => route.type === type)?.hint ?? 'What you’d like to ask or tell us'} className="@[31rem]:col-span-2" />
+              <Honeypot />
+              <SendRow error={state.status === 'error' ? state.message : undefined} pending={pending} className="@[31rem]:col-span-2">
+                Send My Request
+              </SendRow>
+            </div>
+          </div>
         </div>
       )}
     </form>

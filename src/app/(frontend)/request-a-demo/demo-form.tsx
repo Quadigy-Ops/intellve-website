@@ -118,7 +118,7 @@ export function DemoForm() {
           <Select label="Industry" name="industry" options={[...industries.map((i) => i.label), 'Other']} />
           <Field label="Number of sites" name="sites" type="number" min={1} inputMode="numeric" />
           <Field label="Camera and alarm brands" name="brands" />
-          <TextArea label="Message" name="message" className="@lg:col-span-2" />
+          <TextArea label="Message" name="message" placeholder="Anything you’d like the demo to cover" className="@lg:col-span-2" />
         </div>
       </div>
       <Honeypot />

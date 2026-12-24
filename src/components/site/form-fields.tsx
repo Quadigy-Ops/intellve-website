@@ -3,7 +3,21 @@ import { Check, ChevronDown } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 const control =
-  'w-full min-h-12 rounded-full border border-input bg-background px-5 text-foreground aria-invalid:border-destructive'
+  'w-full min-h-12 rounded-full border border-input bg-background px-5 text-foreground placeholder:text-subtle-foreground placeholder:opacity-100 placeholder:text-base aria-invalid:border-destructive'
+
+/** The example shown in an empty field, by field name, so every form gives the same one. A `placeholder` replaces it. */
+const hints: Record<string, string> = {
+  name: 'Priya Sharma',
+  company: 'Your company’s name',
+  email: 'name@company.com',
+  phone: 'With country code',
+  sites: 'Such as 12',
+  brands: 'Axis, Dahua, Texecom',
+  brand: 'Such as Axis',
+  model: 'As on its label',
+  devices: 'Such as 40',
+  country: 'Such as India',
+}
 
 /** Picking from a short list as chips: one with `radio`, any number with `checkbox`. */
 export function Choice({
@@ -91,6 +105,7 @@ export function Field({
         required={required}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? `${name}-error` : undefined}
+        placeholder={hints[name]}
         className={control}
         {...props}
       />
@@ -126,7 +141,7 @@ export function Select({
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? `${name}-error` : undefined}
           defaultValue={props.value === undefined ? '' : undefined}
-          className={cn(control, 'cursor-pointer appearance-none pr-12')}
+          className={cn(control, "cursor-pointer appearance-none pr-12 has-[option[value='']:checked]:text-subtle-foreground [&>option]:text-foreground")}
           {...props}
         >
           <option value="">Choose one</option>
@@ -145,14 +160,14 @@ export function Select({
   )
 }
 
-export function TextArea({ label, name, className }: { label: string; name: string; className?: string }) {
+export function TextArea({ label, name, placeholder, className }: { label: string; name: string; placeholder: string; className?: string }) {
   return (
     <div className={className}>
       <label htmlFor={name} className="mb-2 block text-sm font-semibold">
         {label}
         <span className="font-normal text-subtle-foreground"> (optional)</span>
       </label>
-      <textarea id={name} name={name} rows={4} maxLength={3000} className={cn(control, 'rounded-md py-3')} />
+      <textarea id={name} name={name} rows={4} maxLength={3000} placeholder={placeholder} className={cn(control, 'rounded-md py-3')} />
     </div>
   )
 }

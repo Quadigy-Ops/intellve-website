@@ -41,8 +41,8 @@ export function QuickDemoForm() {
     >
       <Field label="First name" name="name" placeholder="Priya" autoComplete="given-name" required error={state.errors?.name} />
       <Field label="Last name" name="lastName" placeholder="Sharma" autoComplete="family-name" />
-      <Field label="Work email" name="email" placeholder="name@company.com" type="email" autoComplete="email" required error={state.errors?.email} className="sm:col-span-2" />
-      <Field label="Organization" name="company" placeholder="Company or site name" autoComplete="organization" required error={state.errors?.company} className="sm:col-span-2" />
+      <Field label="Work email" name="email" type="email" autoComplete="email" required error={state.errors?.email} className="sm:col-span-2" />
+      <Field label="Organization" name="company" placeholder="Company or site" autoComplete="organization" required error={state.errors?.company} className="sm:col-span-2" />
 
       <div hidden aria-hidden>
         <label htmlFor="website">Leave this empty</label>
