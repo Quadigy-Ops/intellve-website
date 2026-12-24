@@ -19,7 +19,7 @@ import { cn } from '@/lib/utils'
 
 // Copy: docs/client-brief/content/Partners_Website_Copy_Draft.docx.
 // The certification section adds the badge copy from Integrations_Website_Copy_Draft_v2.docx.
-// Not on the page: the three "Watch the video" links. The client has not supplied the videos yet.
+// The Luxriot, Gallagher and Ajax cards are not for videos: leave out the draft's "Watch the video" links.
 export const metadata: Metadata = {
   title: 'Partners',
   description:

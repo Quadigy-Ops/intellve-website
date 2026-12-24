@@ -103,13 +103,14 @@ WCAG 2.1 AA. Keyboard navigable, visible focus, reduced motion honoured, respons
 - 2026-12-23: On Hub, industry and role pages, "Open by design" (open standards, documented REST API) replaces the drafts' "Certified" item, which repeated the certification logos below it. No approved source mentions failover or high availability, so neither is claimed.
 - 2026-12-22: Why Intellve stays out of navigation until the client sends content.
 - 2026-12-24: About Us is built from the current site's About page, at `/about`, with Leadership (`/about#leaders`) under About in the navbar. Its copy is about the company: Intellve is the subject, and MonitoringHub is named once.
+- 2026-12-24: The Luxriot, Gallagher and Ajax cards on Partners ("See Partner Integrations at Work.") are not for videos. The draft's "Watch the video" links are dropped, not pending.
 
 - 2026-12-23: Every form also emails the team through Resend, after it is saved. Careers goes to hr@intellve.com, the rest to info@intellve.com and 2020imaging2014@gmail.com, with the agency on BCC while the forms are tested (`src/lib/enquiry-email.ts`).
 
 ## Open Decisions
 
 - **[VERIFY WITH CLIENT]** Modbus, BACnet and OSDP support. No client document confirms them, so pages list ONVIF, RTSP, SIA and REST API only. OSDP still labels the sample access console in the homepage 4-step section (`src/components/home/response-preview.tsx`).
-- **Files to supply:** compatibility sheet (Integrations), and the Luxriot, Gallagher and Ajax videos (Partners). Their buttons are left off until then.
+- **File to supply:** compatibility sheet (Integrations). Its button is left off until then.
 - Copy not yet supplied for Why Intellve and Resources.
 - **[VERIFY WITH CLIENT]** The leaders and advisors on `/about`: titles and years of experience are as published on the current site, and the portraits there date from 2022.
 - Whether customers named only in the design mockup (SBI, ICICI Bank, HDFC Bank, NHAI, DRDO, GMR) may be published. MRPL is cleared (23 December 2026).
