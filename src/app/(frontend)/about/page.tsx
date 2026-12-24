@@ -26,10 +26,14 @@ export default function AboutPage() {
       <section className="pt-10 pb-20 lg:pt-16 lg:pb-24">
         <div className="page-grid grid gap-x-16 gap-y-12 lg:grid-cols-[1fr_1.1fr] lg:items-center">
           <div>
-            <h1 className="text-display">The People Behind Intellve.</h1>
-            <p className="mt-7 max-w-[52ch] text-body-lg text-pretty text-muted-foreground">
-              Intellve is a software company based in Mumbai. We build products that gather, show and analyse the
-              information a facility produces, so the people who run it can keep it secure and productive.
+            <h1 className="text-display lg:max-xl:text-[2.625rem]">The People Behind Intellve.</h1>
+            <p className="mt-7 max-w-[34ch] font-heading text-[clamp(1.25rem,1.05rem+0.8vw,1.625rem)] leading-[1.35] font-medium text-pretty">
+              Banks, refineries and whole cities have to know what is happening across all their sites, at any hour. We
+              build the software that shows them.
+            </p>
+            <p className="mt-5 max-w-[54ch] text-body-lg text-pretty text-muted-foreground">
+              Intellve is a software company based in Mumbai. Our products gather, show and analyse what cameras, alarms
+              and sensors report, so the people responsible can see what matters, act in time and prove what was done.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <PrimaryCta href="#leaders">Meet Our Leaders</PrimaryCta>
