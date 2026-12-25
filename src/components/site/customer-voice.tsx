@@ -10,7 +10,7 @@ import { cn } from '@/lib/utils'
 /** A customer on video, with their own words beside it. It waits for a click. `wide` sets the words to the right of the picture from 1024px. */
 export function CustomerVoice({ voice, wide, linked = true, className }: { voice: Testimonial; wide?: boolean; /** Off on the page the link leads to. */ linked?: boolean; className?: string }) {
   const player = useRef<VideoPlayerHandle>(null)
-  const { slug, video, length, name, role, company, quote, about, link } = voice
+  const { slug, video, length, name, role, company, quote, about, note, link } = voice
   return (
     <div className={cn('flex min-w-0 flex-col overflow-hidden rounded-lg border border-border bg-card card-link', wide && 'lg:grid lg:grid-cols-[1.35fr_1fr]', className)}>
       <div className="min-w-0 p-3">
@@ -30,11 +30,11 @@ export function CustomerVoice({ voice, wide, linked = true, className }: { voice
             <p>{quote ? `“${quote}”` : about}</p>
           </blockquote>
           <figcaption className="mt-5">
-            <span className="block font-heading font-semibold">{name}</span>
+            <span className="block font-heading font-semibold text-balance">{name}</span>
             <span className="mt-0.5 block text-base text-pretty text-muted-foreground">{role ? `${role}, ${company}` : company}</span>
           </figcaption>
         </figure>
-        {quote && <p className="mt-6 border-t border-border pt-6 text-pretty text-muted-foreground">{about}</p>}
+        {(quote || note) && <p className="mt-6 border-t border-border pt-6 text-pretty text-muted-foreground">{quote ? about : note}</p>}
         <div className="mt-auto flex flex-wrap items-end justify-between gap-x-6 gap-y-4 pt-7">
           {link && linked && <ActionLinkCta href={link.href}>{link.label}</ActionLinkCta>}
           {/* Our player leaves out YouTube's automatic subtitles, so whoever needs them can watch there. */}

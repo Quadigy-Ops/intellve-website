@@ -11,6 +11,8 @@ export type Testimonial = {
   company: string
   quote?: string
   about: string
+  /** Something to know before pressing Play. Shown when there is no quote. */
+  note?: string
   link?: { href: string; label: string }
 }
 
@@ -30,16 +32,16 @@ const all: (Testimonial & { cleared: boolean; /** The Hub and industry pages it 
     pages: ['education', 'pulsehub'],
   },
   {
-    // Waiting for the client: permission to name RailTel, both job titles, and English subtitles, because the video is mostly in Hindi.
-    // Its picture goes in public/customers only once it is cleared, because anything there can be opened by address.
+    // Still to come from the client: RailTel's agreement, both job titles and English subtitles. If RailTel says no, set `cleared` to false and delete its picture.
     // RailTel uses Intellve ICCC and had seen a demo of MonitoringHub, so never call it a MonitoringHub customer.
-    cleared: false,
+    cleared: true,
     slug: 'railtel',
     video: '_rkYX6ZILrg',
     length: 229,
     name: 'Siddharth Sapkal and Premanand Ilake',
     company: 'RailTel',
     about: 'How RailTel watches railway stations with Intellve ICCC, and what its team made of a MonitoringHub demo.',
+    note: 'The conversation is mostly in Hindi.',
     link: { href: '/platform/intellve-iccc', label: 'About Intellve ICCC' },
     pages: [],
   },

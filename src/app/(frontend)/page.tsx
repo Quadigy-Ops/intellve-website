@@ -71,15 +71,6 @@ export default function HomePage() {
 
       <ResponseStepper />
 
-      <Section className={cn(band, 'border-t border-line-subtle')}>
-        <SectionHeading title="Hear It From Our Customers." className="mb-10" />
-        <div className={cn('grid gap-4', testimonials.length > 1 && 'lg:grid-cols-2')}>
-          {testimonials.map((voice) => (
-            <CustomerVoice key={voice.slug} voice={voice} wide={testimonials.length === 1} />
-          ))}
-        </div>
-      </Section>
-
       <Section alt className={band}>
         <SectionHeading title="The Hub Series: Start With What You Need." className="mb-10">
           MonitoringHub is built from Hubs, each doing one job. Use one, combine a few or run them all.
@@ -155,6 +146,15 @@ export default function HomePage() {
               <ActionLinkCta href="/platform/intellve-iccc">About Intellve ICCC</ActionLinkCta>
             </p>
           </div>
+        </div>
+      </Section>
+
+      <Section className={cn(band, 'border-t border-line-subtle')}>
+        <SectionHeading title="Hear It From Our Customers." className="mb-10" />
+        <div className={cn('grid gap-4', testimonials.length > 1 && 'lg:grid-cols-2')}>
+          {testimonials.map((voice) => (
+            <CustomerVoice key={voice.slug} voice={voice} wide={testimonials.length === 1} />
+          ))}
         </div>
       </Section>
 
