@@ -114,7 +114,7 @@ export const energy: IndustryPage = {
   },
   story: {
     title: 'How a Refinery Secured a 23 km Perimeter.',
-    text: ['A 15 million-tonne refinery in South India had cameras only in its process areas and two security teams working apart, so trespass and pilferage went unnoticed. Intellve connected 300+ new and existing cameras with a new perimeter intrusion system, run from two command centres that back each other up, and trespass and pilferage fell sharply. Intellve also runs 45 city gas sites, from city gate stations to compressed natural gas (CNG) outlets, on one platform, and that experience is now built into MonitoringHub.'],
+    text: ['A large refinery had cameras only in its process areas and two security teams working apart, so trespass and pilferage went unnoticed. Intellve connected 300+ new and existing cameras with a new perimeter intrusion system, run from two command centres that back each other up, and trespass and pilferage fell sharply. Intellve also runs 45 city gas sites, from city gate stations to compressed natural gas (CNG) outlets, on one platform, and that experience is now built into MonitoringHub.'],
     stats: [
       ['23 km', 'Perimeter under intrusion detection'],
       ['300+', 'New and existing cameras on one platform'],
