@@ -3,7 +3,6 @@ import type { HubPage } from '.'
 // Copy: docs/client-brief/content/VaultHub_Website_Copy_Draft.docx.
 export const vaultHub: HubPage = {
   name: 'VaultHub',
-  description: 'VaultHub copies footage off the recorder to storage you control, so a failed, damaged or stolen recorder no longer takes the evidence with it.',
   hero: {
     title: 'Footage That Survives the Recorder.',
     text: 'A failed, damaged or stolen recorder no longer takes the evidence with it. VaultHub copies footage off the recorder to storage you control, as part of Intellve MonitoringHub, the Unified Operational Intelligence platform.',
@@ -94,14 +93,6 @@ export const vaultHub: HubPage = {
     ],
     compliance: 'MonitoringHub helps you show auditors and insurers that footage was kept for as long as your policy requires. The Digital Personal Data Protection (DPDP) Act also limits how long you can keep footage that identifies people, and retention set by site, zone or camera helps you apply that limit.',
   },
-  faqs: [
-    ['What happens if a recorder is stolen?', 'Footage that VaultHub has already backed up stays safe on your backup storage, so the evidence survives.'],
-    ['Where is backed-up footage stored?', 'On backup storage in your own deployment, on-premises or in your private cloud.'],
-    ['Can different cameras keep footage for different periods?', 'Yes. Retention is set by site, zone or camera, with overrides for individual cameras.'],
-    ['Does backup run all the time?', 'You choose for each plan: continuous, scheduled or triggered by an event.'],
-    ['How do we know backups are working?', 'Every job shows its progress and last successful backup, failures stand out, and reports cover retention compliance.'],
-    ['Can we use VaultHub on its own?', 'Yes. Each Hub is licensed separately. VaultHub pairs naturally with WatchHub and AlarmHub.'],
-  ],
   closing: {
     title: 'Ready to Keep Every Recording Safe?',
     text: 'Tell us your camera count and how long you need to keep footage. We’ll show you VaultHub in MonitoringHub.',

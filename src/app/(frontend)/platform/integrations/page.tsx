@@ -1,5 +1,4 @@
 import { Check } from 'lucide-react'
-import type { Metadata } from 'next'
 import Image from 'next/image'
 
 import { Reveal } from '@/components/home/reveal'
@@ -9,21 +8,19 @@ import { ClosingCta } from '@/components/site/cta'
 import { type Fact, FactPanel } from '@/components/site/fact-panel'
 import { EnquiryForm } from '@/components/site/enquiry-form'
 import { Faqs } from '@/components/site/faqs'
+import { PageEyebrow } from '@/components/site/page-eyebrow'
 import { PhotoFacts } from '@/components/site/photo-facts'
 import { band, Section, SectionHeading } from '@/components/site/section'
 import { StepLine } from '@/components/site/step-line'
 import { ActionLinkCta, PrimaryCta, SecondaryCta } from '@/components/ui/intellve-ui'
 import { cn } from '@/lib/utils'
+import { pageMetadata } from '@/seo/metadata'
+import { SeoJsonLd } from '@/seo/SeoJsonLd'
 
 // Copy: docs/client-brief/content/Integrations_Website_Copy_Draft_v2.docx.
 // Changed from the draft: "choose one or more categories", because the panel takes several at once.
 // Not on the page: "Download the Compatibility Sheet". The client has not supplied the sheet yet.
-export const metadata: Metadata = {
-  title: 'Integrations',
-  description:
-    'Connect the cameras, recorders, alarm panels, access control, RTUs and video analytics you already own to Intellve MonitoringHub. 120+ integrations, any brand.',
-  alternates: { canonical: '/platform/integrations' },
-}
+export const metadata = pageMetadata('/platform/integrations')
 
 const verbs: Fact[] = [
   { title: 'Aggregate', text: 'Video, alarms, device health and sensor data flow into one platform.' },
@@ -66,22 +63,17 @@ const certifiedGains = [
   ['Grow together', 'joint marketing, technical guidance and early access to new releases.'],
 ] as const
 
-const faqs = [
-  ['Which systems does MonitoringHub integrate with?', 'Cameras, recorders and VMS, intrusion and fire alarm panels, access control, RTUs, video analytics and SMS gateways, with 120+ integrations in all.'],
-  ['Do I need to replace my cameras or panels?', 'No. Supported devices connect to MonitoringHub as they are.'],
-  ['What is the difference between one-way and two-way integration?', 'One-way sends video, events and status into MonitoringHub. Two-way also accepts commands back, such as arm and disarm or door control, on supported devices.'],
-  ['My model isn’t listed. Will it work?', 'Often, if the manufacturer is listed, subject to validation. If not, send an integration request and our engineers will assess it.'],
-  ['Does MonitoringHub support ONVIF and open APIs?', 'Yes. ONVIF Profiles S, G and T and RTSP are supported for standards-based video, alongside manufacturer toolkits for deeper features, and a documented REST API is available for your own integrations.'],
-  ['How long does a new integration take?', 'It depends on the device and the manufacturer’s documentation. We confirm scope and timing after assessing your request.'],
-] as const
-
 export default function IntegrationsPage() {
   return (
     <>
+      <SeoJsonLd path="/platform/integrations" />
       <section className="pt-12 pb-20 lg:pt-16 lg:pb-24">
         <div className="page-grid">
           <div className="grid gap-x-16 gap-y-7 lg:grid-cols-[1.25fr_1fr] lg:items-end">
-            <h1 className="text-display">MonitoringHub Works With What You Already Own</h1>
+            <div>
+              <PageEyebrow path="/platform/integrations" className="mb-5" />
+              <h1 className="text-display">MonitoringHub Works With What You Already Own</h1>
+            </div>
             <div>
               <p className="max-w-[54ch] text-muted-foreground">
                 Connect the cameras, recorders, alarm panels, access control, remote terminal units (RTUs) and video
@@ -188,7 +180,7 @@ export default function IntegrationsPage() {
       </Section>
 
       <Section alt className={band}>
-        <Faqs items={faqs} />
+        <Faqs path="/platform/integrations" />
       </Section>
 
       <ClosingCta

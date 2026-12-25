@@ -217,6 +217,7 @@ export interface Enquiry {
   hubs?: string | null;
   brands?: string | null;
   partnerType?: string | null;
+  territory?: string | null;
   country?: string | null;
   systemType?: string | null;
   brand?: string | null;
@@ -427,6 +428,7 @@ export interface EnquiriesSelect<T extends boolean = true> {
   hubs?: T;
   brands?: T;
   partnerType?: T;
+  territory?: T;
   country?: T;
   systemType?: T;
   brand?: T;

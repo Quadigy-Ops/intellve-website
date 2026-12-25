@@ -27,9 +27,8 @@ export type Capability = {
 
 /** One approved Hub copy draft, section by section. */
 export type HubPage = {
-  /** Page name in the hero badge and browser tab, and the Hub's label in `navigation.ts`. */
+  /** Page name in the hero badge, and the Hub's label in `navigation.ts`. */
   name: string
-  description: string
   hero: { title: string; text: string; proof: readonly string[]; /** How to read the drawing. */ schematic: string }
   challenges: readonly Pair[]
   /** The questions again, by position in `challenges`, with the draft's own answer to each. */
@@ -48,7 +47,6 @@ export type HubPage = {
   story: { title: string; text?: string; stats?: readonly Pair[]; situations?: readonly Pair[]; /** Beside the situations. */ photo?: string; note?: string }
   compatibility: IndustryPage['compatibility'] & { cta: string }
   why: IndustryPage['why']
-  faqs: IndustryPage['faqs']
   closing: { title: string; text: string }
 }
 

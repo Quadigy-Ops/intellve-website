@@ -1,0 +1,53 @@
+# Intellve
+
+> Intellve is a Mumbai-based software company. Its platform, Intellve MonitoringHub, is a Unified Operational Intelligence platform that brings cameras, alarms, access control, fire systems and sensors from any brand and every site into one place.
+
+- Connected: 600,000+ cameras, sensors and devices across 20,000+ sites
+- Customers: 70+ enterprise customers
+- Integrations: 120+
+- Deployment: on-premises, private cloud, SaaS or hybrid
+- Certified: ISO 9001:2015, ISO 27001, STQC, OWASP, RDSO. Appraised: CMMI ML3
+- Contact: info@intellve.com
+
+## Platform
+
+- [MonitoringHub](https://intellve.com/platform/monitoringhub): Central monitoring software for CCTV, alarms, access control and fire systems. Any brand, every site, on-premises, private cloud or SaaS. Request a demo.
+- [Integrations](https://intellve.com/platform/integrations): Connect cameras, VMS, alarm panels, access control, fire alarms, RTUs and video analytics to one platform. 120+ integrations, ONVIF, RTSP and a REST API.
+- [Intellve ICCC](https://intellve.com/platform/intellve-iccc): ICCC software for smart cities and critical infrastructure, delivered in Varanasi, Thane, Aligarh and Dholera, and now evolved into Intellve MonitoringHub.
+
+## Hubs
+
+- [WatchHub](https://intellve.com/platform/watchhub): Watch live and recorded video from every site in your browser, up to 49 cameras on one screen, on the CCTV brands you already own. See WatchHub in a demo.
+- [AlarmHub](https://intellve.com/platform/alarmhub): Filter routine events, put real alarms first and guide each response step by step. Works with the panels and cameras you already have. See a demo.
+- [ControlHub](https://intellve.com/platform/controlhub): Arm intrusion panels, unlock doors and sound sirens at any site from one screen, on supported devices, with every command logged. See ControlHub in a demo.
+- [BroadcastHub](https://intellve.com/platform/broadcasthub): Tell the right people the moment an incident happens, by email, SMS, WhatsApp or webhook, with delivery reports for every channel. Request a demo.
+- [VaultHub](https://intellve.com/platform/vaulthub): Copy CCTV footage off the recorder to storage you control, so evidence survives a failed, damaged or stolen recorder. Set retention by camera. See a demo.
+- [InsightHub](https://intellve.com/platform/insighthub): Track response times, device uptime and compliance for every site, with dashboards and scheduled PDF or CSV reports. See InsightHub in a MonitoringHub demo.
+- [PulseHub](https://intellve.com/platform/pulsehub): Know when a camera, recorder, panel or controller fails, before you need the footage. PulseHub checks devices around the clock and raises a service ticket.
+- [AssetHub](https://intellve.com/platform/assethub): Keep warranties, annual maintenance contracts, service history and repair tickets for every security device in one register. See AssetHub in a demo.
+
+## Industries
+
+- [Banking & Financial Services](https://intellve.com/solutions/industries/banking-financial-services): Monitor every branch, ATM and vault from one screen. One NBFC with 3,500+ branches cut alert response from 1 hour to 60 seconds. Request a demo.
+- [Manufacturing](https://intellve.com/solutions/industries/manufacturing): Watch every plant from one screen, act on safety and security alerts and check quality without travelling, on the cameras you already have. Request a demo.
+- [Energy, Oil & Utilities](https://intellve.com/solutions/industries/energy-oil-utilities): Bring CCTV, fire alarms, sensors and analytics from refineries, pipelines and gas stations into one control room. 45 city gas sites run on one platform.
+- [Transport & Infrastructure](https://intellve.com/solutions/industries/transport-infrastructure): Monitor stations, depots and terminals from one control room, on the cameras already installed. Proven on a 75,000-camera railway network. RDSO-approved.
+- [Smart City & Real Estate](https://intellve.com/solutions/industries/smart-city-real-estate): Run cameras, alarms and field devices across wards, townships and properties from one console. Built on ICCC work in four Indian cities. Request a demo.
+- [Data Centres & Critical Facilities](https://intellve.com/solutions/industries/data-centres): See who entered which hall or cage, act on intrusion and equipment alerts, and keep a full audit trail across every data centre and critical facility.
+- [Warehousing & Logistics](https://intellve.com/solutions/industries/warehousing-logistics): Watch loading bays, aisles and gates at every warehouse, act on after-hours alerts and settle dispatch disputes with video evidence. Request a demo.
+- [Healthcare](https://intellve.com/solutions/industries/healthcare): Protect maternity wards, restricted zones and entrances, alert the right staff in an emergency and keep a record of every incident, across every hospital.
+- [Education](https://intellve.com/solutions/industries/education): Watch every school, college and exam hall centrally, act on safety alerts and check cameras are recording. Used across 20+ campuses. Request a demo.
+- [Hospitality & Retail](https://intellve.com/solutions/industries/hospitality-retail): See every store, hotel and common area from one place, find footage fast and protect closed stores overnight with a central team. Request a demo.
+
+## Roles
+
+- [Security Head](https://intellve.com/solutions/roles/security-head): See every site in one view, put real alerts first and keep proof of each response. One network cut alert response from 1 hour to 60 seconds. Request a demo.
+- [CFO / COO](https://intellve.com/solutions/roles/cfo-coo): Cover more sites with a leaner team and get audit-ready reports. One 3,500-branch network pays 40% less for insurance. No need to replace equipment.
+- [IT / Facilities Lead](https://intellve.com/solutions/roles/it-facilities-lead): Track every camera, recorder and panel from one browser. 120+ integrations, a REST API, role-based access and no hardware refresh. Request a demo.
+
+## Company
+
+- [About Intellve](https://intellve.com/about): Intellve is a Mumbai software company with 10+ years of industry experience in command centres and monitoring platforms. Read our story and meet our leaders.
+- [Partners](https://intellve.com/partners): Connect your devices to MonitoringHub, sell it to your customers or design it into your projects. For OEMs, resellers, system integrators and consultants.
+- [Contact Us](https://intellve.com/contact): Talk to Intellve about a demo, a project, a partnership or support. Call +91 91360 55712, email info@intellve.com or visit our Ghatkopar office in Mumbai.
+- [Request a Demo](https://intellve.com/request-a-demo): See MonitoringHub working with equipment like yours. Tell us your sites, brands and role, and Intellve will build the demo around them.

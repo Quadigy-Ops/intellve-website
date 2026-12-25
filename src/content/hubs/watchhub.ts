@@ -3,7 +3,6 @@ import type { HubPage } from '.'
 // Copy: docs/client-brief/content/WatchHub_Website_Copy_Draft.docx.
 export const watchHub: HubPage = {
   name: 'WatchHub',
-  description: 'Every camera you own on one screen, live or on playback, in your browser. WatchHub is the live-video Hub of Intellve MonitoringHub.',
   hero: {
     title: 'Every Camera, Every Site. One Screen.',
     text: 'WatchHub puts every camera you own on one screen, live or on playback, in your browser. It’s the live-video Hub of Intellve MonitoringHub, the Unified Operational Intelligence platform for every site you run.',
@@ -95,14 +94,6 @@ export const watchHub: HubPage = {
     ],
     compliance: 'With WatchHub, MonitoringHub helps you show that cameras are live, checked and kept fit for monitoring at every site.',
   },
-  faqs: [
-    ['Do we need to replace our cameras or recorders?', 'No. WatchHub connects to the cameras and recorders you already have, from leading brands, through ONVIF, RTSP or manufacturer toolkits.'],
-    ['Does WatchHub need special software?', 'No. Video streams in Chrome, Edge or Firefox with low latency, and mobile access is included.'],
-    ['How many cameras can we watch at once?', 'Up to 49 in one 7×7 mosaic, with a full-screen mode for video walls. MonitoringHub has no software limit on sites or cameras.'],
-    ['Can we use WatchHub on its own?', 'Yes. Each Hub is licensed separately, so you can start with WatchHub and add AlarmHub, VaultHub or PulseHub later.'],
-    ['Can operators see only their own sites?', 'Yes. Device access groups limit each user to the cameras and zones they cover.'],
-    ['How long does it take to bring our cameras on board?', 'It depends on your camera count and brands. Bulk import speeds it up, and sites can be added in phases.'],
-  ],
   closing: {
     title: 'Ready to See Every Camera in One Place?',
     text: 'Tell us how many cameras and sites you run. We’ll show you WatchHub in MonitoringHub.',

@@ -28,9 +28,8 @@ export type Challenge = {
 
 /** One approved industry copy draft, section by section. */
 export type IndustryPage = {
-  /** Page name in the hero badge and browser tab. */
+  /** Page name in the hero badge. */
   name: string
-  description: string
   hero: { title: string; text: string; proof: readonly string[]; image: string; /** A second view of the sector, beside the answers. */ detail: { src: string; position: string } }
   challenges: { title: string; items: readonly Challenge[] }
   how: { title: string; text: string; steps: readonly Pair[]; roles: readonly Pair[] }
@@ -55,7 +54,6 @@ export type IndustryPage = {
    * `compliance` says MonitoringHub "helps" or "supports", never that it makes anyone compliant. It names the DPDP Act on the pages where that law matters most.
    */
   why: { title: string; text: string; items: readonly Pair[]; compliance: string }
-  faqs: readonly (readonly [question: string, answer: string])[]
   closing: { title: string; text: string }
 }
 

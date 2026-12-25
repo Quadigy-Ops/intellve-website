@@ -10,6 +10,7 @@ import { HubConsole } from '@/components/hubs/sim'
 import { CtaBanner, DemoButton } from '@/components/site/cta'
 import { CustomerVoice } from '@/components/site/customer-voice'
 import { Faqs } from '@/components/site/faqs'
+import { PageEyebrow } from '@/components/site/page-eyebrow'
 import { PhotoFacts } from '@/components/site/photo-facts'
 import { Section, SectionHeading, snugBand } from '@/components/site/section'
 import { Compatibility, Stats, WhyIntellve } from '@/components/site/solution-sections'
@@ -21,11 +22,14 @@ import { industryPages } from '@/content/industries'
 import { testimonialOn } from '@/content/testimonials'
 import { industryList } from '@/lib/industries'
 import { cn } from '@/lib/utils'
+import { pageMetadata, type SeoPath } from '@/seo/metadata'
+import { SeoJsonLd } from '@/seo/SeoJsonLd'
 
 // One template for every Hub page. The words live in src/content/hubs.
 type Props = { params: Promise<{ hub: string }> }
 
 const isHub = (slug: string): slug is HubSlug => Object.hasOwn(hubPages, slug)
+const pathOf = (hub: HubSlug): SeoPath => `/platform/${hub}`
 
 // Any other address is a 404, straight from `global-not-found.tsx`.
 export const dynamicParams = false
@@ -33,9 +37,7 @@ export const generateStaticParams = () => Object.keys(hubPages).map((hub) => ({ 
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { hub } = await params
-  if (!isHub(hub)) return {}
-  const { name, hero, description } = hubPages[hub]
-  return { title: `${name}: ${hero.title.replace(/\.$/, '')}`, description, alternates: { canonical: `/platform/${hub}` } }
+  return isHub(hub) ? pageMetadata(pathOf(hub)) : {}
 }
 
 /** Each sector's own use of this Hub, with its photograph. A use case that needs only this Hub comes first. */
@@ -53,13 +55,15 @@ export default async function HubDetailPage({ params }: Props) {
   const { hub } = await params
   if (!isHub(hub)) notFound()
   const page = hubPages[hub]
+  const path = pathOf(hub)
   const voice = testimonialOn(hub)
   // Every other Hub sets its drawing on the left, so neighbours in the menu don't mirror each other.
   const flipped = Object.keys(hubPages).indexOf(hub) % 2 === 1
-  const { name, hero, challenges, compare, capabilities, how, companions, story, compatibility, why, faqs, closing } = page
+  const { name, hero, challenges, compare, capabilities, how, companions, story, compatibility, why, closing } = page
 
   return (
     <>
+      <SeoJsonLd path={path} />
       <section className="relative isolate overflow-hidden pt-6 pb-16 lg:pt-10 lg:pb-20">
         <div aria-hidden className="pointer-events-none absolute top-0 left-1/2 -z-10 h-[44rem] w-[80rem] max-w-none -translate-x-1/2 glow-cyan" />
         <div className="page-grid">
@@ -75,7 +79,8 @@ export default async function HubDetailPage({ params }: Props) {
               </li>
             </ol>
           </nav>
-          <div className="mt-4 grid gap-x-16 gap-y-6 lg:grid-cols-[1.15fr_1fr]">
+          <PageEyebrow path={path} className="mt-5" />
+          <div className="mt-3 grid gap-x-16 gap-y-6 lg:grid-cols-[1.15fr_1fr]">
             <h1 className="text-display lg:max-2xl:text-[clamp(2.5rem,3.9vw,3.75rem)]">{hero.title}</h1>
             <div>
               <p className="max-w-[60ch] text-pretty text-muted-foreground xl:text-body-lg">{hero.text}</p>
@@ -147,7 +152,7 @@ export default async function HubDetailPage({ params }: Props) {
       </Section>
 
       <Section className={snugBand}>
-        <Faqs items={faqs} />
+        <Faqs path={path} />
       </Section>
 
       <Section alt className={snugBand}>

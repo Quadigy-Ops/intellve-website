@@ -3,7 +3,6 @@ import type { HubPage } from '.'
 // Copy: docs/client-brief/content/AlarmHub_Website_Copy_Draft.docx.
 export const alarmHub: HubPage = {
   name: 'AlarmHub',
-  description: 'AlarmHub filters out routine events, puts real alerts first and guides your team through each response, with every step on record in MonitoringHub.',
   hero: {
     title: 'The Alerts That Matter. Handled Right.',
     text: 'When thousands of events arrive, AlarmHub filters out the routine ones, puts real alerts first and guides your team through each response. Every step is kept on record in Intellve MonitoringHub, the Unified Operational Intelligence platform.',
@@ -95,14 +94,6 @@ export const alarmHub: HubPage = {
     ],
     compliance: 'MonitoringHub helps you show the controls that auditors and insurers expect: every alarm handled to procedure, escalated in time and reviewed.',
   },
-  faqs: [
-    ['How does AlarmHub cut false alarms?', 'Rules, thresholds, suppression windows and site schedules filter routine events, so operators see only what needs action.'],
-    ['Do we need to replace our alarm panels?', 'No. AlarmHub takes events from the panels, cameras and access control you already have, from leading brands.'],
-    ['Can a small team monitor hundreds of sites?', 'Yes. MonitoringHub shares alerts across online operators, and unhandled alerts escalate automatically.'],
-    ['Can we make every site follow the same SOP?', 'Yes. Each alert type carries its own procedure, and supervisors review closed alerts.'],
-    ['Can our monitoring partner use it?', 'Yes. Give your partner access to only the sites it covers, or run your own monitoring centre. Every action is logged.'],
-    ['How long does it take to set up?', 'It depends on your site count and alert types. Rules and schedules are set once and applied across sites, which can be added in phases.'],
-  ],
   closing: {
     title: 'Ready to Give Every Alert an Owner?',
     text: 'Tell us how many sites you monitor and how many alerts you handle. We’ll show you AlarmHub in MonitoringHub.',

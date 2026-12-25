@@ -9,6 +9,7 @@ import { RoleIndustries } from '@/components/roles/role-industries'
 import { CtaBanner, DemoButton } from '@/components/site/cta'
 import { Faqs } from '@/components/site/faqs'
 import { FactPanel } from '@/components/site/fact-panel'
+import { PageEyebrow } from '@/components/site/page-eyebrow'
 import { band, Section, SectionHeading } from '@/components/site/section'
 import { Compatibility, Stats, WhyIntellve } from '@/components/site/solution-sections'
 import { StepLine } from '@/components/site/step-line'
@@ -17,12 +18,15 @@ import { industryPages } from '@/content/industries'
 import { rolePages, type RolePage, type RoleSlug } from '@/content/roles'
 import { photos } from '@/content/roles/photos'
 import { industryList } from '@/lib/industries'
+import { pageMetadata, type SeoPath } from '@/seo/metadata'
+import { SeoJsonLd } from '@/seo/SeoJsonLd'
 import { isLive } from '@/lib/navigation'
 
 // One template for every role page. The words live in src/content/roles.
 type Props = { params: Promise<{ role: string }> }
 
 const isRole = (slug: string): slug is RoleSlug => Object.hasOwn(rolePages, slug)
+const pathOf = (role: RoleSlug): SeoPath => `/solutions/roles/${role}`
 
 // Any other address is a 404, straight from `global-not-found.tsx`.
 export const dynamicParams = false
@@ -30,9 +34,7 @@ export const generateStaticParams = () => Object.keys(rolePages).map((role) => (
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { role } = await params
-  if (!isRole(role)) return {}
-  const { name, description } = rolePages[role]
-  return { title: `MonitoringHub for ${name}`, description, alternates: { canonical: `/solutions/roles/${role}` } }
+  return isRole(role) ? pageMetadata(pathOf(role)) : {}
 }
 
 /** Each sector's own sentence for this role, with its photograph. */
@@ -47,10 +49,12 @@ function sectorsFor({ match, slugs }: RolePage['industries']) {
 export default async function RoleDetailPage({ params }: Props) {
   const { role } = await params
   if (!isRole(role)) notFound()
-  const { name, hero, challenges, platform, outcomes, how, useCases, story, industries, compatibility, why, faqs, closing } = rolePages[role]
+  const path = pathOf(role)
+  const { name, hero, challenges, platform, outcomes, how, useCases, story, industries, compatibility, why, closing } = rolePages[role]
 
   return (
     <>
+      <SeoJsonLd path={path} />
       <section className="relative isolate flex flex-col overflow-hidden pb-14 lg:pt-14 lg:pb-16">
         <HeroPhoto {...photos[role]} />
         <div className="page-grid">
@@ -70,8 +74,9 @@ export default async function RoleDetailPage({ params }: Props) {
                 </li>
               </ol>
             </nav>
+            <PageEyebrow path={path} className="mt-5" />
             {/* A line for each sentence, where the column is wide enough. */}
-            <h1 className="mt-5 text-display lg:max-2xl:text-[clamp(2.5rem,3.6vw,3.75rem)]">
+            <h1 className="mt-3 text-display lg:max-2xl:text-[clamp(2.5rem,3.6vw,3.75rem)]">
               {hero.title.split(/(?<=\.) /).map((sentence) => (
                 <span key={sentence} className="block">
                   {sentence}{' '}
@@ -142,7 +147,7 @@ export default async function RoleDetailPage({ params }: Props) {
       </Section>
 
       <Section alt className={band}>
-        <Faqs items={faqs} />
+        <Faqs path={path} />
       </Section>
 
       <Section className={band}>

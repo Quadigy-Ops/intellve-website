@@ -3,7 +3,6 @@ import type { HubPage } from '.'
 // Copy: docs/client-brief/content/BroadcastHub_Website_Copy_Draft.docx.
 export const broadcastHub: HubPage = {
   name: 'BroadcastHub',
-  description: 'The right people hear about an incident the moment it happens, by email, SMS, WhatsApp or webhook. BroadcastHub is part of Intellve MonitoringHub.',
   hero: {
     title: 'Right People. Right Message. Right Away.',
     text: 'The right people hear about an incident the moment it happens, by email, SMS, WhatsApp or webhook. BroadcastHub sends those messages from Intellve MonitoringHub, the Unified Operational Intelligence platform, automatically or whenever you choose.',
@@ -95,14 +94,6 @@ export const broadcastHub: HubPage = {
     ],
     compliance: 'MonitoringHub helps you show who was told about an incident, how and when.',
   },
-  faqs: [
-    ['Which channels does BroadcastHub use?', 'Email, SMS, WhatsApp and webhooks.'],
-    ['Do we need new messaging accounts?', 'No. BroadcastHub sends through your own mail server and your own SMS and WhatsApp provider accounts.'],
-    ['Can messages go out automatically?', 'Yes. MonitoringHub rules send a chosen template to a chosen group when an event occurs, such as a fire alarm at any site.'],
-    ['Can we see whether a message was delivered?', 'Yes. Delivery reports show send counts and success rates for every channel.'],
-    ['Can we use BroadcastHub on its own?', 'Yes. Each Hub is licensed separately. BroadcastHub pairs naturally with AlarmHub.'],
-    ['How long does it take to set up?', 'Channels are connected once. Groups, templates and rules are then set up and reused across every site.'],
-  ],
   closing: {
     title: 'Ready to Reach the Right People, Faster?',
     text: 'Tell us who needs to know what at your sites. We’ll show you BroadcastHub in MonitoringHub.',

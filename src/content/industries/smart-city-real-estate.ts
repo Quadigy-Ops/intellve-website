@@ -3,7 +3,6 @@ import type { IndustryPage } from '.'
 // Copy: docs/client-brief/content/Smart_City_Real_Estate_Website_Copy_Draft_v2.docx, unaltered except the `why` list (see `why` in index.ts).
 export const smartCity: IndustryPage = {
   name: 'Smart City & Real Estate',
-  description: 'Run cameras, alarms and field devices across wards, townships and properties from one browser-based console, on the systems already installed.',
   hero: {
     title: 'Every Ward, Tower and Gate. One Platform.',
     text: 'City authorities, township developers and property managers can run cameras, alarms and field devices from one browser-based console, using the systems already installed. That console is Intellve MonitoringHub, the Unified Operational Intelligence platform.',
@@ -166,14 +165,6 @@ export const smartCity: IndustryPage = {
     ],
     compliance: 'MonitoringHub helps city authorities and property owners show what tenders and contracts ask for: cameras recording, alerts handled, response times met.',
   },
-  faqs: [
-    ['Do we need to replace our cameras or command-centre systems?', 'No. MonitoringHub connects to the cameras, recorders, alarm panels and sensors already installed, from leading brands.'],
-    ['Is MonitoringHub the same as Intellve ICCC?', 'MonitoringHub is Intellve’s operational intelligence platform, built on its experience delivering Integrated Command and Control Centre (ICCC) software for smart cities. It brings surveillance, alarms and device health from any brand into one browser-based platform.'],
-    ['Can one console cover a whole city or property portfolio?', 'Yes. Organise it by zone, ward, property or device, and give each team access to only its own area.'],
-    ['What happens when a camera or recorder fails?', 'PulseHub flags the failure, AssetHub raises a service ticket automatically, and VaultHub keeps a backup copy of the footage.'],
-    ['Can MonitoringHub run on our own servers?', 'Yes. Deploy it on-premises, in a private cloud, as SaaS or hybrid, on Windows or Linux.'],
-    ['How long does it take to go live?', 'It depends on the number of sites and systems. Because MonitoringHub works with existing devices, wards or properties can be added in phases, starting with a pilot.'],
-  ],
   closing: {
     title: 'Planning a Command Centre or Control Room?',
     text: 'Share your tender or scope, and we’ll map it to MonitoringHub with a compliance statement.',

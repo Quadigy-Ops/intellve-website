@@ -9,6 +9,7 @@ import { StoryNote } from '@/components/industries/story-note'
 import { CtaBanner, DemoButton } from '@/components/site/cta'
 import { CustomerVoice } from '@/components/site/customer-voice'
 import { Faqs } from '@/components/site/faqs'
+import { PageEyebrow } from '@/components/site/page-eyebrow'
 import { Section, SectionHeading, snugBand } from '@/components/site/section'
 import { Compatibility, Stats, WhyIntellve } from '@/components/site/solution-sections'
 import { RoleOutcomes } from '@/components/site/role-outcomes'
@@ -17,6 +18,8 @@ import { ActionLinkCta, SecondaryCta, TextLink } from '@/components/ui/intellve-
 import { industryPages } from '@/content/industries'
 import { testimonialOn } from '@/content/testimonials'
 import { cn } from '@/lib/utils'
+import { pageMetadata, type SeoPath } from '@/seo/metadata'
+import { SeoJsonLd } from '@/seo/SeoJsonLd'
 
 // One template for every industry page. The words live in src/content/industries.
 type Props = { params: Promise<{ industry: string }> }
@@ -25,22 +28,24 @@ type Props = { params: Promise<{ industry: string }> }
 export const dynamicParams = false
 export const generateStaticParams = () => Object.keys(industryPages).map((industry) => ({ industry }))
 
+const pathOf = (industry: string) => `/solutions/industries/${industry}` as SeoPath
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { industry } = await params
-  const page = industryPages[industry]
-  if (!page) return {}
-  return { title: page.name, description: page.description, alternates: { canonical: `/solutions/industries/${industry}` } }
+  return industryPages[industry] ? pageMetadata(pathOf(industry)) : {}
 }
 
 export default async function IndustryPage({ params }: Props) {
   const { industry } = await params
   const page = industryPages[industry]
   if (!page) notFound()
+  const path = pathOf(industry)
   const voice = testimonialOn(industry)
-  const { hero, challenges, how, useCases, estates, story, compatibility, why, faqs, closing } = page
+  const { hero, challenges, how, useCases, estates, story, compatibility, why, closing } = page
 
   return (
     <>
+      <SeoJsonLd path={path} />
       <section className="relative isolate flex flex-col overflow-hidden pb-14 lg:pt-14 lg:pb-16">
         <HeroPhoto src={hero.image} />
         <div className="page-grid">
@@ -60,7 +65,8 @@ export default async function IndustryPage({ params }: Props) {
                 </li>
               </ol>
             </nav>
-            <h1 className="mt-5 text-display lg:max-xl:text-[2.875rem]">{hero.title}</h1>
+            <PageEyebrow path={path} className="mt-5" />
+            <h1 className="mt-3 text-display lg:max-xl:text-[2.875rem]">{hero.title}</h1>
             <p className="mt-6 max-w-[58ch] text-body-lg text-muted-foreground">{hero.text}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <DemoButton />
@@ -134,7 +140,7 @@ export default async function IndustryPage({ params }: Props) {
       </Section>
 
       <Section alt className={snugBand}>
-        <Faqs items={faqs} />
+        <Faqs path={path} />
       </Section>
 
       <Section className={snugBand}>

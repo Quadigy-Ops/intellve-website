@@ -3,7 +3,6 @@ import type { IndustryPage } from '.'
 // Copy: docs/client-brief/content/Warehousing_Logistics_Website_Copy_Draft.docx, unaltered except the `why` list (see `why` in index.ts).
 export const warehousing: IndustryPage = {
   name: 'Warehousing & Logistics',
-  description: 'Know what’s moving through every warehouse, from loading bay to dispatch, and act the moment something goes wrong after hours.',
   hero: {
     title: 'Every Dock, Aisle and Gate. One Screen.',
     text: 'Know what’s moving through every warehouse, from loading bay to dispatch, and act the moment something goes wrong after hours. Intellve MonitoringHub, the Unified Operational Intelligence platform, brings the cameras, alarms and access control at every site into one view.',
@@ -166,14 +165,6 @@ export const warehousing: IndustryPage = {
     ],
     compliance: 'MonitoringHub helps you show customers, insurers and auditors what happened, with footage and response records kept on file.',
   },
-  faqs: [
-    ['Do we need to replace the cameras at our warehouses?', 'No. MonitoringHub connects to the cameras and recorders you already have, from leading brands.'],
-    ['Can MonitoringHub help resolve parcel disputes?', 'Yes. Replay up to four cameras in sync, export the clip, and keep footage backed up off the recorder.'],
-    ['Can one team monitor all our warehouses?', 'Yes. Every site appears on one screen, and alerts are shared across the central team.'],
-    ['Does it work with our access control and fire alarms?', 'Yes. Door events and fire alarm events arrive as alerts, with the camera view attached.'],
-    ['Can each warehouse see only its own cameras?', 'Yes. Device access groups limit each user to the sites and cameras they cover.'],
-    ['How long does it take to bring our sites on board?', 'It depends on your site count and equipment. You can start with one warehouse and add the rest in phases.'],
-  ],
   closing: {
     title: 'Ready to See Every Dock and Gate?',
     text: 'Tell us about your warehouses. We’ll show you how MonitoringHub brings them together.',

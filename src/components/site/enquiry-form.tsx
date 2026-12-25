@@ -43,8 +43,8 @@ export function EnquiryForm({ kind }: { kind: 'partner' | 'integration' }) {
           </>
         ) : (
           <>
-            <Field label="Country" name="country" autoComplete="country-name" />
-            <PhoneField wide error={errors.phone} />
+            <PhoneField error={errors.phone} />
+            <Field label="Territory you want to represent" name="territory" maxLength={120} required error={errors.territory} className="@[31rem]:col-span-2 [&_input]:text-ellipsis" />
             <TextArea label="Tell us about your business" name="message" placeholder="What you sell or install, and where you work" className="@[31rem]:col-span-2" />
           </>
         )}

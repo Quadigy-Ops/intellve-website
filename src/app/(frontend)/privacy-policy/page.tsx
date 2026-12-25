@@ -1,15 +1,11 @@
-import type { Metadata } from 'next'
-
 import { LegalPage, type LegalSection } from '@/components/site/legal-page'
 import { TextLink } from '@/components/ui/intellve-ui'
+import { pageMetadata } from '@/seo/metadata'
+import { SeoJsonLd } from '@/seo/SeoJsonLd'
 
 // Drafted from what the site does today. Needs review by Intellve's legal adviser before launch.
 // Update it whenever a form, a tracker, an embed or a service provider changes.
-export const metadata: Metadata = {
-  title: 'Privacy Policy',
-  description: 'What personal data Intellve Solutions collects through intellve.com, why, who sees it, how long it is kept and the rights you have over it.',
-  alternates: { canonical: '/privacy-policy' },
-}
+export const metadata = pageMetadata('/privacy-policy')
 
 const sections: LegalSection[] = [
   {
@@ -68,7 +64,7 @@ const sections: LegalSection[] = [
             <strong>Demo and sales enquiries:</strong> your role, industry, number of sites, camera and alarm brands, and the Hubs you are interested in.
           </li>
           <li>
-            <strong>Partner applications:</strong> the type of partnership and your country.
+            <strong>Partner applications:</strong> the type of partnership and the territory you want to represent.
           </li>
           <li>
             <strong>Integration requests:</strong> the system, brand, model, firmware and number of devices.
@@ -239,12 +235,15 @@ const contact: LegalSection = {
 
 export default function PrivacyPolicyPage() {
   return (
-    <LegalPage
-      title="Privacy Policy"
-      updated="25 December 2026"
-      intro="This policy explains what personal data we collect through this website, why we collect it, who sees it and what you can ask us to do with it."
-      sections={sections}
-      contact={contact}
-    />
+    <>
+      <SeoJsonLd path="/privacy-policy" />
+      <LegalPage
+        title="Privacy Policy"
+        updated="25 December 2026"
+        intro="This policy explains what personal data we collect through this website, why we collect it, who sees it and what you can ask us to do with it."
+        sections={sections}
+        contact={contact}
+      />
+    </>
   )
 }

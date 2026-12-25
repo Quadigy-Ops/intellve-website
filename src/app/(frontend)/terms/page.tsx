@@ -1,14 +1,10 @@
-import type { Metadata } from 'next'
-
 import { LegalPage, type LegalSection } from '@/components/site/legal-page'
 import { TextLink } from '@/components/ui/intellve-ui'
+import { pageMetadata } from '@/seo/metadata'
+import { SeoJsonLd } from '@/seo/SeoJsonLd'
 
 // Drafted for a website that sells nothing online. Needs review by Intellve's legal adviser before launch.
-export const metadata: Metadata = {
-  title: 'Terms & Conditions',
-  description: 'The terms for using intellve.com: what you can do with its content, what it does and doesn’t promise, and the law that applies.',
-  alternates: { canonical: '/terms' },
-}
+export const metadata = pageMetadata('/terms')
 
 const sections: LegalSection[] = [
   {
@@ -179,12 +175,15 @@ const contact: LegalSection = {
 
 export default function TermsPage() {
   return (
-    <LegalPage
-      title="Terms & Conditions"
-      updated="24 December 2026"
-      intro="These terms apply whenever you use intellve.com. By using the website, you agree to them. If you do not agree, please do not use it."
-      sections={sections}
-      contact={contact}
-    />
+    <>
+      <SeoJsonLd path="/terms" />
+      <LegalPage
+        title="Terms & Conditions"
+        updated="24 December 2026"
+        intro="These terms apply whenever you use intellve.com. By using the website, you agree to them. If you do not agree, please do not use it."
+        sections={sections}
+        contact={contact}
+      />
+    </>
   )
 }
