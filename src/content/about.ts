@@ -1,5 +1,6 @@
 // Copy: https://intellve.com/about-intellve/ (read 24 December 2026), edited to the site's style. Names, titles, employers and years are as published there.
 // Portraits: the cut-outs from the same page, scaled so every head is one size (440 x 510, cropped above the belt).
+// Shakti K. Leekha is not on that page. Sources, read 25 December 2026: LinkedIn, shaktileekha.com, and Allied Digital's filing with BSE of 4 November 2026 (26 years, and the fields).
 
 export type Person = {
   slug: string
@@ -96,5 +97,14 @@ export const advisors: Person[] = [
     field: 'the IT industry',
     bio: 'Kamesh was President and COO of Ramco Systems, and sits on the boards of several start-ups. That brings long experience of scaling technology businesses and building global alliances.',
     linkedin: 'https://www.linkedin.com/in/kamesh-ramamoorthy-0b24371/',
+  },
+  {
+    slug: 'shakti-k-leekha',
+    name: 'Shakti K. Leekha',
+    role: 'Advisor',
+    years: 26,
+    field: 'life safety, energy and smart cities',
+    bio: 'Shakti headed integrated building management at Bajaj Electricals, after roles at Tyco and Johnson Controls. Today Shakti runs the growth advisory firm Shakti Leekha Ventures, and has been active in the Fire and Security Association of India since 2004.',
+    linkedin: 'https://www.linkedin.com/in/shaktileekha/',
   },
 ]

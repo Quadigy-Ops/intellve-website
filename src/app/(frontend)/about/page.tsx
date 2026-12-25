@@ -97,7 +97,7 @@ export default function AboutPage() {
 
       <Section alt className={band}>
         <SectionHeading title="Our Advisors.">
-          Two directors who have run businesses at scale, and now help others do the same.
+          Three people who have run businesses at scale, and now help others do the same.
         </SectionHeading>
         <Advisors />
       </Section>

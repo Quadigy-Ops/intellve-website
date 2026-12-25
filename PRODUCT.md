@@ -126,5 +126,6 @@ WCAG 2.1 AA. Keyboard navigable, visible focus, reduced motion honoured, respons
 - **[VERIFY WITH CLIENT]** The "Your Recordings Stay Where They Are." section and the two DPDP answers on MonitoringHub, plus the one on IT / Facilities Lead and the two mentions on Home. The client's legal adviser should read them.
 - **File to supply:** corrected subtitles for the eight partner videos. YouTube's automatic ones write Intellve as "Intel".
 - **[VERIFY WITH CLIENT]** The leaders and advisors on `/about`: titles and years of experience are as published on the current site, and the portraits there date from 2022.
+- **[VERIFY WITH CLIENT]** Shakti K. Leekha on `/about`, added 25 December 2026: the title "Advisor" is ours, because LinkedIn hides the title from visitors. The biography is from public pages (sources in `src/content/about.ts`), so Shakti should approve it.
 - Whether customers named only in the design mockup (SBI, ICICI Bank, HDFC Bank, NHAI, DRDO, GMR) may be published. MRPL is cleared (23 December 2026).
 - **[VERIFY WITH CLIENT]** Whether the unnamed 15 million-tonne refinery with the 23 km perimeter is MRPL. Until then its figures are not tied to the name.
