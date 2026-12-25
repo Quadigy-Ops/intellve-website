@@ -1,8 +1,0 @@
-Copy the files in this folder to the site root, then add to <head>:
-
-<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-
-WordPress: upload icon-512.png as the Site Icon.
-icon-192.png and icon-512.png are also for a web app manifest, if the site has one.
