@@ -1,0 +1,67 @@
+'use client'
+
+import { useEffect, useRef } from 'react'
+
+import { requestDemo } from '@/app/(frontend)/request-a-demo/actions'
+import { Field } from '@/components/site/form-fields'
+import { PrimaryCta, TextLink } from '@/components/ui/intellve-ui'
+import { useSend } from '@/lib/use-send'
+
+export function QuickDemoForm() {
+  const { state, pending, action, onSubmit } = useSend(requestDemo, 'demo_request')
+  const formRef = useRef<HTMLFormElement>(null)
+  const sentRef = useRef<HTMLParagraphElement>(null)
+
+  useEffect(() => {
+    if (state.status === 'sent') sentRef.current?.focus()
+    if (state.errors) formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus()
+  }, [state])
+
+  if (state.status === 'sent') {
+    return (
+      <p ref={sentRef} tabIndex={-1} role="status" className="font-heading text-h3">
+        Thank you. We’ve received your request and will be in touch to arrange your demo.
+      </p>
+    )
+  }
+
+  return (
+    <form
+      ref={formRef}
+      action={action}
+      onSubmit={onSubmit}
+      noValidate
+      className="@container"
+    >
+      <div className="grid gap-4 @[26rem]:grid-cols-2">
+        <Field label="First name" name="name" placeholder="Priya" autoComplete="given-name" required error={state.errors?.name} />
+        <Field label="Last name" name="lastName" placeholder="Sharma" autoComplete="family-name" />
+        <Field label="Work email" name="email" type="email" autoComplete="email" required error={state.errors?.email} />
+        <Field label="Organization" name="company" placeholder="Company or site" autoComplete="organization" required error={state.errors?.company} />
+
+        <div hidden aria-hidden>
+          <label htmlFor="website">Leave this empty</label>
+          <input id="website" name="website" tabIndex={-1} autoComplete="off" />
+        </div>
+
+        <div className="@[26rem]:col-span-2">
+          {state.status === 'error' && (
+            <p role="alert" className="mb-4 text-critical">
+              {state.message}
+            </p>
+          )}
+          <PrimaryCta type="submit" disabled={pending}>
+            {pending ? 'Sending…' : 'Request a Demo'}
+          </PrimaryCta>
+          <p className="mt-4 text-sm text-subtle-foreground">
+            We use these details to arrange your demo. See our{' '}
+            <TextLink href="/privacy-policy">
+              Privacy Policy
+            </TextLink>
+            .
+          </p>
+        </div>
+      </div>
+    </form>
+  )
+}

@@ -69,6 +69,9 @@ export interface Config {
   collections: {
     users: User;
     media: Media;
+    'demo-requests': DemoRequest;
+    enquiries: Enquiry;
+    'career-enquiries': CareerEnquiry;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -78,6 +81,9 @@ export interface Config {
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    'demo-requests': DemoRequestsSelect<false> | DemoRequestsSelect<true>;
+    enquiries: EnquiriesSelect<false> | EnquiriesSelect<true>;
+    'career-enquiries': CareerEnquiriesSelect<false> | CareerEnquiriesSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -123,6 +129,10 @@ export interface UserAuthOperations {
  */
 export interface User {
   id: number;
+  /**
+   * Editor: content only. Marketing: content, and can view and export enquiries and demo requests. HR: can only view and export career enquiries. Administrator: everything, including deleting enquiries and managing accounts.
+   */
+  role: 'admin' | 'editor' | 'marketing' | 'hr';
   updatedAt: string;
   createdAt: string;
   email: string;
@@ -165,6 +175,92 @@ export interface Media {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "demo-requests".
+ */
+export interface DemoRequest {
+  id: number;
+  name: string;
+  email: string;
+  company: string;
+  phone?: string | null;
+  role?: string | null;
+  industry?: string | null;
+  sites?: number | null;
+  hubs?: string[] | null;
+  brands?: string | null;
+  message?: string | null;
+  /**
+   * If unticked, nobody was emailed about this one. Contact the visitor from here.
+   */
+  emailSent?: boolean | null;
+  submittedAtIst?: string | null;
+  locationLabel?: string | null;
+  cameFrom?: string | null;
+  formPage?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "enquiries".
+ */
+export interface Enquiry {
+  id: number;
+  type: string;
+  name: string;
+  email: string;
+  company: string;
+  phone?: string | null;
+  role?: string | null;
+  industry?: string | null;
+  sites?: string | null;
+  hubs?: string | null;
+  brands?: string | null;
+  partnerType?: string | null;
+  country?: string | null;
+  systemType?: string | null;
+  brand?: string | null;
+  model?: string | null;
+  devices?: string | null;
+  message?: string | null;
+  /**
+   * If unticked, nobody was emailed about this one. Contact the visitor from here.
+   */
+  emailSent?: boolean | null;
+  submittedAtIst?: string | null;
+  locationLabel?: string | null;
+  cameFrom?: string | null;
+  formPage?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "career-enquiries".
+ */
+export interface CareerEnquiry {
+  id: number;
+  name: string;
+  email: string;
+  phone?: string | null;
+  company?: string | null;
+  message?: string | null;
+  resumeFilename?: string | null;
+  resumeExpiresAt?: string | null;
+  resumePathname?: string | null;
+  /**
+   * If unticked, nobody was emailed about this one. Contact the visitor from here.
+   */
+  emailSent?: boolean | null;
+  submittedAtIst?: string | null;
+  locationLabel?: string | null;
+  cameFrom?: string | null;
+  formPage?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -194,6 +290,18 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'media';
         value: number | Media;
+      } | null)
+    | ({
+        relationTo: 'demo-requests';
+        value: number | DemoRequest;
+      } | null)
+    | ({
+        relationTo: 'enquiries';
+        value: number | Enquiry;
+      } | null)
+    | ({
+        relationTo: 'career-enquiries';
+        value: number | CareerEnquiry;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -242,6 +350,7 @@ export interface PayloadMigration {
  * via the `definition` "users_select".
  */
 export interface UsersSelect<T extends boolean = true> {
+  role?: T;
   updatedAt?: T;
   createdAt?: T;
   email?: T;
@@ -278,6 +387,80 @@ export interface MediaSelect<T extends boolean = true> {
   height?: T;
   focalX?: T;
   focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "demo-requests_select".
+ */
+export interface DemoRequestsSelect<T extends boolean = true> {
+  name?: T;
+  email?: T;
+  company?: T;
+  phone?: T;
+  role?: T;
+  industry?: T;
+  sites?: T;
+  hubs?: T;
+  brands?: T;
+  message?: T;
+  emailSent?: T;
+  submittedAtIst?: T;
+  locationLabel?: T;
+  cameFrom?: T;
+  formPage?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "enquiries_select".
+ */
+export interface EnquiriesSelect<T extends boolean = true> {
+  type?: T;
+  name?: T;
+  email?: T;
+  company?: T;
+  phone?: T;
+  role?: T;
+  industry?: T;
+  sites?: T;
+  hubs?: T;
+  brands?: T;
+  partnerType?: T;
+  country?: T;
+  systemType?: T;
+  brand?: T;
+  model?: T;
+  devices?: T;
+  message?: T;
+  emailSent?: T;
+  submittedAtIst?: T;
+  locationLabel?: T;
+  cameFrom?: T;
+  formPage?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "career-enquiries_select".
+ */
+export interface CareerEnquiriesSelect<T extends boolean = true> {
+  name?: T;
+  email?: T;
+  phone?: T;
+  company?: T;
+  message?: T;
+  resumeFilename?: T;
+  resumeExpiresAt?: T;
+  resumePathname?: T;
+  emailSent?: T;
+  submittedAtIst?: T;
+  locationLabel?: T;
+  cameFrom?: T;
+  formPage?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

@@ -10,13 +10,15 @@ The site has two content systems. Never blur the line between them.
 | Area | Built with | Who edits it |
 |---|---|---|
 | **Core pages**: home, platform, industries, roles, about, contact, legal | Hand-coded React/TSX in Next.js (`src/app/(frontend)/...`) | Developers, via git |
-| **Resources hub**: articles, guides, case studies, downloads, media | Payload CMS collections, rendered by Next.js routes under `/resources` | Marketing/content team, via `/admin` |
+| **Resources hub**: articles, guides, case studies, downloads, media | Payload CMS collections, rendered by Next.js routes under `/resources` | Marketing/content team, via `/cms` |
 
 Rules:
 - Core page copy lives in code (components/constants), not in the CMS. Do not create Payload collections for core pages.
 - Resources content is always fetched from Payload (Local API: `getPayload({ config })`) in Server Components. No duplicate hard-coded resource content.
 - Payload admin lives in `src/app/(payload)`. Do not put Tailwind/shadcn styles there; `globals.css` is imported only in the `(frontend)` layout.
-- All uploads go through the `media` collection (Vercel Blob in any environment where `BLOB_READ_WRITE_TOKEN` is set).
+- CMS accounts have a role (`src/collections/Users.ts`): administrator, editor, marketing or HR. Every collection sets its access from `src/collections/access.ts`: `canEditContent` for content, and for people's details `canReadEnquiries` or `canReadCareers` to read, `isAdmin` to update and delete.
+- All uploads go through the `media` collection (Vercel Blob in any environment where `BLOB_READ_WRITE_TOKEN` is set), except resumes: those go to a private Blob store (`src/lib/resume.ts`), never to `media`.
+- A page with a form must be listed in `src/instrumentation-client.ts`, or BotID takes its visitors for bots and nothing they send is saved.
 
 ## Layout
 
@@ -31,7 +33,7 @@ src/payload.config.ts Payload config (Postgres adapter, Blob storage)
 
 ## Commands
 
-- `npm run dev`: dev server (site at `/`, admin at `/admin`)
+- `npm run dev`: dev server (site at `/`, admin at `/cms`)
 - `npm run build` / `npm start`: production build / serve
 - `npm run lint`
 - `npm run generate:types`: regenerate `src/payload-types.ts` after changing collections
@@ -40,7 +42,7 @@ src/payload.config.ts Payload config (Postgres adapter, Blob storage)
 
 ## Environment (`.env`, never committed)
 
-`DATABASE_URI` (used by Payload), `DATABASE_URL` (same Neon string, for tooling), `BLOB_READ_WRITE_TOKEN`, `PAYLOAD_SECRET`.
+`DATABASE_URI` (used by Payload), `DATABASE_URL` (same Neon string, for tooling), `BLOB_READ_WRITE_TOKEN`, `PAYLOAD_SECRET`, `RESEND_API_KEY` (form notification emails; recipients are in `src/lib/enquiry-email.ts`), optional `EMAIL_FROM` and `ENQUIRY_TEST_TO`.
 `.env.example` documents the keys without values. Never print, log or commit secrets.
 
 ## Database
@@ -51,12 +53,14 @@ Neon Postgres. Dev uses Payload's schema push; before production use real migrat
 
 - `main` = production, `staging` = pre-production preview. Work on feature branches, merge to `staging`, then to `main`.
 - Never commit `.env`, `node_modules`, `.next`.
+- **Local commits only:** Commit completed work locally on your active feature branch, and **never run `git push`** unless explicitly instructed (to prevent unnecessary Vercel preview deployments).
 
 ## Design standards: no AI slop
 
 The site must look designed by a person with a point of view, not generated.
 
 - **No generic gradients.** No purple-to-blue hero gradients, glowing blobs, or glassmorphism cards for decoration.
+  - Approved exception (client design system, see `DESIGN.md`): soft cyan/violet background glows (max 2 per viewport, behind content) and a cyan-to-violet 1px border. The vertical cyan sheen on `PrimaryCta` is also approved. Nothing beyond what `DESIGN.md` allows.
 - **No emoji as icons**, no sparkle/rocket/lightbulb iconography. Use a single consistent icon set (lucide) sparingly, or none.
 - **No filler copy.** Banned: "Unlock the power of", "Seamlessly", "Elevate your", "Revolutionize", "In today's fast-paced world", "cutting-edge", "game-changer", "leverage" as a verb. Say what the thing does, for whom, with specifics. No lorem ipsum, no invented stats, testimonials, logos or client names.
 - **No card-grid default.** Don't reflexively wrap every section in identical three-up rounded cards with icon + heading + blurb. Vary layout and density with purpose.
@@ -64,7 +68,7 @@ The site must look designed by a person with a point of view, not generated.
 - **Restrained color.** Neutral base, one accent used for meaning (actions, emphasis), not decoration. Check contrast (WCAG AA minimum).
 - **Real spacing system.** Use Tailwind's scale consistently; generous whitespace; align to a grid. No random one-off margins.
 - **Motion is functional.** Subtle, short, respects `prefers-reduced-motion`. No scroll-jacking or looping decorative animation.
-- **Real imagery or none.** No stock-photo handshakes or generic 3D blobs. Prefer diagrams, product UI, or typography.
+- **Authentic imagery.** Realistic photos are fine when they look natural and authentic. Avoid uncanny-valley AI portraits, cheesy stock-photo handshakes and generic 3D blobs. Diagrams, product UI and typography remain good choices.
 - **Accessible by default.** Semantic HTML, visible focus states, alt text, keyboard navigation, responsive from 360px up.
 - **Performance is design.** Use `next/image`, `next/font`, minimal client JS; Server Components by default, `"use client"` only when needed.
 
@@ -72,6 +76,9 @@ The site must look designed by a person with a point of view, not generated.
 
 - TypeScript strict; no `any` unless justified.
 - Server Components by default. Fetch Payload data server-side.
+- **No hand-rolled buttons, CTAs or links.** Every interactive trigger on every page, card, menu and dropdown uses a shared primitive from `src/components/ui/intellve-ui.tsx` (`PrimaryCta`, `SecondaryCta`, `BannerCta`, `ActionLinkCta`, `TitleLink`, `TextLink`, `IconButton`) or a shared selector (`FilterPills`, `ExplorerTabs`, `GlideList`). `className` on them is for placement only, never restyling. If none fits, change the primitive and `DESIGN.md`, not the page.
+- **No inline animation settings.** Springs, easings and durations come from `src/lib/motion-presets.ts`. ESLint rejects the shadcn button, hand-rolled button links, inline springs and inline easing arrays outside `src/components/ui`.
+- Icons are Lucide at the site-wide 1.75 stroke (set once in `globals.css`); don't set `strokeWidth` per icon. Full rules: "Component, CTA, Iconography & Motion System" in `DESIGN.md`.
 - Use shadcn components from `src/components/ui`; extend rather than fork. Use the `cn()` helper from `@/lib/utils`.
 - Keep components small and named for what they are. Don't add abstractions or dependencies without a reason.
 - Don't change `src/app/(payload)` generated files unless necessary.

@@ -3,10 +3,12 @@
 @import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));
+/* Viewports with room for the pinned homepage stepper. Keep in step with STAGE in response-stepper.tsx. */
+@custom-variant stage (@media (min-width: 80rem) and (min-height: 43rem));
 
 @theme inline {
-    --font-heading: var(--font-sans);
-    --font-sans: var(--font-sans);
+    --font-heading: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
+    --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
     --color-sidebar-ring: var(--sidebar-ring);
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -34,96 +36,394 @@
     --color-primary: var(--primary);
     --color-popover-foreground: var(--popover-foreground);
     --color-popover: var(--popover);
+    --color-popover-hover: var(--popover-hover);
+    --color-popover-line: var(--popover-line);
+    --color-popover-border: var(--popover-border);
     --color-card-foreground: var(--card-foreground);
     --color-card: var(--card);
     --color-foreground: var(--foreground);
     --color-background: var(--background);
-    --radius-sm: calc(var(--radius) * 0.6);
-    --radius-md: calc(var(--radius) * 0.8);
-    --radius-lg: var(--radius);
-    --radius-xl: calc(var(--radius) * 1.4);
-    --radius-2xl: calc(var(--radius) * 1.8);
-    --radius-3xl: calc(var(--radius) * 2.2);
-    --radius-4xl: calc(var(--radius) * 2.6);
+        --radius-sm: 0.5rem;
+    --radius-md: 0.875rem;
+    --radius-lg: 1.375rem;
+    --radius-xl: 1.875rem;
+    --radius-2xl: 2.25rem;
+    --radius-3xl: 2.75rem;
+    --radius-4xl: 3.25rem;
+
+    /* Intellve System B. See DESIGN.md for usage rules. */
+    --color-surface-alt: var(--surface-alt);
+    --color-raised: var(--raised);
+    --color-line-subtle: var(--line-subtle);
+    --color-line-strong: var(--line-strong);
+    --color-subtle-foreground: var(--subtle-foreground);
+    --color-brand: var(--brand);
+    --color-brand-deep: var(--brand-deep);
+    --color-brand-foreground: var(--brand-foreground);
+    --color-primary-hover: var(--primary-hover);
+    --color-ai: var(--ai);
+    --color-ai-foreground: var(--ai-foreground);
+    --color-ai-text: var(--ai-text);
+    --color-critical: var(--destructive);
+    --color-warning: var(--warning);
+    --color-success: var(--success);
+
+    /* Type scale. Display and H2 shrink fluidly to 40px and 30px on phones. Below 360px they go on to 34px and 28px at 320px, so that "MonitoringHub" fits. */
+    --text-display: min(15vw - 0.875rem, clamp(2.5rem, 1.6rem + 3.6vw, 3.75rem));
+    --text-display--line-height: 1.08;
+    --text-display--letter-spacing: -0.03em;
+    --text-display--font-weight: 700;
+    --text-h2: min(5vw + 0.75rem, clamp(1.875rem, 1.3rem + 2.3vw, 2.75rem));
+    --text-h2--line-height: 1.12;
+    --text-h2--letter-spacing: -0.02em;
+    --text-h2--font-weight: 700;
+    --text-h3: 1.375rem;
+    --text-h3--line-height: 1.3;
+    --text-h3--font-weight: 600;
+    --text-eyebrow: 0.8125rem;
+    --text-eyebrow--line-height: 1.4;
+    --text-eyebrow--letter-spacing: 0.1em;
+    --text-eyebrow--font-weight: 500;
+    --text-body-lg: 1.1875rem;
+    --text-body-lg--line-height: 1.6;
+    --text-body: 1.0625rem;
+    --text-body--line-height: 1.65;
+
+
+    --animate-node-pulse: node-pulse 2.8s ease-out infinite;
+    --animate-lane-flow: lane-flow 2.4s linear infinite;
+    --animate-tick-wave: tick-wave 0.5s ease-in-out;
+    --animate-marquee: marquee 50s linear infinite;
+    --animate-heartbeat: heartbeat 2.4s ease-in-out infinite;
+    /* The `draw` preset's timing, for line art lit from CSS. */
+    --animate-draw-in: draw-in 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    @keyframes draw-in {
+        to { stroke-dashoffset: 0; }
+    }
+    @keyframes marquee {
+        to { transform: translateX(-50%); }
+    }
+    /* Two beats, then a rest. */
+    @keyframes heartbeat {
+        0%, 40%, to { scale: 1; }
+        10%, 30% { scale: 1.25; }
+        20% { scale: 1.05; }
+    }
+    @keyframes tick-wave {
+        50% { scale: 1 2.6; background-color: var(--primary); }
+    }
+    @keyframes node-pulse {
+        from { transform: scale(0.35); opacity: 0.9; }
+        70%, to { transform: scale(1); opacity: 0; }
+    }
+    @keyframes lane-flow {
+        from { stroke-dashoffset: 66; }
+        to { stroke-dashoffset: 0; }
+    }
 }
 
+/* System B is a dark-only system: there is no light theme. */
 :root {
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
-    --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
-    --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.708 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --radius: 0.625rem;
-    --sidebar: oklch(0.985 0 0);
-    --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.205 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.97 0 0);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.708 0 0);
+    color-scheme: dark;
+
+    /* Surfaces and lines */
+    --gutter: 1.5rem;
+    @media (min-width: 40rem) {
+      --gutter: 2.5rem;
+    }
+    @media (min-width: 64rem) {
+      --gutter: 4rem;
+    }
+    @media (min-width: 80rem) {
+      --gutter: 5rem;
+    }
+    --background: #070a1f;
+    --surface-alt: #0a0e27;
+    --card: #0e1330;
+    --raised: #141a3e; /* pills on a card, and hovered secondary buttons */
+    /* The navbar menus: one step above every page surface. */
+    --popover: #12183d;
+    --popover-hover: #182050;
+    --popover-line: #2b356e;
+    --popover-border: #3a478c;
+    --secondary: #0e1330;
+    --muted: #0a0e27;
+    --accent: #1a2048; /* shadcn hover surface, not a brand accent */
+    --line-subtle: #1a2048;
+    --border: #252c5c;
+    --line-strong: #343e7a;
+    /* Lighter than line-strong so field outlines reach 3:1 (WCAG 1.4.11). */
+    --input: #5f689c;
+
+    /* Text */
+    --foreground: #eceefb;
+    --card-foreground: #eceefb;
+    --popover-foreground: #eceefb;
+    --secondary-foreground: #eceefb;
+    --accent-foreground: #eceefb;
+    --muted-foreground: #a7adcb;
+    --subtle-foreground: #8a91b4;
+
+    /* Cyan means "act". Never white text on it. */
+    --primary: #1ba9d6;
+    --primary-hover: #38bdf8;
+    --primary-foreground: #070a1f;
+    --ring: #1ba9d6;
+
+    /* Violet means IntellveAI, and nothing else. */
+    --ai: #6d4aff;
+    --ai-foreground: #ffffff;
+    --ai-text: #a78bfa;
+
+    /* Brand tiles */
+    --brand: #093977;
+    --brand-deep: #121a52;
+    --brand-foreground: #ffffff;
+
+    /* Status */
+    --destructive: #f2545b;
+    --warning: #f5a623;
+    --success: #2fcb8a;
+
+    --chart-1: #1ba9d6;
+    --chart-2: #a78bfa;
+    --chart-3: #38bdf8;
+    --chart-4: #8a91b4;
+    --chart-5: #093977;
+
+    --radius: 1.375rem;
+
+    --sidebar: #0a0e27;
+    --sidebar-foreground: #eceefb;
+    --sidebar-primary: #1ba9d6;
+    --sidebar-primary-foreground: #070a1f;
+    --sidebar-accent: #1a2048;
+    --sidebar-accent-foreground: #eceefb;
+    --sidebar-border: #252c5c;
+    --sidebar-ring: #1ba9d6;
 }
 
-.dark {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.205 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.205 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.922 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
-    --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.556 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.488 0.243 264.376);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.556 0 0);
+/* Cyan-to-violet gradient: 1px edges only, never a fill behind text. */
+@utility edge-gradient {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--card), var(--card)) padding-box,
+    linear-gradient(135deg, rgb(27 169 214 / 0.7), rgb(124 92 255 / 0.7) 60%, rgb(37 44 92 / 0.6)) border-box;
+}
+
+/* Marks a surface where IntellveAI is doing the work. */
+@utility edge-ai {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--card), var(--card)) padding-box,
+    linear-gradient(160deg, rgb(167 139 250 / 0.55), rgb(37 44 92 / 0.5) 55%) border-box;
+}
+
+@utility bg-brand-tile {
+  background-image: linear-gradient(135deg, var(--brand), var(--brand-deep));
+}
+
+/* Fades a photograph into the canvas on every side. */
+@utility mask-canvas {
+  mask-image:
+    linear-gradient(to right, transparent, black 18%, black 88%, transparent),
+    linear-gradient(to bottom, transparent, black 16%, black 74%, transparent 98%);
+  mask-composite: intersect;
+}
+
+/* Keeps the hero copy readable over the full-width artwork. */
+@utility hero-scrim {
+  background-image: linear-gradient(
+    90deg,
+    var(--background) 0%,
+    var(--background) 32%,
+    rgb(7 10 31 / 0.75) 50%,
+    rgb(7 10 31 / 0.12) 72%,
+    transparent 100%
+  );
+}
+
+/* Faint 1px drafting grid behind the hero copy. */
+@utility blueprint-grid {
+  opacity: 0.3;
+  background-image:
+    linear-gradient(to right, var(--line-strong) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line-strong) 1px, transparent 1px);
+  background-size: 4rem 4rem;
+  mask-image: radial-gradient(closest-side, black, transparent);
+}
+
+/* Line art inside this element takes `--trace`: the border colour at rest, cyan when it is active.
+   Touch screens have no hover, so they rest halfway. */
+@utility lights-up {
+  --trace: var(--rest, var(--border));
+  @media (hover: none) {
+    --trace: color-mix(in srgb, var(--primary) 45%, var(--border));
+  }
+  &:hover,
+  &:active,
+  &:focus-within {
+    --trace: var(--primary);
+  }
+}
+
+/* A card that answers the pointer: its border turns cyan when it is hovered or its link has focus. */
+@utility card-link {
+  transition: border-color 0.3s;
+  &:hover,
+  &:has(:focus-visible) {
+    border-color: rgb(27 169 214 / 0.5);
+  }
+}
+
+/* A stronger answer than `card-link`, for a grid of large cards with no link of their own: the one under the pointer lifts and
+   brightens. The strip below it keeps the pointer inside once it has moved up, so its bottom edge doesn't flicker. */
+@utility card-pop {
+  position: relative;
+  transition:
+    translate 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.3s,
+    background-color 0.3s,
+    box-shadow 0.3s;
+  @media (hover: hover) {
+    &:hover {
+      translate: 0 -6px;
+      border-color: var(--primary);
+      background-color: var(--popover-hover);
+      background-image:
+        linear-gradient(to right, transparent, var(--primary-hover), transparent),
+        radial-gradient(90% 70% at 50% 0%, rgb(27 169 214 / 0.28), transparent);
+      box-shadow:
+        0 0 0 1px var(--primary),
+        0 22px 44px -18px rgb(27 169 214 / 0.45);
+      --border: var(--popover-border);
+    }
+    &:hover::after {
+      content: '';
+      position: absolute;
+      inset: 100% 0 auto;
+      height: 8px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &:hover {
+      translate: none;
+    }
+  }
+}
+
+/* Raycast-style light along a card's top edge: a 1px highlight and a soft cyan fall-off. */
+@utility glow-edge {
+  background-image:
+    linear-gradient(to right, transparent, rgb(27 169 214 / 0.55), transparent),
+    radial-gradient(70% 45% at 50% 0%, rgb(27 169 214 / 0.15), transparent);
+  background-repeat: no-repeat;
+  background-size: 100% 1px, 100% 100%;
+}
+
+/* Brushed-metal edge for the certification seal: light, dark, light, then cyan. */
+@utility edge-seal {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--background), var(--background)) padding-box,
+    linear-gradient(120deg, var(--foreground), var(--input) 30%, var(--muted-foreground) 55%, var(--primary)) border-box;
+}
+
+/* The slider and tick box inside a playable illustration. */
+@utility console-range {
+  cursor: pointer;
+  appearance: none;
+  background: linear-gradient(var(--input), var(--input)) center / 100% 2px no-repeat;
+  &::-webkit-slider-thumb {
+    appearance: none;
+    width: 1rem;
+    height: 1rem;
+    border: 3px solid var(--card);
+    border-radius: 999px;
+    background: var(--primary);
+    outline: 1px solid var(--primary);
+  }
+  &::-moz-range-thumb {
+    width: 0.75rem;
+    height: 0.75rem;
+    border: 3px solid var(--card);
+    border-radius: 999px;
+    background: var(--primary);
+    outline: 1px solid var(--primary);
+  }
+}
+@utility console-check {
+  flex: none;
+  appearance: none;
+  cursor: pointer;
+  border: 1px solid var(--input);
+  border-radius: 4px;
+  &:checked {
+    border-color: var(--primary);
+    background: var(--primary)
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23070a1f' stroke-width='2'%3E%3Cpath d='M4 8.5 7 11l5-6'/%3E%3C/svg%3E") center / 100% no-repeat;
+  }
+}
+
+/* A photograph at rest on the About page: the same picture in the site's indigo. The full-colour copy wipes in over it. */
+@utility toned {
+  /* Darkened first, so a white shirt has room to take the tint. */
+  filter: grayscale(1) brightness(0.52) sepia(0.75) hue-rotate(187deg) saturate(1.15);
+}
+
+/* The one page container: header, hero, every section and the footer share it, so left edges line up. */
+@utility page-grid {
+  width: 100%;
+  max-width: 105rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* A horizontal track that runs to both screen edges while its first card stays on the page grid.
+   The section around it clips the overflow. */
+@utility track-bleed {
+  margin-inline: calc(50% - 50vw);
+  padding-inline: calc(50vw - 50%);
+  scroll-padding-inline: max(var(--gutter), 50vw - 52.5rem + var(--gutter));
+}
+
+/* Background glows: at most two per viewport, behind content, never stacked
+   behind text. Apply to an aria-hidden, pointer-events-none element. */
+@utility glow-cyan {
+  background-image: radial-gradient(closest-side, rgb(27 169 214 / 0.22), transparent);
+}
+
+@utility glow-violet {
+  background-image: radial-gradient(closest-side, rgb(124 92 255 / 0.28), transparent);
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
-    }
-  body {
-    @apply bg-background text-foreground;
-    }
+  }
   html {
     @apply font-sans;
-    }
+  }
+  body {
+    @apply bg-background text-body text-foreground antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply font-heading text-balance;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+  html {
+    scroll-padding-top: 6rem;
+    caret-color: var(--primary);
+    scrollbar-color: var(--line-strong) var(--background);
+  }
+  /* One line weight for every Lucide icon, whatever its size. */
+  .lucide {
+    stroke-width: 1.75;
+  }
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
 }

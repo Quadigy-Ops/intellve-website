@@ -8,7 +8,7 @@ import {
 } from '@payloadcms/next/layouts'
 import React from 'react'
 
-import { importMap } from './admin/importMap.js'
+import { importMap } from './cms/importMap.js'
 import './custom.css'
 
 type Args = {
