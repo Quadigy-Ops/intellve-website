@@ -175,7 +175,7 @@ export function RolesPanel() {
   )
 }
 
-/** The company and its leaders, with the whole team or the seven leaders pictured beside them. */
+/** The company and its leaders, with the whole team or the leaders pictured beside them. */
 export function AboutPanel() {
   const [preview, setPreview] = useState(0)
   const hover = useHoverIntent('right')
@@ -194,7 +194,7 @@ export function AboutPanel() {
         </motion.div>
         <motion.div initial={false} animate={{ opacity: preview === 1 ? 1 : 0, y: preview === 1 ? 0 : 16 }} transition={swap} className="absolute inset-x-4 bottom-0 flex justify-center">
           {leaders.map(({ slug }) => (
-            <Image key={slug} src={`/about/${slug}.webp`} alt="" width={440} height={510} sizes="160px" className="-mx-[4.5%] w-[23%] shrink-0" />
+            <Image key={slug} src={`/about/${slug}.webp`} alt="" width={440} height={510} sizes="160px" className="-mx-[5%] w-[26.2%] shrink-0" />
           ))}
         </motion.div>
       </div>

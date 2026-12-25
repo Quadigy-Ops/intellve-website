@@ -4,7 +4,9 @@ Real photographs from Unsplash (free commercial licence, credit optional), cropp
 
 Not photographs: `public/home/mumbai-day.webp` and `public/home/mumbai-night.webp` (Contact page) were made with ChatGPT, according to the content credentials in the original PNGs.
 
-From the client's current website, supplied there as their own photographs: `public/about/team.webp` (800 x 532, the largest size published) and the nine portraits beside it, from https://intellve.com/about-intellve/. The portraits were scaled to one head size and cropped above the belt; nothing else was changed.
+From the client's current website, supplied there as their own photograph: `public/about/team.webp` (800 x 532, the largest size published), from https://intellve.com/about-intellve/.
+
+The six portraits beside it are the client's own photographs (originals in `docs/client-brief/portraits`): cut out, matched in head size and exposure, with sleeves continued where the camera cut them off.
 
 | File | Photographer | Source |
 |---|---|---|

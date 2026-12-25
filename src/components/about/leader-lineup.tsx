@@ -21,7 +21,7 @@ const DELIBERATE = 40
 
 /**
  * The leaders side by side behind a ledge. The chosen one steps forward in full colour, the others make room, and the ledge shows
- * their background. The first, the CEO, is chosen until the visitor picks someone else. Chosen by pointing, clicking or arrow keys; below `lg` the line scrolls, and whoever stops in the middle is chosen.
+ * their background. The first is chosen until the visitor picks someone else. Chosen by pointing, clicking or arrow keys; below `lg` the line scrolls, and whoever stops in the middle is chosen.
  */
 export function LeaderLineup() {
   const [value, setValue] = useState(leaders[0].slug)

@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 
-import { Advisors } from '@/components/about/advisors'
 import { ColourIn } from '@/components/about/colour-in'
 import { LeaderLineup } from '@/components/about/leader-lineup'
 import { SignalBraid } from '@/components/about/signal-braid'
@@ -16,7 +15,7 @@ import { cn } from '@/lib/utils'
 export const metadata: Metadata = {
   title: 'About Us',
   description:
-    'Intellve is a Mumbai software company with 10+ years of experience in command centres and monitoring platforms. Read our story and meet our leaders and advisors.',
+    'Intellve is a Mumbai software company with 10+ years of experience in command centres and monitoring platforms. Read our story and meet our leaders.',
   alternates: { canonical: '/about' },
 }
 
@@ -89,20 +88,13 @@ export default function AboutPage() {
 
       <Section id="leaders" className={cn(band, 'overflow-x-clip -scroll-mt-10 lg:-scroll-mt-20')}>
         <SectionHeading title="Meet Our Leaders." split className="mb-6">
-          Between them, these seven have built security products, closed large deals and run operations in India and
-          overseas. Pick anyone in the line to read more.
+          Between them, these six have run companies, closed large deals and managed operations in India and overseas.
+          Pick anyone in the line to read more.
         </SectionHeading>
         <LeaderLineup />
       </Section>
 
       <Section alt className={band}>
-        <SectionHeading title="Our Advisors.">
-          Three people who have run businesses at scale, and now help others do the same.
-        </SectionHeading>
-        <Advisors />
-      </Section>
-
-      <Section className={band}>
         <CtaBanner
           title="See How Intellve Can Help You."
           text="Tell us how many sites you run and what you already own. We’ll take it from there."
