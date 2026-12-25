@@ -73,7 +73,7 @@ export function IndustryExplorer() {
                     <h3 className="flex min-h-[2lh] items-end font-heading text-lg leading-snug font-semibold text-primary sm:min-h-[1lh]">
                       {industry.label}
                     </h3>
-                    <p className="mt-2 line-clamp-2 min-h-[2lh] font-heading text-xl leading-snug font-semibold sm:text-h3">{industry.headline}</p>
+                    <p className="mt-2 line-clamp-2 min-h-[2lh] max-[360px]:line-clamp-3 max-[360px]:min-h-[3lh] font-heading text-xl leading-snug font-semibold sm:text-h3">{industry.headline}</p>
                     <p className="mt-3 mb-4 line-clamp-3 min-h-[3lh] text-base text-muted-foreground sm:line-clamp-2 sm:min-h-[2lh]">{industry.text}</p>
                     <p className="mt-auto">
                       <ActionLinkCta href={industry.href} stretched>

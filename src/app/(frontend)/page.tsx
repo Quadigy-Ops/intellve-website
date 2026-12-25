@@ -104,7 +104,8 @@ export default function HomePage() {
 
       <Section className={band}>
         <div className="grid items-center gap-12 lg:grid-cols-[1fr_1fr] lg:gap-20">
-          <div className="relative flex aspect-[4/5] flex-col justify-between overflow-hidden rounded-lg p-5 sm:aspect-square sm:p-7 lg:aspect-[10/11]">
+          {/* `clip`, not `hidden`: the picture then grows when its words need more height, as on narrow phones. */}
+          <div className="relative flex aspect-[4/5] flex-col justify-between gap-6 overflow-clip rounded-lg p-5 sm:aspect-square sm:p-7 lg:aspect-[10/11]">
             <Image
               src="/home/city.webp"
               alt="City towers and an elevated road at dusk"

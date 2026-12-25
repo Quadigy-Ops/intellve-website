@@ -99,7 +99,7 @@ Eyebrows are part of the approved system; use one only where it names the produc
 
 One container, `page-grid`: 1680px wide with 24/40/64/80px side padding (`--gutter`, stepping at 640, 1024 and 1280px). The header, hero, every section and the footer use it, so all left edges line up. The homepage hero artwork spans the full viewport under `hero-scrim`. Section rhythm 112 to 128px on desktop, about 64 to 80px on phones; pages from the homepage on use 96px and 80px (`band` in `src/components/site/section.tsx`). The long Hub and industry pages use 80px and 64px (`snugBand`). Alternate `bg-0` and `surface-alt` bands to separate sections. Bento grids lead with the strongest proof and collapse to one column below 900px. Vary section structure; not every section is a card grid.
 
-Check every new section at 320px wide. Phones with a large display size, such as the client team's OnePlus 11R, are that narrow. Two or three columns often don't fit there: names like "BroadcastHub" and "Notifications" can't break, and a box with `overflow-hidden` cuts them off without the page scrolling sideways. Below the width where they fit, use fewer columns rather than smaller text.
+Check every new section at 320px wide. Phones with a large display size, such as the client team's OnePlus 11R, are that narrow. Two or three columns often don't fit there: names like "BroadcastHub" and "Notifications" can't break, and a box with `overflow-hidden` cuts them off without the page scrolling sideways. Below the width where they fit, use fewer columns rather than smaller text. A box with both a fixed shape (`aspect-*`) and words in it takes `overflow-clip`, which lets it grow; with `overflow-hidden` it cuts off the last line.
 
 ## Elevation & Depth
 
