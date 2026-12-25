@@ -14,7 +14,7 @@ const lines = [
 export function MumbaiPanel() {
   return (
     <section className="relative isolate overflow-hidden border-y border-line-subtle">
-      <MumbaiPhoto className="-z-20 object-cover object-[60%_80%]" />
+      <MumbaiPhoto className="-z-20 object-cover object-[87%_80%]" />
       <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-b from-background via-background/70 to-background/90 lg:bg-linear-to-r lg:from-background/95 lg:via-background/65 lg:to-background/10" />
       {/* The day photo is bright: this keeps the text along the bottom readable. It is two rows deep below xl. */}
       <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-3/4 bg-linear-to-t from-background/90 via-background/60 to-transparent max-lg:hidden xl:h-1/2" />

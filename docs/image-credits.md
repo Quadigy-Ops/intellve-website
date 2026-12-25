@@ -2,7 +2,7 @@
 
 Real photographs from Unsplash (free commercial licence, credit optional), cropped and slightly darkened to sit with the client's six industry images, in their natural colour. They show no Intellve customer.
 
-Not photographs: `public/home/mumbai-day.webp` and `public/home/mumbai-night.webp` (Contact page) were made with ChatGPT, according to the content credentials in the original PNGs.
+To confirm: `public/home/mumbai-day.webp` and `public/home/mumbai-night.webp` (Contact page), one view by day and by night, were replaced on 25 December 2026. Their source and licence are not recorded yet.
 
 From the client's current website, supplied there as their own photograph: `public/about/team.webp` (800 x 532, the largest size published), from https://intellve.com/about-intellve/.
 
