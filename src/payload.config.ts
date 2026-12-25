@@ -7,6 +7,7 @@ import { buildConfig } from 'payload'
 import sharp from 'sharp'
 import { fileURLToPath } from 'url'
 
+import { CareerEnquiries } from './collections/CareerEnquiries'
 import { DemoRequests } from './collections/DemoRequests'
 import { Enquiries } from './collections/Enquiries'
 import { Media } from './collections/Media'
@@ -36,7 +37,7 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, Media, DemoRequests, Enquiries],
+  collections: [Users, Media, DemoRequests, Enquiries, CareerEnquiries],
   // Without a key Payload only logs emails, so the site still runs locally. Who gets each form: src/lib/enquiry-email.ts
   email: process.env.RESEND_API_KEY
     ? resendAdapter({

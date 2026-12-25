@@ -55,8 +55,14 @@ export async function submitEnquiry(kind: EnquiryKind, _previous: EnquiryState, 
       devices: text('devices', 12),
       message: text('message', 3000),
     }
-    const { id } = await payload.create({ collection: 'enquiries', data: { type, ...answers } })
-    after(() => notifyTeam(payload, 'enquiries', id, type, answers))
+    if (type === 'Careers') {
+      const { phone, message } = answers
+      const { id } = await payload.create({ collection: 'career-enquiries', data: { name, email, company, phone, message } })
+      after(() => notifyTeam(payload, 'career-enquiries', id, type, answers))
+    } else {
+      const { id } = await payload.create({ collection: 'enquiries', data: { type, ...answers } })
+      after(() => notifyTeam(payload, 'enquiries', id, type, answers))
+    }
   } catch (error) {
     console.error('Enquiry could not be saved', error)
     return { status: 'error', message: notSent }

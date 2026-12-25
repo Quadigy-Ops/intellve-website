@@ -71,6 +71,7 @@ export interface Config {
     media: Media;
     'demo-requests': DemoRequest;
     enquiries: Enquiry;
+    'career-enquiries': CareerEnquiry;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -82,6 +83,7 @@ export interface Config {
     media: MediaSelect<false> | MediaSelect<true>;
     'demo-requests': DemoRequestsSelect<false> | DemoRequestsSelect<true>;
     enquiries: EnquiriesSelect<false> | EnquiriesSelect<true>;
+    'career-enquiries': CareerEnquiriesSelect<false> | CareerEnquiriesSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -226,6 +228,24 @@ export interface Enquiry {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "career-enquiries".
+ */
+export interface CareerEnquiry {
+  id: number;
+  name: string;
+  email: string;
+  phone?: string | null;
+  company?: string | null;
+  message?: string | null;
+  /**
+   * If unticked, nobody was emailed about this one. Contact the visitor from here.
+   */
+  emailSent?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -263,6 +283,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'enquiries';
         value: number | Enquiry;
+      } | null)
+    | ({
+        relationTo: 'career-enquiries';
+        value: number | CareerEnquiry;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -389,6 +413,20 @@ export interface EnquiriesSelect<T extends boolean = true> {
   brand?: T;
   model?: T;
   devices?: T;
+  message?: T;
+  emailSent?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "career-enquiries_select".
+ */
+export interface CareerEnquiriesSelect<T extends boolean = true> {
+  name?: T;
+  email?: T;
+  phone?: T;
+  company?: T;
   message?: T;
   emailSent?: T;
   updatedAt?: T;

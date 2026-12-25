@@ -10,7 +10,7 @@ const optional = (name: string): Field => ({
   admin: { condition: (data) => Boolean(data?.[name]) },
 })
 
-// Everything sent from /contact, /partners and /platform/integrations. Written only by the server
+// Everything sent from /contact, /partners and /platform/integrations, except careers (`CareerEnquiries.ts`). Written only by the server
 // action (Local API); the public REST and GraphQL APIs cannot create or read them.
 export const Enquiries: CollectionConfig = {
   slug: 'enquiries',
