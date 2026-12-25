@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     siteName: 'Intellve',
-    url: 'https://intellve.com/',
+    url: './', // Each page's own address.
     images: { url: 'https://intellve.com/monitoringhub/film-poster.jpg', width: 1280, height: 720, alt: 'MonitoringHub 4 by Intellve' },
   },
   twitter: { card: 'summary_large_image' },

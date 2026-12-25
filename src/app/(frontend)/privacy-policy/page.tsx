@@ -73,7 +73,7 @@ const sections: LegalSection[] = [
             <strong>Integration requests:</strong> the system, brand, model, firmware and number of devices.
           </li>
           <li>
-            <strong>Job applications:</strong> what you tell us about yourself, and any CV you send us.
+            <strong>Job applications:</strong> what you tell us about yourself, and any CV or resume you send us. You can upload it as a PDF or DOCX file.
           </li>
           <li>
             <strong>Messages:</strong> anything else you write to us.
@@ -148,6 +148,7 @@ const sections: LegalSection[] = [
           We keep your details for as long as we need them to deal with your enquiry or application and any business relationship that follows, and for any longer period
           the law requires. We then delete them or remove whatever identifies you.
         </p>
+        <p>If you upload a resume with a job application, this website stores it privately and deletes it automatically after 365 days.</p>
         <p>You can ask us to delete your details sooner.</p>
       </>
     ),
@@ -157,8 +158,8 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          The public pages of this website set no cookies and use no analytics or advertising trackers. If that changes, we will update this policy and ask for your
-          consent where the law requires it.
+          This website uses Google Tag Manager to load analytics, advertising and measurement tools: Google Analytics, Google Ads, Meta Pixel, LinkedIn Insight Tag,
+          Microsoft Clarity and Hotjar. These tools may set cookies or use similar identifiers in your browser.
         </p>
         <p>
           Our <TextLink href="/platform/monitoringhub">MonitoringHub page</TextLink> plays a film from YouTube, and our{' '}

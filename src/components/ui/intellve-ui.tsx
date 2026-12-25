@@ -7,7 +7,6 @@ import Link from 'next/link'
 
 import { buttonVariants } from '@/components/ui/button'
 import { nudge, sheen, spring, tap, tapSpring } from '@/lib/motion-presets'
-import { rememberPage } from '@/lib/tracking'
 import { cn } from '@/lib/utils'
 
 // The site's only buttons and call-to-action links. Which one to use: "Calls to action" in DESIGN.md.
@@ -30,19 +29,7 @@ const press = { ...states, whileTap: tap, transition: tapSpring }
 /** A link when it has an `href`, otherwise a button. */
 function Pressable(props: CtaProps) {
   if (props.href === undefined) return <motion.button type="button" {...press} {...props} />
-  const { href, onClick } = props
-  if (isPage(href, props.download)) {
-    return (
-      <MotionLink
-        {...press}
-        {...props}
-        onClick={(event) => {
-          rememberPage(href)
-          onClick?.(event)
-        }}
-      />
-    )
-  }
+  if (isPage(props.href, props.download)) return <MotionLink {...press} {...props} />
   return <motion.a {...press} {...props} />
 }
 
