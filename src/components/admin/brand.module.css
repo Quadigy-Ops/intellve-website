@@ -1,0 +1,5 @@
+/* Payload sets the admin's theme as `data-theme` on <html>. */
+[data-theme='dark'] .onLight,
+:not([data-theme='dark']) > body .onDark {
+  display: none;
+}

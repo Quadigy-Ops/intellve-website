@@ -18,6 +18,18 @@ const dirname = path.dirname(filename)
 export default buildConfig({
   admin: {
     user: Users.slug,
+    components: {
+      graphics: {
+        Logo: '/components/admin/brand#AdminLogo',
+        Icon: '/components/admin/brand#AdminIcon',
+      },
+    },
+    meta: {
+      // None of Payload's own icons, so the browser tab shows `src/app/favicon.ico`.
+      icons: [],
+      // No preview picture for shared admin links. Payload 3.97 crashes drawing it when `Icon` is our own.
+      defaultOGImageType: 'off',
+    },
     importMap: {
       baseDir: path.resolve(dirname),
     },
