@@ -1,21 +1,17 @@
-import type { Metadata } from 'next'
-
 import { CertificationLine } from '@/components/home/certification-strip'
 import { RoleCards } from '@/components/roles/role-cards'
 import { RoleSwitcher } from '@/components/roles/role-switcher'
 import { SharedAlert } from '@/components/roles/shared-alert'
 import { CtaBanner } from '@/components/site/cta'
 import { type Fact, FactPanel } from '@/components/site/fact-panel'
+import { PageEyebrow } from '@/components/site/page-eyebrow'
 import { band, Section, SectionHeading } from '@/components/site/section'
 import { ActionLinkCta, PrimaryCta, SecondaryCta } from '@/components/ui/intellve-ui'
+import { pageMetadata } from '@/seo/metadata'
+import { SeoJsonLd } from '@/seo/SeoJsonLd'
 
 // Copy: docs/client-brief/content/Roles_Overview_Website_Copy_Draft_v2.docx.
-export const metadata: Metadata = {
-  title: 'Solutions by Role',
-  description:
-    'Security, finance, operations and IT teams each get the workflows and reports their role needs, from one shared view of every site: Intellve MonitoringHub.',
-  alternates: { canonical: '/solutions/roles' },
-}
+export const metadata = pageMetadata('/solutions/roles')
 
 const governance: Fact[] = [
   { title: 'Role-based access', text: 'Each team sees only the sites and actions it is responsible for.' },
@@ -26,10 +22,14 @@ const governance: Fact[] = [
 export default function RolesPage() {
   return (
     <>
+      <SeoJsonLd path="/solutions/roles" />
       <section className="pt-12 pb-20 lg:pt-16 lg:pb-24">
         <div className="page-grid">
           <div className="grid gap-x-16 gap-y-7 lg:grid-cols-[1.25fr_1fr] lg:items-end">
-            <h1 className="max-w-[14ch] text-display">Built for the Decisions You Own.</h1>
+            <div>
+              <PageEyebrow path="/solutions/roles" className="mb-5" />
+              <h1 className="max-w-[14ch] text-display">Built for the Decisions You Own.</h1>
+            </div>
             <div>
               <p className="max-w-[56ch] text-muted-foreground">
                 Security, finance, operations and IT teams each get the workflows and reports their role needs, from one

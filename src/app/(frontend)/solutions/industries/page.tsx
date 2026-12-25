@@ -1,27 +1,27 @@
-import type { Metadata } from 'next'
-
 import { CertificationLine } from '@/components/home/certification-strip'
 import { EstateExplorer } from '@/components/industries/estate-explorer'
 import { IndustryFinder } from '@/components/industries/industry-finder'
 import { CtaBanner } from '@/components/site/cta'
+import { PageEyebrow } from '@/components/site/page-eyebrow'
 import { band, Section } from '@/components/site/section'
 import { PrimaryCta, SecondaryCta } from '@/components/ui/intellve-ui'
+import { pageMetadata } from '@/seo/metadata'
+import { SeoJsonLd } from '@/seo/SeoJsonLd'
 
 // Copy: docs/client-brief/content/updated_Industries_Overview_Copy.docx. Card details: src/lib/industries.ts.
-export const metadata: Metadata = {
-  title: 'Solutions by Industry',
-  description:
-    'Intellve MonitoringHub brings security, safety and operational systems from any brand into one place, shaped around the risks and workflows of ten industries.',
-  alternates: { canonical: '/solutions/industries' },
-}
+export const metadata = pageMetadata('/solutions/industries')
 
 export default function IndustriesPage() {
   return (
     <>
+      <SeoJsonLd path="/solutions/industries" />
       <section className="pt-12 pb-20 lg:pt-16 lg:pb-24">
         <div className="page-grid">
           <div className="grid gap-x-16 gap-y-7 lg:grid-cols-[1.25fr_1fr] lg:items-end">
-            <h1 className="max-w-[17ch] text-display">Ten Industries. One Platform. Every Site.</h1>
+            <div>
+              <PageEyebrow path="/solutions/industries" className="mb-5" />
+              <h1 className="max-w-[17ch] text-display">Ten Industries. One Platform. Every Site.</h1>
+            </div>
             <div>
               <p className="max-w-[56ch] text-muted-foreground">
                 Intellve MonitoringHub is a Unified Operational Intelligence platform that brings security, safety and

@@ -3,7 +3,6 @@ import type { HubPage } from '.'
 // Copy: docs/client-brief/content/AssetHub_Website_Copy_Draft.docx.
 export const assetHub: HubPage = {
   name: 'AssetHub',
-  description: 'Know what you own, what’s under warranty and what needs fixing, for every device at every site, with AssetHub in Intellve MonitoringHub.',
   hero: {
     title: 'Every Asset Tracked. Every Repair on Record.',
     text: 'Know what you own, what’s under warranty and what needs fixing, for every device at every site. AssetHub keeps that register and its service tickets in Intellve MonitoringHub, the Unified Operational Intelligence platform.',
@@ -93,14 +92,6 @@ export const assetHub: HubPage = {
     ],
     compliance: 'MonitoringHub helps you show auditors and insurers that every device is registered, maintained and repaired on record.',
   },
-  faqs: [
-    ['What does AssetHub track?', 'Each camera, recorder and gateway, with its serial number, installation date, warranty, location and full service history.'],
-    ['Can we import our existing asset list?', 'Yes. Use the CSV template to load assets in bulk, with errors shown before anything is saved.'],
-    ['Can tickets be raised automatically?', 'Yes. With PulseHub in MonitoringHub, a device that goes offline opens a service ticket on its own.'],
-    ['Does AssetHub track maintenance contracts?', 'Yes. AssetHub tracks the warranty and annual maintenance contract (AMC) for each asset, and reports flag what’s due to expire.'],
-    ['Can we use AssetHub on its own?', 'Yes. Each Hub is licensed separately. AssetHub pairs naturally with PulseHub.'],
-    ['How long does it take to set up?', 'As long as it takes to import your asset list. Tickets can be raised from day one.'],
-  ],
   closing: {
     title: 'Ready to Know What You Own?',
     text: 'Tell us how many devices and sites you manage. We’ll show you AssetHub in MonitoringHub.',

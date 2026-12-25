@@ -1,4 +1,3 @@
-import type { Metadata } from 'next'
 import Image from 'next/image'
 
 import { CertificationSeal } from '@/components/home/certification-seal'
@@ -16,17 +15,21 @@ import { ResultsExplorer } from '@/components/home/results-explorer'
 import { RoleShowcase } from '@/components/home/role-showcase'
 import { CustomerVoice } from '@/components/site/customer-voice'
 import { ClosingCta, CtaBanner, DemoButton } from '@/components/site/cta'
+import { Faqs } from '@/components/site/faqs'
+import { PageEyebrow } from '@/components/site/page-eyebrow'
 import { band, Section, SectionHeading } from '@/components/site/section'
 import { ActionLinkCta, SecondaryCta, TitleLink } from '@/components/ui/intellve-ui'
 import { testimonials } from '@/content/testimonials'
 import { isLive } from '@/lib/navigation'
 import { cn } from '@/lib/utils'
+import { pageMetadata } from '@/seo/metadata'
+import { SeoJsonLd } from '@/seo/SeoJsonLd'
 
 // Copy: docs/client-brief/content/Homepage_Website_Copy_Draft_04.docx, word for word. The roles
 // heading is the client's own later wording, and the two mentions of the DPDP Act (the IT / Facilities Lead card and the panel
 // in "Why Enterprises Choose Intellve.") follow the client's data note, December 2026.
 // Customers' videos have their own section, which is not in the draft.
-export const metadata: Metadata = { alternates: { canonical: '/' } }
+export const metadata = pageMetadata('/')
 
 const insights = [
   { href: '/platform/monitoringhub', image: '/home/manufacturing.webp', title: 'Product walkthroughs', text: 'See MonitoringHub in action.' },
@@ -37,6 +40,7 @@ const insights = [
 export default function HomePage() {
   return (
     <>
+      <SeoJsonLd path="/" />
       <section className="group/hero relative isolate -mt-20 overflow-hidden pt-20 pb-8 lg:pb-10">
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 lg:hidden">
           <div className="absolute top-[12%] -left-32 h-[32rem] w-[46rem] rounded-full bg-brand/25 blur-3xl" />
@@ -44,7 +48,7 @@ export default function HomePage() {
         </div>
         <div className="page-grid relative flex flex-col lg:static lg:min-h-[min(calc(100svh-7.5rem),52rem)]">
           <div className="relative z-10 max-lg:pt-12 lg:my-auto lg:max-w-[27rem] lg:py-10 xl:max-w-[31rem]">
-            <p className="mb-5 font-heading text-eyebrow text-primary uppercase">Unified Operational Intelligence</p>
+            <PageEyebrow path="/" className="mb-5" />
             <h1 className="text-display">
               Every Site. <br />
               Every System. <br />
@@ -206,6 +210,10 @@ export default function HomePage() {
           </p>
         </Section>
       )}
+
+      <Section alt={!isLive('/resources')} className={band}>
+        <Faqs path="/" />
+      </Section>
 
       <ClosingCta
         className={band}

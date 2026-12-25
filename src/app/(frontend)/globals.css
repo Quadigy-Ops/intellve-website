@@ -2,6 +2,9 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+/* The SEO pack's originals: only the copies in src are used. */
+@source not "../../../docs/seo";
+
 @custom-variant dark (&:is(.dark *));
 /* Viewports with room for the pinned homepage stepper. Keep in step with STAGE in response-stepper.tsx. */
 @custom-variant stage (@media (min-width: 80rem) and (min-height: 43rem));

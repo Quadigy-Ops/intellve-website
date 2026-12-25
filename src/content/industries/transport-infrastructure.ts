@@ -3,7 +3,6 @@ import type { IndustryPage } from '.'
 // Copy: docs/client-brief/content/Transport_Infrastructure_Website_Copy_Draft.docx, unaltered except the `why` list (see `why` in index.ts).
 export const transport: IndustryPage = {
   name: 'Transport & Infrastructure',
-  description: 'Watch every station, depot and terminal, act on every alert and prove every response, with the cameras and alarms already in place.',
   hero: {
     title: 'Every Station, Depot and Terminal. One Screen.',
     text: 'Watch every site on your network, act on every alert and prove every response, with the cameras and alarms already in place. Intellve MonitoringHub, the Unified Operational Intelligence platform, is built for railways, metros, airports, ports and highways.',
@@ -165,14 +164,6 @@ export const transport: IndustryPage = {
     ],
     compliance: 'MonitoringHub helps operators show the controls that security audits expect: cameras recording, alerts handled, footage kept.',
   },
-  faqs: [
-    ['Do we need to replace our station cameras and recorders?', 'No. MonitoringHub connects to the equipment you already have, even when each station uses a different brand.'],
-    ['Can one control room cover the whole network?', 'Yes. Every station and zone sits on one platform, with alerts shared across operators and escalated automatically if they aren’t handled in time.'],
-    ['Is Intellve approved for Indian Railways?', 'Yes. Intellve holds Research Designs and Standards Organisation (RDSO) approval, alongside STQC, ISO 27001 and CMMI ML3.'],
-    ['Does it work with video analytics?', 'Yes. Alerts from connected video analytics, such as intrusion or loitering, arrive in MonitoringHub with live video and the steps to follow.'],
-    ['Can it run on an isolated network?', 'Yes. MonitoringHub can be deployed on-premises or in a private cloud, on Windows or Linux.'],
-    ['How long does it take to bring our stations on board?', 'It depends on your station count and the equipment installed. Because MonitoringHub works with existing devices, stations can be added zone by zone, starting with a pilot, without disrupting operations.'],
-  ],
   closing: {
     title: 'Ready to Bring Every Station Together?',
     text: 'Tell us how many stations and sites you run. We’ll show you how MonitoringHub brings them together.',

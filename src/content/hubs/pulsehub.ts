@@ -3,7 +3,6 @@ import type { HubPage } from '.'
 // Copy: docs/client-brief/content/PulseHub_Website_Copy_Draft.docx.
 export const pulseHub: HubPage = {
   name: 'PulseHub',
-  description: 'PulseHub checks every camera, recorder, panel and controller around the clock, and raises a service ticket the moment one fails.',
   hero: {
     title: 'Find Failures Before They Become Blind Spots.',
     text: 'PulseHub checks every camera, recorder, panel and controller around the clock, and raises a service ticket the moment one fails. It’s part of Intellve MonitoringHub, the Unified Operational Intelligence platform.',
@@ -94,14 +93,6 @@ export const pulseHub: HubPage = {
     ],
     compliance: 'MonitoringHub helps you show auditors and insurers that cameras and alarms were working, and that faults were fixed.',
   },
-  faqs: [
-    ['What does PulseHub monitor?', 'The health of cameras, recorders, gateways, alarm panels, access control and sensors connected to MonitoringHub.'],
-    ['Will brief disconnects flood us with alerts?', 'No. A device raises an alert only if it stays down longer than the time you set.'],
-    ['Does PulseHub raise service tickets?', 'Yes. With AssetHub, a device that goes offline opens a service ticket automatically.'],
-    ['Do we need extra hardware?', 'No. PulseHub monitors the devices you already have, through the same connections MonitoringHub uses.'],
-    ['Can we use PulseHub on its own?', 'Yes. Each Hub is licensed separately. PulseHub pairs naturally with AssetHub.'],
-    ['How long does it take to set up?', 'Health monitoring starts as soon as devices are connected, and sites can be added in phases.'],
-  ],
   closing: {
     title: 'Ready to Know Every Device Is Working?',
     text: 'Tell us how many devices and sites you run. We’ll show you PulseHub in MonitoringHub.',

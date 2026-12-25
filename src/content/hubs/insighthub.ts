@@ -3,7 +3,6 @@ import type { HubPage } from '.'
 // Copy: docs/client-brief/content/InsightHub_Website_Copy_Draft.docx.
 export const insightHub: HubPage = {
   name: 'InsightHub',
-  description: 'Response times, uptime and compliance for every site, in dashboards and scheduled reports built from data already in Intellve MonitoringHub.',
   hero: {
     title: 'Every Site’s Performance in One View.',
     text: 'Leaders see response times, uptime and compliance for every site without having to ask. InsightHub builds those dashboards and scheduled reports from data already in Intellve MonitoringHub, the Unified Operational Intelligence platform.',
@@ -95,14 +94,6 @@ export const insightHub: HubPage = {
     ],
     compliance: 'MonitoringHub helps you show auditors, regulators and insurers how every site performed, with reports drawn from the system itself rather than compiled by hand.',
   },
-  faqs: [
-    ['What does InsightHub report on?', 'Alert volume and response times, device uptime, backup and retention compliance, and user activity, for every site.'],
-    ['Can reports be scheduled?', 'Yes. Standard and custom reports are emailed as PDF or CSV at the frequency you set.'],
-    ['Can we see the whole organisation and a single site?', 'Yes. Dashboards drill down from the organisation to a customer or a single site.'],
-    ['Do we need a separate reporting tool?', 'Not for day-to-day reporting. Dashboards and reports are built into MonitoringHub, and data can be exported as CSV for other tools.'],
-    ['Can we use InsightHub on its own?', 'InsightHub reports on what the other Hubs record, so it works best alongside AlarmHub, VaultHub or PulseHub. Each Hub is licensed separately.'],
-    ['How long does it take to set up?', 'Dashboards fill as sites come on board. Report templates are set up once and reused.'],
-  ],
   closing: {
     title: 'Ready to See Every Site at a Glance?',
     text: 'Tell us what your leadership needs to see. We’ll show you InsightHub in MonitoringHub.',

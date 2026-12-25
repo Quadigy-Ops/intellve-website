@@ -1,30 +1,29 @@
-import type { Metadata } from 'next'
-
 import { ColourIn } from '@/components/about/colour-in'
 import { LeaderLineup } from '@/components/about/leader-lineup'
 import { SignalBraid } from '@/components/about/signal-braid'
 import { CertificationLine } from '@/components/home/certification-strip'
 import { CtaBanner } from '@/components/site/cta'
+import { Faqs } from '@/components/site/faqs'
+import { PageEyebrow } from '@/components/site/page-eyebrow'
 import { band, Section, SectionHeading } from '@/components/site/section'
 import { ActionLinkCta, PrimaryCta, SecondaryCta } from '@/components/ui/intellve-ui'
 import { cn } from '@/lib/utils'
+import { pageMetadata } from '@/seo/metadata'
+import { SeoJsonLd } from '@/seo/SeoJsonLd'
 
 // Copy: https://intellve.com/about-intellve/, edited to the site's style. The current page's "ISO 9001:2005" is out of date, so the
 // certifications come from CertificationLine. The track record is from the Partners and Intellve ICCC drafts.
 // This page is about the company, so Intellve is the subject and MonitoringHub is named once, in the story.
-export const metadata: Metadata = {
-  title: 'About Us',
-  description:
-    'Intellve is a Mumbai software company with 10+ years of experience in command centres and monitoring platforms. Read our story and meet our leaders.',
-  alternates: { canonical: '/about' },
-}
+export const metadata = pageMetadata('/about')
 
 export default function AboutPage() {
   return (
     <>
+      <SeoJsonLd path="/about" />
       <section className="pt-10 pb-20 lg:pt-16 lg:pb-24">
         <div className="page-grid grid gap-x-16 gap-y-12 lg:grid-cols-[1fr_1.1fr] lg:items-center">
           <div>
+            <PageEyebrow path="/about" className="mb-5" />
             <h1 className="text-display lg:max-xl:text-[2.625rem]">The People Behind Intellve.</h1>
             <p className="mt-7 max-w-[34ch] font-heading text-[clamp(1.25rem,1.05rem+0.8vw,1.625rem)] leading-[1.35] font-medium text-pretty">
               Banks, refineries and whole cities have to know what is happening across all their sites, at any hour. We
@@ -95,6 +94,10 @@ export default function AboutPage() {
       </Section>
 
       <Section alt className={band}>
+        <Faqs path="/about" />
+      </Section>
+
+      <Section className={band}>
         <CtaBanner
           title="See How Intellve Can Help You."
           text="Tell us how many sites you run and what you already own. We’ll take it from there."

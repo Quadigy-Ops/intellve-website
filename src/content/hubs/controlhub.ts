@@ -2,11 +2,10 @@ import type { HubPage } from '.'
 
 // Copy: docs/client-brief/content/ControlHub_Website_Copy_Draft.docx, changed in three places to follow the approved
 // guidance that fire panels only send events: "panels" reads "intrusion panels" in the hero and first capability, and
-// the fire panel line and the first FAQ no longer promise remote control of them. That FAQ also pointed to a list of
-// models, which the Integrations page does not have: it shows which types of system accept commands.
+// the fire panel line no longer promises remote control of them. The question in src/seo/pages.json about devices
+// follows the same rule, and points to the types of system that accept commands: the Integrations page lists no models.
 export const controlHub: HubPage = {
   name: 'ControlHub',
-  description: 'Arm intrusion panels, unlock doors and sound sirens on supported devices from one screen, with every command logged. ControlHub is part of MonitoringHub.',
   hero: {
     title: 'Act on Any Site Without Being There.',
     text: 'Arm or disarm intrusion panels, unlock doors and sound sirens on supported devices, from the same screen your team uses for alerts. ControlHub brings that control into Intellve MonitoringHub, the Unified Operational Intelligence platform, with every command logged.',
@@ -96,14 +95,6 @@ export const controlHub: HubPage = {
     ],
     compliance: 'MonitoringHub helps you show who changed a site’s security status, and when.',
   },
-  faqs: [
-    ['Which devices can ControlHub control?', 'Supported intrusion panels, door controllers, relays and hooters. Fire panels send events only. The Integrations page shows which types of system accept commands.'],
-    ['Can anyone send a command?', 'No. Role-based permissions decide who can control which devices, and every command needs a confirmation.'],
-    ['Is every command recorded?', 'Yes. Each command is logged with the user, time, device and action sent.'],
-    ['Do we need new hardware?', 'No. ControlHub works with the supported panels, doors and relays you already have.'],
-    ['Can we use ControlHub on its own?', 'Yes. Each Hub is licensed separately. ControlHub pairs naturally with AlarmHub and WatchHub.'],
-    ['How long does it take to set up?', 'It depends on your devices and site count. Supported devices are linked once, and sites can be added in phases.'],
-  ],
   closing: {
     title: 'Ready to Act on Every Site, Remotely?',
     text: 'Tell us which panels and doors you run. We’ll show you ControlHub in MonitoringHub.',

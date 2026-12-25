@@ -3,7 +3,6 @@ import type { RolePage } from '.'
 // Copy: docs/client-brief/content/Security_Head_Website_Copy_Draft.docx, unaltered except the `why` list (see `why` in ../industries/index.ts).
 export const securityHead: RolePage = {
   name: 'Security Head',
-  description: 'One view of every site, the real alerts first and a record of every response, on the equipment already installed, with Intellve MonitoringHub.',
   hero: {
     title: 'Every Alert Answered. Every Response Proven.',
     text: 'Intellve MonitoringHub is a Unified Operational Intelligence platform that gives security heads one view of every site, the real alerts first and a record of every response, on the equipment already installed.',
@@ -94,14 +93,6 @@ export const securityHead: RolePage = {
     ],
     compliance: 'MonitoringHub helps security teams show the controls that audits expect: cameras recording, alarms handled, footage kept.',
   },
-  faqs: [
-    ['Do we need to replace our cameras and alarm panels?', 'No. MonitoringHub connects to the equipment you already have, from leading brands.'],
-    ['Can a small team monitor hundreds of sites?', 'Yes. Alerts are shared across operators and escalate automatically if they aren’t handled in time.'],
-    ['How does it cut false alarms?', 'Rules and site schedules filter routine events, so operators see only what needs action.'],
-    ['How do we make every site follow the same SOP?', 'Each alert type carries its own steps, and an alert can’t be closed until the mandatory steps are done.'],
-    ['Can our monitoring partner use it?', 'Yes. Give your partner a secure view of only the sites it covers, or run your own security operations centre. Every action is logged.'],
-    ['How long does it take to bring our sites on board?', 'It depends on your site count and the equipment installed. Because MonitoringHub works with existing devices, sites can be added in phases, starting with a pilot.'],
-  ],
   closing: {
     title: 'Ready to Answer Every Alert, at Every Site?',
     text: 'Tell us how many sites you oversee. We’ll show you how MonitoringHub brings them together.',

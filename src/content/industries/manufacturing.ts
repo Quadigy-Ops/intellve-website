@@ -3,7 +3,6 @@ import type { IndustryPage } from '.'
 // Copy: docs/client-brief/content/Manufacturing_Website_Copy_Draft_v2.docx, unaltered except the `why` list (see `why` in index.ts).
 export const manufacturing: IndustryPage = {
   name: 'Manufacturing',
-  description: 'Check every plant, act on alarms and report from anywhere. Intellve MonitoringHub brings each plant’s cameras, alarms and sensors into one view.',
   hero: {
     title: 'See Every Plant Without Leaving Your Desk.',
     text: 'Quality, safety and security teams can check every plant, act on alarms and report from anywhere. Intellve MonitoringHub, the Unified Operational Intelligence platform, brings each plant’s cameras, alarms and sensors into one browser-based view.',
@@ -162,14 +161,6 @@ export const manufacturing: IndustryPage = {
     ],
     compliance: 'MonitoringHub helps plants show what safety and quality audits ask for: cameras recording, alarms handled, actions logged.',
   },
-  faqs: [
-    ['Do we need to replace the cameras in our plants?', 'No. MonitoringHub connects to the cameras, recorders, alarm panels and sensors already installed, even when each plant uses a different brand.'],
-    ['Can MonitoringHub catch PPE and safety violations?', 'MonitoringHub receives alerts from connected video analytics, such as helmet or restricted-zone alerts, and routes each one to an operator with the steps to follow.'],
-    ['Can quality teams check plants remotely?', 'Yes. Live view and synchronised playback let teams review lines, inspections and loading from anywhere, without a site visit.'],
-    ['Can each plant see only its own cameras?', 'Yes. Access can be limited by plant, region or business unit, while head office sees every site.'],
-    ['Can MonitoringHub run on our own servers?', 'Yes. Deploy it on-premises, in a private cloud, as SaaS or hybrid, on Windows or Linux.'],
-    ['How long does it take to bring our plants on board?', 'It depends on the number of plants and the equipment installed. Because MonitoringHub works with existing devices, plants can be added in phases, starting with a pilot.'],
-  ],
   closing: {
     title: 'Running More Than One Plant?',
     text: 'Tell us how many plants you run. We’ll show you how MonitoringHub brings them together.',

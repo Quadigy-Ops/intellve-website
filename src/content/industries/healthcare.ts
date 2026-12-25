@@ -3,7 +3,6 @@ import type { IndustryPage } from '.'
 // Copy: docs/client-brief/content/Healthcare_Website_Copy_Draft.docx, unaltered except the `why` list (see `why` in index.ts).
 export const healthcare: IndustryPage = {
   name: 'Healthcare',
-  description: 'Keep restricted zones, maternity wards and entrances secure, get the right staff to an emergency fast, and show inspectors every incident was handled.',
   hero: {
     title: 'Every Ward, Entrance and Corridor. One View.',
     text: 'Keep restricted zones, maternity wards and entrances secure, get the right staff to an emergency fast, and show inspectors that every incident was handled. Intellve MonitoringHub, the Unified Operational Intelligence platform, brings the cameras, alarms and access control across every hospital building into one view.',
@@ -166,14 +165,6 @@ export const healthcare: IndustryPage = {
     ],
     compliance: 'MonitoringHub helps you show inspectors and accreditation bodies that restricted areas were secured and every incident was handled. Footage of patients and visitors is personal data under the Digital Personal Data Protection (DPDP) Act, and you choose which users can see each camera.',
   },
-  faqs: [
-    ['Do we need to replace the cameras in our hospitals?', 'No. MonitoringHub connects to the cameras and recorders you already have, from leading brands.'],
-    ['Can MonitoringHub alert staff to an emergency?', 'Yes. Panic and fire alarm events reach the central team at once, and BroadcastHub notifies the right staff by email, SMS or WhatsApp.'],
-    ['How does it help secure maternity wards?', 'Door and exit events around the ward become alerts with the camera view attached, so the central team can act at once.'],
-    ['Does MonitoringHub watch patient rooms?', 'MonitoringHub shows only the cameras you connect. You decide where cameras go, and every action in the platform is on record.'],
-    ['Can each hospital see only its own cameras?', 'Yes. Device access groups limit each user to the hospitals and cameras they cover.'],
-    ['How long does it take to bring our hospitals on board?', 'It depends on your site count and equipment. You can start with one hospital and add the rest in phases.'],
-  ],
   closing: {
     title: 'Ready to See Every Ward and Entrance?',
     text: 'Tell us about your hospitals. We’ll show you how MonitoringHub brings them together.',
