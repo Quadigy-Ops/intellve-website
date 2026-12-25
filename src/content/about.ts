@@ -1,5 +1,5 @@
 // Copy: https://intellve.com/about-intellve/ (read 24 December 2026), edited to the site's style. Names, titles, employers and years are as published there.
-// Portraits: cut-outs with every head one size and all eyes on one line. Leaders are 1120 x 1020, advisors 880 x 1020.
+// Portraits: cut-outs with every head one size and all eyes on one line. Leaders are 1120 x 1020, advisors 1000 x 1020.
 // Rajeev Chaudhari and Santosh Pillai still have their older, smaller pictures until the client sends new ones.
 // Shakti K. Leekha is not on that page. Sources, read 25 December 2026: LinkedIn, shaktileekha.com, and Allied Digital's filing with BSE of 4 November 2026 (26 years, and the fields).
 

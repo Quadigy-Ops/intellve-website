@@ -10,14 +10,14 @@ export function Advisors() {
       {advisors.map(({ slug, name, role, years, field, bio, linkedin }, index) => (
         <li key={slug} className="group relative flex flex-col rounded-lg border border-border bg-card transition-colors duration-300 hover:border-line-strong">
           <div className={cn('flex flex-col px-6 sm:max-lg:flex-row sm:max-lg:items-end sm:max-lg:gap-4', index % 2 === 1 && 'sm:max-lg:flex-row-reverse sm:max-lg:justify-between')}>
-            <div className={cn('-mt-20 h-72 w-60 shrink-0 overflow-hidden max-[360px]:-mx-3 min-[360px]:max-sm:mx-auto lg:mx-auto', index % 2 === 1 ? 'sm:max-lg:-mr-4' : 'sm:max-lg:-ml-4')}>
+            <div className={cn('-mt-20 aspect-50/51 h-72 shrink-0 overflow-hidden max-sm:-mx-8 max-sm:self-center lg:-mx-8 lg:self-center', index % 2 === 1 ? 'sm:max-lg:-mr-5 sm:max-lg:-ml-9' : 'sm:max-lg:-mr-9 sm:max-lg:-ml-5')}>
               <ColourIn
                 from="below"
                 src={`/about/${slug}.webp`}
                 alt={`Portrait of ${name}`}
-                width={440}
+                width={500}
                 height={510}
-                sizes="248px"
+                sizes="283px"
                 className="h-full origin-bottom translate-y-1 scale-[0.96] transition-[scale] duration-300 ease-out group-hover:scale-100 motion-reduce:transition-none"
               />
             </div>
