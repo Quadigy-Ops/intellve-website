@@ -1,7 +1,6 @@
 import Image from 'next/image'
 
 import { BannerCta, PrimaryCta, SecondaryCta } from '@/components/ui/intellve-ui'
-import { siteConfig } from '@/lib/site-config'
 import { cn } from '@/lib/utils'
 
 // The panels that hold calls to action. The buttons themselves live in `components/ui/intellve-ui.tsx`.
@@ -44,7 +43,7 @@ export function ClosingCta({
             {actions ?? (
               <>
                 <DemoButton />
-                <SecondaryCta href={`mailto:${siteConfig.email}`}>Talk to Our Experts</SecondaryCta>
+                <SecondaryCta href="/contact">Talk to Our Experts</SecondaryCta>
               </>
             )}
           </div>
