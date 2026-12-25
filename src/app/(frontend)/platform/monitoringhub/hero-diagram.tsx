@@ -47,7 +47,7 @@ export function HeroDiagram() {
 
   return (
     <div role="img" aria-label="Many distributed systems and sites converging into one MonitoringHub platform">
-      <div className="grid grid-cols-[minmax(0,1.15fr)_minmax(1.5rem,0.7fr)_minmax(0,1.25fr)]">
+      <div className="grid grid-cols-[minmax(0,1.15fr)_minmax(1.5rem,0.7fr)_minmax(0,1.25fr)] max-[360px]:grid-cols-[minmax(0,1fr)_1.5rem_8.5rem]">
         <p className="pb-4 font-heading text-xs font-medium tracking-[0.1em] text-subtle-foreground uppercase">Systems, any brand</p>
         <p className="col-start-3 pb-4 font-heading text-xs font-medium tracking-[0.1em] text-primary uppercase">One platform</p>
         <ul className="grid auto-rows-fr">

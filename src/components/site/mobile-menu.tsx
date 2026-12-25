@@ -15,15 +15,15 @@ import { cn } from '@/lib/utils'
 
 const noteClass = 'text-sm text-subtle-foreground'
 
-/** MonitoringHub with its Hubs inside one panel, then the pages that stand apart from it. */
+/** MonitoringHub with its Hubs inside one panel, then the pages that stand apart from it. Under 340px two columns of Hubs don't fit. */
 function PlatformLinks() {
   const [monitoringHub, ...rest] = platformLinks
   return (
     <>
       <div className="overflow-hidden rounded-lg border border-border bg-card">
-        <div className="group relative flex items-center gap-4 bg-brand-tile p-4 text-brand-foreground">
-          <Image src="/monitoringhub/mark.png" alt="" width={52} height={27} loading="eager" className="shrink-0" />
-          <div>
+        <div className="group relative flex items-center gap-4 bg-brand-tile p-4 text-brand-foreground max-[340px]:gap-3">
+          <Image src="/monitoringhub/mark.png" alt="" width={52} height={27} loading="eager" className="h-auto w-13 shrink-0 max-[340px]:w-9" />
+          <div className="min-w-0">
             <TitleLink href={monitoringHub.href}>{monitoringHub.label}</TitleLink>
             <p className="mt-1 text-sm leading-snug text-brand-foreground/85">{monitoringHub.text}</p>
           </div>
@@ -32,7 +32,7 @@ function PlatformLinks() {
           <p id="menu-hubs" className={noteClass}>
             The Hubs inside MonitoringHub
           </p>
-          <ul aria-labelledby="menu-hubs" className="mt-1 grid grid-cols-2 gap-x-2">
+          <ul aria-labelledby="menu-hubs" className="mt-1 grid grid-cols-2 gap-x-2 max-[340px]:grid-cols-1">
             {hubs.map(({ label, href }) => {
               const Icon = icons[label]
               return (

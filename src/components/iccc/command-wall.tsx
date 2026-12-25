@@ -51,8 +51,8 @@ export function CommandWall() {
             sizes="(min-width: 1024px) 48vw, 100vw"
             className="-z-10 object-cover object-[50%_60%]"
           />
-          {/* Three columns wherever the wall is narrow: on phones, and beside the text on small laptops. */}
-          <ul className="grid auto-rows-fr grid-cols-3 gap-1 sm:max-lg:grid-cols-4 xl:grid-cols-4">
+          {/* Three columns wherever the wall is narrow: on phones, and beside the text on small laptops. Under 350px "Environmental" needs two. */}
+          <ul className="grid auto-rows-fr grid-cols-3 gap-1 max-[350px]:grid-cols-2 sm:max-lg:grid-cols-4 xl:grid-cols-4">
             {systems.map(([name, Icon, views], index) => {
               const lit = view !== ALL && views.includes(view)
               const off = view !== ALL && !lit
@@ -64,7 +64,7 @@ export function CommandWall() {
                   transition={enter(view === ALL ? 0.2 + ((index * 5) % 14) * 0.06 : index * 0.025)}
                   className={cn(
                     'relative flex min-h-26 flex-col justify-between gap-2 p-2 outline outline-4 outline-card sm:p-3.5 2xl:min-h-28',
-                    name === 'Data analytics' && 'col-span-2',
+                    name === 'Data analytics' && 'min-[350px]:col-span-2',
                     name === 'Digital maps' && 'sm:max-lg:col-span-2 xl:col-span-2',
                   )}
                 >

@@ -52,7 +52,7 @@ export function HubGrid({ useCases, start }: { useCases: readonly UseCase[]; sta
                 className={cn('flex min-w-0', span(index, shown.length))}
               >
                 <article className="group relative flex w-full flex-col rounded-lg border border-border bg-card glow-edge p-6 card-link">
-                  <div className="flex items-baseline justify-between gap-4">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-4">
                     <h3 className="text-h3">{hub.label}</h3>
                     {isFirst(hub.label) && <p className="text-sm font-medium whitespace-nowrap text-primary">{FIRST}</p>}
                   </div>

@@ -25,7 +25,7 @@ export function SelectTiles({ label, name: field, options, value, onToggle, clas
               key={id}
               className={cn(
                 'relative flex cursor-pointer items-center bg-card transition-colors duration-200 has-focus-visible:z-10 has-focus-visible:outline-2 has-focus-visible:-outline-offset-2 has-focus-visible:outline-ring',
-                field ? 'min-h-16 gap-3.5 px-4 py-3' : 'min-h-20 gap-2 px-3.5 py-3.5 sm:gap-4 sm:px-5',
+                field ? 'min-h-16 gap-3.5 px-4 py-3' : 'min-h-20 gap-2 px-3.5 py-3.5 max-[375px]:items-end sm:gap-4 sm:px-5',
                 wide && 'col-span-full',
                 on ? 'bg-linear-to-r from-primary/20 to-primary/5' : 'hover:bg-raised',
               )}
@@ -36,7 +36,8 @@ export function SelectTiles({ label, name: field, options, value, onToggle, clas
                 <span className={cn('block font-heading leading-snug font-semibold max-sm:text-[0.9375rem] transition-colors duration-200', empty && !on && 'text-muted-foreground')}>{name}</span>
                 <span className="mt-0.5 block text-sm text-muted-foreground tabular-nums">{note}</span>
               </span>
-              <span aria-hidden className={cn('grid size-5 shrink-0 place-items-center rounded-[6px] border transition-colors duration-200', on ? 'border-primary bg-primary text-primary-foreground' : 'border-input')}>
+              {/* On narrow phones the box is beside the note, so the name has the whole width. */}
+              <span aria-hidden className={cn('grid size-5 shrink-0 place-items-center rounded-[6px] border transition-colors duration-200', !field && 'max-[375px]:absolute max-[375px]:right-3.5 max-[375px]:bottom-3.5', on ? 'border-primary bg-primary text-primary-foreground' : 'border-input')}>
                 <motion.span initial={false} animate={{ scale: on ? 1 : 0 }} transition={tapSpring}>
                   <Check className="size-4" />
                 </motion.span>

@@ -132,6 +132,10 @@ function Figure({ value, prefix, suffix, label, large, className }: { value: num
   )
 }
 
+/** Three figures side by side with their numbers on one line, however long the labels are. On narrow phones each is a row, because "integrations" doesn't fit a third. */
+const trackFigure =
+  'p-4 max-[380px]:grid max-[380px]:grid-cols-[5.5rem_1fr] max-[380px]:items-baseline max-[380px]:px-7 max-[380px]:*:mt-0 sm:p-6 lg:grid lg:grid-rows-2 lg:[&>:first-child]:self-end'
+
 function OverviewCta({ className }: { className?: string }) {
   return (
     <SecondaryCta href={siteConfig.brochure.href} download className={className}>
@@ -221,10 +225,10 @@ export default function MonitoringHubPage() {
             </p>
             <ClientLogos />
           </div>
-          <div className="grid grid-cols-3 divide-x divide-border border-t border-border lg:border-t-0">
-            <Figure value={7} suffix="M+" label="events handled daily" className="justify-center p-4 sm:p-6" />
-            <Figure value={120} suffix="+" label="integrations" className="justify-center p-4 sm:p-6" />
-            <Figure value={70} suffix="+" label="Enterprise customers" className="justify-center p-4 sm:p-6" />
+          <div className="grid grid-cols-3 divide-border border-t border-border max-[380px]:grid-cols-1 max-[380px]:divide-y min-[380px]:divide-x lg:border-t-0">
+            <Figure value={7} suffix="M+" label="events handled daily" className={trackFigure} />
+            <Figure value={120} suffix="+" label="integrations" className={trackFigure} />
+            <Figure value={70} suffix="+" label="Enterprise customers" className={trackFigure} />
           </div>
         </div>
       </Section>
@@ -277,7 +281,7 @@ export default function MonitoringHubPage() {
       <Section alt className={band}>
         <Heading eyebrow="Key Features" title="Any Brand. Any Deployment. Pay Per Module." />
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-6">
-          <div className={cn(litCard, 'grid grid-cols-2 gap-x-6 gap-y-8 p-6 sm:p-8 md:col-span-2 lg:col-span-6 lg:gap-x-16 lg:p-10')}>
+          <div className={cn(litCard, 'grid grid-cols-2 gap-x-6 gap-y-8 p-6 max-[360px]:grid-cols-[auto_1fr] sm:p-8 md:col-span-2 lg:col-span-6 lg:gap-x-16 lg:p-10')}>
             {[
               [120, '+', 'integrations'],
               [9, '', 'Modules'],
