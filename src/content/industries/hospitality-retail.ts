@@ -3,7 +3,6 @@ import type { IndustryPage } from '.'
 // Copy: docs/client-brief/content/Hospitality_Retail_Website_Copy_Draft.docx, unaltered except the `why` list (see `why` in index.ts).
 export const hospitality: IndustryPage = {
   name: 'Hospitality & Retail',
-  description: 'See every store, hotel and common area from one place, find footage fast and protect closed stores overnight from a central team.',
   hero: {
     title: 'Every Store and Property. One View.',
     text: 'See every store, hotel and common area from one place, find footage fast and protect closed stores overnight from a central team. Intellve MonitoringHub, the Unified Operational Intelligence platform, brings the cameras and alarms at every location onto one screen.',
@@ -166,14 +165,6 @@ export const hospitality: IndustryPage = {
     ],
     compliance: 'MonitoringHub helps you show insurers, auditors and brand teams that every location was watched and every incident handled. It also supports your duties under the Digital Personal Data Protection (DPDP) Act, by keeping footage of guests and shoppers to the teams that need it.',
   },
-  faqs: [
-    ['Do we need to replace the cameras at our stores or hotels?', 'No. MonitoringHub connects to the cameras and recorders you already have, from leading brands.'],
-    ['What happens if a recorder is stolen?', 'With VaultHub, footage is backed up off the recorder, so the evidence survives a break-in.'],
-    ['Can one team monitor all our locations overnight?', 'Yes. Every location appears on one screen, and after-hours alerts reach the central team with live video.'],
-    ['Can we check standards without visiting each site?', 'Yes. Cleaning, hygiene and service can be reviewed on video from one place.'],
-    ['Can each store or property see only its own cameras?', 'Yes. Device access groups limit each user to the locations and cameras they cover.'],
-    ['How long does it take to bring our locations on board?', 'It depends on your location count and equipment. You can start with a few sites and add the rest in phases.'],
-  ],
   closing: {
     title: 'Ready to See Every Location at Once?',
     text: 'Tell us about your stores or properties. We’ll show you how MonitoringHub brings them together.',

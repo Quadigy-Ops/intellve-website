@@ -3,7 +3,6 @@ import type { IndustryPage } from '.'
 // Copy: docs/client-brief/content/Data_Centres_Critical_Facilities_Website_Copy_Draft.docx, unaltered except the `why` list (see `why` in index.ts).
 export const dataCentres: IndustryPage = {
   name: 'Data Centres & Critical Facilities',
-  description: 'Know who entered which hall or cage, act on intrusion and equipment alerts at once, and prove every action to auditors and customers.',
   hero: {
     title: 'Every Hall, Cage and Perimeter. One Record.',
     text: 'Know who entered which hall or cage, act on intrusion and equipment alerts at once, and prove every action to auditors and customers. Intellve MonitoringHub, the Unified Operational Intelligence platform, brings access control, alarms, video and site sensors at every facility into one logged view.',
@@ -164,14 +163,6 @@ export const dataCentres: IndustryPage = {
     ],
     compliance: 'MonitoringHub helps you show auditors and customers who accessed what and when, and how every alert was handled.',
   },
-  faqs: [
-    ['Can MonitoringHub show video for every access event?', 'Yes. Door events from access control arrive as alerts with the camera view attached, so every entry can be checked.'],
-    ['Can colocation customers see only their own areas?', 'Yes. Device access groups limit each user to the cameras and zones they’re allowed to see.'],
-    ['Does it monitor equipment such as UPS and air-conditioning?', 'Yes, through connected remote terminal units and sensors, alongside security events.'],
-    ['Can we control doors remotely?', 'Yes, on supported access control such as Gallagher, with every command logged.'],
-    ['Can MonitoringHub run on-premises?', 'Yes. It runs on-premises, in a private cloud, as SaaS or as a hybrid.'],
-    ['How long does it take to bring our facilities on board?', 'It depends on your facility count and equipment. You can start with one site and add the rest in phases.'],
-  ],
   closing: {
     title: 'Ready to Log Every Entry and Alert?',
     text: 'Tell us about your facilities. We’ll show you how MonitoringHub brings them together.',

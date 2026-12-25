@@ -1,0 +1,604 @@
+{
+  "permanent": [
+    {
+      "source": "/how-ai-powered-surveillance-is-revolutionizing-public-safety-and-security",
+      "destination": "/solutions/industries/smart-city-real-estate"
+    },
+    {
+      "source": "/how-intellve-supports-smart-city-projects-with-advanced-monitoring-solutions",
+      "destination": "/solutions/industries/smart-city-real-estate"
+    },
+    {
+      "source": "/centralised-video-backup-smarter-storage-and-better-insights",
+      "destination": "/platform/vaulthub"
+    },
+    {
+      "source": "/why-video-backup-solutions-are-vital-for-security-systems-in-2025",
+      "destination": "/platform/vaulthub"
+    },
+    {
+      "source": "/how-alerts-and-notifications-enhance-security-response-time-in-monitoringhub-3-0",
+      "destination": "/platform/alarmhub"
+    },
+    {
+      "source": "/enhancing-emergency-response-with-true-ai-the-critical-role-of-real-time-detection-visualisation",
+      "destination": "/platform/alarmhub"
+    },
+    {
+      "source": "/how-real-time-dashboards-help-security-teams-respond-faster",
+      "destination": "/platform/insighthub"
+    },
+    {
+      "source": "/balancing-privacy-and-security-with-integrated-airport-cctv-systems",
+      "destination": "/about"
+    },
+    {
+      "source": "/know-about-ai-powered-surveillance-and-cctv-regulations-in-2026",
+      "destination": "/about"
+    },
+    {
+      "source": "/the-benefits-of-unified-acs-fas-and-ids-for-bfsi-security",
+      "destination": "/solutions/industries/banking-financial-services"
+    },
+    {
+      "source": "/top-5-advantages-of-remote-security-and-video-surveillance",
+      "destination": "/platform/watchhub"
+    },
+    {
+      "source": "/how-iccc-reduces-costs-for-businesses",
+      "destination": "/platform/watchhub"
+    },
+    {
+      "source": "/elevating-security-through-remote-monitoring-system",
+      "destination": "/platform/watchhub"
+    },
+    {
+      "source": "/cctv-monitoring-as-a-service-cctvaas-the-rise-of-subscription-based-surveillance",
+      "destination": "/platform/watchhub"
+    },
+    {
+      "source": "/cctv-monitoring-as-a-service-cctvaas-the-rise-of-subscription-based-surveillance-2",
+      "destination": "/platform/watchhub"
+    },
+    {
+      "source": "/integrating-cctv-fire-alarms-and-intrusion-detection-with-monitoringhub-3-0",
+      "destination": "/platform/monitoringhub"
+    },
+    {
+      "source": "/ai-in-retail-surveillance-enhancing-security-and-customer-insights",
+      "destination": "/solutions/industries/hospitality-retail"
+    },
+    {
+      "source": "/how-can-retail-business-intelligence-help-your-holiday-season-succeed",
+      "destination": "/solutions/industries/hospitality-retail"
+    },
+    {
+      "source": "/how-access-control-systems-acs-transform-security-across-industries",
+      "destination": "/platform/integrations#access-control"
+    },
+    {
+      "source": "/how-acs-boosts-employee-safety-in-high-risk-industries",
+      "destination": "/platform/integrations#access-control"
+    },
+    {
+      "source": "/access-control-and-video-surveillance-integration-at-airports",
+      "destination": "/solutions/industries/transport-infrastructure"
+    },
+    {
+      "source": "/securing-loading-docks-with-logistics-real-time-video-surveillance",
+      "destination": "/solutions/industries/warehousing-logistics"
+    },
+    {
+      "source": "/why-small-warehouse-need-logistics-real-time-video-surveillance",
+      "destination": "/solutions/industries/warehousing-logistics"
+    },
+    {
+      "source": "/the-importance-of-integrated-command-centers-for-crowd-management",
+      "destination": "/platform/intellve-iccc"
+    },
+    {
+      "source": "/why-iccc-is-the-heart-of-a-successful-smart-city-ecosystem",
+      "destination": "/platform/intellve-iccc"
+    },
+    {
+      "source": "/mobile-monitoring-made-easy-a-guide-to-intellves-android-ios-surveillance-app",
+      "destination": "/platform/monitoringhub"
+    },
+    {
+      "source": "/empowering-security-intellve-solutions-make-in-india-journey",
+      "destination": "/about"
+    },
+    {
+      "source": "/industry-stories-smart-surveillance-solutions-for-bfsi-retail-and-logistics",
+      "destination": "/solutions/industries/banking-financial-services"
+    },
+    {
+      "source": "/5-ways-ai-cctv-surveillance-saves-costs-for-small-businesses",
+      "destination": "/platform/watchhub"
+    },
+    {
+      "source": "/securing-your-shop-embracing-the-future-of-retail-security",
+      "destination": "/solutions/industries/hospitality-retail"
+    },
+    {
+      "source": "/residential-perimeter-security-for-true-peace-of-mind",
+      "destination": "/platform/integrations#intrusion-detection"
+    },
+    {
+      "source": "/five-reasons-why-small-and-medium-sized-businesses-should-embrace-the-cloud-for-their-premises-security-solution",
+      "destination": "/platform/monitoringhub"
+    },
+    {
+      "source": "/next-gen-video-surveillance-monitoring-hub-3-0",
+      "destination": "/platform/monitoringhub"
+    },
+    {
+      "source": "/why-do-items-go-missing-in-transit-how-smart-packaging-monitoring-solves-the-mystery",
+      "destination": "/solutions/industries/warehousing-logistics"
+    },
+    {
+      "source": "/5-common-causes-of-missing-items-and-how-smart-packaging-tech-prevents-them",
+      "destination": "/solutions/industries/warehousing-logistics"
+    },
+    {
+      "source": "/reducing-customer-claims-the-role-of-packaging-transparency-in-e-commerce-logistics",
+      "destination": "/solutions/industries/warehousing-logistics"
+    },
+    {
+      "source": "/from-complaints-to-confidence-how-real-time-parcel-monitoring-builds-customer-trust",
+      "destination": "/solutions/industries/warehousing-logistics"
+    },
+    {
+      "source": "/home",
+      "destination": "/"
+    },
+    {
+      "source": "/home-2",
+      "destination": "/"
+    },
+    {
+      "source": "/secure-my-shop",
+      "destination": "/solutions/industries/hospitality-retail"
+    },
+    {
+      "source": "/products",
+      "destination": "/platform/monitoringhub"
+    },
+    {
+      "source": "/deck",
+      "destination": "/platform/monitoringhub"
+    },
+    {
+      "source": "/industries",
+      "destination": "/solutions/industries"
+    },
+    {
+      "source": "/telecom",
+      "destination": "/solutions/industries"
+    },
+    {
+      "source": "/retail",
+      "destination": "/solutions/industries/hospitality-retail"
+    },
+    {
+      "source": "/hotel-hospitality-industry",
+      "destination": "/solutions/industries/hospitality-retail"
+    },
+    {
+      "source": "/remote-monitoring-and-security-software-for-banking-financial-services-and-insurance",
+      "destination": "/solutions/industries/banking-financial-services"
+    },
+    {
+      "source": "/logistics-warehousing",
+      "destination": "/solutions/industries/warehousing-logistics"
+    },
+    {
+      "source": "/education-industry",
+      "destination": "/solutions/industries/education"
+    },
+    {
+      "source": "/critical-infrastructure",
+      "destination": "/solutions/industries/data-centres"
+    },
+    {
+      "source": "/smart-city-video-monitoring-surveillance-system",
+      "destination": "/solutions/industries/smart-city-real-estate"
+    },
+    {
+      "source": "/smart-cities",
+      "destination": "/solutions/industries/smart-city-real-estate"
+    },
+    {
+      "source": "/technology-partners",
+      "destination": "/partners"
+    },
+    {
+      "source": "/our-clients",
+      "destination": "/about"
+    },
+    {
+      "source": "/testimonials",
+      "destination": "/about"
+    },
+    {
+      "source": "/career",
+      "destination": "/contact#careers"
+    },
+    {
+      "source": "/integrated-command-and-control-centre-cctv-room-iccc",
+      "destination": "/platform/intellve-iccc"
+    },
+    {
+      "source": "/intellve-iccc",
+      "destination": "/platform/intellve-iccc"
+    },
+    {
+      "source": "/terms-condition",
+      "destination": "/terms"
+    },
+    {
+      "source": "/act-in-time-request-a-demo",
+      "destination": "/request-a-demo"
+    },
+    {
+      "source": "/anything-security-2",
+      "destination": "/platform/monitoringhub"
+    }
+  ],
+  "resources": [
+    {
+      "source": "/the-role-of-artificial-intelligence-in-modern-surveillance-systems",
+      "destination": "/resources/blog/the-role-of-artificial-intelligence-in-modern-surveillance-systems",
+      "until": "/platform/alarmhub",
+      "first": false
+    },
+    {
+      "source": "/rtus-and-smart-energy-management-for-sustainable-security",
+      "destination": "/resources/blog/rtus-and-smart-energy-management-for-sustainable-security",
+      "until": "/platform/integrations#rtu-sensors",
+      "first": false
+    },
+    {
+      "source": "/how-to-choose-the-right-monitors-for-your-cctv-control-room-setup",
+      "destination": "/resources/blog/how-to-choose-the-right-monitors-for-your-cctv-control-room-setup",
+      "until": "/platform/watchhub",
+      "first": true
+    },
+    {
+      "source": "/ip-camera-systems-vs-traditional-cctv-which-one-is-right-for-your-business",
+      "destination": "/resources/blog/ip-camera-systems-vs-traditional-cctv-which-one-is-right-for-your-business",
+      "until": "/platform/watchhub",
+      "first": false
+    },
+    {
+      "source": "/how-artificial-intelligence-is-reducing-false-alarms-in-security-systems",
+      "destination": "/resources/blog/how-artificial-intelligence-is-reducing-false-alarms-in-security-systems",
+      "until": "/platform/alarmhub",
+      "first": false
+    },
+    {
+      "source": "/what-is-stqc-why-it-matters-in-surveillance",
+      "destination": "/resources/blog/what-is-stqc-why-it-matters-in-surveillance",
+      "until": "/platform/intellve-iccc",
+      "first": true
+    },
+    {
+      "source": "/why-brand-agnostic-camera-monitoring-matters-in-multi-vendor-surveillance-environments",
+      "destination": "/resources/blog/why-brand-agnostic-camera-monitoring-matters-in-multi-vendor-surveillance-environments",
+      "until": "/platform/integrations",
+      "first": false
+    },
+    {
+      "source": "/fire-alarm-systems-for-businesses",
+      "destination": "/resources/blog/fire-alarm-systems-for-businesses",
+      "until": "/platform/integrations#fire-alarm",
+      "first": false
+    },
+    {
+      "source": "/intrusion-detection-systems-business-security",
+      "destination": "/resources/blog/intrusion-detection-systems-business-security",
+      "until": "/platform/integrations#intrusion-detection",
+      "first": false
+    },
+    {
+      "source": "/why-government-projects-prefer-stqc-approved-surveillance-solutions",
+      "destination": "/resources/blog/why-government-projects-prefer-stqc-approved-surveillance-solutions",
+      "until": "/solutions/industries/smart-city-real-estate",
+      "first": true
+    },
+    {
+      "source": "/navigating-physical-security-top-trends-you-should-know-about-in-2026",
+      "destination": "/resources/blog/navigating-physical-security-top-trends-you-should-know-about-in-2026",
+      "until": "/platform/monitoringhub",
+      "first": false
+    },
+    {
+      "source": "/how-to-secure-your-vms-against-cyber-threats",
+      "destination": "/resources/blog/how-to-secure-your-vms-against-cyber-threats",
+      "until": "/platform/monitoringhub",
+      "first": false
+    },
+    {
+      "source": "/critical-infrastructure-security-with-advanced-video-analytics",
+      "destination": "/resources/blog/critical-infrastructure-security-with-advanced-video-analytics",
+      "until": "/solutions/industries/data-centres",
+      "first": false
+    },
+    {
+      "source": "/how-fas-and-ai-analytics-prevent-disasters-in-data-centers",
+      "destination": "/resources/blog/how-fas-and-ai-analytics-prevent-disasters-in-data-centers",
+      "until": "/solutions/industries/data-centres",
+      "first": false
+    },
+    {
+      "source": "/how-large-enterprises-use-monitoringhub-for-role-based-access-and-site-wise-management",
+      "destination": "/resources/blog/how-large-enterprises-use-monitoringhub-for-role-based-access-and-site-wise-management",
+      "until": "/solutions/roles/it-facilities-lead",
+      "first": false
+    },
+    {
+      "source": "/setting-up-a-smart-remote-monitoring-system-for-multi-site-cctv-surveillance",
+      "destination": "/resources/blog/setting-up-a-smart-remote-monitoring-system-for-multi-site-cctv-surveillance",
+      "until": "/platform/monitoringhub",
+      "first": false
+    },
+    {
+      "source": "/the-power-of-cctv-security-cameras-with-advanced-monitoring-software",
+      "destination": "/resources/blog/the-power-of-cctv-security-cameras-with-advanced-monitoring-software",
+      "until": "/platform/watchhub",
+      "first": false
+    },
+    {
+      "source": "/monitoringhub-bisleri",
+      "destination": "/resources/case-studies/monitoringhub-bisleri",
+      "until": "/solutions/industries/manufacturing",
+      "first": false
+    },
+    {
+      "source": "/monitoringhub-x-checkmate",
+      "destination": "/resources/case-studies/monitoringhub-x-checkmate",
+      "until": "/solutions/industries/banking-financial-services",
+      "first": false
+    },
+    {
+      "source": "/the-indian-oil-petronas-pvt-ltd-ippl",
+      "destination": "/resources/case-studies/the-indian-oil-petronas-pvt-ltd-ippl",
+      "until": "/solutions/industries/energy-oil-utilities",
+      "first": false
+    },
+    {
+      "source": "/monitoringhub-lighthouse-learning",
+      "destination": "/resources/case-studies/monitoringhub-lighthouse-learning",
+      "until": "/solutions/industries/education",
+      "first": false
+    },
+    {
+      "source": "/a-leading-logistics-company-seeking-a-superior-security-upgrade-for-their-warehouses-and-transport-systems",
+      "destination": "/resources/case-studies/a-leading-logistics-company-seeking-a-superior-security-upgrade-for-their-warehouses-and-transport-systems",
+      "until": "/solutions/industries/warehousing-logistics",
+      "first": false
+    },
+    {
+      "source": "/247-security-at-mahakumbh-a-deep-dive-into-intellve-icccs-advanced-features",
+      "destination": "/resources/case-studies/247-security-at-mahakumbh-a-deep-dive-into-intellve-icccs-advanced-features",
+      "until": "/solutions/industries/smart-city-real-estate",
+      "first": false
+    },
+    {
+      "source": "/the-client-is-a-non-banking-financial-company-nbfc-headquartered-in-kerala-it-was-founded-in-1949-and-has-grown-at-a-rapid-pace-since-then-today-it-has-4208-branches-across-28-states-with-assets",
+      "destination": "/resources/case-studies/nbfc-branch-monitoring-case-study",
+      "until": "/solutions/industries/banking-financial-services",
+      "first": false
+    },
+    {
+      "source": "/a-leading-petroleum-refinery-set-up-for-next-level-security-operations",
+      "destination": "/resources/case-studies/a-leading-petroleum-refinery-set-up-for-next-level-security-operations",
+      "until": "/solutions/industries/energy-oil-utilities",
+      "first": false
+    },
+    {
+      "source": "/thane-city-police",
+      "destination": "/resources/case-studies/thane-city-police",
+      "until": "/platform/intellve-iccc",
+      "first": false
+    },
+    {
+      "source": "/integrated-command-and-control-platform-by-intellve-powers-up-varanasi-smart-city-project",
+      "destination": "/resources/case-studies/integrated-command-and-control-platform-by-intellve-powers-up-varanasi-smart-city-project",
+      "until": "/platform/intellve-iccc",
+      "first": false
+    },
+    {
+      "source": "/the-future-of-ai-powered-surveillance-enhancing-security-with-lsmart-analytics",
+      "destination": "/resources/blog/the-role-of-artificial-intelligence-in-modern-surveillance-systems",
+      "until": "/platform/alarmhub",
+      "first": false
+    },
+    {
+      "source": "/how-ai-powered-surveillance-is-transforming-business-security-in-2025",
+      "destination": "/resources/blog/the-role-of-artificial-intelligence-in-modern-surveillance-systems",
+      "until": "/platform/alarmhub",
+      "first": false
+    },
+    {
+      "source": "/7-advantages-of-ai-powered-cctv-cameras-for-business-surveillance",
+      "destination": "/resources/blog/7-advantages-of-ai-powered-cctv-cameras-for-business-surveillance",
+      "until": "/platform/watchhub",
+      "first": true
+    },
+    {
+      "source": "/difference-between-edge-based-video-analytics-and-traditional-video-analytics-benefits-pros-and-cons",
+      "destination": "/resources/blog/the-role-of-artificial-intelligence-in-modern-surveillance-systems",
+      "until": "/platform/alarmhub",
+      "first": false
+    },
+    {
+      "source": "/how-remote-terminal-units-rtus-enhance-cloud-based-video-surveillance-systems",
+      "destination": "/resources/blog/rtus-and-smart-energy-management-for-sustainable-security",
+      "until": "/platform/integrations#rtu-sensors",
+      "first": false
+    },
+    {
+      "source": "/the-power-of-rtus-in-real-time-environmental-monitoring",
+      "destination": "/resources/blog/rtus-and-smart-energy-management-for-sustainable-security",
+      "until": "/platform/integrations#rtu-sensors",
+      "first": false
+    },
+    {
+      "source": "/how-to-choose-the-best-security-camera-system-for-your-business",
+      "destination": "/resources/blog/ip-camera-systems-vs-traditional-cctv-which-one-is-right-for-your-business",
+      "until": "/platform/watchhub",
+      "first": false
+    },
+    {
+      "source": "/ai-powered-video-monitoring-transforming-security-with-real-time-alerts-and-automated-workflows",
+      "destination": "/resources/blog/how-artificial-intelligence-is-reducing-false-alarms-in-security-systems",
+      "until": "/platform/alarmhub",
+      "first": false
+    },
+    {
+      "source": "/fas-and-ai-preventing-false-alarms-in-commercial-spaces",
+      "destination": "/resources/blog/how-artificial-intelligence-is-reducing-false-alarms-in-security-systems",
+      "until": "/platform/alarmhub",
+      "first": false
+    },
+    {
+      "source": "/what-to-check-before-buying-a-cctv-camera-in-india-stqc-certified-vs-non-certified-cameras",
+      "destination": "/resources/blog/what-is-stqc-why-it-matters-in-surveillance",
+      "until": "/platform/intellve-iccc",
+      "first": true
+    },
+    {
+      "source": "/challenges-in-achieving-stqc-certification-for-cctv",
+      "destination": "/resources/blog/what-is-stqc-why-it-matters-in-surveillance",
+      "until": "/platform/intellve-iccc",
+      "first": true
+    },
+    {
+      "source": "/cost-vs-risk-why-investing-in-stqc-approved-cctv-pays-off-in-the-long-run",
+      "destination": "/resources/blog/what-is-stqc-why-it-matters-in-surveillance",
+      "until": "/platform/intellve-iccc",
+      "first": true
+    },
+    {
+      "source": "/intellve-solutions-trusted-stqc-certification-for-cctv-surveillance",
+      "destination": "/resources/blog/what-is-stqc-why-it-matters-in-surveillance",
+      "until": "/platform/intellve-iccc",
+      "first": true
+    },
+    {
+      "source": "/stqc-certification-now-mandatory-for-cctv-in-india-what-you-need-to-know",
+      "destination": "/resources/blog/what-is-stqc-why-it-matters-in-surveillance",
+      "until": "/platform/intellve-iccc",
+      "first": true
+    },
+    {
+      "source": "/stqc-certification-and-its-role-in-data-protection-under-indias-digital-policy",
+      "destination": "/resources/blog/what-is-stqc-why-it-matters-in-surveillance",
+      "until": "/platform/intellve-iccc",
+      "first": true
+    },
+    {
+      "source": "/how-to-migrate-your-legacy-cctv-system-to-a-modern-cloud-based-platform",
+      "destination": "/resources/blog/why-brand-agnostic-camera-monitoring-matters-in-multi-vendor-surveillance-environments",
+      "until": "/platform/integrations",
+      "first": false
+    },
+    {
+      "source": "/how-to-integrate-ai-with-existing-surveillance-systems",
+      "destination": "/resources/blog/why-brand-agnostic-camera-monitoring-matters-in-multi-vendor-surveillance-environments",
+      "until": "/platform/integrations",
+      "first": false
+    },
+    {
+      "source": "/one-platform-multiple-properties-the-end-of-multi-site-management-chaos",
+      "destination": "/resources/blog/why-brand-agnostic-camera-monitoring-matters-in-multi-vendor-surveillance-environments",
+      "until": "/platform/integrations",
+      "first": false
+    },
+    {
+      "source": "/integrating-fas-with-smart-building-systems-for-fire-safety",
+      "destination": "/resources/blog/fire-alarm-systems-for-businesses",
+      "until": "/platform/integrations#fire-alarm",
+      "first": false
+    },
+    {
+      "source": "/how-ai-powered-ids-enhances-perimeter-security-without-cameras",
+      "destination": "/resources/blog/intrusion-detection-systems-business-security",
+      "until": "/platform/integrations#intrusion-detection",
+      "first": false
+    },
+    {
+      "source": "/secure-outdoor-assets-with-ids-beyond-cameras",
+      "destination": "/resources/blog/intrusion-detection-systems-business-security",
+      "until": "/platform/integrations#intrusion-detection",
+      "first": false
+    },
+    {
+      "source": "/using-ids-intrusion-detection-system-to-secure-outdoor-assets-without-cameras",
+      "destination": "/resources/blog/intrusion-detection-systems-business-security",
+      "until": "/platform/integrations#intrusion-detection",
+      "first": false
+    },
+    {
+      "source": "/top-9-benefits-of-implementing-an-enterprise-video-content-management-system",
+      "destination": "/resources/blog/how-to-secure-your-vms-against-cyber-threats",
+      "until": "/platform/monitoringhub",
+      "first": false
+    },
+    {
+      "source": "/the-role-of-technology-in-ensuring-safety-at-large-religious-gatherings",
+      "destination": "/resources/case-studies/247-security-at-mahakumbh-a-deep-dive-into-intellve-icccs-advanced-features",
+      "until": "/solutions/industries/smart-city-real-estate",
+      "first": false
+    },
+    {
+      "source": "/how-ai-powered-surveillance-enhances-security-for-mass-events",
+      "destination": "/resources/case-studies/247-security-at-mahakumbh-a-deep-dive-into-intellve-icccs-advanced-features",
+      "until": "/solutions/industries/smart-city-real-estate",
+      "first": false
+    },
+    {
+      "source": "/the-technology-behind-intellve-iccc-transforming-safety-at-large-scale-events",
+      "destination": "/resources/case-studies/247-security-at-mahakumbh-a-deep-dive-into-intellve-icccs-advanced-features",
+      "until": "/solutions/industries/smart-city-real-estate",
+      "first": false
+    },
+    {
+      "source": "/a-beginners-guide-to-understanding-ai-and-iot-in-everyday-life",
+      "destination": "/resources/blog/the-role-of-artificial-intelligence-in-modern-surveillance-systems",
+      "until": "/platform/alarmhub",
+      "first": false
+    },
+    {
+      "source": "/how-ai-and-iot-are-transforming-smart-homes",
+      "destination": "/resources/blog/the-role-of-artificial-intelligence-in-modern-surveillance-systems",
+      "until": "/platform/alarmhub",
+      "first": false
+    },
+    {
+      "source": "/blogs",
+      "destination": "/resources/blog",
+      "until": "/",
+      "first": false
+    },
+    {
+      "source": "/blog-posts",
+      "destination": "/resources/blog",
+      "until": "/",
+      "first": false
+    },
+    {
+      "source": "/news-media",
+      "destination": "/resources",
+      "until": "/",
+      "first": false
+    },
+    {
+      "source": "/case-studies",
+      "destination": "/resources/case-studies",
+      "until": "/",
+      "first": false
+    }
+  ]
+}

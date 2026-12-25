@@ -3,7 +3,6 @@ import type { IndustryPage } from '.'
 // Copy: docs/client-brief/content/Oil_Gas_Website_Copy_Draft_v2.docx, unaltered except the `why` list (see `why` in index.ts).
 export const energy: IndustryPage = {
   name: 'Energy, Oil & Utilities',
-  description: 'CCTV, fire alarms, sensors and video analytics from refineries, terminals, pipelines and outlets in one control room, with Intellve MonitoringHub.',
   hero: {
     title: 'Refineries, Pipelines, Outlets. One Control Room.',
     text: 'When an alarm goes off at a refinery, terminal, pipeline or outlet, your control room sees it and handles it in time. Intellve MonitoringHub, the Unified Operational Intelligence platform, brings CCTV, fire alarms, sensors and video analytics from every site into one view.',
@@ -115,7 +114,7 @@ export const energy: IndustryPage = {
   },
   story: {
     title: 'How a Refinery Secured a 23 km Perimeter.',
-    text: ['A 15 million-tonne refinery in South India had cameras only in its process areas and two security teams working apart, so trespass and pilferage went unnoticed. Intellve connected 300+ new and existing cameras with a new perimeter intrusion system, run from two command centres that back each other up, and trespass and pilferage fell sharply. Intellve also runs 45 city gas sites, from city gate stations to compressed natural gas (CNG) outlets, on one platform, and that experience is now built into MonitoringHub.'],
+    text: ['A large refinery had cameras only in its process areas and two security teams working apart, so trespass and pilferage went unnoticed. Intellve connected 300+ new and existing cameras with a new perimeter intrusion system, run from two command centres that back each other up, and trespass and pilferage fell sharply. Intellve also runs 45 city gas sites, from city gate stations to compressed natural gas (CNG) outlets, on one platform, and that experience is now built into MonitoringHub.'],
     stats: [
       ['23 km', 'Perimeter under intrusion detection'],
       ['300+', 'New and existing cameras on one platform'],
@@ -162,14 +161,6 @@ export const energy: IndustryPage = {
     ],
     compliance: 'MonitoringHub helps oil and gas operators show the controls that OSIPP audits look for: cameras recording, alarms handled, every response logged.',
   },
-  faqs: [
-    ['Do we need to replace our cameras and fire panels?', 'No. MonitoringHub connects to the cameras, recorders, fire and intrusion panels and sensors already installed, from leading brands.'],
-    ['Can MonitoringHub run on an isolated or restricted network?', 'Yes. Deploy it on-premises or in a private cloud, on Windows or Linux.'],
-    ['Can it handle fire and gas alarms?', 'Yes. Fire panel events, and gas or other sensor alarms brought in through remote terminal units, arrive with live video from linked cameras and the steps to follow, and every response is logged.'],
-    ['How do you monitor remote, unmanned sites?', 'Cameras, sensors and RTUs at each site report to one control room, and PulseHub flags any device that goes offline.'],
-    ['Can site teams be alerted in an emergency?', 'Yes. BroadcastHub notifies site teams by email, SMS or WhatsApp, automatically by rule or manually.'],
-    ['How long does it take to bring our sites on board?', 'It depends on the number of sites and the systems installed. Because MonitoringHub works with existing devices, sites can be added in phases, starting with a pilot.'],
-  ],
   closing: {
     title: 'Is Every Site Covered Tonight?',
     text: 'Tell us how many sites you run. We’ll show you how MonitoringHub brings their safety and security systems together.',

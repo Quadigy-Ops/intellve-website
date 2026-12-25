@@ -1,5 +1,3 @@
-import type { Metadata } from 'next'
-
 import { CertificationStrip } from '@/components/home/certification-strip'
 import { ClientLogos } from '@/components/home/client-marquee'
 import { BrandTile } from '@/components/integrations/brand-tile'
@@ -14,21 +12,19 @@ import { Faqs } from '@/components/site/faqs'
 import { GlideItem, GlideList } from '@/components/site/glide'
 import { equipmentIcons, sensorIcon } from '@/components/site/icons'
 import { IllustrationNote } from '@/components/site/illustration-note'
+import { PageEyebrow } from '@/components/site/page-eyebrow'
 import { band, Section, SectionHeading } from '@/components/site/section'
 import { StepLine } from '@/components/site/step-line'
 import { ActionLinkCta, PrimaryCta, SecondaryCta } from '@/components/ui/intellve-ui'
 import { cn } from '@/lib/utils'
+import { pageMetadata } from '@/seo/metadata'
+import { SeoJsonLd } from '@/seo/SeoJsonLd'
 
 // Copy: docs/client-brief/content/Partners_Website_Copy_Draft.docx.
 // The certification section adds the badge copy from Integrations_Website_Copy_Draft_v2.docx.
 // "See Partner Integrations at Work." follows the client's Luxriot and Gallagher slides (October 2026) instead of the draft. It is not for videos.
 // Partners' videos have their own section, `PartnerVoices`, which is not in the draft.
-export const metadata: Metadata = {
-  title: 'Partners',
-  description:
-    'Partner with Intellve as an OEM, channel partner or system integrator, and bring MonitoringHub to the sites your customers run.',
-  alternates: { canonical: '/partners' },
-}
+export const metadata = pageMetadata('/partners')
 
 const steps = [
   ['Apply', 'Tell us about your company and how you want to partner, using the form below.'],
@@ -50,21 +46,14 @@ const record = [
   ['Industry experience', '10+ years of building command centres and monitoring platforms.'],
 ] as const
 
-const faqs = [
-  ['Who can become an Intellve partner?', 'OEMs and technology companies, channel partners and distributors, and system integrators and consultants.'],
-  ['How does an OEM integration work?', 'Your product connects to MonitoringHub through open standards or its own toolkit. Intellve tests it in its lab and lists it on the Integrations page.'],
-  ['What can channel partners sell?', 'Any single Hub, a bundle of Hubs or the full MonitoringHub platform, deployed on-premises, in a private cloud, as SaaS or hybrid.'],
-  ['Do customers need new hardware?', 'No. MonitoringHub works with the cameras, panels and sensors customers already have, from leading brands.'],
-  ['Is there a specification for consultants?', 'Yes. An architect and engineer specification is available for consultants and integrators designing MonitoringHub into projects.'],
-  ['How do we apply?', 'Fill in the form below. Intellve will get in touch to discuss next steps.'],
-] as const
-
 export default function PartnersPage() {
   return (
     <>
+      <SeoJsonLd path="/partners" />
       <section className="pt-12 pb-20 lg:pt-20 lg:pb-24">
         <div className="page-grid grid gap-14 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-16">
           <div>
+            <PageEyebrow path="/partners" className="mb-5" />
             <h1 className="text-display lg:text-[clamp(2rem,3.15vw,3.25rem)]">
               <span className="block">Partner With Intellve. </span>
               <span className="block">Grow With MonitoringHub.</span>
@@ -180,7 +169,7 @@ export default function PartnersPage() {
       </Section>
 
       <Section alt className={band}>
-        <Faqs items={faqs} />
+        <Faqs path="/partners" />
       </Section>
 
       <Section id="apply" className={cn(band, 'scroll-mt-16')}>

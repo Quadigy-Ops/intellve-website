@@ -21,7 +21,7 @@ const results: Result[] = [
       { value: 3500, suffix: '+', label: 'branches on one platform' },
       { value: 60, from: 3600, suffix: ' sec', label: 'alert response, down from 1 hour' },
       { value: 40, suffix: '%', label: 'lower insurance premiums' },
-      { value: 100, prefix: '~₹', suffix: ' Cr', label: 'cost saving' },
+      { value: 100, prefix: '~₹', suffix: ' crore', label: 'cost saving' },
     ],
   },
   {
@@ -87,13 +87,15 @@ export function ResultsExplorer() {
       {(value, active) => {
         const { title, text, metrics } = results.find((result) => result.tab === value)!
         const [lead, ...rest] = metrics
+        // Banking's third figure, "~₹100 crore", needs a wider column of its own. It has a set width so nothing shifts while it counts.
+        const three = rest.length > 2
         return (
           <div className="space-y-10">
             <div>
               <h3 className="text-h3">{title}</h3>
               <p className="mt-2 max-w-[54ch] text-muted-foreground">{text}</p>
             </div>
-            <dl className="grid gap-x-8 gap-y-6 sm:grid-cols-3">
+            <dl className={cn('grid gap-x-8 gap-y-6 sm:grid-cols-3', three && 'sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_11.75rem] lg:max-xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_9.5rem]')}>
               <div className={cn('col-span-full flex flex-col-reverse', rest.length > 0 && 'mb-1 border-b border-border pb-8')}>
                 <dt className="mt-3 text-body-lg text-muted-foreground">{lead.label}</dt>
                 <dd className="font-heading text-[clamp(4rem,8vw,6.5rem)] leading-[0.95] font-bold tracking-[-0.04em]">
@@ -103,7 +105,7 @@ export function ResultsExplorer() {
               {rest.map((metric) => (
                 <div key={metric.label} className="flex flex-col-reverse justify-end">
                   <dt className="mt-2 text-sm text-muted-foreground">{metric.label}</dt>
-                  <dd className="font-heading text-3xl font-semibold whitespace-nowrap">
+                  <dd className={cn('font-heading text-3xl font-semibold whitespace-nowrap', three && 'lg:max-xl:text-2xl')}>
                     <Counter {...metric} active={active} />
                   </dd>
                 </div>

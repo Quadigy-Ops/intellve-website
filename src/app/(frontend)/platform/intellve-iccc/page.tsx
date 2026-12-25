@@ -1,4 +1,3 @@
-import type { Metadata } from 'next'
 import Image from 'next/image'
 
 import { Counter } from '@/components/home/counter'
@@ -11,21 +10,18 @@ import { PerimeterArt, PipelineArt } from '@/components/iccc/delivery-art'
 import { UseExplorer } from '@/components/iccc/use-explorer'
 import { ClosingCta, CtaStrip, DemoButton } from '@/components/site/cta'
 import { Faqs } from '@/components/site/faqs'
+import { PageEyebrow } from '@/components/site/page-eyebrow'
 import { band, Section, SectionHeading } from '@/components/site/section'
 import { ActionLinkCta, PrimaryCta, SecondaryCta, TitleLink } from '@/components/ui/intellve-ui'
 import { isLive } from '@/lib/navigation'
 import { cn } from '@/lib/utils'
+import { pageMetadata } from '@/seo/metadata'
+import { SeoJsonLd } from '@/seo/SeoJsonLd'
 
 // Copy: docs/client-brief/content/Intellve_ICCC_Website_Copy_Draft.docx. The refinery comes from
 // Oil_Gas_Website_Copy_Draft_v2.docx, and the certification section restates the government-networks FAQ.
-// The project facts follow the client's ICCC note of 23 December 2026. No source says the refinery with the 23 km perimeter is MRPL, so
-// its figures stay unnamed.
-export const metadata: Metadata = {
-  title: 'Intellve ICCC',
-  description:
-    'Integrated Command and Control Centre (ICCC) software for smart cities and critical infrastructure, from an STQC-certified company. Now evolved into Intellve MonitoringHub.',
-  alternates: { canonical: '/platform/intellve-iccc' },
-}
+// The project facts follow the client's ICCC note of 23 December 2026. The refinery stays unnamed.
+export const metadata = pageMetadata('/platform/intellve-iccc')
 
 const delivered: { area: string; names: string[]; text?: string }[] = [
   { area: 'More smart cities', names: ['Thane Safe City', 'Aligarh Smart City', 'Dholera Smart City'] },
@@ -34,7 +30,6 @@ const delivered: { area: string; names: string[]; text?: string }[] = [
     names: ['RDSO-approved for Indian Railways'],
     text: 'The Research Designs and Standards Organisation (RDSO) inspected the Intellve ICCC platform in July 2023 against Indian Railways’ command-centre requirements: digital maps (GIS), video management, procedure-based event handling and STQC security.',
   },
-  { area: 'Critical infrastructure', names: ['Mangalore Refinery and Petrochemicals Limited (MRPL)'] },
 ]
 
 const lessons = [
@@ -54,22 +49,15 @@ const related = [
   ['Integrations', 'the cameras, panels and sensors MonitoringHub connects to.', '/platform/integrations', '/home/server-aisle.webp'],
 ] as const
 
-const faqs = [
-  ['What is an Integrated Command and Control Centre (ICCC)?', 'An ICCC brings a city’s or organisation’s separate systems, such as surveillance, traffic, alarms and public address, into one centre. Operators can see incidents and coordinate the response from one place.'],
-  ['Does Intellve provide ICCC software?', 'Yes. Intellve has delivered ICCC software for smart cities and critical infrastructure, including Varanasi, Thane, Aligarh and Dholera. Intellve ICCC has since evolved into Intellve MonitoringHub.'],
-  ['How is MonitoringHub related to Intellve ICCC?', 'MonitoringHub is the evolution of Intellve ICCC: the same command-centre experience in a modular, browser-based platform that brings surveillance, alarms and device health from any brand together and grows site by site.'],
-  ['Can MonitoringHub work with the systems a command centre already has?', 'Yes. MonitoringHub connects to the cameras, recorders, alarm panels and sensors already installed, from leading brands, so there’s no rip-and-replace.'],
-  ['Can it run on government or restricted networks?', 'Yes. MonitoringHub can be deployed on-premises, in a private cloud or hybrid, on Windows or Linux. It is built in India by Intellve, which holds STQC, ISO 27001 and CMMI ML3 certification.'],
-  ['Which cities has Intellve worked with?', 'Varanasi Smart City, Thane Safe City, Aligarh Smart City and Dholera Smart City.'],
-] as const
-
 export default function IcccPage() {
   return (
     <>
+      <SeoJsonLd path="/platform/intellve-iccc" />
       <section className="pt-12 pb-20 lg:pt-16 lg:pb-24">
         <div className="page-grid">
           <div className="grid gap-14 lg:grid-cols-[1fr_1.05fr] lg:items-center lg:gap-16">
             <div>
+              <PageEyebrow path="/platform/intellve-iccc" className="mb-5" />
               <h1 className="text-display lg:max-xl:text-[2.875rem]">Integrated Command and Control, Proven in Cities.</h1>
               <p className="mt-7 max-w-[54ch] text-body-lg text-muted-foreground">
                 Intellve has delivered Integrated Command and Control Centre (ICCC) software for India’s smart cities and
@@ -145,8 +133,8 @@ export default function IcccPage() {
           <Reveal order={2} className="flex flex-col rounded-lg border border-border bg-card p-7 sm:p-10">
             <h3 className="text-h3">Refinery perimeter</h3>
             <p className="mt-3 text-muted-foreground">
-              At a 15 million-tonne refinery in South India, Intellve connected 300+ new and existing cameras with a new
-              perimeter intrusion system, run from two command centres that back each other up.
+              At a large refinery, Intellve connected 300+ new and existing cameras with a new perimeter intrusion system,
+              run from two command centres that back each other up.
             </p>
             <PerimeterArt className="my-8 w-full xl:my-6" />
             <p className="mt-auto">
@@ -155,7 +143,7 @@ export default function IcccPage() {
             </p>
           </Reveal>
         </div>
-        <dl className="mt-4 grid rounded-lg border border-border bg-card lg:grid-cols-[1fr_1.35fr_1fr]">
+        <dl className="mt-4 grid rounded-lg border border-border bg-card lg:grid-cols-[1fr_1.35fr]">
           {delivered.map(({ area, names, text }) => (
             <div key={area} className="border-border p-7 not-first:border-t sm:px-10 sm:py-8 lg:not-first:border-t-0 lg:not-first:border-l">
               <dt className="text-sm text-muted-foreground">{area}</dt>
@@ -255,7 +243,7 @@ export default function IcccPage() {
       </Section>
 
       <Section className={band}>
-        <Faqs items={faqs} />
+        <Faqs path="/platform/intellve-iccc" />
       </Section>
 
       <ClosingCta

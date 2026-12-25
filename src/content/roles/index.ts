@@ -10,9 +10,8 @@ export type RoleSlug = 'security-head' | 'cfo-coo' | 'it-facilities-lead'
 
 /** One approved role copy draft, section by section. */
 export type RolePage = {
-  /** Page name in the hero badge and browser tab. */
+  /** Page name in the hero badge. */
   name: string
-  description: string
   hero: { title: string; text: string; proof: readonly string[] }
   challenges: { title: string; items: readonly Challenge[] }
   /** What the platform itself answers, whichever Hub is on. In `answers`, positions carry on from `useCases.items`. */
@@ -26,7 +25,6 @@ export type RolePage = {
   industries: { match: string; slugs: readonly string[] }
   compatibility: IndustryPage['compatibility'] & { cta: string }
   why: IndustryPage['why']
-  faqs: IndustryPage['faqs']
   closing: { title: string; text: string }
 }
 

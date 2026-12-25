@@ -3,7 +3,6 @@ import type { IndustryPage } from '.'
 // Copy: docs/client-brief/content/Education_Website_Copy_Draft.docx, unaltered except the `why` list (see `why` in index.ts).
 export const education: IndustryPage = {
   name: 'Education',
-  description: 'Watch every campus centrally, act on safety alerts and audit classrooms without travelling between sites, with Intellve MonitoringHub.',
   hero: {
     title: 'Every Campus, Every Classroom, One View.',
     text: 'Schools, colleges and education groups can watch every campus centrally, act on safety alerts and audit classrooms without travelling between sites. It all runs on Intellve MonitoringHub, the Unified Operational Intelligence platform.',
@@ -161,14 +160,6 @@ export const education: IndustryPage = {
     ],
     compliance: 'MonitoringHub helps you show parents, regulators and auditors that campus cameras are working, recording and watched. The Digital Personal Data Protection (DPDP) Act gives children’s data extra protection, and limiting each user to their own campus helps you provide it.',
   },
-  faqs: [
-    ['Do we need to replace the cameras at our campuses?', 'No. MonitoringHub connects to the cameras and recorders each campus already has, from leading brands.'],
-    ['Can one team monitor all our campuses?', 'Yes. Every campus appears on one screen, and alerts are shared across the central team.'],
-    ['Can MonitoringHub help supervise exams?', 'Yes. Every exam hall can be watched live from one desk, and incidents are saved as clips.'],
-    ['Can each campus see only its own cameras?', 'Yes. Device access groups limit each user to the campuses and cameras they cover.'],
-    ['How do we know cameras are recording?', 'PulseHub flags any camera or recorder that goes offline, and recording is verified centrally.'],
-    ['How long does it take to bring our campuses on board?', 'It depends on your campus count and equipment. You can start with a pilot campus and add the rest in phases.'],
-  ],
   closing: {
     title: 'Ready to See Every Campus at Once?',
     text: 'Tell us about your campuses. We’ll show you how MonitoringHub brings them together.',

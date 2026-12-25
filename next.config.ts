@@ -3,6 +3,8 @@ import type { NextConfig } from 'next'
 import path from 'path'
 import { fileURLToPath } from 'url'
 
+import { seoRedirects } from './src/seo/redirects'
+
 const __filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(__filename)
 
@@ -59,6 +61,8 @@ const nextConfig: NextConfig = {
       { source: '/become-a-partner', destination: '/partners', statusCode: 301 },
       // Platform is a menu, not a page.
       { source: '/platform', destination: '/platform/monitoringhub', permanent: false },
+      // The old website's other pages and posts: src/seo/redirect-map.json.
+      ...seoRedirects,
     ]
   },
   webpack: (webpackConfig) => {

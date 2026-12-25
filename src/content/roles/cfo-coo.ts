@@ -3,7 +3,6 @@ import type { RolePage } from '.'
 // Copy: docs/client-brief/content/CFO_COO_Website_Copy_Draft.docx, unaltered except the `why` list (see `why` in ../industries/index.ts).
 export const cfoCoo: RolePage = {
   name: 'CFO / COO',
-  description: 'Cover more sites with a leaner team, spend less on risk and get audit-ready reports, without replacing installed equipment, with Intellve MonitoringHub.',
   hero: {
     title: 'Lower Cost of Risk. Proof on Demand.',
     text: 'Cover more sites with a leaner team, spend less on risk and get audit-ready reports, without replacing installed equipment. Finance and operations leaders get there with Intellve MonitoringHub, the Unified Operational Intelligence platform.',
@@ -94,14 +93,6 @@ export const cfoCoo: RolePage = {
     ],
     compliance: 'MonitoringHub gives you the audit trail that auditors, regulators and insurers expect: cameras recording, alarms handled, footage kept.',
   },
-  faqs: [
-    ['Do we need to replace our existing equipment?', 'No. MonitoringHub connects to the cameras, recorders and panels you already own, from leading brands.'],
-    ['Where do the savings come from?', 'Fewer guards, site visits and local control rooms, fewer missed incidents, and equipment that lasts longer.'],
-    ['Can we start small?', 'Yes. Start with one Hub or a pilot group of sites, and add more as the results come in.'],
-    ['How does it help with insurance?', 'Insurers look for alarms handled in time and footage kept, and MonitoringHub records both.'],
-    ['Can management see the reports directly?', 'Yes. InsightHub gives dashboards and reports on uptime, response times and compliance.'],
-    ['How long does it take to see results?', 'Savings start as sites come on board. There’s no new hardware to buy, and sites can be added in phases, starting with a pilot.'],
-  ],
   closing: {
     title: 'Ready to Lower the Cost of Monitoring?',
     text: 'Tell us how many sites you run. We’ll show you where MonitoringHub saves time and money.',

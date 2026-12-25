@@ -3,7 +3,6 @@ import type { IndustryPage } from '.'
 // Copy: docs/client-brief/content/Banking_Financial_Services_Website_Copy_Draft_v2.docx, unaltered except the `why` list (see `why` in index.ts).
 export const banking: IndustryPage = {
   name: 'Banking & Financial Services',
-  description: 'Watch every branch and ATM, act on alarms in seconds and prove it to auditors, on the equipment you already have, with Intellve MonitoringHub.',
   hero: {
     title: 'Every Branch, ATM and Vault. One Screen.',
     text: 'Watch every branch and automated teller machine (ATM), act on alarms in seconds and prove it to auditors, on the equipment you already have. Banks and non-banking financial companies (NBFCs) do it with Intellve MonitoringHub, the Unified Operational Intelligence platform.',
@@ -156,14 +155,6 @@ export const banking: IndustryPage = {
     ],
     compliance: 'MonitoringHub helps banks show the controls that Reserve Bank of India (RBI) and Indian Banks’ Association (IBA) security guidelines expect: cameras recording, alarms handled, footage kept. It also helps you protect footage of customers and staff under the Digital Personal Data Protection (DPDP) Act, by limiting who can see it.',
   },
-  faqs: [
-    ['Do we need to replace our branch cameras and panels?', 'No. MonitoringHub connects to the equipment you already have, from leading brands.'],
-    ['Can one team monitor thousands of branches?', 'Yes. Alarms are shared across operators and escalate automatically if they aren’t handled in time.'],
-    ['How does it cut false alarms?', 'Rules and branch schedules filter routine events, so operators see only what needs action.'],
-    ['What if a recorder is stolen?', 'VaultHub keeps a copy of the footage away from the branch, so the evidence survives.'],
-    ['Can our monitoring partner use it?', 'Yes. Give your monitoring partner a secure view of only the branches it covers, or run your own station. Every action is logged.'],
-    ['How long does it take to bring our branches on board?', 'It depends on your branch count and the equipment installed. Because MonitoringHub works with existing devices, branches can be added in phases, starting with a pilot, without disrupting operations.'],
-  ],
   closing: {
     title: 'Ready to Centralise Branch Monitoring?',
     text: 'Tell us how many branches you run. We’ll show you how MonitoringHub brings them together.',

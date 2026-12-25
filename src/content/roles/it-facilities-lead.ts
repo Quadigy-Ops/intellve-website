@@ -3,7 +3,6 @@ import type { RolePage } from '.'
 // Copy: docs/client-brief/content/IT_Facilities_Lead_Website_Copy_Draft.docx, unaltered except the `why` list (see `why` in ../industries/index.ts).
 export const itFacilitiesLead: RolePage = {
   name: 'IT / Facilities Lead',
-  description: 'Run every brand of device from one browser, with no hardware refresh and no vendor lock-in, with Intellve MonitoringHub.',
   hero: {
     title: 'Every Device Watched. Nothing Replaced.',
     text: 'Run every brand of device from one browser, with no hardware refresh and no vendor lock-in. IT and facility management teams do it with Intellve MonitoringHub, the Unified Operational Intelligence platform.',
@@ -98,15 +97,6 @@ export const itFacilitiesLead: RolePage = {
     ],
     compliance: 'MonitoringHub helps IT teams show the controls that information security audits expect: access restricted, actions logged, devices accounted for. The same controls support the safeguards that the Digital Personal Data Protection (DPDP) Act asks for around footage that identifies people.',
   },
-  faqs: [
-    ['Do we need to replace our cameras and recorders?', 'No. MonitoringHub connects to the equipment you already have, from leading brands, through ONVIF or manufacturer toolkits.'],
-    ['What if our model isn’t listed?', 'Ask us. New integrations are added on request, and many devices connect through open standards.'],
-    ['Does it need special hardware?', 'No. It runs in a browser, with a small client component for video streaming.'],
-    ['Can we connect our own systems?', 'Yes. A documented REST API connects your own tools to MonitoringHub’s data and events.'],
-    ['What personal data does it store?', 'Alarm and event records, alert evidence such as snapshots and clips, user accounts and audit logs. Full recordings stay in your own VMS and recorders, unless you back them up with VaultHub.'],
-    ['Can it run on an isolated network?', 'Yes. MonitoringHub can be deployed on-premises or in a private cloud, on Windows or Linux.'],
-    ['How long does it take to bring our devices on board?', 'It depends on your device count and brands. Bulk import and network scan speed it up, and sites can be added in phases.'],
-  ],
   closing: {
     title: 'Ready to See Every Device in One Place?',
     text: 'Tell us your sites and device brands. We’ll show you how MonitoringHub brings them together.',

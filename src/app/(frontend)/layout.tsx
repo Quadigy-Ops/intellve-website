@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     type: 'website',
     siteName: 'Intellve',
     url: './', // Each page's own address.
-    images: { url: 'https://intellve.com/monitoringhub/film-poster.jpg', width: 1280, height: 720, alt: 'MonitoringHub 4 by Intellve' },
+    images: { url: 'https://intellve.com/monitoringhub/film-poster.jpg', width: 1280, height: 720, alt: 'MonitoringHub by Intellve' },
   },
   twitter: { card: 'summary_large_image' },
   // Search Console: one code for each of the client's two properties.

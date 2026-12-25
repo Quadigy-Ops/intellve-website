@@ -1,4 +1,3 @@
-import type { Metadata } from 'next'
 import Image from 'next/image'
 
 import { CertificationStrip } from '@/components/home/certification-strip'
@@ -12,6 +11,7 @@ import { Reveal } from '@/components/home/reveal'
 import { CtaBanner, DemoButton } from '@/components/site/cta'
 import { Faqs } from '@/components/site/faqs'
 import { IllustrationNote } from '@/components/site/illustration-note'
+import { PageEyebrow } from '@/components/site/page-eyebrow'
 import { GlideCarousel } from '@/components/site/carousel'
 import { GlideItem, GlideList } from '@/components/site/glide'
 import { band, Section, SectionHeading } from '@/components/site/section'
@@ -23,6 +23,8 @@ import { industryList } from '@/lib/industries'
 import { siteConfig } from '@/lib/site-config'
 import { isLive } from '@/lib/navigation'
 import { cn } from '@/lib/utils'
+import { pageMetadata } from '@/seo/metadata'
+import { SeoJsonLd } from '@/seo/SeoJsonLd'
 
 import { CompatibilityTabs } from './compatibility-tabs'
 import { DataFootprint } from './data-footprint'
@@ -33,12 +35,7 @@ import { QuickDemoForm } from './quick-demo-form'
 
 // Section order and wording follow the client's live page, intellve.com/monitoringhub. The visuals are
 // System B, shared with the homepage.
-export const metadata: Metadata = {
-  title: 'MonitoringHub: Unified Operational Intelligence',
-  description:
-    'MonitoringHub brings every camera, alarm and system, on any brand, into one platform.',
-  alternates: { canonical: '/platform/monitoringhub' },
-}
+export const metadata = pageMetadata('/platform/monitoringhub')
 
 const scale: [IconName, string][] = [
   ['scale', 'Scales from one site to thousands, without adding headcount.'],
@@ -96,16 +93,6 @@ const roles: { role: string; slug: RoleSlug; text: string; cta: string }[] = [
   { role: 'IT / Facilities Lead', slug: 'it-facilities-lead', text: 'Brand-agnostic and browser-based, with no hardware refresh and no vendor lock-in to plan around.', cta: 'See Solutions for IT & Facilities Leads' },
 ]
 
-const faqs = [
-  ['What happens to my existing cameras and systems?', 'Nothing needs to be changed. MonitoringHub is a brand-agnostic platform, so it works with the cameras, VMS and access control you already have.'],
-  ['Are you On-premises, private cloud, or SaaS?', 'Whichever fits your IT policy. All three are supported, with no specific conditions beyond meeting the environment’s requirements.'],
-  ['Is there a limit to how many cameras or sites we can add?', 'No, as long as your server capacity and bandwidth can support it.'],
-  ['Can we try it before committing?', 'Yes, a free trial is available on the SaaS version.'],
-  ['Does it help us follow the DPDP Act?', 'Yes. India’s Digital Personal Data Protection (DPDP) Act makes you responsible for footage that identifies people, with its main duties applying from May 2027. MonitoringHub helps you protect that footage: you choose who sees each camera, logins, exports and commands go into an audit log that can’t be edited, and VaultHub keeps backups for the period you set.'],
-  ['Do we need a Consent Manager?', 'Not to use MonitoringHub. A Consent Manager is a company registered with the Data Protection Board of India, through which people can give, review and withdraw their consent. MonitoringHub reads from systems you already run, so your notices and consents stay in your own process.'],
-  ['How is it licensed?', 'By individual Hub or as the full platform. Start small and license more as you add sites or capabilities.'],
-] as const
-
 const card = 'rounded-lg border border-border bg-card'
 /** A card whose line art lights up with it. Its icons rest a step brighter than the card's edge. */
 const litCard = cn(card, 'glow-edge lights-up card-pop [--rest:var(--input)]')
@@ -155,11 +142,13 @@ const totals = [
 export default function MonitoringHubPage() {
   return (
     <>
+      <SeoJsonLd path="/platform/monitoringhub" />
       <section className="relative isolate overflow-hidden pt-10 pb-16 lg:pt-16 lg:pb-20">
         <div aria-hidden className="pointer-events-none absolute -top-40 -right-40 -z-10 size-[56rem] glow-cyan" />
         <div className="page-grid">
           <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-12 xl:gap-16">
             <div>
+              <PageEyebrow path="/platform/monitoringhub" className="mb-5" />
               <h1 className="text-display lg:max-xl:text-[2.875rem]">
                 Unified Operational Intelligence for Every Site.
               </h1>
@@ -472,7 +461,7 @@ export default function MonitoringHubPage() {
       </Section>
 
       <Section className={band}>
-        <Faqs items={faqs} />
+        <Faqs path="/platform/monitoringhub" />
       </Section>
 
       <Section alt className={band}>
@@ -486,7 +475,8 @@ export default function MonitoringHubPage() {
         </p>
         <div className="grid gap-4 lg:grid-cols-[1.35fr_1fr]">
           <Reveal className="rounded-lg bg-brand-tile p-7 text-brand-foreground lg:p-9">
-            <Figure large value={12} prefix="$" suffix="M" label="in cost savings" />
+            {/* On narrow phones "crore" keeps its own line from the first number, so the card doesn't grow while it counts. */}
+            <Figure large value={100} prefix="~₹" suffix=" crore" label="cost saving" className="max-[400px]:max-w-44" />
           </Reveal>
           <Reveal order={1} className={cn(card, 'p-7 lg:p-9')}>
             <Figure large value={40} suffix="%" label="lower insurance premiums" />
