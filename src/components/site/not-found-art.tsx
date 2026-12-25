@@ -3,7 +3,7 @@
 import { animate, motion, useMotionValue, useReducedMotion } from 'motion/react'
 import { useEffect } from 'react'
 
-import { square } from '@/components/site/line-art'
+import { ringPart, square } from '@/components/site/line-art'
 import { linear, Pulse } from '@/components/site/schematic'
 import { deliver, leave, swap } from '@/lib/motion-presets'
 import { cn } from '@/lib/utils'
@@ -21,10 +21,8 @@ const ENTRY = Math.atan2(40, -REACH)
 
 /** One of the ring's eight parts, and how far round it is from where the line comes in. */
 const parts = Array.from({ length: 8 }, (_, i) => {
-  const [from, to] = [i, i + 1].map((n, end) => (n * Math.PI) / 4 - Math.PI / 2 + (end ? -0.06 : 0.06))
-  const at = (radius: number, angle: number) => `${(Math.cos(angle) * radius).toFixed(2)} ${(Math.sin(angle) * radius).toFixed(2)}`
-  const turn = Math.abs((from + to) / 2 - ENTRY) % (Math.PI * 2)
-  return { d: `M${at(OUTER, from)}A${OUTER} ${OUTER} 0 0 1 ${at(OUTER, to)}L${at(INNER, to)}A${INNER} ${INNER} 0 0 0 ${at(INNER, from)}Z`, order: Math.min(turn, Math.PI * 2 - turn) }
+  const turn = Math.abs(((i + 0.5) * Math.PI) / 4 - Math.PI / 2 - ENTRY) % (Math.PI * 2)
+  return { d: ringPart(i, OUTER, INNER), order: Math.min(turn, Math.PI * 2 - turn) }
 })
 
 /** The first 4 sends a signal that stops short of an empty ring. When `found`, the line joins up and everything past the break lights. `compact` closes the gaps for phones. */

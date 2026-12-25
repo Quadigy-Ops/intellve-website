@@ -19,6 +19,12 @@ export const circle = (x: number, y: number, r: number) => `M${x} ${y - r}A${r} 
 export const square = (x: number, y: number, half: number) => `M${x - half} ${y - half}H${x + half}V${y + half}H${x - half}Z`
 export const frame = (x: number, y: number, width: number, height: number, r = 8) =>
   `M${x + r} ${y}H${x + width - r}Q${x + width} ${y} ${x + width} ${y + r}V${y + height - r}Q${x + width} ${y + height} ${x + width - r} ${y + height}H${x + r}Q${x} ${y + height} ${x} ${y + height - r}V${y + r}Q${x} ${y} ${x + r} ${y}Z`
+/** One of the eight parts of the MonitoringHub ring, drawn around 0,0. Part 0 starts at the top, and they go clockwise. */
+export const ringPart = (part: number, outer: number, inner: number) => {
+  const [from, to] = [part, part + 1].map((n, end) => (n * Math.PI) / 4 - Math.PI / 2 + (end ? -0.06 : 0.06))
+  const at = (radius: number, angle: number) => `${(Math.cos(angle) * radius).toFixed(2)} ${(Math.sin(angle) * radius).toFixed(2)}`
+  return `M${at(outer, from)}A${outer} ${outer} 0 0 1 ${at(outer, to)}L${at(inner, to)}A${inner} ${inner} 0 0 0 ${at(inner, from)}Z`
+}
 /** Across, up or down at `bend`, then across again, with rounded corners. */
 export const elbow = (x1: number, y1: number, bend: number, y2: number, x2: number) => {
   if (y1 === y2) return `M${x1} ${y1}H${x2}`

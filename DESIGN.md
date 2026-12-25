@@ -259,6 +259,13 @@ On phones, Platform shows what belongs to what: MonitoringHub heads a panel on `
 - Up to tablets the form comes straight after the introduction. On desktop "What Happens Next" stays beside it on the way down.
 - An error goes away as soon as its field is changed.
 
+### Sending a form
+
+Every form sends through `useSend` (`src/lib/use-send.ts`), never `useActionState` directly.
+
+- If it can't be sent, for any reason, the form stays as it was filled in and shows `notSent` from `src/lib/enquiries.ts` above the button.
+- Forms also work without JavaScript. Bind a server action outside the component, never while rendering: that hangs the server when the form is sent without JavaScript.
+
 ### Legal pages
 
 - `LegalPage` (`src/components/site/legal-page.tsx`) sets Privacy and Terms: numbered sections at 68ch, a contents list that stays beside them on desktop and folds into "On this page" up to tablets, and the company details at the end.
@@ -274,6 +281,10 @@ On phones, Platform shows what belongs to what: MonitoringHub heads a panel on `
 - `findPages` (`src/lib/find-pages.ts`) suggests up to three pages from the words in the address, allowing for typing mistakes and the old website's addresses. When a page ships, add it there, with other words people use for it.
 - Never show the address on the page: anyone could put words in it and share the link.
 - It is served by `src/app/global-not-found.tsx`, a static page switched on by `globalNotFound` in `next.config.ts` (experimental in Next.js 16, so check it after an upgrade). A route with a fixed list of pages sets `dynamicParams = false` to use it. A route that has to call `notFound()`, such as a future article, gets the same page through `src/app/(frontend)/not-found.tsx`, and must call it in `generateMetadata` too, or the browser tab keeps the site's name.
+
+### Page that crashed
+
+`src/app/(frontend)/error.tsx` takes the place of a page that crashed. The header and footer stay. It shows the MonitoringHub ring from the 404 page with one part out of place, and pointing at Try Again puts it back. It is sent with every page, because the connection may be gone when it is needed, so keep it small and never load part of it later.
 
 ### Links to pages that don't exist yet
 
