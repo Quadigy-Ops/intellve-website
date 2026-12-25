@@ -130,9 +130,9 @@ export interface UserAuthOperations {
 export interface User {
   id: number;
   /**
-   * An editor works on content and can’t see enquiries or other accounts. An administrator can do everything.
+   * Editor: content only. Marketing: content, and can view and export enquiries and demo requests. HR: can only view and export career enquiries. Administrator: everything, including deleting enquiries and managing accounts.
    */
-  role: 'admin' | 'editor';
+  role: 'admin' | 'editor' | 'marketing' | 'hr';
   updatedAt: string;
   createdAt: string;
   email: string;

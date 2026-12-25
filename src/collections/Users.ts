@@ -26,9 +26,11 @@ export const Users: CollectionConfig = {
       options: [
         { label: 'Administrator', value: 'admin' },
         { label: 'Editor', value: 'editor' },
+        { label: 'Marketing', value: 'marketing' },
+        { label: 'HR', value: 'hr' },
       ],
       admin: {
-        description: 'An editor works on content and can’t see enquiries or other accounts. An administrator can do everything.',
+        description: 'Editor: content only. Marketing: content, and can view and export enquiries and demo requests. HR: can only view and export career enquiries. Administrator: everything, including deleting enquiries and managing accounts.',
       },
       access: {
         create: isAdmin,

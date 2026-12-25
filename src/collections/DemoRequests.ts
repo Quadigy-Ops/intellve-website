@@ -1,7 +1,8 @@
 import type { CollectionConfig } from 'payload'
 
-import { isAdmin } from './access'
+import { canReadEnquiries, isAdmin } from './access'
 import { emailSent } from './emailSent'
+import { exportButton, exportCsv } from './exportCsv'
 
 // Leads from /request-a-demo. Written only by the server action (Local API);
 // the public REST and GraphQL APIs cannot create or read them.
@@ -10,13 +11,15 @@ export const DemoRequests: CollectionConfig = {
   admin: {
     useAsTitle: 'company',
     defaultColumns: ['company', 'name', 'email', 'emailSent', 'createdAt'],
+    components: { beforeListTable: [exportButton] },
   },
   access: {
     create: () => false,
-    read: isAdmin,
+    read: canReadEnquiries,
     update: isAdmin,
     delete: isAdmin,
   },
+  endpoints: [exportCsv('demo-requests')],
   fields: [
     { name: 'name', type: 'text', required: true },
     { name: 'email', type: 'email', required: true },

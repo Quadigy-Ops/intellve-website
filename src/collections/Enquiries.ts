@@ -1,7 +1,8 @@
 import type { CollectionConfig, Field } from 'payload'
 
-import { isAdmin } from './access'
+import { canReadEnquiries, isAdmin } from './access'
 import { emailSent } from './emailSent'
+import { exportButton, exportCsv } from './exportCsv'
 
 // Admin shows an optional field only when the visitor filled it in.
 const optional = (name: string): Field => ({
@@ -18,13 +19,15 @@ export const Enquiries: CollectionConfig = {
   admin: {
     useAsTitle: 'company',
     defaultColumns: ['type', 'company', 'name', 'email', 'emailSent', 'createdAt'],
+    components: { beforeListTable: [exportButton] },
   },
   access: {
     create: () => false,
-    read: isAdmin,
+    read: canReadEnquiries,
     update: isAdmin,
     delete: isAdmin,
   },
+  endpoints: [exportCsv('enquiries')],
   fields: [
     { name: 'type', type: 'text', required: true, index: true },
     { name: 'name', type: 'text', required: true },
