@@ -1,5 +1,6 @@
 import type { CollectionConfig, Field } from 'payload'
 
+import { isAdmin } from './access'
 import { emailSent } from './emailSent'
 
 // Admin shows an optional field only when the visitor filled it in.
@@ -20,9 +21,9 @@ export const Enquiries: CollectionConfig = {
   },
   access: {
     create: () => false,
-    read: ({ req }) => Boolean(req.user),
-    update: ({ req }) => Boolean(req.user),
-    delete: ({ req }) => Boolean(req.user),
+    read: isAdmin,
+    update: isAdmin,
+    delete: isAdmin,
   },
   fields: [
     { name: 'type', type: 'text', required: true, index: true },

@@ -1,5 +1,6 @@
 import type { CollectionConfig } from 'payload'
 
+import { isAdmin } from './access'
 import { emailSent } from './emailSent'
 
 // Leads from /request-a-demo. Written only by the server action (Local API);
@@ -12,9 +13,9 @@ export const DemoRequests: CollectionConfig = {
   },
   access: {
     create: () => false,
-    read: ({ req }) => Boolean(req.user),
-    update: ({ req }) => Boolean(req.user),
-    delete: ({ req }) => Boolean(req.user),
+    read: isAdmin,
+    update: isAdmin,
+    delete: isAdmin,
   },
   fields: [
     { name: 'name', type: 'text', required: true },

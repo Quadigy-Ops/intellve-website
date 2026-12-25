@@ -16,6 +16,7 @@ Rules:
 - Core page copy lives in code (components/constants), not in the CMS. Do not create Payload collections for core pages.
 - Resources content is always fetched from Payload (Local API: `getPayload({ config })`) in Server Components. No duplicate hard-coded resource content.
 - Payload admin lives in `src/app/(payload)`. Do not put Tailwind/shadcn styles there; `globals.css` is imported only in the `(frontend)` layout.
+- CMS accounts are administrators or editors (`src/collections/Users.ts`). Editors work on content only. A collection with people's details in it sets `isAdmin` from `src/collections/access.ts` for read, update and delete.
 - All uploads go through the `media` collection (Vercel Blob in any environment where `BLOB_READ_WRITE_TOKEN` is set).
 
 ## Layout
