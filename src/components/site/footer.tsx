@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 
-import { LinkedInLink, PrimaryCta, TextLink } from '@/components/ui/intellve-ui'
+import { PrimaryCta, SocialLink, TextLink } from '@/components/ui/intellve-ui'
 import { hubs, isLive, legalLinks, platformLinks, type NavLink } from '@/lib/navigation'
 import { siteConfig } from '@/lib/site-config'
 import { cn } from '@/lib/utils'
@@ -24,6 +24,18 @@ const company = live([
 const headingClass = 'mb-3 font-heading text-[0.9375rem] font-semibold tracking-tight text-foreground sm:text-base'
 // Full 44px targets on touch layouts, tighter rows beside a pointer.
 const linkClass = 'inline-flex min-h-11 items-center lg:min-h-9'
+
+// The site opens in 2027. After that the year follows the calendar, each time the site is published.
+const year = Math.max(2027, new Date().getFullYear())
+
+/** A heart built from squares, like the ones in the logo. */
+function PixelHeart() {
+  return (
+    <svg aria-hidden viewBox="0 0 7 6" shapeRendering="crispEdges" className="inline-block h-3 w-3.5 fill-primary motion-safe:animate-heartbeat">
+      <path d="M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1z" />
+    </svg>
+  )
+}
 
 function Links({ links, className }: { links: NavLink[]; className?: string }) {
   return (
@@ -102,7 +114,7 @@ export function SiteFooter() {
       </div>
 
       <div className="page-grid">
-        <div className="mt-14 grid grid-cols-[1fr_auto] items-center gap-x-3 overflow-hidden rounded-[16px] border border-border bg-card/90 sm:gap-x-6 md:grid-cols-[auto_1fr_auto] lg:grid-cols-[1fr_auto_1fr]">
+        <div className="mt-14 grid items-center gap-x-6 overflow-hidden rounded-[16px] border border-border bg-card/90 sm:grid-cols-[1fr_auto] lg:grid-cols-[1fr_auto_1fr]">
           {/* The coloured logo needs a light ground: a plate cut at the slant of its own V, with a cyan line along the cut. */}
           <div className="relative isolate justify-self-start py-4 pr-11 pl-6 sm:pr-14">
             <span aria-hidden className="absolute inset-0 -z-10 bg-white/95 [clip-path:polygon(0_0,100%_0,calc(100%-1.75rem)_100%,0_100%)]" />
@@ -111,10 +123,22 @@ export function SiteFooter() {
               <Image src="/brand/intellve-logo-color.png" alt={`Intellve, ${siteConfig.tagline}: home`} width={160} height={56} />
             </Link>
           </div>
-          <p className="text-sm text-balance text-muted-foreground max-md:order-last max-md:col-span-2 max-md:border-t max-md:border-border max-md:px-6 max-md:py-4 md:text-center">
-            © {new Date().getFullYear()} {siteConfig.legalName} All rights reserved.
-          </p>
-          <LinkedInLink href={siteConfig.linkedin} name="Intellve" className="mr-4 justify-self-end sm:mr-6" />
+          <div className="flex flex-col gap-1.5 text-sm text-muted-foreground max-lg:order-last max-lg:border-t max-lg:border-border max-lg:px-6 max-lg:py-4 sm:max-lg:col-span-2 sm:max-lg:flex-row sm:max-lg:justify-between lg:items-center">
+            <p className="text-balance">
+              © {year} {siteConfig.legalName} All rights reserved.
+            </p>
+            <p>
+              Made in India with <PixelHeart />
+              <span className="sr-only">love</span>
+            </p>
+          </div>
+          <ul className="flex gap-3 max-sm:border-t max-sm:border-border max-sm:px-6 max-sm:py-4 sm:mr-6 sm:gap-2 sm:justify-self-end">
+            {siteConfig.social.map((profile) => (
+              <li key={profile.network}>
+                <SocialLink {...profile} name="Intellve" />
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </footer>

@@ -157,7 +157,7 @@ Precision controls, not candy: small corners, a hard 1px light along the top edg
 - `TitleLink`: a heading that is the link, for lists where an `ActionLinkCta` would only repeat the title. Same white words, cyan hover and `ChevronRight` (20px here), including on touch screens.
 - `TextLink`: `inline` (cyan, underlined) inside a sentence; `quiet` (muted, cyan on hover) in menus, footer, sitemap and contact details. Without an `href` it is a button, for a small action such as "Clear all".
 - `IconButton`: a round 44px control with one icon. Always named with `aria-label` or sr-only text.
-- `LinkedInLink`: a profile on LinkedIn, as LinkedIn's own mark in a 46px square with 12px corners. In the footer for the company and on About for each person.
+- `SocialLink`: a profile on LinkedIn, YouTube, Instagram or Facebook, as the network's own mark in a 46px square with 12px corners. In the footer for the company (`social` in `site-config.ts`) and on About for each person.
 - `YouTubeLink`: a video on YouTube, as a 12px line over YouTube's own logo. Beside the partners' videos.
 - `ConsoleButton`: the control inside a playable illustration, flatter than a CTA. `key` is a small labelled button, `tile` a picture or cell, `line` a borderless row. `act` is the one cyan step that sends something. Never outside one.
 - `Switch`: an option that is on or off, with its name; the whole row is the target. Only in an illustration, such as `DataFootprint`, never in a form.
@@ -174,6 +174,7 @@ Precision controls, not candy: small corners, a hard 1px light along the top edg
 - Icons are cyan when they label something and inherit the text colour inside a control. `ActionLinkCta` and `TitleLink` use `ChevronRight`, `PrimaryCta` and `BannerCta` use `ArrowRight`; `ArrowUpRight` is not used.
 - Schematics are geometric 1px SVG lines in `#252c5c`, turning `#1ba9d6` when their card is lit (`lights-up` and `--trace`). Where a schematic is the only content, its lines rest on the lighter `line-strong` or `input` so they stay visible.
 - A signal may run along a line three times, then stops. The exceptions are the client-requested looping schematics: `RoleSchematic` (the role pages and the roles overview switcher) and `HubSchematic` (beside the steps on the eight Hub pages). They are built from `src/components/site/schematic.tsx`, loop on the `loop` preset while on screen, have a pause button (WCAG 2.2.2) and hold a finished frame under reduced motion.
+- The heart after "Made in India with" in the footer is the only decoration that loops, at the client's request: 14px, cyan, built from squares like the logo's, beating twice every 2.4s (`animate-heartbeat`). It is still under reduced motion.
 - A Hub's lead capability has a 240 x 120 drawing in `capability-art.tsx`. At rest its setting is `input` and its key lines are cyan at 70%, so it reads before anyone points at it; in the lit cell all of it is cyan and the key lines draw themselves.
 - **`CertificationPath`** (Partners): one line through four drawings. It runs across from 640px up. On phones it has its own drawings and runs down the left, unbroken, with each stage's words beside it.
 - Site layouts (`estate-diagram.tsx`) name real places from the sector's own copy, such as ATMs or wards, in sentence case. No invented codes ("Region 01", "Gate 04") and no technical-sounding captions.

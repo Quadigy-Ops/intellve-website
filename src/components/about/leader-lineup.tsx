@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ColourIn } from '@/components/about/colour-in'
 import { Counter } from '@/components/home/counter'
 import { pointerFocus } from '@/components/home/explorer-tabs'
-import { LinkedInLink } from '@/components/ui/intellve-ui'
+import { SocialLink } from '@/components/ui/intellve-ui'
 import { leaders } from '@/content/about'
 import { reveal, spring, swap } from '@/lib/motion-presets'
 import { useHoverIntent } from '@/lib/use-hover-intent'
@@ -152,7 +152,7 @@ export function LeaderLineup() {
                 <span className="mt-2 block max-w-[24ch] text-pretty text-muted-foreground">years in {field}</span>
               </p>
               <p className="max-w-[62ch] text-body-lg text-pretty">{bio}</p>
-              <LinkedInLink href={linkedin} name={name} className="self-start md:max-lg:col-start-2" />
+              <SocialLink network="linkedin" href={linkedin} name={name} className="self-start md:max-lg:col-start-2" />
             </motion.div>
           </Tabs.Content>
         ))}

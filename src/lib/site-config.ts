@@ -8,8 +8,13 @@ export const siteConfig = {
   email: 'info@intellve.com',
   phone: '+91 91360 55712',
   phoneHref: 'tel:+919136055712',
-  // The company page that intellve.com links to.
-  linkedin: 'https://www.linkedin.com/company/intellve/',
+  /** In the order the footer shows them. */
+  social: [
+    { network: 'linkedin', href: 'https://www.linkedin.com/company/intellve/' },
+    { network: 'youtube', href: 'https://www.youtube.com/@intellve' },
+    { network: 'instagram', href: 'https://www.instagram.com/intellvesolutions/' },
+    { network: 'facebook', href: 'https://www.facebook.com/intellve' },
+  ],
   address: [
     '408, Manratna Business Park Junction',
     'Off Tilak Road, Derasar Lane, Ghatkopar East',
