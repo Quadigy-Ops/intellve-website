@@ -21,6 +21,8 @@ import { cn } from '@/lib/utils'
 // One template for every industry page. The words live in src/content/industries.
 type Props = { params: Promise<{ industry: string }> }
 
+// Any other address is a 404, straight from `global-not-found.tsx`.
+export const dynamicParams = false
 export const generateStaticParams = () => Object.keys(industryPages).map((industry) => ({ industry }))
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

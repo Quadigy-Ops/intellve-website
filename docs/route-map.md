@@ -60,7 +60,7 @@ Integrations anchors: `#cctv-vms`, `#access-control`, `#fire-alarm`, `#intrusion
 | 34 | Privacy Policy | `/privacy-policy` | ✅ Drafted from what the site collects, needs legal review |
 | 35 | Terms & Conditions | `/terms` | ✅ Drafted, needs legal review |
 | 36 | HTML Sitemap | `/sitemap` | Generated from routes |
-| 37 | 404 | `not-found` | ⛔ (short, can be drafted) |
+| 37 | 404 | `not-found` | ✅ |
 
 ## Resources (7, Payload)
 

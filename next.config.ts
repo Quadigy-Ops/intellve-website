@@ -7,6 +7,8 @@ const __filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(__filename)
 
 const nextConfig: NextConfig = {
+  // Serves `src/app/global-not-found.tsx` for unknown addresses. The site and /admin have separate root layouts, so neither can.
+  experimental: { globalNotFound: true },
   images: {
     localPatterns: [
       {

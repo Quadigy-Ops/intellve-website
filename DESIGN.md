@@ -266,6 +266,15 @@ On phones, Platform shows what belongs to what: MonitoringHub heads a panel on `
 - Privacy describes what the site really does. Change it in the same commit as any new form field, tracker, embed or service provider.
 - The DPDP Act is named in the "Why Intellve" panel only where that law matters most: VaultHub, IT / Facilities Lead, Banking, Healthcare, Education, and Hospitality & Retail. Home names it twice: on the IT / Facilities Lead card, and in the panel "Your footage stays in your systems", which links to `#your-data`. MonitoringHub answers it in Quick Answers, and `DataFootprint` (`#your-data`, above them) shows what stays in the customer's systems, what MonitoringHub keeps, and the two optional features as switches that start off. Both draw it with `DayTrack` (`src/components/site/day-track.tsx`): one camera's day of footage, and the three moments of it that drop into MonitoringHub. When the product starts or stops keeping something, change that list. Say that MonitoringHub "helps" or "supports", never that it is or makes anyone compliant.
 
+### Page not found
+
+`LostPage` (`src/components/site/lost-page.tsx`) is the 404 page for every address outside `/admin` and `/api`.
+
+- **`NotFoundArt`** spells 404 in the Contact page's terms: the 4s are sites, the zero is the MonitoringHub ring in eight parts. The first 4 is lit and sends a signal that stops short of the ring, three times. Pointing at, or tabbing to, any link in the page joins the line and lights the rest. Phones have a version with the gaps closed.
+- `findPages` (`src/lib/find-pages.ts`) suggests up to three pages from the words in the address, allowing for typing mistakes and the old website's addresses. When a page ships, add it there, with other words people use for it.
+- Never show the address on the page: anyone could put words in it and share the link.
+- It is served by `src/app/global-not-found.tsx`, a static page switched on by `globalNotFound` in `next.config.ts` (experimental in Next.js 16, so check it after an upgrade). A route with a fixed list of pages sets `dynamicParams = false` to use it. A route that has to call `notFound()`, such as a future article, gets the same page through `src/app/(frontend)/not-found.tsx`, and must call it in `generateMetadata` too, or the browser tab keeps the site's name.
+
 ### Links to pages that don't exist yet
 
 Wrap them in `isLive(href)` from `navigation.ts`. They stay hidden until the route joins `liveRoutes`, and then come back everywhere at once. The header, footer and sitemap do this already.

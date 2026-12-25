@@ -27,6 +27,8 @@ type Props = { params: Promise<{ hub: string }> }
 
 const isHub = (slug: string): slug is HubSlug => Object.hasOwn(hubPages, slug)
 
+// Any other address is a 404, straight from `global-not-found.tsx`.
+export const dynamicParams = false
 export const generateStaticParams = () => Object.keys(hubPages).map((hub) => ({ hub }))
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

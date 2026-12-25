@@ -24,6 +24,8 @@ type Props = { params: Promise<{ role: string }> }
 
 const isRole = (slug: string): slug is RoleSlug => Object.hasOwn(rolePages, slug)
 
+// Any other address is a 404, straight from `global-not-found.tsx`.
+export const dynamicParams = false
 export const generateStaticParams = () => Object.keys(rolePages).map((role) => ({ role }))
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
