@@ -73,7 +73,7 @@ Sources for claims: `docs/client-brief/MonitoringHub Brochure 2026.pdf` (officia
 
 Customer testimonials: two videos in the client's YouTube playlist "Customer Testimonials" (Lighthouse Learning in English, RailTel mostly in Hindi), kept in `src/content/testimonials.ts`.
 
-Not on hand: customer logo files, case-study documents, compatibility sheet. Leader and advisor bios and portraits come from the current site's About page (`src/content/about.ts`).
+Not on hand: customer logo files, case-study documents, compatibility sheet. Leader and advisor bios come from the current site's About page (`src/content/about.ts`); their portraits are the client's own photos.
 
 ## Product Principles
 
@@ -125,7 +125,7 @@ WCAG 2.1 AA. Keyboard navigable, visible focus, reduced motion honoured, respons
 - **[VERIFY WITH CLIENT]** The logos of Allied Digital, Capital Softs, eTransit and Mivanta on Partners come from those companies' own websites. The client has not supplied or approved them.
 - **[VERIFY WITH CLIENT]** The "Your Recordings Stay Where They Are." section and the two DPDP answers on MonitoringHub, plus the one on IT / Facilities Lead and the two mentions on Home. The client's legal adviser should read them.
 - **File to supply:** corrected subtitles for the eight partner videos. YouTube's automatic ones write Intellve as "Intel".
-- **[VERIFY WITH CLIENT]** The leaders and advisors on `/about`: titles and years of experience are as published on the current site, and the portraits there date from 2022.
+- **[VERIFY WITH CLIENT]** The leaders and advisors on `/about`: titles and years of experience are as published on the current site. New portraits of eight people arrived in December 2026. Rajeev Chaudhari and Santosh Pillai still have their older, smaller pictures until the client sends new ones.
 - **[VERIFY WITH CLIENT]** Shakti K. Leekha on `/about`, added 25 December 2026: the title "Advisor" is ours, because LinkedIn hides the title from visitors. The biography is from public pages (sources in `src/content/about.ts`), so Shakti should approve it.
 - Whether customers named only in the design mockup (SBI, ICICI Bank, HDFC Bank, NHAI, DRDO, GMR) may be published. MRPL is cleared (23 December 2026).
 - **[VERIFY WITH CLIENT]** Whether the unnamed 15 million-tonne refinery with the 23 km perimeter is MRPL. Until then its figures are not tied to the name.

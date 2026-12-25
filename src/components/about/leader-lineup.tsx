@@ -115,10 +115,10 @@ export function LeaderLineup() {
                     initial={false}
                     animate={{ x: aside(index - active), scale: on ? 1.07 : 1 }}
                     transition={spring}
-                    className="absolute bottom-0 left-1/2 -ml-[calc(var(--figure)*0.431)] block h-full w-[calc(var(--figure)*0.863)] origin-bottom"
+                    className="absolute bottom-0 left-1/2 -ml-[calc(var(--figure)*0.549)] block h-full w-[calc(var(--figure)*1.098)] origin-bottom"
                   >
                     {/* The name is right below, so the picture adds nothing for a screen reader. */}
-                    <ColourIn from="below" lit={on} src={`/about/${slug}.webp`} alt="" width={440} height={510} sizes="(min-width: 64rem) 24vw, 280px" className="h-full" />
+                    <ColourIn from="below" lit={on} src={`/about/${slug}.webp`} alt="" width={560} height={510} sizes="(min-width: 64rem) 30vw, (min-width: 40rem) 352px, 300px" className="h-full" />
                   </motion.span>
                 </motion.span>
                 <span className="relative isolate block w-full flex-1 px-3 pt-4 pb-5 lg:px-4">

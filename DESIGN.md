@@ -229,7 +229,7 @@ One idea runs through it: attention brings colour. A photograph rests in the sit
 - **`LeaderLineup`**: the seven leaders stand shoulder to shoulder behind a ledge. The CEO is chosen on arrival, and pointing changes that only after the pointer has moved 40px along the line. The chosen one steps forward in colour, the others move aside, one soft light follows, and the ledge shows that person's background. It is a tab list like `ExplorerTabs`: point, click or arrow keys. Below `lg` the line scrolls sideways, and whoever stops in the middle is chosen.
 - **`Advisors`**: three cards, each advisor standing behind the ledge of a panel with the head above its top edge. Side by side from `lg`; on tablets one under another, with the name beside the portrait and every other card mirrored.
 - **`SignalBraid`**: three kinds of data run into one line. The kind being pointed at draws itself through to the end.
-- A new portrait is a cut-out of 440 x 510 with a transparent background: the top of the head 12px from the top, the head about 150px tall, the body centred and cropped above the belt. Add the person to `src/content/about.ts`, and the page and the About menu both pick it up.
+- A new portrait is a cut-out with a transparent background, 1020px high: 1120px wide for a leader, 880px for an advisor. Hair to chin is 423px, the eyes sit 284px from the top and 14px left of the centre, and the body runs off the bottom edge. Where the camera cut an arm, the edge stays crisp: never fade it. Add the person to `src/content/about.ts`, and the page and the About menu both pick it up.
 - The team photo is 800px wide, the largest the client has published, so it is never set wider than that.
 
 ### Videos
