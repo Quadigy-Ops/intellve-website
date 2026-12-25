@@ -71,7 +71,9 @@ Sources for claims: `docs/client-brief/MonitoringHub Brochure 2026.pdf` (officia
 
 **No real product screenshots.** MonitoringHub does not want them on the site (client decision, 23 December 2026). Interface-like visuals are creative illustrations and must say so, without implying they resemble the product.
 
-Not on hand: customer logo files, case-study documents, compatibility sheet, testimonials. Leader and advisor bios and portraits come from the current site's About page (`src/content/about.ts`).
+Customer testimonials: two videos in the client's YouTube playlist "Customer Testimonials" (Lighthouse Learning in English, RailTel mostly in Hindi), kept in `src/content/testimonials.ts`.
+
+Not on hand: customer logo files, case-study documents, compatibility sheet. Leader and advisor bios and portraits come from the current site's About page (`src/content/about.ts`).
 
 ## Product Principles
 
@@ -110,6 +112,7 @@ WCAG 2.1 AA. Keyboard navigable, visible focus, reduced motion honoured, respons
 - 2026-12-25: What the site says about the DPDP Act and personal data follows the client's note for customers, "MonitoringHub 4 and your data" (December 2026, https://drive.google.com/file/d/1WOuT5bYOQPsDjuhurqwNj-kkL6gFOm07/view). Its privacy roadmap is planned, not built, so the site claims none of it: encryption at rest, single sign-on and multi-factor login, a log of every view, automatic purge and legal hold, watermarked exports, consent APIs. The Act's main duties apply from "May 2027": sources differ by a day on the date.
 - 2026-12-25: "Hear It From Our Partners." comes third on Partners, straight after "Three Ways to Partner.": visitors find their kind of partner, hear from companies like theirs, then read the steps.
 - 2026-12-25: "See Partner Integrations at Work." on Partners shows Luxriot and Gallagher only. Ajax is out of this section but stays in the brand lists. The two are separate integrations with MonitoringHub, not a joint one: Luxriot's slides never mention Gallagher, and Gallagher's name Luxriot only as an example of a site's video system. The facts and headings follow the client's partner slides, October 2026: Luxriot (https://drive.google.com/file/d/1Q18taAR761h8TMSNeS-tUNNE2v6Dg1ZL/view) and Gallagher (https://drive.google.com/file/d/1v0CInp233m67VTcgAuC0jcZqWGn4pKF7/view). The sample figures in their dashboards are marked illustrative, so none is used.
+- 2026-12-25: Customers' videos are on Home ("Hear It From Our Customers.", after "How MonitoringHub Brings It All Together.") and beside the story they support: Lighthouse Learning on Education and PulseHub. Not on About, which introduces Intellve's own people. They wait for a click, so Home stays fast. RailTel is written up but hidden.
 
 ## Open Decisions
 
@@ -117,6 +120,8 @@ WCAG 2.1 AA. Keyboard navigable, visible focus, reduced motion honoured, respons
 - **File to supply:** compatibility sheet (Integrations). Its button is left off until then.
 - Copy not yet supplied for Why Intellve and Resources.
 - **[VERIFY WITH CLIENT]** The Gallagher video on Partners shows a real MonitoringHub screen and says AI prioritises alarms, while the site shows no product screens and calls IntellveAI "Coming soon".
+- **[VERIFY WITH CLIENT]** RailTel's video, hidden until the client confirms: permission to name RailTel, both speakers' job titles, English subtitles, and how their figures (about 1,300 stations, 30,000 devices) relate to our "75,000-camera railway network". They use Intellve ICCC and had seen a demo of MonitoringHub.
+- **[VERIFY WITH CLIENT]** Arshwinder Singh's quote and Lighthouse Learning's agreement to appear on the website. The quote comes from YouTube's automatic captions, so someone should listen to it at 2:08. He also talks about MonitoringHub 4 as upcoming.
 - **[VERIFY WITH CLIENT]** The logos of Allied Digital, Capital Softs, eTransit and Mivanta on Partners come from those companies' own websites. The client has not supplied or approved them.
 - **[VERIFY WITH CLIENT]** The "Your Recordings Stay Where They Are." section and the two DPDP answers on MonitoringHub, plus the one on IT / Facilities Lead and the two mentions on Home. The client's legal adviser should read them.
 - **File to supply:** corrected subtitles for the eight partner videos. YouTube's automatic ones write Intellve as "Intel".

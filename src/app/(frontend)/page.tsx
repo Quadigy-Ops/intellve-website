@@ -14,15 +14,18 @@ import { ProofBar } from '@/components/home/proof-bar'
 import { ResponseStepper } from '@/components/home/response-stepper'
 import { ResultsExplorer } from '@/components/home/results-explorer'
 import { RoleShowcase } from '@/components/home/role-showcase'
+import { CustomerVoice } from '@/components/site/customer-voice'
 import { ClosingCta, CtaBanner, DemoButton } from '@/components/site/cta'
 import { band, Section, SectionHeading } from '@/components/site/section'
 import { ActionLinkCta, SecondaryCta, TitleLink } from '@/components/ui/intellve-ui'
+import { testimonials } from '@/content/testimonials'
 import { isLive } from '@/lib/navigation'
 import { cn } from '@/lib/utils'
 
 // Copy: docs/client-brief/content/Homepage_Website_Copy_Draft_04.docx, word for word. The roles
 // heading is the client's own later wording, and the two mentions of the DPDP Act (the IT / Facilities Lead card and the panel
 // in "Why Enterprises Choose Intellve.") follow the client's data note, December 2026.
+// Customers' videos have their own section, which is not in the draft.
 export const metadata: Metadata = { alternates: { canonical: '/' } }
 
 const insights = [
@@ -67,6 +70,15 @@ export default function HomePage() {
       <ProofBar />
 
       <ResponseStepper />
+
+      <Section className={cn(band, 'border-t border-line-subtle')}>
+        <SectionHeading title="Hear It From Our Customers." className="mb-10" />
+        <div className={cn('grid gap-4', testimonials.length > 1 && 'lg:grid-cols-2')}>
+          {testimonials.map((voice) => (
+            <CustomerVoice key={voice.slug} voice={voice} wide={testimonials.length === 1} />
+          ))}
+        </div>
+      </Section>
 
       <Section alt className={band}>
         <SectionHeading title="The Hub Series: Start With What You Need." className="mb-10">

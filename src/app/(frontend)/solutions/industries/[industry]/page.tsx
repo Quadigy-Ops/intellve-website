@@ -7,6 +7,7 @@ import { HubGrid } from '@/components/industries/hub-grid'
 import { ResponseMap } from '@/components/industries/response-map'
 import { StoryNote } from '@/components/industries/story-note'
 import { CtaBanner, DemoButton } from '@/components/site/cta'
+import { CustomerVoice } from '@/components/site/customer-voice'
 import { Faqs } from '@/components/site/faqs'
 import { Section, SectionHeading, snugBand } from '@/components/site/section'
 import { Compatibility, Stats, WhyIntellve } from '@/components/site/solution-sections'
@@ -14,6 +15,7 @@ import { RoleOutcomes } from '@/components/site/role-outcomes'
 import { StepLine } from '@/components/site/step-line'
 import { ActionLinkCta, SecondaryCta, TextLink } from '@/components/ui/intellve-ui'
 import { industryPages } from '@/content/industries'
+import { testimonialOn } from '@/content/testimonials'
 import { cn } from '@/lib/utils'
 
 // One template for every industry page. The words live in src/content/industries.
@@ -29,8 +31,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function IndustryPage({ params }: Props) {
-  const page = industryPages[(await params).industry]
+  const { industry } = await params
+  const page = industryPages[industry]
   if (!page) notFound()
+  const voice = testimonialOn(industry)
   const { hero, challenges, how, useCases, estates, story, compatibility, why, faqs, closing } = page
 
   return (
@@ -87,7 +91,7 @@ export default async function IndustryPage({ params }: Props) {
         <HubGrid useCases={useCases.items} start={useCases.start} />
       </Section>
 
-      <Section className={snugBand}>
+      <Section id="story" className={cn(snugBand, 'scroll-mt-16')}>
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
           <div className="lg:py-4">
             <h2 className="text-h2">{story.title}</h2>
@@ -115,6 +119,7 @@ export default async function IndustryPage({ params }: Props) {
           <EstatePanel {...estates} />
         </div>
         {story.stats && <Stats stats={story.stats} />}
+        {voice && <CustomerVoice wide linked={false} voice={voice} className="mt-12" />}
         {story.note && <StoryNote text={story.note} kit={story.kit} />}
       </Section>
 

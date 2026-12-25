@@ -18,6 +18,9 @@ const BUFFERING = 3
 const subscribeNever = () => () => {}
 const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`
 
+/** Pauses the player last started by a click, so two people never talk at once. */
+let hushLast: (() => void) | undefined
+
 /** For a list beside the player. */
 export type VideoPlayerHandle = { playWithSound: () => void; pause: () => void }
 
@@ -31,6 +34,8 @@ type VideoPlayerProps = {
   length?: number
   /** For videos of people talking: called when one is over, so the next can follow, and offers the sound. Without it the video goes round and round. */
   onEnd?: () => void
+  /** For a video of someone talking that stands alone: it loads nothing from YouTube until it is clicked, then plays with sound. When it is over it goes back to the start and waits again. */
+  waits?: boolean
   ref?: React.Ref<VideoPlayerHandle>
 }
 
@@ -44,7 +49,7 @@ type Info = { playerState?: number; currentTime?: number; duration?: number; siz
  * frame exactly and the edges fall outside it. It leaves just before the end, ahead of YouTube's end screen.
  * The player is driven by the messages YouTube's own script sends; the script itself sets tracking cookies.
  */
-export function VideoPlayer({ video, title, poster, sizes, length = 0, onEnd, ref }: VideoPlayerProps) {
+export function VideoPlayer({ video, title, poster, sizes, length = 0, onEnd, waits = false, ref }: VideoPlayerProps) {
   const figure = useRef<HTMLElement>(null)
   const player = useRef<HTMLIFrameElement>(null)
   // The video YouTube last spoke about.
@@ -66,7 +71,9 @@ export function VideoPlayer({ video, title, poster, sizes, length = 0, onEnd, re
   const [choice, setChoice] = useState<'play' | 'pause'>()
   const [sound, setSound] = useState<'on' | 'off'>()
   const muted = sound !== 'on'
-  const wanted = seen && (choice ? choice === 'play' : !reduced)
+  const wanted = seen && (choice ? choice === 'play' : !reduced && !waits)
+  const talks = !!onEnd || waits
+  const loads = near && (!waits || ready || choice === 'play')
   // A video waiting for its next few seconds still counts as playing.
   const playing = state === PLAYING || (state === BUFFERING && wanted)
 
@@ -100,11 +107,16 @@ export function VideoPlayer({ video, title, poster, sizes, length = 0, onEnd, re
     if (duration && (left < 0.75 || (info.playerState === ENDED && left < 3))) {
       if (onEnd) return onEnd()
       tell('seekTo', 0, true)
+      if (waits) {
+        setChoice('pause')
+        setStarted(false)
+        return setTime(0)
+      }
       if (wanted) tell('playVideo')
     }
     if (info.duration) setDuration(info.duration)
     if (info.playerState !== undefined) setState(info.playerState)
-    if (info.playerState === PLAYING) setStarted(true)
+    if (info.playerState === PLAYING && (wanted || !waits)) setStarted(true)
     if (info.currentTime !== undefined) setTime(info.currentTime)
   })
   useEffect(() => {
@@ -115,10 +127,10 @@ export function VideoPlayer({ video, title, poster, sizes, length = 0, onEnd, re
   // The player answers once it has loaded, so keep asking until it does.
   const greet = useEffectEvent(() => post({ event: 'listening' }))
   useEffect(() => {
-    if (!near || ready) return
+    if (!loads || ready) return
     const timer = setInterval(greet, 250)
     return () => clearInterval(timer)
-  }, [near, ready])
+  }, [loads, ready])
 
   const change = useEffectEvent(() => {
     if (heard.current !== video) tell(wanted ? 'loadVideoById' : 'cueVideoById', video)
@@ -154,27 +166,34 @@ export function VideoPlayer({ video, title, poster, sizes, length = 0, onEnd, re
     setSound(to)
     tell(to === 'on' ? 'unMute' : 'mute')
   }
+  const [hush] = useState(() => () => setChoice('pause'))
+  const takeOver = () => {
+    if (hushLast !== hush) hushLast?.()
+    hushLast = hush
+  }
   const playWithSound = () => {
+    takeOver()
     setChoice('play')
     if (sound !== 'off') turnSound('on')
     figure.current?.scrollIntoView({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' })
   }
   const toggle = () => {
-    if (onEnd && !started) return playWithSound()
+    if (talks && !started) return playWithSound()
+    if (!playing) takeOver()
     setChoice(playing ? 'pause' : 'play')
     tell(playing ? 'pauseVideo' : 'playVideo')
   }
   useImperativeHandle(ref, () => ({ playWithSound, pause: () => setChoice('pause') }))
 
   // Nobody has said anything about the sound yet, and there is something to hear.
-  const offersSound = !!onEnd && started && playing && !sound
+  const offersSound = talks && started && playing && !sound
   const PlayIcon = playing ? Pause : Play
   const SoundIcon = muted ? VolumeX : Volume2
 
   return (
     <figure ref={figure} aria-label={title} className="@container flex scroll-mt-24 flex-col bg-card">
-      <div onClick={() => (offersSound ? turnSound('on') : (ready || onEnd) && toggle())} className="group/frame relative aspect-video w-full cursor-pointer overflow-hidden rounded-md bg-background in-[:fullscreen]:m-auto in-[:fullscreen]:w-[min(100%,(100dvh-3.25rem)*16/9)]">
-        {near && (
+      <div onClick={() => (offersSound ? turnSound('on') : (ready || talks) && toggle())} className="group/frame relative aspect-video w-full cursor-pointer overflow-hidden rounded-md bg-background in-[:fullscreen]:m-auto in-[:fullscreen]:w-[min(100%,(100dvh-3.25rem)*16/9)]">
+        {loads && (
           <iframe
             ref={player}
             inert
@@ -187,8 +206,9 @@ export function VideoPlayer({ video, title, poster, sizes, length = 0, onEnd, re
           />
         )}
         <Image key={poster} src={poster} alt="" fill sizes={sizes} className={cn('object-cover transition-opacity duration-300', started && 'opacity-0')} />
-        {onEnd && !started && (
-          <span aria-hidden className="absolute inset-0 m-auto grid size-12 place-items-center rounded-full bg-primary text-primary-foreground transition-colors duration-200 group-hover/frame:bg-primary-hover sm:size-20">
+        {talks && !started && (
+          // A video that waits shows this for as long as it waits, so it keeps clear of the face.
+          <span aria-hidden className={cn('absolute grid size-12 place-items-center rounded-full bg-primary text-primary-foreground transition-colors duration-200 group-hover/frame:bg-primary-hover sm:size-20', waits ? 'bottom-3 left-3 sm:bottom-5 sm:left-5' : 'inset-0 m-auto')}>
             {wanted ? <LoaderCircle className="size-5 animate-spin sm:size-8" /> : <Play className="size-5 translate-x-0.5 fill-current sm:size-8" />}
           </span>
         )}
@@ -201,7 +221,7 @@ export function VideoPlayer({ video, title, poster, sizes, length = 0, onEnd, re
       </div>
       {/* In a frame under 288px the slider has a line of its own, or it would be only its thumb. */}
       <div className="flex flex-wrap items-center gap-1 pt-2">
-        <IconButton bare disabled={!onEnd && !ready} aria-label={playing ? 'Pause video' : 'Play video'} onClick={toggle}>
+        <IconButton bare disabled={!talks && !ready} aria-label={playing ? 'Pause video' : 'Play video'} onClick={toggle}>
           <PlayIcon aria-hidden className="size-5" />
         </IconButton>
         <IconButton bare disabled={!ready} aria-label={muted ? 'Turn sound on' : 'Mute video'} onClick={() => turnSound(muted ? 'on' : 'off')}>

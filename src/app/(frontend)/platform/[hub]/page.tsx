@@ -8,6 +8,7 @@ import { HubIndustries } from '@/components/hubs/hub-industries'
 import { HubSchematic } from '@/components/hubs/hub-schematic'
 import { HubConsole } from '@/components/hubs/sim'
 import { CtaBanner, DemoButton } from '@/components/site/cta'
+import { CustomerVoice } from '@/components/site/customer-voice'
 import { Faqs } from '@/components/site/faqs'
 import { PhotoFacts } from '@/components/site/photo-facts'
 import { Section, SectionHeading, snugBand } from '@/components/site/section'
@@ -17,6 +18,7 @@ import { StepLine } from '@/components/site/step-line'
 import { ActionLinkCta, SecondaryCta, TextLink } from '@/components/ui/intellve-ui'
 import { hubPages, type HubPage, type HubSlug } from '@/content/hubs'
 import { industryPages } from '@/content/industries'
+import { testimonialOn } from '@/content/testimonials'
 import { industryList } from '@/lib/industries'
 import { cn } from '@/lib/utils'
 
@@ -49,6 +51,7 @@ export default async function HubDetailPage({ params }: Props) {
   const { hub } = await params
   if (!isHub(hub)) notFound()
   const page = hubPages[hub]
+  const voice = testimonialOn(hub)
   // Every other Hub sets its drawing on the left, so neighbours in the menu don't mirror each other.
   const flipped = Object.keys(hubPages).indexOf(hub) % 2 === 1
   const { name, hero, challenges, compare, capabilities, how, companions, story, compatibility, why, faqs, closing } = page
@@ -130,6 +133,7 @@ export default async function HubDetailPage({ params }: Props) {
       <Section alt className={snugBand}>
         {/* Where there is no published result yet, four places the Hub helps. */}
         {story.situations ? <PhotoFacts title={story.title} items={story.situations} photo={story.photo} /> : <Story {...story} />}
+        {voice && <CustomerVoice wide voice={voice} className="mt-12" />}
       </Section>
 
       <Section className={snugBand}>

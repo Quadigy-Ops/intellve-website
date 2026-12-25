@@ -162,8 +162,9 @@ const sections: LegalSection[] = [
         </p>
         <p>
           Our <TextLink href="/platform/monitoringhub">MonitoringHub page</TextLink> plays a film from YouTube, and our{' '}
-          <TextLink href="/partners">Partners page</TextLink> plays videos of our partners. Both use YouTube’s privacy-enhanced mode and load as you scroll to them. When a video loads,
-          YouTube, which is part of Google, receives your IP address and browser details and may store information in your browser.{' '}
+          <TextLink href="/partners">Partners page</TextLink> plays videos of our partners. Both load as you scroll to them. Videos of our customers, on the home
+          page and some other pages, load only when you press play. All of them use YouTube’s privacy-enhanced mode. When a video loads, YouTube, which is part of Google,
+          receives your IP address and browser details and may store information in your browser.{' '}
           <TextLink href="https://policies.google.com/privacy">Google’s Privacy Policy</TextLink> explains how it uses them.
         </p>
         <p>Links to other websites, such as Google Maps and LinkedIn, lead to services with their own privacy policies.</p>
@@ -238,7 +239,7 @@ export default function PrivacyPolicyPage() {
   return (
     <LegalPage
       title="Privacy Policy"
-      updated="24 December 2026"
+      updated="25 December 2026"
       intro="This policy explains what personal data we collect through this website, why we collect it, who sees it and what you can ask us to do with it."
       sections={sections}
       contact={contact}
