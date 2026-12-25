@@ -38,6 +38,7 @@ export async function submitEnquiry(kind: EnquiryKind, _previous: EnquiryState, 
 
   const [name, email, company, partnerType] = ['name', 'email', 'company', 'partnerType'].map((key) => text(key))
 
+  const territory = kind === 'partner' ? text('territory', 120) : ''
   const { phone, error: phoneError } = readPhone(form)
   const applying = type === 'Careers'
 
@@ -49,6 +50,7 @@ export async function submitEnquiry(kind: EnquiryKind, _previous: EnquiryState, 
   if (phoneError) errors.phone = phoneError
   else if (applying && !phone) errors.phone = 'Enter your phone number.'
   if (kind === 'partner' && !isOneOf(partnerTypes, partnerType)) errors.partnerType = 'Choose how you want to partner.'
+  if (kind === 'partner' && !territory) errors.territory = 'Enter the territory you want to represent.'
   // Only a job application takes a file. Any other form's is ignored.
   const file = applying ? chosenResume(form) : undefined
   const resume = file && (await readResume(file))
@@ -70,7 +72,7 @@ export async function submitEnquiry(kind: EnquiryKind, _previous: EnquiryState, 
       sites: text('sites', 12),
       hubs: form.getAll('hubs').map(String).slice(0, 12).join(', ').slice(0, 200),
       brands: text('brands', 500),
-      country: text('country'),
+      territory,
       systemType: text('systemType'),
       brand: text('brand'),
       model: text('model'),

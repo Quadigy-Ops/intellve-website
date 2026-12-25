@@ -15,7 +15,7 @@ const hints: Record<string, string> = {
   brand: 'Such as Axis',
   model: 'As on its label',
   devices: 'Such as 40',
-  country: 'Such as India',
+  territory: 'e.g. Mumbai and Pune, Gujarat, or Pan-India',
 }
 
 /** Picking from a short list as chips: one with `radio`, any number with `checkbox`. */

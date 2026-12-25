@@ -20,7 +20,7 @@ const labels = {
   hubs: 'Hubs of interest',
   brands: 'Camera and alarm brands',
   partnerType: 'Partner type',
-  country: 'Country',
+  territory: 'Territory you want to represent',
   systemType: 'System type',
   brand: 'Brand',
   model: 'Model and firmware',

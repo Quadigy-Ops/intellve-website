@@ -68,7 +68,7 @@ const sections: LegalSection[] = [
             <strong>Demo and sales enquiries:</strong> your role, industry, number of sites, camera and alarm brands, and the Hubs you are interested in.
           </li>
           <li>
-            <strong>Partner applications:</strong> the type of partnership and your country.
+            <strong>Partner applications:</strong> the type of partnership and the territory you want to represent.
           </li>
           <li>
             <strong>Integration requests:</strong> the system, brand, model, firmware and number of devices.

@@ -34,7 +34,8 @@ export const Enquiries: CollectionConfig = {
     { name: 'name', type: 'text', required: true },
     { name: 'email', type: 'email', required: true },
     { name: 'company', type: 'text', required: true },
-    ...['phone', 'role', 'industry', 'sites', 'hubs', 'brands', 'partnerType', 'country', 'systemType', 'brand', 'model', 'devices'].map(optional),
+    // Partner applications gave a country until they were asked for a territory. The first ones still have it.
+    ...['phone', 'role', 'industry', 'sites', 'hubs', 'brands', 'partnerType', 'territory', 'country', 'systemType', 'brand', 'model', 'devices'].map(optional),
     { name: 'message', type: 'textarea' },
     emailSent,
     ...submissionDetails,
