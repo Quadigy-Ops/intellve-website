@@ -61,7 +61,8 @@ const sections: LegalSection[] = [
         <h3>Details you give us</h3>
         <ul>
           <li>
-            <strong>Contact details:</strong> your name, email, company and, if you give it, phone number.
+            <strong>Contact details:</strong> your name, email, company and, if you give it, phone number. If you apply for a job, we ask for your phone number but not your
+            company.
           </li>
           <li>
             <strong>Demo and sales enquiries:</strong> your role, industry, number of sites, camera and alarm brands, and the Hubs you are interested in.
