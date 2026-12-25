@@ -63,7 +63,7 @@ export function enquiryEmail(type: string, answers: Answers, record: string, has
       : hasResume
         ? 'Note: The attached resume is stored on the website server for up to 365 days and then automatically deleted. Please save a copy to the HR system if you need it longer.'
         : 'Note: No resume was attached to this application.'
-  const summary = [company && company !== 'Not given' ? company : name, sites && `${sites} ${sites === '1' ? 'site' : 'sites'}`, industry]
+  const summary = [company || name, sites && `${sites} ${sites === '1' ? 'site' : 'sites'}`, industry]
 
   return {
     subject: oneLine(`${type}: ${summary.filter(Boolean).join(', ')}`),

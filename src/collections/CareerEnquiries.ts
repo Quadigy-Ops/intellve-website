@@ -27,7 +27,8 @@ export const CareerEnquiries: CollectionConfig = {
     { name: 'name', type: 'text', required: true },
     { name: 'email', type: 'email', required: true },
     { name: 'phone', type: 'text' },
-    { name: 'company', type: 'text' },
+    // No longer asked for. Kept, unseen, for the first applications, which have it.
+    { name: 'company', type: 'text', hidden: true },
     { name: 'message', type: 'textarea' },
     // The file itself is in a private Blob store (`src/lib/resume.ts`), which deletes it after a year. The rest of the application stays.
     { name: 'resumeFilename', label: 'Resume', type: 'text', admin: { readOnly: true, components: { Field: '/components/admin/resume#Resume' } } },

@@ -38,8 +38,9 @@ export function ContactForm() {
 
   const sent = state.status === 'sent'
   const demo = type === 'Request a demo'
+  const careers = type === 'Careers'
   // Partners and job applicants have no sites to describe.
-  const hasSites = type !== 'Partnership' && type !== 'Careers'
+  const hasSites = type !== 'Partnership' && !careers
   const count = hasSites ? Math.max(0, Math.floor(Number(sites)) || 0) : 0
   const photo = hasSites ? industries.find(({ label }) => label === told.industry)?.image : undefined
   const each = Math.round(count / MOST)
@@ -138,9 +139,18 @@ export function ContactForm() {
           <div className="@container">
             <div className="grid gap-5 @[31rem]:grid-cols-2">
               <Field label="Full name" name="name" autoComplete="name" required error={errors.name} />
-              <Field label="Company" name="company" autoComplete="organization" required={type !== 'Careers'} error={errors.company} />
-              <Field label="Work email" name="email" type="email" autoComplete="email" required error={errors.email} />
-              <PhoneField error={errors.phone} />
+              {/* Applicants write for themselves: no company, their own email, and a number HR can call. */}
+              {!careers && <Field label="Company" name="company" autoComplete="organization" required error={errors.company} />}
+              <Field
+                label={careers ? 'Email' : 'Work email'}
+                name="email"
+                type="email"
+                autoComplete="email"
+                required
+                error={errors.email}
+                {...(careers && { placeholder: 'name@example.com' })}
+              />
+              <PhoneField wide={careers} required={careers} error={errors.phone} />
               {hasSites && <Choice even type="radio" label="Your role" name="role" options={roleOptions} className="@[31rem]:col-span-2" />}
               <AnimatePresence initial={false}>
                 {demo && (
@@ -151,7 +161,7 @@ export function ContactForm() {
               </AnimatePresence>
               <TextArea label="Message" name="message" placeholder={contactRoutes.find((route) => route.type === type)?.hint ?? 'What you’d like to ask or tell us'} className="@[31rem]:col-span-2" />
               <AnimatePresence initial={false}>
-                {type === 'Careers' && (
+                {careers && (
                   <motion.div {...grow} className="-m-1 overflow-hidden p-1 @[31rem]:col-span-2">
                     <ResumeField answer={state} />
                   </motion.div>

@@ -11,7 +11,7 @@ import { cn } from '@/lib/utils'
  * Country code, then up to 10 digits. Together they take one cell of a form's grid. `wide` gives each of them a cell
  * once the `@container` form has two columns.
  */
-export function PhoneField({ error, wide }: { error?: string; wide?: boolean }) {
+export function PhoneField({ error, wide, required }: { error?: string; wide?: boolean; required?: boolean }) {
   const [{ code, digits }, setPhone] = useState({ code: homeCode, digits: '' })
   const country = dialCodes.find((dial) => dial.code === code)?.country
 
@@ -50,12 +50,13 @@ export function PhoneField({ error, wide }: { error?: string; wide?: boolean }) 
       </div>
       <div className="min-w-0">
         <label htmlFor="phone" className="mb-2 block text-sm font-semibold">
-          Phone<span className="font-normal text-subtle-foreground"> (optional)</span>
+          Phone{!required && <span className="font-normal text-subtle-foreground"> (optional)</span>}
         </label>
         <input
           id="phone"
           name="phone"
           type="tel"
+          required={required}
           inputMode="numeric"
           autoComplete="tel-national"
           value={digits}

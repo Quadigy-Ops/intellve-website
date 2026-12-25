@@ -39,16 +39,18 @@ export async function submitEnquiry(kind: EnquiryKind, _previous: EnquiryState, 
   const [name, email, company, partnerType] = ['name', 'email', 'company', 'partnerType'].map((key) => text(key))
 
   const { phone, error: phoneError } = readPhone(form)
+  const applying = type === 'Careers'
 
   const errors: EnquiryState['errors'] = {}
   if (kind === 'contact' && !isOneOf(enquiryTypes, type)) errors.type = 'Choose what you’re contacting us about.'
   if (!name) errors.name = 'Enter your name.'
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.email = 'Enter an email address, such as name@company.com.'
-  if (!company && type !== 'Careers') errors.company = 'Enter your company name.'
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.email = `Enter an email address, such as name@${applying ? 'example' : 'company'}.com.`
+  if (!company && !applying) errors.company = 'Enter your company name.'
   if (phoneError) errors.phone = phoneError
+  else if (applying && !phone) errors.phone = 'Enter your phone number.'
   if (kind === 'partner' && !isOneOf(partnerTypes, partnerType)) errors.partnerType = 'Choose how you want to partner.'
   // Only a job application takes a file. Any other form's is ignored.
-  const file = type === 'Careers' ? chosenResume(form) : undefined
+  const file = applying ? chosenResume(form) : undefined
   const resume = file && (await readResume(file))
   if (file && !resume) errors.resume = resumeError
   if (Object.keys(errors).length) return { status: 'error', message: 'Check the highlighted fields.', errors }
@@ -60,7 +62,7 @@ export async function submitEnquiry(kind: EnquiryKind, _previous: EnquiryState, 
     const answers = {
       name,
       email,
-      company: company || 'Not given',
+      company: applying ? '' : company, // Applicants aren't asked for one.
       partnerType,
       phone,
       role: text('role'),
@@ -75,10 +77,10 @@ export async function submitEnquiry(kind: EnquiryKind, _previous: EnquiryState, 
       devices: text('devices', 12),
       message: text('message', 3000),
     }
-    if (type === 'Careers') {
+    if (applying) {
       const { phone, message } = answers
       if (resume) kept = await storeResume(resume)
-      const { id } = await payload.create({ collection: 'career-enquiries', data: { name, email, company, phone, message, ...kept, ...details } })
+      const { id } = await payload.create({ collection: 'career-enquiries', data: { name, email, phone, message, ...kept, ...details } })
       after(() => notifyTeam(payload, 'career-enquiries', id, type, { ...answers, ...details }, resume))
     } else {
       const { id } = await payload.create({ collection: 'enquiries', data: { type, ...answers, ...details } })
