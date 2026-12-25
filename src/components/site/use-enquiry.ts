@@ -1,14 +1,22 @@
 'use client'
 
-import { startTransition, useActionState, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
-import type { EnquiryKind, EnquiryState } from '@/lib/enquiries'
+import type { EnquiryKind } from '@/lib/enquiries'
 import { submitEnquiry } from '@/lib/submit-enquiry'
 import { useHash } from '@/lib/use-hash'
+import { useSend } from '@/lib/use-send'
+
+// Bound once, here. See `useSend`.
+const submit = {
+  contact: submitEnquiry.bind(null, 'contact'),
+  partner: submitEnquiry.bind(null, 'partner'),
+  integration: submitEnquiry.bind(null, 'integration'),
+}
 
 /** What every enquiry form shares: sending, moving focus to the result, and opening with a type chosen by the link that led here (`anchors`: #fragment to type). */
 export function useEnquiry(kind: EnquiryKind, anchors: Record<string, string> = {}) {
-  const [state, action, pending] = useActionState<EnquiryState, FormData>(submitEnquiry.bind(null, kind), { status: 'idle' })
+  const { state, pending, action, onSubmit } = useSend(submit[kind])
   const formRef = useRef<HTMLFormElement>(null)
   const sentRef = useRef<HTMLParagraphElement>(null)
   const linked = anchors[useHash()]
@@ -21,13 +29,6 @@ export function useEnquiry(kind: EnquiryKind, anchors: Record<string, string> = 
       window.history.replaceState(null, '', window.location.pathname + window.location.search)
       window.dispatchEvent(new HashChangeEvent('hashchange'))
     }
-  }
-
-  // Submitting by hand stops React clearing the fields when there are errors.
-  const onSubmit = (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault()
-    const data = new FormData(event.currentTarget)
-    startTransition(() => action(data))
   }
 
   useEffect(() => {

@@ -1,15 +1,14 @@
 'use client'
 
-import { startTransition, useActionState, useEffect, useRef } from 'react'
+import { useEffect, useRef } from 'react'
 
-import { requestDemo, type DemoState } from '@/app/(frontend)/request-a-demo/actions'
+import { requestDemo } from '@/app/(frontend)/request-a-demo/actions'
 import { Field } from '@/components/site/form-fields'
 import { PrimaryCta, TextLink } from '@/components/ui/intellve-ui'
+import { useSend } from '@/lib/use-send'
 
 export function QuickDemoForm() {
-  const [state, action, pending] = useActionState<DemoState, FormData>(requestDemo, {
-    status: 'idle',
-  })
+  const { state, pending, action, onSubmit } = useSend(requestDemo)
   const formRef = useRef<HTMLFormElement>(null)
   const sentRef = useRef<HTMLParagraphElement>(null)
 
@@ -30,12 +29,7 @@ export function QuickDemoForm() {
     <form
       ref={formRef}
       action={action}
-      // Submitting by hand stops React clearing the fields when there are errors.
-      onSubmit={(event) => {
-        event.preventDefault()
-        const data = new FormData(event.currentTarget)
-        startTransition(() => action(data))
-      }}
+      onSubmit={onSubmit}
       noValidate
       className="@container"
     >

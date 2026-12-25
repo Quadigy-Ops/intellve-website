@@ -1,3 +1,5 @@
+import { siteConfig } from '@/lib/site-config'
+
 // Options come from the Contact, Partners and Integrations copy drafts.
 export const enquiryTypes = ['Request a demo', 'Sales enquiry', 'Partnership', 'Existing customer', 'Careers', 'Other'] as const
 
@@ -14,6 +16,9 @@ export const contactRoutes: readonly { type: (typeof enquiryTypes)[number]; id: 
 export const partnerTypes = ['OEM or technology partner', 'Channel partner or distributor', 'System integrator or consultant'] as const
 
 export const systemTypes = ['Cameras & VMS', 'Intrusion Alarms', 'Access Control', 'Fire Alarms', 'RTUs & Sensors', 'Video Analytics', 'Notifications', 'Other'] as const
+
+/** What every form says when it could not be sent. The phone number stays on one line. */
+export const notSent = `We could not send this. Please email ${siteConfig.email} or call ${siteConfig.phone.replaceAll(' ', '\u00a0')}.`
 
 export type EnquiryKind = 'contact' | 'partner' | 'integration'
 

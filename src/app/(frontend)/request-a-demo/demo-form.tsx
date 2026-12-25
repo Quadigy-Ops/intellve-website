@@ -1,15 +1,16 @@
 'use client'
 
 import Image from 'next/image'
-import { startTransition, useActionState, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 import { Field, Honeypot, Select, TextArea } from '@/components/site/form-fields'
 import { HubPicker } from '@/components/site/hub-picker'
 import { PhoneField } from '@/components/site/phone-field'
 import { PrimaryCta, TextLink } from '@/components/ui/intellve-ui'
 import { industries } from '@/lib/navigation'
+import { useSend } from '@/lib/use-send'
 
-import { requestDemo, type DemoState } from './actions'
+import { requestDemo } from './actions'
 
 export const roleOptions = ['Security Head', 'CFO / COO', 'IT / Facilities', 'Other']
 
@@ -25,9 +26,7 @@ function Emblem() {
 const pair = 'grid gap-5 @lg:grid-cols-2'
 
 export function DemoForm() {
-  const [state, action, pending] = useActionState<DemoState, FormData>(requestDemo, {
-    status: 'idle',
-  })
+  const { state, pending, action, onSubmit } = useSend(requestDemo)
   // Fields changed since the last try. Their errors go away at once, not on the next send.
   const [edited, setEdited] = useState<string[]>([])
   const [email, setEmail] = useState('')
@@ -61,20 +60,17 @@ export function DemoForm() {
     )
   }
 
-  const error = (name: keyof NonNullable<DemoState['errors']>) => (edited.includes(name) ? undefined : state.errors?.[name])
+  const error = (name: keyof NonNullable<typeof state.errors>) => (edited.includes(name) ? undefined : state.errors?.[name])
   const unresolved = !state.errors || error('name') || error('email') || error('company') || error('phone')
 
   return (
     <form
       ref={formRef}
       action={action}
-      // Submitting by hand stops React clearing the fields when there are errors.
       onSubmit={(event) => {
-        event.preventDefault()
-        const data = new FormData(event.currentTarget)
         setEdited([])
-        setEmail(String(data.get('email') ?? '').trim())
-        startTransition(() => action(data))
+        setEmail(String(new FormData(event.currentTarget).get('email') ?? '').trim())
+        onSubmit(event)
       }}
       onChange={({ target }) => {
         const { name } = target as unknown as HTMLInputElement

@@ -4,10 +4,9 @@ import config from '@payload-config'
 import { after } from 'next/server'
 import { getPayload } from 'payload'
 
-import { enquiryTypes, partnerTypes, type EnquiryKind, type EnquiryState } from '@/lib/enquiries'
+import { enquiryTypes, notSent, partnerTypes, type EnquiryKind, type EnquiryState } from '@/lib/enquiries'
 import { notifyTeam } from '@/lib/enquiry-email'
 import { readPhone } from '@/lib/phone'
-import { siteConfig } from '@/lib/site-config'
 
 const sent: Record<EnquiryKind, string> = {
   contact: 'Thank you. We’ve received your message and will get back to you soon.',
@@ -60,10 +59,7 @@ export async function submitEnquiry(kind: EnquiryKind, _previous: EnquiryState, 
     after(() => notifyTeam(payload, 'enquiries', id, type, answers))
   } catch (error) {
     console.error('Enquiry could not be saved', error)
-    return {
-      status: 'error',
-      message: `We could not send this. Please email ${siteConfig.email} or call ${siteConfig.phone}.`,
-    }
+    return { status: 'error', message: notSent }
   }
 
   return {

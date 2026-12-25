@@ -4,17 +4,11 @@ import config from '@payload-config'
 import { after } from 'next/server'
 import { getPayload } from 'payload'
 
+import { notSent, type EnquiryState } from '@/lib/enquiries'
 import { notifyTeam } from '@/lib/enquiry-email'
 import { readPhone } from '@/lib/phone'
-import { siteConfig } from '@/lib/site-config'
 
-export type DemoState = {
-  status: 'idle' | 'sent' | 'error'
-  message?: string
-  errors?: Partial<Record<'name' | 'email' | 'company' | 'phone', string>>
-}
-
-export async function requestDemo(_previous: DemoState, form: FormData): Promise<DemoState> {
+export async function requestDemo(_previous: EnquiryState, form: FormData): Promise<EnquiryState> {
   const text = (key: string, max = 200) => String(form.get(key) ?? '').trim().slice(0, max)
 
   // Honeypot: people never see this field, many bots fill it.
@@ -26,7 +20,7 @@ export async function requestDemo(_previous: DemoState, form: FormData): Promise
   const company = text('company')
   const { phone, error: phoneError } = readPhone(form)
 
-  const errors: DemoState['errors'] = {}
+  const errors: EnquiryState['errors'] = {}
   if (!text('name')) errors.name = 'Enter your name.'
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     errors.email = 'Enter an email address, such as name@company.com.'
@@ -65,10 +59,7 @@ export async function requestDemo(_previous: DemoState, form: FormData): Promise
     )
   } catch (error) {
     console.error('Demo request could not be saved', error)
-    return {
-      status: 'error',
-      message: `We could not send your request. Please email ${siteConfig.email} or call ${siteConfig.phone}.`,
-    }
+    return { status: 'error', message: notSent }
   }
 
   return { status: 'sent' }
