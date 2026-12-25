@@ -17,7 +17,8 @@ Rules:
 - Resources content is always fetched from Payload (Local API: `getPayload({ config })`) in Server Components. No duplicate hard-coded resource content.
 - Payload admin lives in `src/app/(payload)`. Do not put Tailwind/shadcn styles there; `globals.css` is imported only in the `(frontend)` layout.
 - CMS accounts have a role (`src/collections/Users.ts`): administrator, editor, marketing or HR. Every collection sets its access from `src/collections/access.ts`: `canEditContent` for content, and for people's details `canReadEnquiries` or `canReadCareers` to read, `isAdmin` to update and delete.
-- All uploads go through the `media` collection (Vercel Blob in any environment where `BLOB_READ_WRITE_TOKEN` is set).
+- All uploads go through the `media` collection (Vercel Blob in any environment where `BLOB_READ_WRITE_TOKEN` is set), except resumes: those go to a private Blob store (`src/lib/resume.ts`), never to `media`.
+- A page with a form must be listed in `src/instrumentation-client.ts`, or BotID takes its visitors for bots and nothing they send is saved.
 
 ## Layout
 

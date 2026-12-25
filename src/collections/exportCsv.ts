@@ -33,7 +33,7 @@ export const exportCsv = (slug: CollectionSlug): Endpoint => ({
       overrideAccess: false,
       req,
     })
-    const columns = config.fields.filter(fieldAffectsData).filter(({ name }) => !['id', 'createdAt', 'updatedAt'].includes(name))
+    const columns = config.fields.filter(fieldAffectsData).filter(({ name, hidden }) => !hidden && !['id', 'createdAt', 'updatedAt'].includes(name))
     const rows = [
       ['Received (IST)', ...columns.map(({ name, label }) => (typeof label === 'string' ? label : name))],
       ...docs.map((doc) => [received.format(new Date((doc as { createdAt: string }).createdAt)), ...columns.map(({ name }) => (doc as unknown as Record<string, unknown>)[name])]),

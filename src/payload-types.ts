@@ -193,6 +193,10 @@ export interface DemoRequest {
    * If unticked, nobody was emailed about this one. Contact the visitor from here.
    */
   emailSent?: boolean | null;
+  submittedAtIst?: string | null;
+  locationLabel?: string | null;
+  cameFrom?: string | null;
+  formPage?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -223,6 +227,10 @@ export interface Enquiry {
    * If unticked, nobody was emailed about this one. Contact the visitor from here.
    */
   emailSent?: boolean | null;
+  submittedAtIst?: string | null;
+  locationLabel?: string | null;
+  cameFrom?: string | null;
+  formPage?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -237,10 +245,17 @@ export interface CareerEnquiry {
   phone?: string | null;
   company?: string | null;
   message?: string | null;
+  resumeFilename?: string | null;
+  resumeExpiresAt?: string | null;
+  resumePathname?: string | null;
   /**
    * If unticked, nobody was emailed about this one. Contact the visitor from here.
    */
   emailSent?: boolean | null;
+  submittedAtIst?: string | null;
+  locationLabel?: string | null;
+  cameFrom?: string | null;
+  formPage?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -389,6 +404,10 @@ export interface DemoRequestsSelect<T extends boolean = true> {
   brands?: T;
   message?: T;
   emailSent?: T;
+  submittedAtIst?: T;
+  locationLabel?: T;
+  cameFrom?: T;
+  formPage?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -415,6 +434,10 @@ export interface EnquiriesSelect<T extends boolean = true> {
   devices?: T;
   message?: T;
   emailSent?: T;
+  submittedAtIst?: T;
+  locationLabel?: T;
+  cameFrom?: T;
+  formPage?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -428,7 +451,14 @@ export interface CareerEnquiriesSelect<T extends boolean = true> {
   phone?: T;
   company?: T;
   message?: T;
+  resumeFilename?: T;
+  resumeExpiresAt?: T;
+  resumePathname?: T;
   emailSent?: T;
+  submittedAtIst?: T;
+  locationLabel?: T;
+  cameFrom?: T;
+  formPage?: T;
   updatedAt?: T;
   createdAt?: T;
 }

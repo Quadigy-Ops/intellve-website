@@ -5,6 +5,7 @@ import React from 'react'
 import { SiteFooter } from '@/components/site/footer'
 import { SiteHeader } from '@/components/site/header'
 import { MotionProvider } from '@/components/site/motion-provider'
+import { TagManager } from '@/components/site/tag-manager'
 import { PrimaryCta } from '@/components/ui/intellve-ui'
 import { siteConfig } from '@/lib/site-config'
 
@@ -22,6 +23,15 @@ export const metadata: Metadata = {
   title: { default: 'Intellve Solutions', template: '%s | Intellve' },
   description:
     'Intellve builds Unified Operational Intelligence. MonitoringHub brings cameras, alarms, access control and sensors from any brand and every site into one place.',
+  openGraph: {
+    type: 'website',
+    siteName: 'Intellve',
+    url: 'https://intellve.com/',
+    images: { url: 'https://intellve.com/monitoringhub/film-poster.jpg', width: 1280, height: 720, alt: 'MonitoringHub 4 by Intellve' },
+  },
+  twitter: { card: 'summary_large_image' },
+  // Search Console: one code for each of the client's two properties.
+  verification: { google: ['JPaMslQkAM32Jg-_BTb9rN64i3CSFT8m2fYSSTdPzug', 'CCLiA0vbfCBj89TQojeRZPvRDZTAYHR09uEjL0fqU-s'] },
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -40,6 +50,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <main id="main">{children}</main>
           <SiteFooter />
         </MotionProvider>
+        <TagManager />
       </body>
     </html>
   )

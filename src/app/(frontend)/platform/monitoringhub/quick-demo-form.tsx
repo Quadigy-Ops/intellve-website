@@ -8,7 +8,7 @@ import { PrimaryCta, TextLink } from '@/components/ui/intellve-ui'
 import { useSend } from '@/lib/use-send'
 
 export function QuickDemoForm() {
-  const { state, pending, action, onSubmit } = useSend(requestDemo)
+  const { state, pending, action, onSubmit } = useSend(requestDemo, 'demo_request')
   const formRef = useRef<HTMLFormElement>(null)
   const sentRef = useRef<HTMLParagraphElement>(null)
 

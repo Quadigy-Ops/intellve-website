@@ -20,10 +20,13 @@ export const systemTypes = ['Cameras & VMS', 'Intrusion Alarms', 'Access Control
 /** What every form says when it could not be sent. The phone number stays on one line. */
 export const notSent = `We could not send this. Please email ${siteConfig.email} or call ${siteConfig.phone.replaceAll(' ', '\u00a0')}.`
 
+/** Said in place of the page a visitor came from when there wasn't one. */
+export const directVisit = 'Direct visit to this page'
+
 export type EnquiryKind = 'contact' | 'partner' | 'integration'
 
 export type EnquiryState = {
   status: 'idle' | 'sent' | 'error'
   message?: string
-  errors?: Partial<Record<'type' | 'name' | 'email' | 'company' | 'phone' | 'partnerType', string>>
+  errors?: Partial<Record<'type' | 'name' | 'email' | 'company' | 'phone' | 'partnerType' | 'resume', string>>
 }

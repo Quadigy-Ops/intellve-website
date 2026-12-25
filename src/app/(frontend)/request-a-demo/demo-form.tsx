@@ -26,7 +26,7 @@ function Emblem() {
 const pair = 'grid gap-5 @lg:grid-cols-2'
 
 export function DemoForm() {
-  const { state, pending, action, onSubmit } = useSend(requestDemo)
+  const { state, pending, action, onSubmit } = useSend(requestDemo, 'demo_request')
   // Fields changed since the last try. Their errors go away at once, not on the next send.
   const [edited, setEdited] = useState<string[]>([])
   const [email, setEmail] = useState('')

@@ -3,6 +3,7 @@ import type { CollectionConfig, Field } from 'payload'
 import { canReadEnquiries, isAdmin } from './access'
 import { emailSent } from './emailSent'
 import { exportButton, exportCsv } from './exportCsv'
+import { submissionDetails } from './submissionDetails'
 
 // Admin shows an optional field only when the visitor filled it in.
 const optional = (name: string): Field => ({
@@ -36,5 +37,6 @@ export const Enquiries: CollectionConfig = {
     ...['phone', 'role', 'industry', 'sites', 'hubs', 'brands', 'partnerType', 'country', 'systemType', 'brand', 'model', 'devices'].map(optional),
     { name: 'message', type: 'textarea' },
     emailSent,
+    ...submissionDetails,
   ],
 }

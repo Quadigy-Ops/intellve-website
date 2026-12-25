@@ -8,7 +8,8 @@ const dirname = path.dirname(__filename)
 
 const nextConfig: NextConfig = {
   // Serves `src/app/global-not-found.tsx` for unknown addresses. The site and /cms have separate root layouts, so neither can.
-  experimental: { globalNotFound: true },
+  // A form may carry a 5 MB resume. Vercel's own limit is lower unless it is raised: see .env.example.
+  experimental: { globalNotFound: true, serverActions: { bodySizeLimit: '6mb' } },
   images: {
     localPatterns: [
       {
@@ -37,10 +38,25 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async headers() {
+    return [
+      {
+        source: '/:path*',
+        headers: [
+          { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains; preload' },
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+        ],
+      },
+    ]
+  },
   async redirects() {
     return [
       { source: '/monitoringhub', destination: '/platform/monitoringhub', statusCode: 301 },
       { source: '/about-intellve', destination: '/about', statusCode: 301 },
+      { source: '/contact-us', destination: '/contact', statusCode: 301 },
+      { source: '/become-a-partner', destination: '/partners', statusCode: 301 },
       // Platform is a menu, not a page.
       { source: '/platform', destination: '/platform/monitoringhub', permanent: false },
     ]

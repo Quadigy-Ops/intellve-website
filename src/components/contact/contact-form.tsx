@@ -6,6 +6,7 @@ import { useState } from 'react'
 
 import { roleOptions } from '@/app/(frontend)/request-a-demo/demo-form'
 import { NextSteps } from '@/components/contact/next-steps'
+import { ResumeField } from '@/components/contact/resume-field'
 import { RouteChoice } from '@/components/contact/route-choice'
 import { MOST, SiteField } from '@/components/contact/site-field'
 import { SiteCount } from '@/components/contact/site-count'
@@ -149,6 +150,13 @@ export function ContactForm() {
                 )}
               </AnimatePresence>
               <TextArea label="Message" name="message" placeholder={contactRoutes.find((route) => route.type === type)?.hint ?? 'What you’d like to ask or tell us'} className="@[31rem]:col-span-2" />
+              <AnimatePresence initial={false}>
+                {type === 'Careers' && (
+                  <motion.div {...grow} className="-m-1 overflow-hidden p-1 @[31rem]:col-span-2">
+                    <ResumeField answer={state} />
+                  </motion.div>
+                )}
+              </AnimatePresence>
               <Honeypot />
               <SendRow error={state.status === 'error' ? state.message : undefined} pending={pending} className="@[31rem]:col-span-2">
                 Send My Request

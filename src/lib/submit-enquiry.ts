@@ -4,9 +4,13 @@ import config from '@payload-config'
 import { after } from 'next/server'
 import { getPayload } from 'payload'
 
+import { isBot } from '@/lib/bot-check'
 import { enquiryTypes, notSent, partnerTypes, type EnquiryKind, type EnquiryState } from '@/lib/enquiries'
 import { notifyTeam } from '@/lib/enquiry-email'
 import { readPhone } from '@/lib/phone'
+import { deleteResume, readResume, storeResume } from '@/lib/resume'
+import { chosenResume, resumeError } from '@/lib/resume-rules'
+import { submissionDetails } from '@/lib/submission-details'
 
 const sent: Record<EnquiryKind, string> = {
   contact: 'Thank you. We’ve received your message and will get back to you soon.',
@@ -17,11 +21,21 @@ const sent: Record<EnquiryKind, string> = {
 const isOneOf = (options: readonly string[], value: string) => options.includes(value)
 
 export async function submitEnquiry(kind: EnquiryKind, _previous: EnquiryState, form: FormData): Promise<EnquiryState> {
+  const bot = await isBot()
   const text = (key: string, max = 200) => String(form.get(key) ?? '').trim().slice(0, max)
+  const type = kind === 'contact' ? text('type') : kind === 'partner' ? 'Partner application' : 'Integration request'
+  const done: EnquiryState = {
+    status: 'sent',
+    message:
+      type === 'Request a demo'
+        ? 'Thank you. We’ve received your request and will be in touch to arrange your demo.'
+        : sent[kind],
+  }
 
+  // Bots are thanked too, so they don't learn that nothing was saved.
+  if (bot) return done
   if (text('website')) return { status: 'sent', message: sent.contact }
 
-  const type = kind === 'contact' ? text('type') : kind === 'partner' ? 'Partner application' : 'Integration request'
   const [name, email, company, partnerType] = ['name', 'email', 'company', 'partnerType'].map((key) => text(key))
 
   const { phone, error: phoneError } = readPhone(form)
@@ -33,10 +47,16 @@ export async function submitEnquiry(kind: EnquiryKind, _previous: EnquiryState, 
   if (!company && type !== 'Careers') errors.company = 'Enter your company name.'
   if (phoneError) errors.phone = phoneError
   if (kind === 'partner' && !isOneOf(partnerTypes, partnerType)) errors.partnerType = 'Choose how you want to partner.'
+  // Only a job application takes a file. Any other form's is ignored.
+  const file = type === 'Careers' ? chosenResume(form) : undefined
+  const resume = file && (await readResume(file))
+  if (file && !resume) errors.resume = resumeError
   if (Object.keys(errors).length) return { status: 'error', message: 'Check the highlighted fields.', errors }
 
+  let kept: Awaited<ReturnType<typeof storeResume>> | undefined
   try {
     const payload = await getPayload({ config })
+    const details = await submissionDetails(form)
     const answers = {
       name,
       email,
@@ -57,22 +77,19 @@ export async function submitEnquiry(kind: EnquiryKind, _previous: EnquiryState, 
     }
     if (type === 'Careers') {
       const { phone, message } = answers
-      const { id } = await payload.create({ collection: 'career-enquiries', data: { name, email, company, phone, message } })
-      after(() => notifyTeam(payload, 'career-enquiries', id, type, answers))
+      if (resume) kept = await storeResume(resume)
+      const { id } = await payload.create({ collection: 'career-enquiries', data: { name, email, company, phone, message, ...kept, ...details } })
+      after(() => notifyTeam(payload, 'career-enquiries', id, type, { ...answers, ...details }, resume))
     } else {
-      const { id } = await payload.create({ collection: 'enquiries', data: { type, ...answers } })
-      after(() => notifyTeam(payload, 'enquiries', id, type, answers))
+      const { id } = await payload.create({ collection: 'enquiries', data: { type, ...answers, ...details } })
+      after(() => notifyTeam(payload, 'enquiries', id, type, { ...answers, ...details }))
     }
   } catch (error) {
     console.error('Enquiry could not be saved', error)
+    // No file is kept without the application it belongs to.
+    if (kept) await deleteResume(kept.resumePathname).catch((failure) => console.error('Resume could not be deleted', failure))
     return { status: 'error', message: notSent }
   }
 
-  return {
-    status: 'sent',
-    message:
-      type === 'Request a demo'
-        ? 'Thank you. We’ve received your request and will be in touch to arrange your demo.'
-        : sent[kind],
-  }
+  return done
 }
