@@ -16,6 +16,8 @@ const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
 export default buildConfig({
+  // The folder `src/app/(payload)/cms` has to have the same name. `robots.ts` lists it too.
+  routes: { admin: '/cms' },
   admin: {
     user: Users.slug,
     components: {

@@ -2,7 +2,7 @@ import Image from 'next/image'
 
 import styles from './brand.module.css'
 
-// Intellve's logo and icon in /admin, in place of Payload's. `payload.config.ts` names them under `graphics`.
+// Intellve's logo and icon in /cms, in place of Payload's. `payload.config.ts` names them under `graphics`.
 
 /** On the login page: the logo for the admin's light theme and the one for its dark theme. The styles show one of them. */
 export function AdminLogo() {

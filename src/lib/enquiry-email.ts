@@ -61,7 +61,7 @@ export function enquiryEmail(type: string, answers: Answers, record: string) {
  * logged, its "Email sent" box in the admin stays unticked, and the visitor is still thanked.
  */
 export async function notifyTeam(payload: Payload, collection: 'enquiries' | 'demo-requests', id: number | string, type: string, answers: Answers) {
-  const record = `${siteConfig.url}/admin/collections/${collection}/${id}`
+  const record = `${siteConfig.url}${payload.config.routes.admin}/collections/${collection}/${id}`
   if (!process.env.RESEND_API_KEY) {
     console.warn(`No email sent for ${record}: RESEND_API_KEY is not set`)
     return

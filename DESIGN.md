@@ -275,7 +275,7 @@ Every form sends through `useSend` (`src/lib/use-send.ts`), never `useActionStat
 
 ### Page not found
 
-`LostPage` (`src/components/site/lost-page.tsx`) is the 404 page for every address outside `/admin` and `/api`.
+`LostPage` (`src/components/site/lost-page.tsx`) is the 404 page for every address outside `/cms` and `/api`.
 
 - **`NotFoundArt`** spells 404 in the Contact page's terms: the 4s are sites, the zero is the MonitoringHub ring in eight parts. The first 4 is lit and sends a signal that stops short of the ring, three times. Pointing at, or tabbing to, any link in the page joins the line and lights the rest. Phones have a version with the gaps closed.
 - `findPages` (`src/lib/find-pages.ts`) suggests up to three pages from the words in the address, allowing for typing mistakes and the old website's addresses. When a page ships, add it there, with other words people use for it.

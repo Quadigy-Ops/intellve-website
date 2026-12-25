@@ -10,7 +10,7 @@ The site has two content systems. Never blur the line between them.
 | Area | Built with | Who edits it |
 |---|---|---|
 | **Core pages**: home, platform, industries, roles, about, contact, legal | Hand-coded React/TSX in Next.js (`src/app/(frontend)/...`) | Developers, via git |
-| **Resources hub**: articles, guides, case studies, downloads, media | Payload CMS collections, rendered by Next.js routes under `/resources` | Marketing/content team, via `/admin` |
+| **Resources hub**: articles, guides, case studies, downloads, media | Payload CMS collections, rendered by Next.js routes under `/resources` | Marketing/content team, via `/cms` |
 
 Rules:
 - Core page copy lives in code (components/constants), not in the CMS. Do not create Payload collections for core pages.
@@ -31,7 +31,7 @@ src/payload.config.ts Payload config (Postgres adapter, Blob storage)
 
 ## Commands
 
-- `npm run dev`: dev server (site at `/`, admin at `/admin`)
+- `npm run dev`: dev server (site at `/`, admin at `/cms`)
 - `npm run build` / `npm start`: production build / serve
 - `npm run lint`
 - `npm run generate:types`: regenerate `src/payload-types.ts` after changing collections
