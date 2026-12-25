@@ -18,16 +18,17 @@ const countries = new Intl.DisplayNames('en', { type: 'region' })
 /** Such as "25 Dec 2026, 1:24:05 pm IST". */
 export const inIst = (date: Date) => `${clock.format(date).replace(/\s/g, ' ')} IST`
 
-/** "Mumbai, India", from the headers Vercel adds. The city arrives URL-encoded. */
+/** "Mumbai, India", from the headers Vercel adds, or whichever half it knows. The city arrives URL-encoded. */
 export function locationFrom(city: string | null, country: string | null) {
-  if (!city || !country || !/^[A-Z]{2}$/.test(country)) return unknown
-  let name = city
+  let name = city ?? ''
   try {
-    name = decodeURIComponent(city)
+    name = decodeURIComponent(name)
   } catch {
     // Not encoded after all.
   }
-  return `${name.replace(/[^\p{L}\p{M}\d .,'’()-]/gu, '').trim().slice(0, 80)}, ${countries.of(country)}`
+  name = name.replace(/[^\p{L}\p{M}\d .,'’()-]/gu, '').trim().slice(0, 80)
+  const land = country && /^[A-Z]{2}$/.test(country) ? countries.of(country) : ''
+  return [name, land].filter(Boolean).join(', ') || unknown
 }
 
 /** A path on this site and nothing else: the browser sends it, so it could hold anything. */
