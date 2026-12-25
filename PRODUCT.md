@@ -60,7 +60,7 @@ Sources for claims: `docs/client-brief/MonitoringHub Brochure 2026.pdf` (officia
 - NBFC, 3,500+ branches: alert response 1 hour to 60 seconds; 200,000 daily events to 2,000 actionable; insurance premiums down 40%; savings around ₹100 crore; five security systems to one.
 - Bisleri: 16 plants, 400 cameras. Lighthouse Learning: 20+ campuses, 5,000+ cameras. A 75,000-camera railway network (RDSO-approved platform).
 - Named customers: Kotak, IndianOil, Vedanta, ITC, Bisleri, Dholera Smart City, Manappuram Finance. Keep cleared names away from the anonymised NBFC case study.
-- ICCC experience: Varanasi Smart City (completed August 2020; 13 systems plus data analytics; population 1.2 million), Thane Safe City, Aligarh and Dholera Smart City, Indian Railways (RDSO inspected the platform in July 2023 and approved it; the client holds the documents) and MRPL. Varanasi is the featured project, never the only one.
+- ICCC experience: Varanasi Smart City (completed August 2020; 13 systems plus data analytics; population 1.2 million), Thane Safe City, Aligarh and Dholera Smart City, Indian Railways (RDSO inspected the platform in July 2023 and approved it; the client holds the documents) and a large refinery client (name withheld). Varanasi is the featured project, never the only one.
 - Certifications: ISO 9001:2015, ISO 27001, CMMI ML3, STQC, OWASP, RDSO.
 - Contact details live in one place: `src/lib/site-config.ts`.
 - Downloadable brochure: `public/downloads/`.
@@ -127,5 +127,5 @@ WCAG 2.1 AA. Keyboard navigable, visible focus, reduced motion honoured, respons
 - **File to supply:** corrected subtitles for the eight partner videos. YouTube's automatic ones write Intellve as "Intel".
 - **[VERIFY WITH CLIENT]** The leaders and advisors on `/about`: titles and years of experience are as published on the current site. New portraits of eight people arrived in December 2026. Rajeev Chaudhari and Santosh Pillai still have their older, smaller pictures until the client sends new ones.
 - **[VERIFY WITH CLIENT]** Shakti K. Leekha on `/about`, added 25 December 2026: the title "Advisor" is ours, because LinkedIn hides the title from visitors. The biography is from public pages (sources in `src/content/about.ts`), so Shakti should approve it.
-- Whether customers named only in the design mockup (SBI, ICICI Bank, HDFC Bank, NHAI, DRDO, GMR) may be published. MRPL is cleared (23 December 2026).
-- **[VERIFY WITH CLIENT]** Whether the unnamed 15 million-tonne refinery with the 23 km perimeter is MRPL. Until then its figures are not tied to the name.
+- Whether customers named only in the design mockup (SBI, ICICI Bank, HDFC Bank, NHAI, DRDO, GMR) may be published.
+- The large refinery client (name withheld) stays anonymous. Never write its name, capacity or location, on the site or in this repo, which is public.

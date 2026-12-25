@@ -133,8 +133,8 @@ export default function IcccPage() {
           <Reveal order={2} className="flex flex-col rounded-lg border border-border bg-card p-7 sm:p-10">
             <h3 className="text-h3">Refinery perimeter</h3>
             <p className="mt-3 text-muted-foreground">
-              At a 15 million-tonne refinery in South India, Intellve connected 300+ new and existing cameras with a new
-              perimeter intrusion system, run from two command centres that back each other up.
+              At a large refinery, Intellve connected 300+ new and existing cameras with a new perimeter intrusion system,
+              run from two command centres that back each other up.
             </p>
             <PerimeterArt className="my-8 w-full xl:my-6" />
             <p className="mt-auto">
