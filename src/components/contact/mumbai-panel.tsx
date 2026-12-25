@@ -57,7 +57,7 @@ export function MumbaiPanel() {
           </div>
           <div className="text-sm xl:self-end xl:text-right">
             <MumbaiTime />
-            <p>Gateway of India and the Mumbai Skyline</p>
+            <p className="text-balance">Gateway of India and the Taj Mahal Palace, Mumbai</p>
           </div>
         </div>
       </div>
