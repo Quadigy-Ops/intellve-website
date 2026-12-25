@@ -20,8 +20,7 @@ import { SeoJsonLd } from '@/seo/SeoJsonLd'
 
 // Copy: docs/client-brief/content/Intellve_ICCC_Website_Copy_Draft.docx. The refinery comes from
 // Oil_Gas_Website_Copy_Draft_v2.docx, and the certification section restates the government-networks FAQ.
-// The project facts follow the client's ICCC note of 23 December 2026. No source says the refinery with the 23 km perimeter is MRPL, so
-// its figures stay unnamed.
+// The project facts follow the client's ICCC note of 23 December 2026. The refinery stays unnamed.
 export const metadata = pageMetadata('/platform/intellve-iccc')
 
 const delivered: { area: string; names: string[]; text?: string }[] = [
@@ -31,7 +30,6 @@ const delivered: { area: string; names: string[]; text?: string }[] = [
     names: ['RDSO-approved for Indian Railways'],
     text: 'The Research Designs and Standards Organisation (RDSO) inspected the Intellve ICCC platform in July 2023 against Indian Railways’ command-centre requirements: digital maps (GIS), video management, procedure-based event handling and STQC security.',
   },
-  { area: 'Critical infrastructure', names: ['Mangalore Refinery and Petrochemicals Limited (MRPL)'] },
 ]
 
 const lessons = [
@@ -145,7 +143,7 @@ export default function IcccPage() {
             </p>
           </Reveal>
         </div>
-        <dl className="mt-4 grid rounded-lg border border-border bg-card lg:grid-cols-[1fr_1.35fr_1fr]">
+        <dl className="mt-4 grid rounded-lg border border-border bg-card lg:grid-cols-[1fr_1.35fr]">
           {delivered.map(({ area, names, text }) => (
             <div key={area} className="border-border p-7 not-first:border-t sm:px-10 sm:py-8 lg:not-first:border-t-0 lg:not-first:border-l">
               <dt className="text-sm text-muted-foreground">{area}</dt>

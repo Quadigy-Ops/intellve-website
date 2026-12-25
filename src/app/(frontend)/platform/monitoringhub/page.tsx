@@ -475,7 +475,8 @@ export default function MonitoringHubPage() {
         </p>
         <div className="grid gap-4 lg:grid-cols-[1.35fr_1fr]">
           <Reveal className="rounded-lg bg-brand-tile p-7 text-brand-foreground lg:p-9">
-            <Figure large value={12} prefix="$" suffix="M" label="in cost savings" />
+            {/* On narrow phones "crore" keeps its own line from the first number, so the card doesn't grow while it counts. */}
+            <Figure large value={100} prefix="~₹" suffix=" crore" label="cost saving" className="max-[400px]:max-w-44" />
           </Reveal>
           <Reveal order={1} className={cn(card, 'p-7 lg:p-9')}>
             <Figure large value={40} suffix="%" label="lower insurance premiums" />
