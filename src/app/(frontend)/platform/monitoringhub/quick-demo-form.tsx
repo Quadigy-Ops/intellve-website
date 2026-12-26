@@ -1,14 +1,25 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 
 import { requestDemo } from '@/app/(frontend)/request-a-demo/actions'
-import { Field } from '@/components/site/form-fields'
-import { PrimaryCta, TextLink } from '@/components/ui/intellve-ui'
+import { industryOptions, roleOptions } from '@/app/(frontend)/request-a-demo/demo-form'
+import { Field, Honeypot, Select, TextArea } from '@/components/site/form-fields'
+import { HubDropdown } from '@/components/site/hub-picker'
+import { PhoneField } from '@/components/site/phone-field'
+import { PrimaryCta, SecondaryCta, TextLink } from '@/components/ui/intellve-ui'
 import { useSend } from '@/lib/use-send'
+import { cn } from '@/lib/utils'
 
+/** A whole row until the form has room for a full email address in half of one. */
+const row = '@max-[30rem]:col-span-2'
+
+/** The Request a Demo form, short enough to fit one phone screen with its panel. "Add details" opens the rest of it. */
 export function QuickDemoForm() {
   const { state, pending, action, onSubmit } = useSend(requestDemo, 'demo_request')
+  const [hubs, setHubs] = useState<string[]>([])
+  const [more, setMore] = useState(false)
   const formRef = useRef<HTMLFormElement>(null)
   const sentRef = useRef<HTMLParagraphElement>(null)
 
@@ -16,6 +27,14 @@ export function QuickDemoForm() {
     if (state.status === 'sent') sentRef.current?.focus()
     if (state.errors) formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus()
   }, [state])
+
+  // The button goes away once used, so focus moves to the first field it opened. On phones that is the phone number.
+  const addDetails = () => {
+    const form = formRef.current
+    const first = form?.querySelector<HTMLElement>('#phoneCode')?.offsetParent ? '#role' : '#phoneCode'
+    flushSync(() => setMore(true))
+    form?.querySelector<HTMLElement>(first)?.focus()
+  }
 
   if (state.status === 'sent') {
     return (
@@ -35,16 +54,29 @@ export function QuickDemoForm() {
       noValidate
       className="@container sm:scroll-mt-8"
     >
-      <div className="grid grid-cols-2 gap-x-3 gap-y-2.5 max-sm:[&_input]:min-h-11 max-sm:[&_input]:px-4 max-sm:[&_label]:mb-1.5 sm:gap-4">
-        <Field label="First name" name="name" placeholder="Priya" autoComplete="given-name" required error={state.errors?.name} />
-        <Field label="Last name" name="lastName" placeholder="Sharma" autoComplete="family-name" className="@max-[18rem]:[&_label>span]:sr-only" />
-        <Field label="Work email" name="email" type="email" autoComplete="email" required error={state.errors?.email} className="@max-[26rem]:col-span-2" />
-        <Field label="Organization" name="company" placeholder="Company or site" autoComplete="organization" required error={state.errors?.company} className="@max-[26rem]:col-span-2" />
-
-        <div hidden aria-hidden>
-          <label htmlFor="website">Leave this empty</label>
-          <input id="website" name="website" tabIndex={-1} autoComplete="off" />
+      <div className="grid grid-cols-2 gap-x-3 gap-y-2.5 @max-[18rem]:[&_input]:px-2.5 @max-[18rem]:[&_input]:placeholder:text-sm sm:gap-4">
+        <Field label="Full name" name="name" autoComplete="name" required error={state.errors?.name} />
+        <Field label="Company" name="company" placeholder="Your company" autoComplete="organization" required error={state.errors?.company} />
+        <Field label="Work email" name="email" type="email" autoComplete="email" required error={state.errors?.email} className={row} />
+        <div className={cn(row, !more && 'max-sm:hidden')}>
+          <PhoneField error={state.errors?.phone} />
         </div>
+        <HubDropdown value={hubs} onChange={setHubs} compact={!more} className={cn(more && 'col-span-2')} />
+        {more ? (
+          <>
+            <Select label="Your role" name="role" options={roleOptions} className={row} />
+            <Select label="Industry" name="industry" options={industryOptions} className={row} />
+            <Field label="Number of sites" name="sites" type="number" min={1} inputMode="numeric" className={row} />
+            <Field label="Camera and alarm brands" name="brands" className={row} />
+            <TextArea label="Message" name="message" placeholder="Anything you’d like the demo to cover" className="col-span-2" />
+          </>
+        ) : (
+          <SecondaryCta onClick={addDetails} className="w-full self-end sm:min-h-12">
+            <span className="@max-[20rem]:hidden">Add details</span>
+            <span className="@[20rem]:hidden">Details</span>
+          </SecondaryCta>
+        )}
+        <Honeypot />
 
         <div className="col-span-2 max-sm:mt-1">
           {state.status === 'error' && (

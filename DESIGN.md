@@ -121,7 +121,7 @@ The cyan-to-violet gradient never fills text or a surface behind text. The one g
 ## Components
 
 - **Field:** pill, visible label above, `input` border, cyan focus ring. An empty field shows a short example in `text-3`, dimmer than a real answer; the common ones are in `form-fields.tsx`. The label always says what is wanted, never the example alone. Forms go to two columns by their own width (`@container`, 31rem), not the window's, so a whole email address always fits.
-- **HubPicker** (`hub-picker.tsx`): the eight Hubs as `SelectTiles`, each with a few words on what it does, on Request a Demo and Contact. "Not sure yet" has its own row. It and the Hubs clear each other.
+- **HubPicker** (`hub-picker.tsx`): the eight Hubs as `SelectTiles`, each with a few words on what it does, on Request a Demo and Contact. "Not sure yet" has its own row. It and the Hubs clear each other. `HubDropdown` is the same picker behind a field that looks like a select, for the short form.
 - **PhoneField** (`phone-field.tsx`): country code (India first), then at most 10 digits, in one cell of the grid. Closed, the list shows only the code. `wide` gives each half its own cell, where that evens out the rows. The server checks it again (`src/lib/phone.ts`).
 - **Rows in a form** are two equal cells. Only chips, tiles and message boxes take a whole row; a single-line field never does while there are two columns.
 - **Choice** (`form-fields.tsx`): a short list as 44px chips, radio or checkbox. The chosen chip has a cyan border, a cyan tint and a filled mark. Use it for up to about nine options that shape the form; use a select for longer lists.
@@ -258,6 +258,7 @@ On phones, Platform shows what belongs to what: MonitoringHub heads a panel on `
 - One form in an `edge-gradient` panel, headed by the MonitoringHub mark on a small dark tile. The three required fields come first, then the Hubs, then the visitor's role and sites.
 - Up to tablets the form comes straight after the introduction. On desktop "What Happens Next" stays beside it on the way down.
 - An error goes away as soon as its field is changed.
+- The closing panel on MonitoringHub (`quick-demo-form.tsx`) has the same form, shortened: name, company, work email, phone and `HubDropdown`, then "Add details" opens the role, sites and message. The brochure's QR code lands on it (`#demo-form`), so on an upright phone the closed panel has to fit one screen; there the phone number waits under "Add details" too.
 
 ### Sending a form
 
