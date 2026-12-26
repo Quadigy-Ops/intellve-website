@@ -27,11 +27,13 @@ export function QuickDemoForm() {
 
   return (
     <form
+      // The QR code on the printed MonitoringHub brochure opens #demo-form: don't rename it.
+      id="demo-form"
       ref={formRef}
       action={action}
       onSubmit={onSubmit}
       noValidate
-      className="@container"
+      className="@container sm:scroll-mt-8"
     >
       <div className="grid gap-4 @[26rem]:grid-cols-2">
         <Field label="First name" name="name" placeholder="Priya" autoComplete="given-name" required error={state.errors?.name} />
