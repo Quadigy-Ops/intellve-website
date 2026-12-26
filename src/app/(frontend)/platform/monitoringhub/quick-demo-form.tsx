@@ -33,18 +33,18 @@ export function QuickDemoForm() {
       noValidate
       className="@container"
     >
-      <div className="grid gap-4 @[26rem]:grid-cols-2">
+      <div className="grid grid-cols-2 gap-x-3 gap-y-2.5 max-sm:[&_input]:min-h-11 max-sm:[&_input]:px-4 max-sm:[&_label]:mb-1.5 sm:gap-4">
         <Field label="First name" name="name" placeholder="Priya" autoComplete="given-name" required error={state.errors?.name} />
-        <Field label="Last name" name="lastName" placeholder="Sharma" autoComplete="family-name" />
-        <Field label="Work email" name="email" type="email" autoComplete="email" required error={state.errors?.email} />
-        <Field label="Organization" name="company" placeholder="Company or site" autoComplete="organization" required error={state.errors?.company} />
+        <Field label="Last name" name="lastName" placeholder="Sharma" autoComplete="family-name" className="@max-[18rem]:[&_label>span]:sr-only" />
+        <Field label="Work email" name="email" type="email" autoComplete="email" required error={state.errors?.email} className="@max-[26rem]:col-span-2" />
+        <Field label="Organization" name="company" placeholder="Company or site" autoComplete="organization" required error={state.errors?.company} className="@max-[26rem]:col-span-2" />
 
         <div hidden aria-hidden>
           <label htmlFor="website">Leave this empty</label>
           <input id="website" name="website" tabIndex={-1} autoComplete="off" />
         </div>
 
-        <div className="@[26rem]:col-span-2">
+        <div className="col-span-2 max-sm:mt-1">
           {state.status === 'error' && (
             <p role="alert" className="mb-4 text-critical">
               {state.message}
@@ -53,7 +53,7 @@ export function QuickDemoForm() {
           <PrimaryCta type="submit" disabled={pending}>
             {pending ? 'Sending…' : 'Request a Demo'}
           </PrimaryCta>
-          <p className="mt-4 text-sm text-subtle-foreground">
+          <p className="mt-4 text-sm text-subtle-foreground max-sm:mt-2.5 max-[22rem]:text-xs">
             We use these details to arrange your demo. See our{' '}
             <TextLink href="/privacy-policy">
               Privacy Policy
