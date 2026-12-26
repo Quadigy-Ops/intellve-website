@@ -19,14 +19,13 @@ export async function requestDemo(_previous: EnquiryState, form: FormData): Prom
   // Honeypot: people never see this field, many bots fill it.
   if (text('website')) return { status: 'sent' }
 
-  // The short form on product pages splits the name into two fields.
-  const name = [text('name'), text('lastName')].filter(Boolean).join(' ')
+  const name = text('name')
   const email = text('email')
   const company = text('company')
   const { phone, error: phoneError } = readPhone(form)
 
   const errors: EnquiryState['errors'] = {}
-  if (!text('name')) errors.name = 'Enter your name.'
+  if (!name) errors.name = 'Enter your name.'
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     errors.email = 'Enter an email address, such as name@company.com.'
   }

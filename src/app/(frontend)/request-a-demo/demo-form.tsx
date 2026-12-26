@@ -13,6 +13,7 @@ import { useSend } from '@/lib/use-send'
 import { requestDemo } from './actions'
 
 export const roleOptions = ['Security Head', 'CFO / COO', 'IT / Facilities', 'Other']
+export const industryOptions = [...industries.map((i) => i.label), 'Other']
 
 /** The MonitoringHub emblem on a small dark tile, so the form is plainly about the product. */
 function Emblem() {
@@ -102,7 +103,7 @@ export function DemoForm() {
         <h3 className="mb-4 text-lg font-semibold">Your role and sites</h3>
         <div className={pair}>
           <Select label="Your role" name="role" options={roleOptions} />
-          <Select label="Industry" name="industry" options={[...industries.map((i) => i.label), 'Other']} />
+          <Select label="Industry" name="industry" options={industryOptions} />
           <Field label="Number of sites" name="sites" type="number" min={1} inputMode="numeric" />
           <Field label="Camera and alarm brands" name="brands" />
           <TextArea label="Message" name="message" placeholder="Anything you’d like the demo to cover" className="@lg:col-span-2" />
