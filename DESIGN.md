@@ -269,7 +269,7 @@ Every form sends through `useSend` (`src/lib/use-send.ts`), never `useActionStat
 
 ### Cookies and consent
 
-- `CookieConsent` is a slim bar at the bottom of the screen, a card on phones and tablets, never a wall. The settings open as a card at the bottom left. Reject All and Accept All are the same button, so neither is pushed. It waits while the brochure's QR code panel (`#demo-form`) is on screen, because that panel fills a phone.
+- `CookieConsent` is a slim bar at the bottom of the screen, a card on phones, never a wall. It borrows the footer's slanted plate and carries a bitten cookie built from squares, like the logo's. The settings open as a card at the bottom left. Reject All and Accept All are the same button, so neither is pushed. It waits while the brochure's QR code panel (`#demo-form`) is on screen, because that panel fills a phone.
 - "Cookie settings" in every footer opens it again. How it works, and what must be set in Tag Manager: `docs/consent.md`.
 - `ConsentBox` closes every form that takes personal details. It names one purpose, is never ticked in advance, and the server refuses the form without it.
 
