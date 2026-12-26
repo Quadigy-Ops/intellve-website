@@ -23,10 +23,28 @@ export const notSent = `We could not send this. Please email ${siteConfig.email}
 /** Said in place of the page a visitor came from when there wasn't one. */
 export const directVisit = 'Direct visit to this page'
 
+/** What a form asks consent for. The box beside it and the record in the email use the same words. */
+export const consentPurposes = {
+  demo: 'arrange my demo',
+  reply: 'reply to me',
+  partner: 'assess my application and reply to me',
+  careers: 'assess my job application and reply to me',
+} as const
+export type ConsentPurpose = keyof typeof consentPurposes
+
+export const contactPurpose = (type: string): ConsentPurpose => (type === 'Request a demo' ? 'demo' : type === 'Careers' ? 'careers' : 'reply')
+
+/** Shown on the privacy policy, and kept with each consent, so it is clear which version someone agreed to. */
+export const privacyUpdated = '26 December 2026'
+
+export const consentMissing = 'Tick the box so that we can use your details.'
+export const gaveConsent = (form: FormData) => form.get('consent') === 'yes'
+export const consentRecord = (purpose: ConsentPurpose) => `Agreed that Intellve may use these details to “${consentPurposes[purpose]}” (Privacy Policy of ${privacyUpdated})`
+
 export type EnquiryKind = 'contact' | 'partner' | 'integration'
 
 export type EnquiryState = {
   status: 'idle' | 'sent' | 'error'
   message?: string
-  errors?: Partial<Record<'type' | 'name' | 'email' | 'company' | 'phone' | 'partnerType' | 'territory' | 'resume', string>>
+  errors?: Partial<Record<'type' | 'name' | 'email' | 'company' | 'phone' | 'partnerType' | 'territory' | 'resume' | 'consent', string>>
 }

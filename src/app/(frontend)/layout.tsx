@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { Manrope, Sora } from 'next/font/google'
 import React from 'react'
 
+import { CookieConsent } from '@/components/site/cookie-consent'
 import { SiteFooter } from '@/components/site/footer'
 import { SiteHeader } from '@/components/site/header'
 import { MotionProvider } from '@/components/site/motion-provider'
@@ -46,6 +47,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
         </noscript>
         <MotionProvider>
+          {/* First, so the keyboard reaches it before the page. */}
+          <CookieConsent />
           <SiteHeader />
           <main id="main">{children}</main>
           <SiteFooter />

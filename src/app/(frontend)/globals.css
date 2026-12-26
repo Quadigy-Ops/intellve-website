@@ -421,6 +421,10 @@
     caret-color: var(--primary);
     scrollbar-color: var(--line-strong) var(--background);
   }
+  /* Keeps whatever has the keyboard's focus clear of the cookie question. */
+  html:has([data-cookie-consent]) {
+    scroll-padding-bottom: 15rem;
+  }
   /* One line weight for every Lucide icon, whatever its size. */
   .lucide {
     stroke-width: 1.75;

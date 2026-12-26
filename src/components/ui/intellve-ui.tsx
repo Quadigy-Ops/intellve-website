@@ -84,8 +84,8 @@ export function PrimaryCta({ showArrow = true, className, children, ...props }: 
   )
 }
 
-/** The alternative beside a PrimaryCta. Its icon says what happens: go on, download a file, or show more below. */
-export function SecondaryCta({ className, children, ...props }: CtaProps) {
+/** The alternative beside a PrimaryCta. Its icon says what happens: go on, download a file, or show more below. No icon (`showIcon={false}`) for a plain answer. */
+export function SecondaryCta({ showIcon = true, className, children, ...props }: CtaProps & { showIcon?: boolean }) {
   const [Icon, move] =
     'download' in props ? [MotionDownload, down] : props.href === undefined ? [MotionChevronDown, down] : [MotionChevron, forward]
   return (
@@ -97,7 +97,7 @@ export function SecondaryCta({ className, children, ...props }: CtaProps) {
       )}
     >
       <span>{children}</span>
-      <Icon aria-hidden strokeWidth={1.75} variants={move} className="size-4 text-slate-400 transition-colors duration-200 group-hover/cta:text-primary group-focus-visible/cta:text-primary" />
+      {showIcon && <Icon aria-hidden strokeWidth={1.75} variants={move} className="size-4 text-slate-400 transition-colors duration-200 group-hover/cta:text-primary group-focus-visible/cta:text-primary" />}
     </Pressable>
   )
 }
@@ -257,13 +257,14 @@ export function IconButton({ bare, className, ...props }: { bare?: boolean } & R
   )
 }
 
-/** An option that is on or off, with its name. The whole row is the target. For options in an illustration, not for forms. */
-export function Switch({ on, onChange, children }: { on: boolean; onChange: (on: boolean) => void; children: string }) {
+/** An option that is on or off, with its name. The whole row is the target. For options in an illustration and the cookie settings, not for forms. */
+export function Switch({ on, onChange, describedBy, children }: { on: boolean; onChange: (on: boolean) => void; describedBy?: string; children: string }) {
   return (
     <button
       type="button"
       role="switch"
       aria-checked={on}
+      aria-describedby={describedBy}
       onClick={() => onChange(!on)}
       className="group/switch flex min-h-11 w-full cursor-pointer items-center justify-between gap-4 rounded-sm text-left font-heading leading-snug font-semibold"
     >

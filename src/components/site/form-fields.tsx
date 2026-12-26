@@ -1,5 +1,7 @@
 import { Check, ChevronDown } from 'lucide-react'
 
+import { TextLink } from '@/components/ui/intellve-ui'
+import { consentPurposes, type ConsentPurpose } from '@/lib/enquiries'
 import { cn } from '@/lib/utils'
 
 export const control =
@@ -180,6 +182,41 @@ export function Honeypot() {
     <div hidden aria-hidden>
       <label htmlFor="website">Leave this empty</label>
       <input id="website" name="website" tabIndex={-1} autoComplete="off" />
+    </div>
+  )
+}
+
+/** Consent to use what the form collects, for one purpose. Never ticked in advance. A form whose purpose changes gives it a new `key`, so the tick doesn't carry over. */
+export function ConsentBox({ purpose, error, className }: { purpose: ConsentPurpose; error?: string; className?: string }) {
+  return (
+    <div className={cn('text-sm', className)}>
+      <div className="flex items-start gap-3">
+        <span className="relative mt-0.5 grid shrink-0 place-items-center">
+          <input
+            id="consent"
+            type="checkbox"
+            name="consent"
+            value="yes"
+            required
+            aria-invalid={error ? true : undefined}
+            aria-describedby={error ? 'consent-error' : undefined}
+            className="peer size-5 cursor-pointer appearance-none rounded-[6px] border border-input bg-background checked:border-primary checked:bg-primary aria-invalid:border-destructive"
+          />
+          <Check aria-hidden className="pointer-events-none absolute size-4 text-primary-foreground opacity-0 peer-checked:opacity-100" />
+        </span>
+        <label htmlFor="consent" className="cursor-pointer text-muted-foreground">
+          I agree that Intellve may use these details to {consentPurposes[purpose]}, as its{' '}
+          <TextLink href="/privacy-policy" target="_blank">
+            Privacy Policy<span className="sr-only"> (opens in a new tab)</span>
+          </TextLink>{' '}
+          explains.
+        </label>
+      </div>
+      {error && (
+        <p id="consent-error" className="mt-2 text-critical">
+          {error}
+        </p>
+      )}
     </div>
   )
 }

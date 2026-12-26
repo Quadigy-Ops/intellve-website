@@ -16,7 +16,7 @@ import { HubPicker, hubNames } from '@/components/site/hub-picker'
 import { PhoneField } from '@/components/site/phone-field'
 import { useEnquiry } from '@/components/site/use-enquiry'
 import { SecondaryCta } from '@/components/ui/intellve-ui'
-import { contactRoutes } from '@/lib/enquiries'
+import { contactPurpose, contactRoutes } from '@/lib/enquiries'
 import { leave, swap } from '@/lib/motion-presets'
 import { featuredIndustries, otherIndustries } from '@/lib/navigation'
 
@@ -168,7 +168,7 @@ export function ContactForm() {
                 )}
               </AnimatePresence>
               <Honeypot />
-              <SendRow error={state.status === 'error' ? state.message : undefined} pending={pending} className="@[31rem]:col-span-2">
+              <SendRow purpose={contactPurpose(type)} consentError={errors.consent} error={state.status === 'error' ? state.message : undefined} pending={pending} className="@[31rem]:col-span-2">
                 Send My Request
               </SendRow>
             </div>

@@ -160,7 +160,7 @@ Precision controls, not candy: small corners, a hard 1px light along the top edg
 - `SocialLink`: a profile on LinkedIn, YouTube, Instagram or Facebook, as the network's own mark in a 46px square with 12px corners. In the footer for the company (`social` in `site-config.ts`) and on About for each person.
 - `YouTubeLink`: a video on YouTube, as a 12px line over YouTube's own logo. Beside the partners' videos.
 - `ConsoleButton`: the control inside a playable illustration, flatter than a CTA. `key` is a small labelled button, `tile` a picture or cell, `line` a borderless row. `act` is the one cyan step that sends something. Never outside one.
-- `Switch`: an option that is on or off, with its name; the whole row is the target. Only in an illustration, such as `DataFootprint`, never in a form.
+- `Switch`: an option that is on or off, with its name; the whole row is the target. In an illustration, such as `DataFootprint`, and in the cookie settings, never in a form.
 - Choosing between views: `FilterPills`, `ExplorerTabs` or `GlideList`. Each marks its choice with one highlight that glides (`layoutId` and `spring`). Hover never looks the same as selected.
 - **Carousel** (`src/components/site/carousel.tsx`): the industry cards on Home, and on phones the Hub cards on Home and MonitoringHub (`GlideCarousel` there). `useCarousel` moves on one card every 4 seconds while on screen and goes back to the first after the last. It waits under the mouse or keyboard focus, and stops when a card is touched or an arrow is used. `CarouselControls` has the arrows and the pause button WCAG 2.2.2 asks for. Under reduced motion it never moves by itself.
 - Choosing several at once: `SelectTiles`, tick boxes drawn as the cells of a ruled panel, each with an icon and a live count. Used with the search field on Integrations, where the two narrow the list together. If the ticked systems hold no match but others do, say which. With a `name` it is a form field: framed, one column until the form has room for two. `HubPicker` is built on it.
@@ -234,7 +234,7 @@ One idea runs through it: attention brings colour. A photograph rests in the sit
 
 ### Videos
 
-`VideoPlayer` (`src/components/site/video-player.tsx`) plays every YouTube video on the site. The controls are ours, under the picture, because YouTube's bring "More videos" with them. Never let the pointer or keyboard reach the YouTube player, and don't load YouTube's own script: it sets tracking cookies the privacy policy says the site doesn't use.
+`VideoPlayer` (`src/components/site/video-player.tsx`) plays every YouTube video on the site. The controls are ours, under the picture, because YouTube's bring "More videos" with them. Never let the pointer or keyboard reach the YouTube player, and don't load YouTube's own script: it sets tracking cookies. Until the visitor allows YouTube videos, nothing loads from YouTube before a click, and a line under the controls says so.
 
 - It plays muted while at least half of it is on screen, pauses when it is scrolled away, and picks up again on return unless the visitor paused it. Under reduced motion it waits for Play.
 - **Without `onEnd`** (the MonitoringHub film) it goes round and round.
@@ -266,6 +266,12 @@ Every form sends through `useSend` (`src/lib/use-send.ts`), never `useActionStat
 
 - If it can't be sent, for any reason, the form stays as it was filled in and shows `notSent` from `src/lib/enquiries.ts` above the button.
 - Forms also work without JavaScript. Bind a server action outside the component, never while rendering: that hangs the server when the form is sent without JavaScript.
+
+### Cookies and consent
+
+- `CookieConsent` is a slim bar at the bottom of the screen, a card on phones and tablets, never a wall. The settings open as a card at the bottom left. Reject All and Accept All are the same button, so neither is pushed. It waits while the brochure's QR code panel (`#demo-form`) is on screen, because that panel fills a phone.
+- "Cookie settings" in every footer opens it again. How it works, and what must be set in Tag Manager: `docs/consent.md`.
+- `ConsentBox` closes every form that takes personal details. It names one purpose, is never ticked in advance, and the server refuses the form without it.
 
 ### Legal pages
 

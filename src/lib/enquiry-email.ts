@@ -28,9 +28,10 @@ const labels = {
   message: 'Message',
 }
 
-/** Under their own heading, for every form. Filled in by `submissionDetails`. */
+/** Under their own heading, for every form. Filled in by `submissionDetails`, and `consentRecord` for the consent. */
 const detailLabels = {
   submittedAtIst: 'Submitted',
+  consent: 'Consent',
   locationLabel: 'Location (approximate, from IP)',
   cameFrom: 'Came from',
   formPage: 'Form page',

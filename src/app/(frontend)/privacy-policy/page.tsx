@@ -1,5 +1,7 @@
+import { CookieSettingsLink } from '@/components/site/cookie-consent'
 import { LegalPage, type LegalSection } from '@/components/site/legal-page'
 import { TextLink } from '@/components/ui/intellve-ui'
+import { privacyUpdated } from '@/lib/enquiries'
 import { pageMetadata } from '@/seo/metadata'
 import { SeoJsonLd } from '@/seo/SeoJsonLd'
 
@@ -78,6 +80,7 @@ const sections: LegalSection[] = [
         </ul>
         <h3>Details recorded when you visit</h3>
         <p>Our hosting provider records technical data such as your IP address, browser type, the pages you request and the time.</p>
+        <p>When you send a form, we also record the time, the page it is on, the page you came from and your approximate city and country, worked out from your IP address.</p>
         <h3>What not to send</h3>
         <p>
           Our forms do not ask for sensitive personal data such as passwords, financial or health information, or biometrics. Please do not send these, or footage of
@@ -96,9 +99,10 @@ const sections: LegalSection[] = [
           <li>To support customers and partners, and manage our relationship with them.</li>
           <li>To keep the website secure and block spam.</li>
           <li>To meet our legal obligations and handle disputes.</li>
+          <li>If you allow it, to understand how the website is used and to measure and show our advertising.</li>
         </ul>
         <p>
-          You choose to give us these details, and we use them for the purpose you gave them for. We ask for your consent where the law requires it. If the law where you
+          You choose to give us these details, and we use them for the purpose you gave them for. Each form asks for your consent to that purpose before you send it, and you can withdraw it at any time by emailing us. If the law where you
           live needs another legal basis, such as the EU’s General Data Protection Regulation (GDPR), we rely on our legitimate interest in answering business enquiries
           and running a secure website, on steps you ask us to take before a contract, or on a legal obligation.
         </p>
@@ -125,7 +129,10 @@ const sections: LegalSection[] = [
             <strong>A buyer or successor,</strong> if all or part of our business is sold or reorganised.
           </li>
         </ul>
-        <p>Service providers may use the data only to do their work for us.</p>
+        <p>
+          Service providers may use the data only to do their work for us. The analytics, advertising and video companies named under “Cookies, videos and links” are
+          different: if you allow them, they may also use what they receive under their own policies.
+        </p>
       </>
     ),
   },
@@ -154,16 +161,36 @@ const sections: LegalSection[] = [
     title: 'Cookies, videos and links',
     body: (
       <>
+        <h3>What the site needs</h3>
         <p>
-          This website uses Google Tag Manager to load analytics, advertising and measurement tools: Google Analytics, Google Ads, Meta Pixel, LinkedIn Insight Tag,
-          Microsoft Clarity and Hotjar. These tools may set cookies or use similar identifiers in your browser.
+          We keep your cookie choices in your browser for up to a year. Until you close the tab, we also remember which page led you to a form. Our hosting provider
+          checks that forms are sent by people, not bots. These do not need your consent.
+        </p>
+        <h3>What we ask you about first</h3>
+        <p>None of these load until you allow them. They may set cookies or use similar identifiers, and they receive your IP address and browser details.</p>
+        <ul>
+          <li>
+            <strong>Analytics:</strong> Google Analytics, Microsoft Clarity and Hotjar show us which pages are used, and how. Clarity and Hotjar can record clicks, scrolling
+            and mouse movement.
+          </li>
+          <li>
+            <strong>Advertising:</strong> Google Ads, Meta Pixel and LinkedIn Insight Tag measure our advertising and can show our ads to people who have visited this site.
+          </li>
+          <li>
+            <strong>YouTube videos:</strong> if you allow them, some films load and start as you scroll to them. If you do not, a video loads only when you press play. Either
+            way YouTube, which is part of Google, then receives your IP address and browser details and may set cookies. We use its privacy-enhanced mode.
+          </li>
+        </ul>
+        <p>We load the analytics and advertising tools through Google Tag Manager, which stays off until you allow at least one of them.</p>
+        <h3>Changing your mind</h3>
+        <p>
+          Open <CookieSettingsLink /> here or at the foot of any page. Withdrawing is as easy as agreeing, and the site works the same without these tools. When you withdraw, we stop
+          loading them and delete the cookies they set on this website. Cookies they set on their own websites can be deleted in your browser.
         </p>
         <p>
-          Our <TextLink href="/platform/monitoringhub">MonitoringHub page</TextLink> plays a film from YouTube, and our{' '}
-          <TextLink href="/partners">Partners page</TextLink> plays videos of our partners. Both load as you scroll to them. Videos of our customers, on the home
-          page and some other pages, load only when you press play. All of them use YouTube’s privacy-enhanced mode. When a video loads, YouTube, which is part of Google,
-          receives your IP address and browser details and may store information in your browser.{' '}
-          <TextLink href="https://policies.google.com/privacy">Google’s Privacy Policy</TextLink> explains how it uses them.
+          The providers explain how they use data in their own policies: <TextLink href="https://policies.google.com/privacy">Google</TextLink>,{' '}
+          <TextLink href="https://www.microsoft.com/privacy/privacystatement">Microsoft</TextLink>, <TextLink href="https://www.hotjar.com/legal/policies/privacy/">Hotjar</TextLink>,{' '}
+          <TextLink href="https://www.facebook.com/privacy/policy/">Meta</TextLink> and <TextLink href="https://www.linkedin.com/legal/privacy-policy">LinkedIn</TextLink>.
         </p>
         <p>Links to other websites, such as Google Maps and LinkedIn, lead to services with their own privacy policies.</p>
       </>
@@ -192,7 +219,7 @@ const sections: LegalSection[] = [
           <li>Tell you what personal data we hold about you, how we use it and who we have shared it with.</li>
           <li>Correct, complete or update it.</li>
           <li>Erase it, unless the law requires us to keep it.</li>
-          <li>Stop using it, by withdrawing your consent. This does not affect anything we did before you withdrew it.</li>
+          <li>Stop using it, by withdrawing your consent. For cookies, use <CookieSettingsLink />. This does not affect anything we did before you withdrew it.</li>
           <li>Record someone you nominate to use your rights if you die or cannot act for yourself.</li>
         </ul>
         <p>
@@ -239,7 +266,7 @@ export default function PrivacyPolicyPage() {
       <SeoJsonLd path="/privacy-policy" />
       <LegalPage
         title="Privacy Policy"
-        updated="25 December 2026"
+        updated={privacyUpdated}
         intro="This policy explains what personal data we collect through this website, why we collect it, who sees it and what you can ask us to do with it."
         sections={sections}
         contact={contact}

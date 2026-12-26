@@ -5,7 +5,7 @@ import { after } from 'next/server'
 import { getPayload } from 'payload'
 
 import { isBot } from '@/lib/bot-check'
-import { enquiryTypes, notSent, partnerTypes, type EnquiryKind, type EnquiryState } from '@/lib/enquiries'
+import { consentMissing, consentRecord, contactPurpose, enquiryTypes, gaveConsent, notSent, partnerTypes, type EnquiryKind, type EnquiryState } from '@/lib/enquiries'
 import { notifyTeam } from '@/lib/enquiry-email'
 import { readPhone } from '@/lib/phone'
 import { deleteResume, readResume, storeResume } from '@/lib/resume'
@@ -55,12 +55,14 @@ export async function submitEnquiry(kind: EnquiryKind, _previous: EnquiryState, 
   const file = applying ? chosenResume(form) : undefined
   const resume = file && (await readResume(file))
   if (file && !resume) errors.resume = resumeError
+  if (!gaveConsent(form)) errors.consent = consentMissing
   if (Object.keys(errors).length) return { status: 'error', message: 'Check the highlighted fields.', errors }
 
   let kept: Awaited<ReturnType<typeof storeResume>> | undefined
   try {
     const payload = await getPayload({ config })
     const details = await submissionDetails(form)
+    const consent = consentRecord(kind === 'contact' ? contactPurpose(type) : kind === 'partner' ? 'partner' : 'reply')
     const answers = {
       name,
       email,
@@ -83,10 +85,10 @@ export async function submitEnquiry(kind: EnquiryKind, _previous: EnquiryState, 
       const { phone, message } = answers
       if (resume) kept = await storeResume(resume)
       const { id } = await payload.create({ collection: 'career-enquiries', data: { name, email, phone, message, ...kept, ...details } })
-      after(() => notifyTeam(payload, 'career-enquiries', id, type, { ...answers, ...details }, resume))
+      after(() => notifyTeam(payload, 'career-enquiries', id, type, { ...answers, ...details, consent }, resume))
     } else {
       const { id } = await payload.create({ collection: 'enquiries', data: { type, ...answers, ...details } })
-      after(() => notifyTeam(payload, 'enquiries', id, type, { ...answers, ...details }))
+      after(() => notifyTeam(payload, 'enquiries', id, type, { ...answers, ...details, consent }))
     }
   } catch (error) {
     console.error('Enquiry could not be saved', error)

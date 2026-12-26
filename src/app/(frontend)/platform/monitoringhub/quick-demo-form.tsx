@@ -5,10 +5,10 @@ import { flushSync } from 'react-dom'
 
 import { requestDemo } from '@/app/(frontend)/request-a-demo/actions'
 import { industryOptions, roleOptions } from '@/app/(frontend)/request-a-demo/demo-form'
-import { Field, Honeypot, Select, TextArea } from '@/components/site/form-fields'
+import { ConsentBox, Field, Honeypot, Select, TextArea } from '@/components/site/form-fields'
 import { HubDropdown } from '@/components/site/hub-picker'
 import { PhoneField } from '@/components/site/phone-field'
-import { PrimaryCta, SecondaryCta, TextLink } from '@/components/ui/intellve-ui'
+import { PrimaryCta, SecondaryCta } from '@/components/ui/intellve-ui'
 import { useSend } from '@/lib/use-send'
 import { cn } from '@/lib/utils'
 
@@ -77,6 +77,7 @@ export function QuickDemoForm() {
         <Honeypot />
 
         <div className="col-span-2 max-sm:mt-1">
+          <ConsentBox purpose="demo" error={state.errors?.consent} className="mb-4 max-sm:mb-3 max-[22rem]:text-xs" />
           {state.status === 'error' && (
             <p role="alert" className="mb-4 text-critical">
               {state.message}
@@ -85,13 +86,6 @@ export function QuickDemoForm() {
           <PrimaryCta type="submit" disabled={pending}>
             {pending ? 'Sending…' : 'Request a Demo'}
           </PrimaryCta>
-          <p className="mt-4 text-sm text-subtle-foreground max-sm:mt-2.5 max-[22rem]:text-xs">
-            We use these details to arrange your demo. See our{' '}
-            <TextLink href="/privacy-policy">
-              Privacy Policy
-            </TextLink>
-            .
-          </p>
         </div>
       </div>
     </form>
