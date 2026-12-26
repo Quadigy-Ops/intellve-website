@@ -6,8 +6,8 @@ import { siteConfig } from '@/lib/site-config'
 // Who is told about each form. Used only on the server, so these addresses never reach a visitor's browser.
 const team = [siteConfig.email, '2020imaging2014@gmail.com']
 const careers = ['hr@intellve.com']
-/** The agency's copy, while the forms are being tested. Empty this list once they are signed off. */
-const testing = ['team.socialsalad@gmail.com']
+/** The agency's copy of every form, to check that they keep working. Permanent: remove it only when the client asks, or when the agency stops working with them. */
+const agency = ['team.socialsalad@gmail.com']
 
 const labels = {
   name: 'Name',
@@ -95,7 +95,7 @@ export async function notifyTeam(payload: Payload, collection: 'enquiries' | 'de
     await payload.sendEmail({
       ...enquiryEmail(type, answers, record, Boolean(resume)),
       ...(resume && { attachments: [{ filename: resume.filename, content: resume.content.toString('base64'), encoding: 'base64' }] }),
-      ...(testTo ? { to: testTo } : { to: type === 'Careers' ? careers : team, bcc: testing }),
+      ...(testTo ? { to: testTo } : { to: type === 'Careers' ? careers : team, bcc: agency }),
     })
   } catch (error) {
     console.error(`Email failed for ${record}`, error)
