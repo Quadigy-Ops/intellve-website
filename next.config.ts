@@ -56,6 +56,7 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: '/monitoringhub', destination: '/platform/monitoringhub', statusCode: 301 },
+      { source: '/monitoringhub4', destination: '/platform/monitoringhub', statusCode: 301 },
       { source: '/about-intellve', destination: '/about', statusCode: 301 },
       { source: '/contact-us', destination: '/contact', statusCode: 301 },
       { source: '/become-a-partner', destination: '/partners', statusCode: 301 },

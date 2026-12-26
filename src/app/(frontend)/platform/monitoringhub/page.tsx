@@ -540,17 +540,21 @@ export default function MonitoringHubPage() {
       </Section>
 
       <Section className={band}>
-        <div className="grid items-center gap-10 rounded-xl edge-gradient p-6 sm:p-8 lg:grid-cols-2 lg:gap-16 lg:p-12">
+        <div className="relative grid items-center gap-4 rounded-xl edge-gradient p-4 sm:gap-10 sm:p-8 lg:grid-cols-2 lg:gap-16 lg:p-12">
           <div>
-            <h2 className="text-h2">
+            <h2 className="text-h2 max-sm:text-h3 max-sm:leading-tight max-[22rem]:text-xl">
               Stop juggling multiple systems. <span className="block">Start with one.</span>
             </h2>
-            <p className="mt-5 max-w-[46ch] text-body-lg text-muted-foreground">
+            <p className="mt-5 max-w-[46ch] text-body-lg text-muted-foreground max-sm:mt-2 max-sm:text-sm max-[22rem]:text-xs">
               Not ready for the full platform yet? Start with a single Hub and grow from there.
             </p>
-            <OverviewCta className="mt-8" />
+            {/* Not on phones, where the whole panel has to fit one screen. The hero has the same button. */}
+            <OverviewCta className="mt-8 max-sm:hidden" />
           </div>
-          <div className="border-border bg-background max-sm:contents sm:rounded-lg sm:border sm:p-7">
+          <div className="border-border sm:rounded-lg sm:border sm:bg-background sm:p-7 [@media(max-height:31rem)]:relative">
+            {/* The QR code on the printed MonitoringHub brochure opens #demo-form: don't rename it.
+                Lands on the top of the whole panel, or on the form when a phone is on its side. */}
+            <span id="demo-form" className="absolute top-0 max-sm:-scroll-mt-2" />
             <QuickDemoForm />
           </div>
         </div>
