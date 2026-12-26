@@ -540,7 +540,7 @@ export default function MonitoringHubPage() {
       </Section>
 
       <Section className={band}>
-        <div className="grid items-center gap-10 rounded-xl edge-gradient p-6 sm:p-8 lg:grid-cols-2 lg:gap-16 lg:p-12">
+        <div className="relative grid items-center gap-10 rounded-xl edge-gradient p-6 sm:p-8 lg:grid-cols-2 lg:gap-16 lg:p-12">
           <div>
             <h2 className="text-h2">
               Stop juggling multiple systems. <span className="block">Start with one.</span>
@@ -550,7 +550,10 @@ export default function MonitoringHubPage() {
             </p>
             <OverviewCta className="mt-8" />
           </div>
-          <div className="border-border bg-background max-sm:contents sm:rounded-lg sm:border sm:p-7">
+          <div className="relative border-border sm:rounded-lg sm:border sm:bg-background sm:p-7 md:[@media(min-height:56rem)]:static lg:static">
+            {/* The QR code on the printed MonitoringHub brochure opens #demo-form: don't rename it.
+                Lands on the top of the whole panel where that fits the screen, else on the form. */}
+            <span id="demo-form" className="absolute top-0" />
             <QuickDemoForm />
           </div>
         </div>
