@@ -11,11 +11,11 @@ import { cn } from '@/lib/utils'
 
 const policy = '/privacy-policy#cookies-videos-and-links'
 
-// What each one does for the visitor, in words that need no explaining. The tools behind it are named in the privacy policy.
+// The names people know from other sites, then what each one does for the visitor. The tools behind them are named in the privacy policy.
 const purposes: { id: keyof Consent; name: string; note: string }[] = [
-  { id: 'analytics', name: 'A site that’s easier to use', note: 'We see what people click and where they get stuck, then fix it. You find answers faster.' },
-  { id: 'ads', name: 'Ads that fit your work', note: 'If you see our ads on other sites, they match what you looked at here.' },
-  { id: 'videos', name: 'Videos that play by themselves', note: 'Product films and partner stories start as you scroll, with no extra click.' },
+  { id: 'analytics', name: 'Analytics', note: 'Shows us which pages people use and where they get stuck, so we can make the site easier for you.' },
+  { id: 'ads', name: 'Advertising', note: 'Shows you Intellve ads that fit your work on Google, LinkedIn and Facebook, and tells us which ones help.' },
+  { id: 'videos', name: 'Videos', note: 'Starts product films and partner stories from YouTube as you scroll. Without this, you press play.' },
 ]
 
 /** A bitten cookie in the site's line art. Its chips and crumbs are squares, like the ones that scatter off the logo. */
@@ -99,7 +99,7 @@ export function CookieConsent() {
           onKeyDown={(event) => {
             if (event.key === 'Escape' && open) close()
           }}
-          className="fixed inset-x-3 bottom-3 z-30 max-h-[calc(100dvh-6.5rem)] overflow-y-auto overscroll-contain rounded-lg navy-panel px-4 pt-4 shadow-[0_24px_60px_rgb(0_0_0/0.45)] sm:right-6 sm:bottom-6 sm:left-auto sm:w-[27rem] sm:px-6 sm:pt-6"
+          className="fixed inset-x-3 bottom-3 z-30 max-h-[calc(100dvh-6.5rem)] scroll-pb-36 overflow-y-auto overscroll-contain rounded-lg navy-panel px-4 pt-4 shadow-[0_24px_60px_rgb(0_0_0/0.45)] sm:right-6 sm:bottom-6 sm:left-auto sm:w-[27rem] sm:px-6 sm:pt-6"
         >
           <div className="flex items-center gap-3">
             <span className="grid size-11 shrink-0 place-items-center rounded-[12px] bg-primary">
@@ -111,7 +111,7 @@ export function CookieConsent() {
           </div>
           <p className="mt-3 text-sm text-pretty text-muted-foreground">
             {open
-              ? 'The site works without these. Turn on what’s useful to you, and change it at any time.'
+              ? 'Necessary stays on so the site works. The rest is your choice, and you can change it at any time.'
               : 'They show us where people get stuck, so we can fix it. They also keep our ads relevant and start videos for you. They stay off unless you agree.'}{' '}
             <TextLink href={policy} className="whitespace-nowrap">
               {open ? 'See the tools we use' : 'Privacy Policy'}
@@ -120,6 +120,11 @@ export function CookieConsent() {
 
           {open && (
             <div className="mt-4 divide-y divide-border rounded-md border border-border bg-background px-4">
+              <div className="py-1.5">
+                <Switch on note="Always on. Protects our forms from spam, sends what you submit and remembers your cookie choices.">
+                  Necessary
+                </Switch>
+              </div>
               {purposes.map(({ id, name, note }) => (
                 <div key={id} className="py-1.5">
                   <Switch on={draft[id]} onChange={(on) => setDraft({ ...draft, [id]: on })} note={note}>

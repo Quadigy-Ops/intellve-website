@@ -1,6 +1,6 @@
 'use client'
 
-import { ArrowRight, ChevronDown, ChevronRight, Download } from 'lucide-react'
+import { ArrowRight, Check, ChevronDown, ChevronRight, Download } from 'lucide-react'
 import { motion, type HTMLMotionProps } from 'motion/react'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -271,8 +271,8 @@ export function IconButton({ bare, className, ...props }: { bare?: boolean } & R
   )
 }
 
-/** An option that is on or off, with its name. The whole row is the target. For options in an illustration and the cookie settings, not for forms. */
-export function Switch({ on, onChange, note, children }: { on: boolean; onChange: (on: boolean) => void; /** A line under the name, inside the same target. */ note?: string; children: string }) {
+/** An option that is on or off, with its name. The whole row is the target. Without `onChange` it is locked. For options in an illustration and the cookie settings, not for forms. */
+export function Switch({ on, onChange, note, children }: { on: boolean; onChange?: (on: boolean) => void; /** A line under the name, inside the same target. */ note?: string; children: string }) {
   const id = useId()
   return (
     <button
@@ -281,8 +281,9 @@ export function Switch({ on, onChange, note, children }: { on: boolean; onChange
       aria-checked={on}
       aria-labelledby={id}
       aria-describedby={note && `${id}-note`}
-      onClick={() => onChange(!on)}
-      className={cn('group/switch flex min-h-11 cursor-pointer items-center justify-between gap-4 rounded-sm text-left font-heading leading-snug font-semibold', note ? '-mx-2 w-[calc(100%+1rem)] px-2 py-1.5' : 'w-full')}
+      aria-disabled={!onChange}
+      onClick={() => onChange?.(!on)}
+      className={cn('group/switch flex min-h-11 cursor-pointer aria-disabled:cursor-default items-center justify-between gap-4 rounded-sm text-left font-heading leading-snug font-semibold', note ? '-mx-2 w-[calc(100%+1rem)] px-2 py-1.5' : 'w-full')}
     >
       <span>
         <span id={id}>{children}</span>
@@ -292,8 +293,9 @@ export function Switch({ on, onChange, note, children }: { on: boolean; onChange
           </span>
         )}
       </span>
-      <span aria-hidden className={cn('w-11 shrink-0 rounded-full border p-[3px] transition-colors duration-200', on ? 'border-primary bg-primary' : 'border-input bg-background group-hover/switch:border-primary')}>
-        <motion.span initial={false} animate={{ x: on ? 20 : 0 }} transition={spring} className={cn('block size-4 rounded-full transition-colors duration-200', on ? 'bg-primary-foreground' : 'bg-muted-foreground')} />
+      <span aria-hidden className={cn('relative w-11 shrink-0 rounded-full border p-[3px] transition-colors duration-200', !onChange ? 'border-border bg-border' : on ? 'border-primary bg-primary' : 'border-input bg-background group-hover/switch:border-primary')}>
+        {!onChange && <Check className="absolute top-1/2 left-1.5 size-3 -translate-y-1/2 text-muted-foreground" />}
+        <motion.span initial={false} animate={{ x: on ? 20 : 0 }} transition={spring} className={cn('block size-4 rounded-full transition-colors duration-200', on && onChange ? 'bg-primary-foreground' : 'bg-muted-foreground')} />
       </span>
     </button>
   )

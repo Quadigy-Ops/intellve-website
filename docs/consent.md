@@ -6,6 +6,7 @@ Built for India's Digital Personal Data Protection Act, 2023. This describes the
 
 | Purpose | Tools | Without consent |
 |---|---|---|
+| Necessary (locked on) | The saved cookie choice, the page that led to a form, the bot check on forms | Always runs |
 | Analytics | Google Analytics, Clarity, Hotjar | Not loaded |
 | Advertising | Google Ads, Meta, LinkedIn | Not loaded |
 | YouTube videos | Players that start by themselves | A video loads only when Play is pressed |
