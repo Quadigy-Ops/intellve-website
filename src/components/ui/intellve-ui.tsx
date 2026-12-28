@@ -4,6 +4,7 @@ import { ArrowRight, ChevronDown, ChevronRight, Download } from 'lucide-react'
 import { motion, type HTMLMotionProps } from 'motion/react'
 import Image from 'next/image'
 import Link from 'next/link'
+import { useId } from 'react'
 
 import { buttonVariants } from '@/components/ui/button'
 import { nudge, sheen, spring, tap, tapSpring } from '@/lib/motion-presets'
@@ -102,7 +103,7 @@ export function SecondaryCta({ className, children, ...props }: CtaProps) {
   )
 }
 
-/** The button on a filled-cyan banner or a `light-panel`, and nowhere else: obsidian, so it is the darkest thing on the panel. No arrow for a plain answer. */
+/** The button on a filled-cyan banner or the cookie settings, and nowhere else: obsidian, so it is the darkest thing on the panel. No arrow for a plain answer. */
 export function BannerCta({ showArrow = true, className, children, ...props }: CtaProps & { showArrow?: boolean }) {
   return (
     <Pressable
@@ -258,17 +259,26 @@ export function IconButton({ bare, className, ...props }: { bare?: boolean } & R
 }
 
 /** An option that is on or off, with its name. The whole row is the target. For options in an illustration and the cookie settings, not for forms. */
-export function Switch({ on, onChange, describedBy, children }: { on: boolean; onChange: (on: boolean) => void; describedBy?: string; children: string }) {
+export function Switch({ on, onChange, note, children }: { on: boolean; onChange: (on: boolean) => void; /** A line under the name, inside the same target. */ note?: string; children: string }) {
+  const id = useId()
   return (
     <button
       type="button"
       role="switch"
       aria-checked={on}
-      aria-describedby={describedBy}
+      aria-labelledby={id}
+      aria-describedby={note && `${id}-note`}
       onClick={() => onChange(!on)}
-      className="group/switch flex min-h-11 w-full cursor-pointer items-center justify-between gap-4 rounded-sm text-left font-heading leading-snug font-semibold"
+      className={cn('group/switch flex min-h-11 cursor-pointer items-center justify-between gap-4 rounded-sm text-left font-heading leading-snug font-semibold', note ? '-mx-2 w-[calc(100%+1rem)] px-2 py-1.5' : 'w-full')}
     >
-      {children}
+      <span>
+        <span id={id}>{children}</span>
+        {note && (
+          <span id={`${id}-note`} className="mt-1 block font-sans text-sm leading-normal font-normal text-pretty text-muted-foreground">
+            {note}
+          </span>
+        )}
+      </span>
       <span aria-hidden className={cn('w-11 shrink-0 rounded-full border p-[3px] transition-colors duration-200', on ? 'border-primary bg-primary' : 'border-input bg-background group-hover/switch:border-primary')}>
         <motion.span initial={false} animate={{ x: on ? 20 : 0 }} transition={spring} className={cn('block size-4 rounded-full transition-colors duration-200', on ? 'bg-primary-foreground' : 'bg-muted-foreground')} />
       </span>

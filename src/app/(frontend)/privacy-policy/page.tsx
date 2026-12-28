@@ -170,14 +170,14 @@ const sections: LegalSection[] = [
         <p>None of these load until you allow them. They may set cookies or use similar identifiers, and they receive your IP address and browser details.</p>
         <ul>
           <li>
-            <strong>Analytics:</strong> Google Analytics, Microsoft Clarity and Hotjar show us which pages are used, and how. Clarity and Hotjar can record clicks, scrolling
+            <strong>A site that’s easier to use (analytics):</strong> Google Analytics, Microsoft Clarity and Hotjar show us which pages are used, and how. Clarity and Hotjar can record clicks, scrolling
             and mouse movement.
           </li>
           <li>
-            <strong>Advertising:</strong> Google Ads, Meta Pixel and LinkedIn Insight Tag measure our advertising and can show our ads to people who have visited this site.
+            <strong>Ads that fit your work (advertising):</strong> Google Ads, Meta Pixel and LinkedIn Insight Tag measure our advertising and can show our ads to people who have visited this site.
           </li>
           <li>
-            <strong>YouTube videos:</strong> if you allow them, some films load and start as you scroll to them. If you do not, a video loads only when you press play. Either
+            <strong>Videos that play by themselves (YouTube):</strong> if you allow them, some films load and start as you scroll to them. If you do not, a video loads only when you press play. Either
             way YouTube, which is part of Google, then receives your IP address and browser details and may set cookies. We use its privacy-enhanced mode.
           </li>
         </ul>

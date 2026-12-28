@@ -76,7 +76,7 @@ The mockup is a reference for look, **not for copy**. Its headlines, customer na
 - `popover` `#12183d` the navbar menus only, at 95% with a 24px blur, a `popover-border` `#3a478c` edge, `popover-line` `#2b356e` dividers and `popover-hover` `#182050` rows. The page behind dims to 70% `bg-0`. Client-requested. The only other blur is the homepage stat bar.
 - `line-subtle` band dividers, `line` borders, `line-strong` round-control outlines and resting line art.
 - `text-1` headings and body (15.8:1 on cards), `text-2` supporting copy (8.2:1, `muted-foreground`), `text-3` captions (5.9:1, `subtle-foreground`).
-- **Navy** `#093977` to `#121a52`: brand tiles for hero stats and lead bento cells, and the plate on the cookie bar.
+- **Navy** `#093977` to `#121a52`: brand tiles for hero stats and lead bento cells only.
 
 Status: critical, warning, success. Always paired with a word, never colour alone.
 
@@ -141,7 +141,7 @@ Precision controls, not candy: small corners, a hard 1px light along the top edg
 |---|---|---|---|
 | `PrimaryCta` | The main action, one per section. Form submits. | Vertical cyan `#29b9e6` to `#148eb8`, white 35% top edge, midnight semibold, `ArrowRight` | Diagonal sheen crosses once, arrow moves 3px, cyan lifts slightly |
 | `SecondaryCta` | The alternative beside it. | `#0e1330` at 90%, 1px `#2d366b`, white 6% top edge, medium, `ChevronRight` | Border cyan at 70%, fill `#131a40`, chevron moves 3px |
-| `BannerCta` | The button on the filled-cyan `CtaBanner`, and both answers on the cookie bar (no arrow). Nowhere else. | Obsidian `#070a1f`, white text, white 15% border, white 12% top edge, `ArrowRight` | Sheen, arrow moves 3px, border to white 30% |
+| `BannerCta` | The button on the filled-cyan `CtaBanner`, and both answers in the cookie settings (no arrow). Nowhere else. | Obsidian `#070a1f`, white text, white 15% border, white 12% top edge, `ArrowRight` | Sheen, arrow moves 3px, border to white 30% |
 | `ActionLinkCta` | Every card, list, section and menu link. | White words, 14px medium. No underline, arrow, container or dot. | Words turn cyan while a cyan `ChevronRight` fades in from 6px left, 0.2s ease-out |
 
 - The three buttons press like a key: scale 0.985 and 1px down, on a spring (`tap`).
@@ -269,7 +269,7 @@ Every form sends through `useSend` (`src/lib/use-send.ts`), never `useActionStat
 
 ### Cookies and consent
 
-- `CookieConsent` is a slim bar at the bottom of the screen, a card on phones, never a wall. It is the one light panel on the site (`light-panel`), so it can't be missed on the dark pages: the footer's slanted plate in reverse, obsidian `BannerCta`s and a chocolate-chip cookie in the only warm colour. Don't use either elsewhere. The settings open as a card at the bottom left. Reject All and Accept All are the same button, so neither is pushed. It waits while the brochure's QR code panel (`#demo-form`) is on screen, because that panel fills a phone.
+- `CookieConsent` is a slim bar at the bottom of the screen, a card on phones, never a wall. It stands out by brightness, not by a foreign colour: `navy-panel` is a clear step lighter than any other surface, with a cyan edge, and carries the footer's slanted plate in cyan with a line-art cookie whose chips are the logo's squares. Each choice says what the visitor gets; the tools are named in the privacy policy. The settings open as a card at the bottom left. Reject All and Accept All are always the same button (`PrimaryCta` on the bar, `BannerCta` in the settings), so neither is pushed. It waits while the brochure's QR code panel (`#demo-form`) is on screen, because that panel fills a phone.
 - "Cookie settings" in every footer opens it again. How it works, and what must be set in Tag Manager: `docs/consent.md`.
 - `ConsentBox` closes every form that takes personal details. It names one purpose, is never ticked in advance, and the server refuses the form without it.
 

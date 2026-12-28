@@ -393,19 +393,15 @@
 
 /* Background glows: at most two per viewport, behind content, never stacked
    behind text. Apply to an aria-hidden, pointer-events-none element. */
-/* A light panel over the dark page: every token inside it turns, so the shared components read on white. Text is 5:1 or better. */
-@utility light-panel {
-  --background: #eef1fa;
-  --card: #ffffff;
-  --foreground: #0e1330;
-  --muted-foreground: #475078;
-  --primary: #0b6f92;
-  --primary-hover: #084f69;
-  --border: #d3d8ea;
-  --input: #6b7399;
-  --ring: #0b6f92;
+/* A panel that must be noticed on the dark page: the brand navy, a clear step brighter, with a lit cyan edge. The tokens inside it follow. */
+@utility navy-panel {
+  --background: #0a1c4b;
+  --card: #10296a;
+  --muted-foreground: #c6cef0;
+  --border: #2b4a95;
+  --input: #8ba0dc;
+  border: 1px solid var(--primary);
   background-color: var(--card);
-  color: var(--foreground);
 }
 
 @utility glow-cyan {
