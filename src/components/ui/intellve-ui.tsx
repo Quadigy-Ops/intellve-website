@@ -103,7 +103,20 @@ export function SecondaryCta({ className, children, ...props }: CtaProps) {
   )
 }
 
-/** The button on a filled-cyan banner or the cookie settings, and nowhere else: obsidian, so it is the darkest thing on the panel. No arrow for a plain answer. */
+/** Reject All on the cookie bar, and nowhere else: solid periwinkle, as bright as the cyan Accept All beside it. */
+export function DeclineCta({ className, children, ...props }: CtaProps) {
+  return (
+    <Pressable
+      {...props}
+      className={machined('border-0 bg-linear-to-b from-[#a3b3e8] to-[#8597d4] font-semibold text-primary-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.35)] hover:from-[#b3c1f0] hover:to-[#95a6df]', className)}
+    >
+      <Sheen className="via-white/35" />
+      <span className="relative">{children}</span>
+    </Pressable>
+  )
+}
+
+/** The button on a filled-cyan banner or the cookie banner, and nowhere else: obsidian, so it is the darkest thing on the panel. No arrow for a plain answer. */
 export function BannerCta({ showArrow = true, className, children, ...props }: CtaProps & { showArrow?: boolean }) {
   return (
     <Pressable

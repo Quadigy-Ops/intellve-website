@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 
-import { BannerCta, PrimaryCta, Switch, TextLink } from '@/components/ui/intellve-ui'
+import { BannerCta, DeclineCta, PrimaryCta, Switch, TextLink } from '@/components/ui/intellve-ui'
 import { everything, getConsent, nothing, onOpenCookieSettings, openCookieSettings, saveConsent, useConsent, type Consent } from '@/lib/consent'
 import { leave, swap } from '@/lib/motion-presets'
 import { cn } from '@/lib/utils'
@@ -87,9 +87,6 @@ export function CookieConsent() {
     close()
   }
 
-  // The two answers always look the same, so neither is pushed. In the settings the cyan belongs to Save.
-  const Answer = open ? BannerCta : PrimaryCta
-
   return (
     <AnimatePresence>
       {(open || (consent === null && !waiting)) && (
@@ -127,15 +124,10 @@ export function CookieConsent() {
               </h2>
             </div>
             <p className={cn('mt-2 text-sm text-pretty text-muted-foreground', !open && 'lg:mt-1')}>
-              {open ? 'The site works without these. Turn on what’s useful to you, and change it at any time.' : 'Cookies help us fix what’s confusing, show relevant ads and start videos for you. They stay off unless you agree.'}
-              {open && (
-                <>
-                  {' '}
-                  <TextLink href={policy} className="whitespace-nowrap">
-                    See the tools we use
-                  </TextLink>
-                </>
-              )}
+              {open ? 'The site works without these. Turn on what’s useful to you, and change it at any time.' : 'Cookies help us fix what’s confusing, show relevant ads and start videos for you. They stay off unless you agree.'}{' '}
+              <TextLink href={policy} className="whitespace-nowrap">
+                {open ? 'See the tools we use' : 'Privacy Policy'}
+              </TextLink>
             </p>
           </div>
 
@@ -151,30 +143,32 @@ export function CookieConsent() {
             </div>
           )}
 
-          <div className={cn('grid grid-cols-2 gap-2.5', open ? 'sticky bottom-0 bg-card py-4 sm:pb-6' : 'mt-4 sm:col-start-2 sm:row-span-2 sm:row-start-1 sm:mt-0 sm:w-68')}>
-            <Answer showArrow={false} onClick={() => choose(nothing)}>
-              Reject All
-            </Answer>
-            <Answer showArrow={false} onClick={() => choose(everything)}>
-              Accept All
-            </Answer>
-            {open && (
-              <PrimaryCta showArrow={false} onClick={() => choose(draft)} className="col-span-2">
-                Save My Choices
-              </PrimaryCta>
+          <div className={cn('grid grid-cols-2 gap-2.5', open ? 'sticky bottom-0 bg-card py-4 sm:pb-6' : 'mt-4 sm:mt-0 sm:w-68')}>
+            {/* On the bar the two answers differ in colour but not in weight, so neither is pushed. In the settings they match, and the cyan belongs to Save. */}
+            {open ? (
+              <>
+                <BannerCta showArrow={false} onClick={() => choose(everything)}>
+                  Accept All
+                </BannerCta>
+                <BannerCta showArrow={false} onClick={() => choose(nothing)}>
+                  Reject All
+                </BannerCta>
+                <PrimaryCta showArrow={false} onClick={() => choose(draft)} className="col-span-2">
+                  Save My Choices
+                </PrimaryCta>
+              </>
+            ) : (
+              <>
+                <PrimaryCta showArrow={false} onClick={() => choose(everything)}>
+                  Accept All
+                </PrimaryCta>
+                <DeclineCta onClick={() => choose(nothing)}>Reject All</DeclineCta>
+                <BannerCta showArrow={false} onClick={openCookieSettings} className="col-span-2">
+                  Choose What to Allow
+                </BannerCta>
+              </>
             )}
           </div>
-
-          {!open && (
-            <div className="-mb-2.5 flex gap-x-6 text-sm max-sm:mt-1 max-sm:justify-between sm:-mb-3">
-              <TextLink onClick={openCookieSettings} className="min-h-11">
-                Choose what to allow
-              </TextLink>
-              <TextLink href={policy} className="flex min-h-11 items-center">
-                Privacy Policy
-              </TextLink>
-            </div>
-          )}
         </motion.section>
       )}
     </AnimatePresence>
