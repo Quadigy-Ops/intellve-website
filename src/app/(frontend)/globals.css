@@ -61,6 +61,7 @@
     --color-line-strong: var(--line-strong);
     --color-subtle-foreground: var(--subtle-foreground);
     --color-brand: var(--brand);
+    --color-midnight: #070a1f; /* the page's own colour, where a panel changes `background` */
     --color-brand-deep: var(--brand-deep);
     --color-brand-foreground: var(--brand-foreground);
     --color-primary-hover: var(--primary-hover);
@@ -392,6 +393,21 @@
 
 /* Background glows: at most two per viewport, behind content, never stacked
    behind text. Apply to an aria-hidden, pointer-events-none element. */
+/* A light panel over the dark page: every token inside it turns, so the shared components read on white. Text is 5:1 or better. */
+@utility light-panel {
+  --background: #eef1fa;
+  --card: #ffffff;
+  --foreground: #0e1330;
+  --muted-foreground: #475078;
+  --primary: #0b6f92;
+  --primary-hover: #084f69;
+  --border: #d3d8ea;
+  --input: #6b7399;
+  --ring: #0b6f92;
+  background-color: var(--card);
+  color: var(--foreground);
+}
+
 @utility glow-cyan {
   background-image: radial-gradient(closest-side, rgb(27 169 214 / 0.22), transparent);
 }

@@ -84,8 +84,8 @@ export function PrimaryCta({ showArrow = true, className, children, ...props }: 
   )
 }
 
-/** The alternative beside a PrimaryCta. Its icon says what happens: go on, download a file, or show more below. No icon (`showIcon={false}`) for a plain answer. */
-export function SecondaryCta({ showIcon = true, className, children, ...props }: CtaProps & { showIcon?: boolean }) {
+/** The alternative beside a PrimaryCta. Its icon says what happens: go on, download a file, or show more below. */
+export function SecondaryCta({ className, children, ...props }: CtaProps) {
   const [Icon, move] =
     'download' in props ? [MotionDownload, down] : props.href === undefined ? [MotionChevronDown, down] : [MotionChevron, forward]
   return (
@@ -97,24 +97,24 @@ export function SecondaryCta({ showIcon = true, className, children, ...props }:
       )}
     >
       <span>{children}</span>
-      {showIcon && <Icon aria-hidden strokeWidth={1.75} variants={move} className="size-4 text-slate-400 transition-colors duration-200 group-hover/cta:text-primary group-focus-visible/cta:text-primary" />}
+      <Icon aria-hidden strokeWidth={1.75} variants={move} className="size-4 text-slate-400 transition-colors duration-200 group-hover/cta:text-primary group-focus-visible/cta:text-primary" />
     </Pressable>
   )
 }
 
-/** The button on a filled-cyan banner, and nowhere else: obsidian, so it is the darkest thing on the panel. */
-export function BannerCta({ className, children, ...props }: CtaProps) {
+/** The button on a filled-cyan banner or a `light-panel`, and nowhere else: obsidian, so it is the darkest thing on the panel. No arrow for a plain answer. */
+export function BannerCta({ showArrow = true, className, children, ...props }: CtaProps & { showArrow?: boolean }) {
   return (
     <Pressable
       {...props}
       className={machined(
-        'border-white/15 bg-background bg-clip-border font-semibold text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.12)] hover:border-white/30 focus-visible:border-white/30 focus-visible:outline-background',
+        'border-white/15 bg-midnight bg-clip-border font-semibold text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.12)] hover:border-white/30 focus-visible:border-white/30 focus-visible:outline-midnight',
         className,
       )}
     >
       <Sheen className="via-white/15" />
       <span className="relative">{children}</span>
-      <MotionArrow aria-hidden strokeWidth={1.75} variants={forward} className="relative size-4" />
+      {showArrow && <MotionArrow aria-hidden strokeWidth={1.75} variants={forward} className="relative size-4" />}
     </Pressable>
   )
 }
