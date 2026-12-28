@@ -109,7 +109,8 @@ export function HeroVisual() {
           // The stat bar's line art is server-rendered; it reads the state from the section.
           event.currentTarget.closest('section')?.toggleAttribute('data-paused', !paused)
         }}
-        className="absolute right-4 bottom-2 motion-reduce:hidden lg:right-16 lg:bottom-48 xl:right-20"
+        // While the cookie card is in the corner, the button stands beside it.
+        className="absolute right-4 bottom-2 motion-reduce:hidden lg:right-16 lg:bottom-48 xl:right-20 lg:in-[html:has([data-cookie-consent])]:right-[30rem]!"
       >
         {paused ? <Play aria-hidden className="size-4" /> : <Pause aria-hidden className="size-4" />}
         <span className="sr-only">{paused ? 'Play' : 'Pause'} background animation</span>

@@ -103,7 +103,7 @@ export function SecondaryCta({ className, children, ...props }: CtaProps) {
   )
 }
 
-/** Reject All on the cookie bar, and nowhere else: solid periwinkle, as bright as the cyan Accept All beside it. */
+/** Reject All on the cookie card, and nowhere else: solid periwinkle, as bright as the cyan Accept All beside it. */
 export function DeclineCta({ className, children, ...props }: CtaProps) {
   return (
     <Pressable

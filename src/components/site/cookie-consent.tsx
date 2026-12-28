@@ -99,37 +99,24 @@ export function CookieConsent() {
           onKeyDown={(event) => {
             if (event.key === 'Escape' && open) close()
           }}
-          className={cn(
-            'fixed inset-x-3 bottom-3 z-30 max-h-[calc(100dvh-6.5rem)] rounded-lg navy-panel shadow-[0_24px_60px_rgb(0_0_0/0.45)] sm:bottom-6',
-            open
-              ? 'overflow-y-auto overscroll-contain px-4 pt-4 sm:right-auto sm:left-6 sm:w-[27rem] sm:px-6 sm:pt-6'
-              : 'grid gap-x-8 overflow-hidden p-4 sm:inset-x-6 sm:grid-cols-[1fr_auto] sm:items-center sm:p-6 lg:mx-auto lg:max-w-6xl lg:py-5 lg:pl-44',
-          )}
+          className="fixed inset-x-3 bottom-3 z-30 max-h-[calc(100dvh-6.5rem)] overflow-y-auto overscroll-contain rounded-lg navy-panel px-4 pt-4 shadow-[0_24px_60px_rgb(0_0_0/0.45)] sm:right-6 sm:bottom-6 sm:left-auto sm:w-[27rem] sm:px-6 sm:pt-6"
         >
-          {/* The footer's plate, filled with cyan and cut at the slant of the logo's V. */}
-          {!open && (
-            <div aria-hidden className="absolute inset-y-0 left-0 w-36 max-lg:hidden">
-              <span className="absolute inset-0 bg-primary [clip-path:polygon(0_0,100%_0,calc(100%-1.75rem)_100%,0_100%)]" />
-              <Cookie className="absolute top-1/2 left-8 w-17 -translate-y-1/2" />
-            </div>
-          )}
-
-          <div>
-            <div className="flex items-center gap-3 max-[22rem]:gap-2.5">
-              <span className={cn('grid size-11 shrink-0 place-items-center rounded-[12px] bg-primary', !open && 'lg:hidden')}>
-                <Cookie className="w-7" />
-              </span>
-              <h2 id="cookie-title" ref={heading} tabIndex={-1} className="text-h3 outline-none max-[22rem]:text-lg">
-                {open ? 'Cookie Settings' : 'Make This Site Work Better for You.'}
-              </h2>
-            </div>
-            <p className={cn('mt-2 text-sm text-pretty text-muted-foreground', !open && 'lg:mt-1')}>
-              {open ? 'The site works without these. Turn on what’s useful to you, and change it at any time.' : 'Cookies help us fix what’s confusing, show relevant ads and start videos for you. They stay off unless you agree.'}{' '}
-              <TextLink href={policy} className="whitespace-nowrap">
-                {open ? 'See the tools we use' : 'Privacy Policy'}
-              </TextLink>
-            </p>
+          <div className="flex items-center gap-3">
+            <span className="grid size-11 shrink-0 place-items-center rounded-[12px] bg-primary">
+              <Cookie className="w-7" />
+            </span>
+            <h2 id="cookie-title" ref={heading} tabIndex={-1} className="text-h3 outline-none max-[22rem]:text-lg">
+              {open ? 'Cookie Settings' : 'Can We Use Cookies?'}
+            </h2>
           </div>
+          <p className="mt-3 text-sm text-pretty text-muted-foreground">
+            {open
+              ? 'The site works without these. Turn on what’s useful to you, and change it at any time.'
+              : 'They show us where people get stuck, so we can fix it. They also keep our ads relevant and start videos for you. They stay off unless you agree.'}{' '}
+            <TextLink href={policy} className="whitespace-nowrap">
+              {open ? 'See the tools we use' : 'Privacy Policy'}
+            </TextLink>
+          </p>
 
           {open && (
             <div className="mt-4 divide-y divide-border rounded-md border border-border bg-background px-4">
@@ -143,8 +130,8 @@ export function CookieConsent() {
             </div>
           )}
 
-          <div className={cn('grid grid-cols-2 gap-2.5', open ? 'sticky bottom-0 bg-card py-4 sm:pb-6' : 'mt-4 sm:mt-0 sm:w-68')}>
-            {/* On the bar the two answers differ in colour but not in weight, so neither is pushed. In the settings they match, and the cyan belongs to Save. */}
+          <div className="sticky bottom-0 grid grid-cols-2 gap-2.5 bg-card py-4 sm:pb-6">
+            {/* In the question the two answers differ in colour but not in weight, so neither is pushed. In the settings they match, and the cyan belongs to Save. */}
             {open ? (
               <>
                 <BannerCta showArrow={false} onClick={() => choose(everything)}>

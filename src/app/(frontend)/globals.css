@@ -435,7 +435,7 @@
   }
   /* Keeps whatever has the keyboard's focus clear of the cookie question. */
   html:has([data-cookie-consent]) {
-    scroll-padding-bottom: 15rem;
+    scroll-padding-bottom: 20rem;
   }
   /* One line weight for every Lucide icon, whatever its size. */
   .lucide {
