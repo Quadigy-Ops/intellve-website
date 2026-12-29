@@ -35,7 +35,7 @@ export type ConsentPurpose = keyof typeof consentPurposes
 export const contactPurpose = (type: string): ConsentPurpose => (type === 'Request a demo' ? 'demo' : type === 'Careers' ? 'careers' : 'reply')
 
 /** Shown on the privacy policy, and kept with each consent, so it is clear which version someone agreed to. */
-export const privacyUpdated = '28 December 2026'
+export const privacyUpdated = '29 December 2026'
 
 export const consentMissing = 'Tick the box so that we can use your details.'
 export const gaveConsent = (form: FormData) => form.get('consent') === 'yes'

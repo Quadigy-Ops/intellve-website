@@ -7,6 +7,7 @@ Built for India's Digital Personal Data Protection Act, 2023. This describes the
 | Purpose | Tools | Without consent |
 |---|---|---|
 | Necessary (locked on) | The saved cookie choice, the page that led to a form, the bot check on forms | Always runs |
+| Visit counts | Cloudflare Web Analytics | Always runs: no cookies, nothing stored in the browser |
 | Analytics | Google Analytics, Clarity, Hotjar | Not loaded |
 | Advertising | Google Ads, Meta, LinkedIn | Not loaded |
 | YouTube videos | Players that start by themselves | A video loads only when Play is pressed |
@@ -15,7 +16,8 @@ Built for India's Digital Personal Data Protection Act, 2023. This describes the
 - `src/components/site/tag-manager.tsx` doesn't download Tag Manager until analytics or advertising is allowed. It then sends Consent Mode v2 defaults (`denied`), an update with the visitor's choice, a block list for the purpose they refused, and only then the container.
 - This is Google's "basic" consent mode. The "advanced" one loads the container for everybody and relies on tags reading the signals. Meta, LinkedIn, Clarity and Hotjar don't, so they would run without consent.
 - Withdrawing reloads the page without the tools and deletes the cookies they left on this site. Cookies on their own domains are out of a website's reach.
-- Preview sites and localhost never load Tag Manager.
+- Preview sites and localhost never load Tag Manager or Cloudflare.
+- `src/components/site/visit-count.tsx` loads Cloudflare Web Analytics for everyone. Don't add it to Tag Manager as well: visits would count twice. Its script was checked on 29 December 2026 and has no code for cookies or browser storage. The legal adviser should confirm that it may run without consent. If not, make it wait for `useConsent()?.analytics` and move it under Analytics in the privacy policy.
 
 ## Forms
 

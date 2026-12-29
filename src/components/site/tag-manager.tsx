@@ -3,10 +3,10 @@
 import { useEffect } from 'react'
 
 import { clearTraces, nothing, useConsent, type Consent } from '@/lib/consent'
+import { liveHosts } from '@/lib/site-config'
 
 const container = 'GTM-KJCDSCQ7'
 const analyticsId = 'G-RQW2CHS3KT'
-const liveHosts = ['intellve.com', 'www.intellve.com']
 
 /** Google's `gtag`. Consent Mode only understands the `arguments` object itself, not an array of the same things. */
 function gtag(..._: unknown[]) {

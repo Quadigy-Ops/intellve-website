@@ -99,6 +99,7 @@ const sections: LegalSection[] = [
           <li>To support customers and partners, and manage our relationship with them.</li>
           <li>To keep the website secure and block spam.</li>
           <li>To meet our legal obligations and handle disputes.</li>
+          <li>To count visits and check how fast our pages load, without cookies.</li>
           <li>If you allow it, to understand how the website is used and to measure and show our advertising.</li>
         </ul>
         <p>
@@ -166,6 +167,12 @@ const sections: LegalSection[] = [
           We keep your cookie choices in your browser for up to a year. Until you close the tab, we also remember which page led you to a form. Our hosting provider
           checks that forms are sent by people, not bots. These do not need your consent.
         </p>
+        <h3>Counting visits without cookies</h3>
+        <p>
+          Cloudflare Web Analytics counts page views and measures how fast pages load, for every visitor and whatever you choose about cookies. It sends Cloudflare the page
+          address, the page you came from, your browser type and loading times. Like any request, it also reveals your IP address to Cloudflare. It sets no cookies and
+          stores nothing in your browser, and we see only totals, never individual visitors.
+        </p>
         <h3>What we ask you about first</h3>
         <p>None of these load until you allow them. They may set cookies or use similar identifiers, and they receive your IP address and browser details.</p>
         <ul>
@@ -190,6 +197,7 @@ const sections: LegalSection[] = [
         <p>
           The providers explain how they use data in their own policies: <TextLink href="https://policies.google.com/privacy">Google</TextLink>,{' '}
           <TextLink href="https://www.microsoft.com/privacy/privacystatement">Microsoft</TextLink>, <TextLink href="https://www.hotjar.com/legal/policies/privacy/">Hotjar</TextLink>,{' '}
+          <TextLink href="https://www.cloudflare.com/privacypolicy/">Cloudflare</TextLink>,{' '}
           <TextLink href="https://www.facebook.com/privacy/policy/">Meta</TextLink> and <TextLink href="https://www.linkedin.com/legal/privacy-policy">LinkedIn</TextLink>.
         </p>
         <p>Links to other websites, such as Google Maps and LinkedIn, lead to services with their own privacy policies.</p>

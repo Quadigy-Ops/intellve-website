@@ -7,6 +7,7 @@ import { SiteFooter } from '@/components/site/footer'
 import { SiteHeader } from '@/components/site/header'
 import { MotionProvider } from '@/components/site/motion-provider'
 import { TagManager } from '@/components/site/tag-manager'
+import { VisitCount } from '@/components/site/visit-count'
 import { PrimaryCta } from '@/components/ui/intellve-ui'
 import { siteConfig } from '@/lib/site-config'
 
@@ -54,6 +55,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <SiteFooter />
         </MotionProvider>
         <TagManager />
+        <VisitCount />
       </body>
     </html>
   )

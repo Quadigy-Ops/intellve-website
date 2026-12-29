@@ -111,7 +111,7 @@ export function CookieConsent() {
           </div>
           <p className="mt-3 text-sm text-pretty text-muted-foreground">
             {open
-              ? 'Necessary stays on so the site works. The rest is your choice, and you can change it at any time.'
+              ? 'Necessary stays on so the site works. The rest is your choice, and you can change it at any time. We also count visits, without cookies.'
               : 'They show us where people get stuck, so we can fix it. They also keep our ads relevant and start videos for you. They stay off unless you agree.'}{' '}
             <TextLink href={policy} className="whitespace-nowrap">
               {open ? 'See the tools we use' : 'Privacy Policy'}
