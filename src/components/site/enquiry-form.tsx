@@ -1,10 +1,10 @@
 'use client'
 
-import { Choice, ConsentBox, Field, Honeypot, TextArea } from '@/components/site/form-fields'
+import { Choice, Field, Honeypot, TextArea } from '@/components/site/form-fields'
 import { PhoneField } from '@/components/site/phone-field'
+import { SendRow } from '@/components/site/send-row'
 import { useEnquiry } from '@/components/site/use-enquiry'
-import { PrimaryCta } from '@/components/ui/intellve-ui'
-import { partnerTypes, systemTypes, type ConsentPurpose } from '@/lib/enquiries'
+import { partnerTypes, systemTypes } from '@/lib/enquiries'
 
 // "Partner as an OEM" and its siblings link here, so the form opens with that type chosen.
 const partnerAnchors = { 'apply-oem': partnerTypes[0], 'apply-reseller': partnerTypes[1], 'apply-integrator': partnerTypes[2] }
@@ -55,22 +55,5 @@ export function EnquiryForm({ kind }: { kind: 'partner' | 'integration' }) {
         </SendRow>
       </div>
     </form>
-  )
-}
-
-/** The end of every enquiry form: consent, what went wrong and the button. */
-export function SendRow({ purpose, consentError, error, pending, className, children }: { purpose: ConsentPurpose; consentError?: string; error?: string; pending: boolean; className?: string; children: string }) {
-  return (
-    <div className={className}>
-      <ConsentBox key={purpose} purpose={purpose} error={consentError} className="mb-5" />
-      {error && (
-        <p role="alert" className="mb-4 text-critical">
-          {error}
-        </p>
-      )}
-      <PrimaryCta type="submit" disabled={pending}>
-        {pending ? 'Sending…' : children}
-      </PrimaryCta>
-    </div>
   )
 }

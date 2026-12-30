@@ -66,7 +66,7 @@ const MotionDownload = motion.create(Download)
 const forward = nudge(3)
 const down = nudge(0, 2)
 
-/** The main action, one per section: lit cyan metal. No arrow in the navbar (`showArrow={false}`) or while a form is sending. */
+/** The main action, one per section: lit cyan metal. No arrow in the navbar or while a form is sending (`showArrow={false}`). */
 export function PrimaryCta({ showArrow = true, className, children, ...props }: CtaProps & { showArrow?: boolean }) {
   return (
     <Pressable
@@ -78,7 +78,7 @@ export function PrimaryCta({ showArrow = true, className, children, ...props }: 
     >
       <Sheen className="via-white/35" />
       <span className="relative">{children}</span>
-      {showArrow && !('disabled' in props && props.disabled) && (
+      {showArrow && (
         <MotionArrow aria-hidden strokeWidth={1.75} variants={forward} className="relative size-4" />
       )}
     </Pressable>

@@ -3,10 +3,10 @@
 import Image from 'next/image'
 import { useEffect, useRef, useState } from 'react'
 
-import { ConsentBox, Field, Honeypot, Select, TextArea } from '@/components/site/form-fields'
+import { Field, Honeypot, Select, TextArea } from '@/components/site/form-fields'
 import { HubPicker } from '@/components/site/hub-picker'
 import { PhoneField } from '@/components/site/phone-field'
-import { PrimaryCta } from '@/components/ui/intellve-ui'
+import { SendRow } from '@/components/site/send-row'
 import { industries } from '@/lib/navigation'
 import { useSend } from '@/lib/use-send'
 
@@ -111,17 +111,9 @@ export function DemoForm() {
       </div>
       <Honeypot />
 
-      <div className="mt-7">
-        <ConsentBox purpose="demo" error={error('consent')} className="mb-5" />
-        {state.status === 'error' && unresolved && (
-          <p role="alert" className="mb-4 text-critical">
-            {state.message}
-          </p>
-        )}
-        <PrimaryCta type="submit" disabled={pending}>
-          {pending ? 'Sending…' : 'Send My Request'}
-        </PrimaryCta>
-      </div>
+      <SendRow purpose="demo" consentError={error('consent')} error={state.status === 'error' && unresolved ? state.message : undefined} pending={pending} className="mt-7">
+        Send My Request
+      </SendRow>
     </form>
   )
 }
