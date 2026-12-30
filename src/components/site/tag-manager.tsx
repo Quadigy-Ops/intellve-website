@@ -20,23 +20,12 @@ const signals = ({ analytics, ads }: Consent) => {
   return { analytics_storage: say(analytics), ad_storage: say(ads), ad_user_data: say(ads), ad_personalization: say(ads) }
 }
 
-/**
- * Tags of a purpose the visitor didn't allow, by Tag Manager's own names for their types. Meta, LinkedIn, Clarity and Hotjar
- * don't read Consent Mode, so without this they would run as soon as the container loads. Custom HTML holds both Clarity
- * and a Meta tag, so it runs only when both purposes are allowed. See docs/consent.md.
- */
-const blocked = ({ analytics, ads }: Consent) => [
-  ...(analytics && ads ? [] : ['html', 'customPixels']),
-  ...(analytics ? [] : ['gaawe', 'hjtc']),
-  ...(ads ? [] : ['bzi', 'awct', 'sp', 'gclidw', 'sandboxedScripts']),
-]
-
 function load(consent: Consent) {
   gtag('consent', 'default', { ...signals(nothing), functionality_storage: 'granted', security_storage: 'granted' })
   gtag('consent', 'update', signals(consent))
   gtag('set', 'ads_data_redaction', !consent.ads)
   Object.assign(window, { [`ga-disable-${analyticsId}`]: !consent.analytics })
-  window.dataLayer?.push({ 'gtm.blocklist': blocked(consent) }, { 'gtm.start': Date.now(), event: 'gtm.js' })
+  window.dataLayer?.push({ 'gtm.start': Date.now(), event: 'gtm.js' })
   const script = document.createElement('script')
   script.id = container
   script.async = true
@@ -49,7 +38,8 @@ let loaded: Consent | undefined
 
 /**
  * Google Tag Manager, only once a visitor allows analytics or advertising, and on the live site only, so previews and localhost
- * never reach the client's analytics. Its tags are set up in Tag Manager, not here.
+ * never reach the client's analytics. Its tags are set up in Tag Manager, not here, and each one there must have a consent check:
+ * Meta, LinkedIn, Clarity and Hotjar don't read Consent Mode themselves. See docs/consent.md.
  */
 export function TagManager() {
   const consent = useConsent()
@@ -64,7 +54,7 @@ export function TagManager() {
         gtag('consent', 'update', signals(allowed))
         window.location.reload()
       }
-      // Something added to a running container starts with the next page that loads, because its block list is read once.
+      // Something added to a running container starts with the next page that loads, because its tags check consent once, when it loads.
       return
     }
     if (!allowed.analytics && !allowed.ads) return
