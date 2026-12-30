@@ -5,10 +5,11 @@ import { flushSync } from 'react-dom'
 
 import { requestDemo } from '@/app/(frontend)/request-a-demo/actions'
 import { industryOptions, roleOptions } from '@/app/(frontend)/request-a-demo/demo-form'
-import { ConsentBox, Field, Honeypot, Select, TextArea } from '@/components/site/form-fields'
+import { Field, Honeypot, Select, TextArea } from '@/components/site/form-fields'
 import { HubDropdown } from '@/components/site/hub-picker'
 import { PhoneField } from '@/components/site/phone-field'
-import { PrimaryCta, SecondaryCta } from '@/components/ui/intellve-ui'
+import { SendRow } from '@/components/site/send-row'
+import { SecondaryCta } from '@/components/ui/intellve-ui'
 import { useSend } from '@/lib/use-send'
 import { cn } from '@/lib/utils'
 
@@ -78,17 +79,16 @@ export function QuickDemoForm() {
         )}
         <Honeypot />
 
-        <div className="col-span-2 max-sm:mt-1">
-          <ConsentBox purpose="demo" error={state.errors?.consent} className="mb-4 max-sm:mb-3 max-[22rem]:text-xs" />
-          {state.status === 'error' && (
-            <p role="alert" className="mb-4 text-critical">
-              {state.message}
-            </p>
-          )}
-          <PrimaryCta type="submit" disabled={pending}>
-            {pending ? 'Sending…' : 'Request a Demo'}
-          </PrimaryCta>
-        </div>
+        <SendRow
+          purpose="demo"
+          consentError={state.errors?.consent}
+          error={state.status === 'error' ? state.message : undefined}
+          pending={pending}
+          className="col-span-2 max-sm:mt-1"
+          boxClassName="mb-4 max-sm:mb-3 max-[22rem]:text-xs"
+        >
+          Request a Demo
+        </SendRow>
       </div>
     </form>
   )
