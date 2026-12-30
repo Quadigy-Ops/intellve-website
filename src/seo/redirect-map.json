@@ -243,6 +243,38 @@
     {
       "source": "/anything-security-2",
       "destination": "/platform/monitoringhub"
+    },
+    {
+      "source": "/cloud-based-video-management-system",
+      "destination": "/platform/monitoringhub"
+    },
+    {
+      "source": "/monitoring-hub",
+      "destination": "/platform/monitoringhub"
+    },
+    {
+      "source": "/team",
+      "destination": "/about"
+    },
+    {
+      "source": "/our-team",
+      "destination": "/about"
+    },
+    {
+      "source": "/who-we-are",
+      "destination": "/about"
+    },
+    {
+      "source": "/careers",
+      "destination": "/contact#careers"
+    },
+    {
+      "source": "/careers-inside/:job*",
+      "destination": "/contact#careers"
+    },
+    {
+      "source": "/segments/critical-infrastructure",
+      "destination": "/solutions/industries/data-centres"
     }
   ],
   "resources": [

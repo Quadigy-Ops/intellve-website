@@ -33,14 +33,11 @@ Version 21, published on 30 December 2026, gave each tag its consent check. **Th
 |---|---|
 | Microsoft Clarity - Official, AUTO Hotjar Tracking Code | `analytics_storage` |
 | Facebook Pixels Tag, Linkedin Pixel tag, Google tag - Ads | `ad_storage` |
-| GA4 tag and the GA4 events | Google's built-in checks, and `ga-disable` in `tag-manager.tsx` |
+| GA4 tag, Scroll depth | Google's built-in checks, and `ga-disable` in `tag-manager.tsx` |
 
-Paused, because they repeat another tag: "Meta Pixel ID 3189981594630400" (it counted the first page of a visit twice), "LinkedinThank you", "Google Ads tag". Never go back to version 20 or earlier: those have no consent checks.
+Paused, because they repeat another tag: "Meta Pixel ID 3189981594630400" (it counted the first page of a visit twice), "LinkedinThank you", "Google Ads tag". Version 22 (same day) also paused four old Google Analytics events: "GA4 event tracking", "Contact Us Form" and "Demo page Request", which said nothing about the new site, and "Thank you page", which repeated `Lead_Thank_you`, the lead event used in GA4. Never go back to version 20 or earlier: those have no consent checks.
 
-Still open:
-
-1. "LinkedIn insights tag" has been paused since before this site, with another ID (6005409; the active one is 6043665). The client should confirm which ID their Campaign Manager uses.
-2. "Contact Us Form" listens for `/contact-us/`, the old website's address. "GA4 event tracking" sends an event named "GA4" that says nothing. "Thank you page" repeats `Lead_Thank_you`, the lead event used in GA4. All three can be paused.
+Still open: "LinkedIn insights tag" has been paused since before this site, with another ID (6005409; the active one is 6043665). The client should confirm which ID their Campaign Manager uses.
 
 With analytics alone allowed, Google Analytics also sends a signal to google.com without advertising cookies, marked as "ads refused".
 
