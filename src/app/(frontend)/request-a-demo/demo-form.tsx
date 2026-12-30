@@ -3,10 +3,10 @@
 import Image from 'next/image'
 import { useEffect, useRef, useState } from 'react'
 
-import { Field, Honeypot, Select, TextArea } from '@/components/site/form-fields'
+import { ConsentBox, Field, Honeypot, Select, TextArea } from '@/components/site/form-fields'
 import { HubPicker } from '@/components/site/hub-picker'
 import { PhoneField } from '@/components/site/phone-field'
-import { PrimaryCta, TextLink } from '@/components/ui/intellve-ui'
+import { PrimaryCta } from '@/components/ui/intellve-ui'
 import { industries } from '@/lib/navigation'
 import { useSend } from '@/lib/use-send'
 
@@ -62,7 +62,7 @@ export function DemoForm() {
   }
 
   const error = (name: keyof NonNullable<typeof state.errors>) => (edited.includes(name) ? undefined : state.errors?.[name])
-  const unresolved = !state.errors || error('name') || error('email') || error('company') || error('phone')
+  const unresolved = !state.errors || error('name') || error('email') || error('company') || error('phone') || error('consent')
 
   return (
     <form
@@ -112,6 +112,7 @@ export function DemoForm() {
       <Honeypot />
 
       <div className="mt-7">
+        <ConsentBox purpose="demo" error={error('consent')} className="mb-5" />
         {state.status === 'error' && unresolved && (
           <p role="alert" className="mb-4 text-critical">
             {state.message}
@@ -120,13 +121,6 @@ export function DemoForm() {
         <PrimaryCta type="submit" disabled={pending}>
           {pending ? 'Sending…' : 'Send My Request'}
         </PrimaryCta>
-        <p className="mt-4 text-sm text-subtle-foreground">
-          We use these details to arrange your demo. See our{' '}
-          <TextLink href="/privacy-policy">
-            Privacy Policy
-          </TextLink>
-          .
-        </p>
       </div>
     </form>
   )

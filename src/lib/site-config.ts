@@ -32,3 +32,6 @@ export const siteConfig = {
   },
   certifications: ['ISO 9001:2015', 'ISO 27001', 'CMMI ML3', 'STQC', 'OWASP', 'RDSO'],
 } as const
+
+/** Where visitors are counted and tags may run: never on previews or localhost. */
+export const liveHosts = ['intellve.com', 'www.intellve.com']

@@ -5,7 +5,7 @@ import { after } from 'next/server'
 import { getPayload } from 'payload'
 
 import { isBot } from '@/lib/bot-check'
-import { notSent, type EnquiryState } from '@/lib/enquiries'
+import { consentMissing, consentRecord, gaveConsent, notSent, type EnquiryState } from '@/lib/enquiries'
 import { notifyTeam } from '@/lib/enquiry-email'
 import { readPhone } from '@/lib/phone'
 import { submissionDetails } from '@/lib/submission-details'
@@ -31,6 +31,7 @@ export async function requestDemo(_previous: EnquiryState, form: FormData): Prom
   }
   if (!company) errors.company = 'Enter your company name.'
   if (phoneError) errors.phone = phoneError
+  if (!gaveConsent(form)) errors.consent = consentMissing
   if (Object.keys(errors).length) {
     return { status: 'error', message: 'Check the highlighted fields.', errors }
   }
@@ -59,6 +60,7 @@ export async function requestDemo(_previous: EnquiryState, form: FormData): Prom
       notifyTeam(payload, 'demo-requests', id, 'Request a demo', {
         ...answers,
         ...details,
+        consent: consentRecord('demo'),
         sites: sites > 0 ? String(sites) : '',
         hubs: hubs.join(', '),
       }),

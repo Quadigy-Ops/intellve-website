@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 
+import { CookieSettingsLink } from '@/components/site/cookie-consent'
 import { PrimaryCta, SocialLink, TextLink } from '@/components/ui/intellve-ui'
 import { hubs, isLive, legalLinks, platformLinks, type NavLink } from '@/lib/navigation'
 import { siteConfig } from '@/lib/site-config'
@@ -37,7 +38,7 @@ function PixelHeart() {
   )
 }
 
-function Links({ links, className }: { links: NavLink[]; className?: string }) {
+function Links({ links, className, children }: { links: NavLink[]; className?: string; children?: React.ReactNode }) {
   return (
     <ul className={className}>
       {links.map((link) => (
@@ -47,6 +48,7 @@ function Links({ links, className }: { links: NavLink[]; className?: string }) {
           </TextLink>
         </li>
       ))}
+      {children}
     </ul>
   )
 }
@@ -80,7 +82,11 @@ export function SiteFooter() {
           </div>
           <div>
             <h2 className={headingClass}>Company & Legal</h2>
-            <Links links={[...company, ...legalLinks]} />
+            <Links links={[...company, ...legalLinks]}>
+              <li>
+                <CookieSettingsLink tone="quiet" className={linkClass} />
+              </li>
+            </Links>
           </div>
         </nav>
 

@@ -1,3 +1,4 @@
+import { getConsent } from '@/lib/consent'
 import { directVisit } from '@/lib/enquiries'
 
 declare global {
@@ -9,8 +10,10 @@ declare global {
 /** Which form was sent, as Google Tag Manager knows it. */
 export type FormName = 'contact_us' | 'demo_request' | 'partner' | 'integration' | 'careers'
 
-/** Tells Google Tag Manager something. Where it isn't loaded nothing reads this, and nothing breaks. */
+/** Tells Google Tag Manager something, if the visitor allows it. Nothing is kept for later: Tag Manager would read it as soon as they agreed. */
 export function track(event: Record<string, unknown>) {
+  const consent = getConsent()
+  if (!consent?.analytics && !consent?.ads) return
   window.dataLayer = window.dataLayer || []
   window.dataLayer.push(event)
 }

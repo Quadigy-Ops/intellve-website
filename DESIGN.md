@@ -141,7 +141,8 @@ Precision controls, not candy: small corners, a hard 1px light along the top edg
 |---|---|---|---|
 | `PrimaryCta` | The main action, one per section. Form submits. | Vertical cyan `#29b9e6` to `#148eb8`, white 35% top edge, midnight semibold, `ArrowRight` | Diagonal sheen crosses once, arrow moves 3px, cyan lifts slightly |
 | `SecondaryCta` | The alternative beside it. | `#0e1330` at 90%, 1px `#2d366b`, white 6% top edge, medium, `ChevronRight` | Border cyan at 70%, fill `#131a40`, chevron moves 3px |
-| `BannerCta` | The button on the filled-cyan `CtaBanner`, nowhere else. | Obsidian `#070a1f`, white text, white 15% border, white 12% top edge, `ArrowRight` | Sheen, arrow moves 3px, border to white 30% |
+| `DeclineCta` | Reject All on the cookie card, nowhere else. | Solid periwinkle `#a3b3e8` to `#8597d4`, white 35% top edge, midnight semibold, no icon | Sheen, lifts slightly |
+| `BannerCta` | The button on the filled-cyan `CtaBanner`, and on the cookie banner: Choose What to Allow in the question, both answers in the settings (no arrow). Nowhere else. | Obsidian `#070a1f`, white text, white 15% border, white 12% top edge, `ArrowRight` | Sheen, arrow moves 3px, border to white 30% |
 | `ActionLinkCta` | Every card, list, section and menu link. | White words, 14px medium. No underline, arrow, container or dot. | Words turn cyan while a cyan `ChevronRight` fades in from 6px left, 0.2s ease-out |
 
 - The three buttons press like a key: scale 0.985 and 1px down, on a spring (`tap`).
@@ -150,7 +151,7 @@ Precision controls, not candy: small corners, a hard 1px light along the top edg
 - The `ActionLinkCta` chevron hides at rest only where a pointer can hover (`hover: hover`). Touch screens always show it. Its space is reserved, so nothing shifts.
 - An unstretched `ActionLinkCta` is one line of text, so it carries an invisible 44px target. Leave 24px between two that may wrap.
 - The sheen is light on a surface, once per hover. Nothing shines on its own.
-- One filled-cyan panel per page, so at most one `BannerCta`.
+- One filled-cyan panel per page, so at most one `BannerCta` in the page itself.
 
 ### Links and controls
 
@@ -160,7 +161,7 @@ Precision controls, not candy: small corners, a hard 1px light along the top edg
 - `SocialLink`: a profile on LinkedIn, YouTube, Instagram or Facebook, as the network's own mark in a 46px square with 12px corners. In the footer for the company (`social` in `site-config.ts`) and on About for each person.
 - `YouTubeLink`: a video on YouTube, as a 12px line over YouTube's own logo. Beside the partners' videos.
 - `ConsoleButton`: the control inside a playable illustration, flatter than a CTA. `key` is a small labelled button, `tile` a picture or cell, `line` a borderless row. `act` is the one cyan step that sends something. Never outside one.
-- `Switch`: an option that is on or off, with its name; the whole row is the target. Only in an illustration, such as `DataFootprint`, never in a form.
+- `Switch`: an option that is on or off, with its name; the whole row is the target. Without `onChange` it is locked: a grey track with a tick, for Necessary in the cookie settings. In an illustration, such as `DataFootprint`, and in the cookie settings, never in a form.
 - Choosing between views: `FilterPills`, `ExplorerTabs` or `GlideList`. Each marks its choice with one highlight that glides (`layoutId` and `spring`). Hover never looks the same as selected.
 - **Carousel** (`src/components/site/carousel.tsx`): the industry cards on Home, and on phones the Hub cards on Home and MonitoringHub (`GlideCarousel` there). `useCarousel` moves on one card every 4 seconds while on screen and goes back to the first after the last. It waits under the mouse or keyboard focus, and stops when a card is touched or an arrow is used. `CarouselControls` has the arrows and the pause button WCAG 2.2.2 asks for. Under reduced motion it never moves by itself.
 - Choosing several at once: `SelectTiles`, tick boxes drawn as the cells of a ruled panel, each with an icon and a live count. Used with the search field on Integrations, where the two narrow the list together. If the ticked systems hold no match but others do, say which. With a `name` it is a form field: framed, one column until the form has room for two. `HubPicker` is built on it.
@@ -234,7 +235,7 @@ One idea runs through it: attention brings colour. A photograph rests in the sit
 
 ### Videos
 
-`VideoPlayer` (`src/components/site/video-player.tsx`) plays every YouTube video on the site. The controls are ours, under the picture, because YouTube's bring "More videos" with them. Never let the pointer or keyboard reach the YouTube player, and don't load YouTube's own script: it sets tracking cookies the privacy policy says the site doesn't use.
+`VideoPlayer` (`src/components/site/video-player.tsx`) plays every YouTube video on the site. The controls are ours, under the picture, because YouTube's bring "More videos" with them. Never let the pointer or keyboard reach the YouTube player, and don't load YouTube's own script: it sets tracking cookies. Until the visitor allows YouTube videos, nothing loads from YouTube before a click, and a line under the controls says so.
 
 - It plays muted while at least half of it is on screen, pauses when it is scrolled away, and picks up again on return unless the visitor paused it. Under reduced motion it waits for Play.
 - **Without `onEnd`** (the MonitoringHub film) it goes round and round.
@@ -266,6 +267,12 @@ Every form sends through `useSend` (`src/lib/use-send.ts`), never `useActionStat
 
 - If it can't be sent, for any reason, the form stays as it was filled in and shows `notSent` from `src/lib/enquiries.ts` above the button.
 - Forms also work without JavaScript. Bind a server action outside the component, never while rendering: that hangs the server when the form is sent without JavaScript.
+
+### Cookies and consent
+
+- `CookieConsent` is a small card in the bottom right corner, across the bottom on phones, never a wall. It asks one plain question. It stands out by brightness, not by a foreign colour: `navy-panel` is a clear step lighter than any other surface, with a cyan edge, and carries a line-art cookie on a cyan tile, its chips the logo's squares. Each choice has the name people know from other sites (Necessary, Analytics, Advertising, Videos) and a line on what the visitor gets; the tools are named in the privacy policy. The settings open in the same card: Necessary first, locked on, then the three choices, all off until the visitor turns them on. Only what the site cannot work without goes under Necessary, never analytics. In the question, Accept All comes first as a `PrimaryCta` and Reject All is a solid `DeclineCta`: same size, same brightness, side by side, so they are easy to tell apart and neither is pushed. Choose What to Allow is a full-width `BannerCta` under them. Never make any of the three an outline or a link. In the settings both are `BannerCta`, because Save My Choices is the main button there. It waits while the brochure's QR code panel (`#demo-form`) is on screen, because that panel fills a phone.
+- "Cookie settings" in every footer opens it again. How it works, and what must be set in Tag Manager: `docs/consent.md`.
+- `ConsentBox` closes every form that takes personal details. It names one purpose, is never ticked in advance, and the server refuses the form without it.
 
 ### Legal pages
 

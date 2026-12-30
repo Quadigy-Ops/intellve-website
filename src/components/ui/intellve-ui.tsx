@@ -1,9 +1,10 @@
 'use client'
 
-import { ArrowRight, ChevronDown, ChevronRight, Download } from 'lucide-react'
+import { ArrowRight, Check, ChevronDown, ChevronRight, Download } from 'lucide-react'
 import { motion, type HTMLMotionProps } from 'motion/react'
 import Image from 'next/image'
 import Link from 'next/link'
+import { useId } from 'react'
 
 import { buttonVariants } from '@/components/ui/button'
 import { nudge, sheen, spring, tap, tapSpring } from '@/lib/motion-presets'
@@ -102,19 +103,32 @@ export function SecondaryCta({ className, children, ...props }: CtaProps) {
   )
 }
 
-/** The button on a filled-cyan banner, and nowhere else: obsidian, so it is the darkest thing on the panel. */
-export function BannerCta({ className, children, ...props }: CtaProps) {
+/** Reject All on the cookie card, and nowhere else: solid periwinkle, as bright as the cyan Accept All beside it. */
+export function DeclineCta({ className, children, ...props }: CtaProps) {
+  return (
+    <Pressable
+      {...props}
+      className={machined('border-0 bg-linear-to-b from-[#a3b3e8] to-[#8597d4] font-semibold text-primary-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.35)] hover:from-[#b3c1f0] hover:to-[#95a6df]', className)}
+    >
+      <Sheen className="via-white/35" />
+      <span className="relative">{children}</span>
+    </Pressable>
+  )
+}
+
+/** The button on a filled-cyan banner or the cookie banner, and nowhere else: obsidian, so it is the darkest thing on the panel. No arrow for a plain answer. */
+export function BannerCta({ showArrow = true, className, children, ...props }: CtaProps & { showArrow?: boolean }) {
   return (
     <Pressable
       {...props}
       className={machined(
-        'border-white/15 bg-background bg-clip-border font-semibold text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.12)] hover:border-white/30 focus-visible:border-white/30 focus-visible:outline-background',
+        'border-white/15 bg-midnight bg-clip-border font-semibold text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.12)] hover:border-white/30 focus-visible:border-white/30 focus-visible:outline-midnight',
         className,
       )}
     >
       <Sheen className="via-white/15" />
       <span className="relative">{children}</span>
-      <MotionArrow aria-hidden strokeWidth={1.75} variants={forward} className="relative size-4" />
+      {showArrow && <MotionArrow aria-hidden strokeWidth={1.75} variants={forward} className="relative size-4" />}
     </Pressable>
   )
 }
@@ -257,19 +271,31 @@ export function IconButton({ bare, className, ...props }: { bare?: boolean } & R
   )
 }
 
-/** An option that is on or off, with its name. The whole row is the target. For options in an illustration, not for forms. */
-export function Switch({ on, onChange, children }: { on: boolean; onChange: (on: boolean) => void; children: string }) {
+/** An option that is on or off, with its name. The whole row is the target. Without `onChange` it is locked. For options in an illustration and the cookie settings, not for forms. */
+export function Switch({ on, onChange, note, children }: { on: boolean; onChange?: (on: boolean) => void; /** A line under the name, inside the same target. */ note?: string; children: string }) {
+  const id = useId()
   return (
     <button
       type="button"
       role="switch"
       aria-checked={on}
-      onClick={() => onChange(!on)}
-      className="group/switch flex min-h-11 w-full cursor-pointer items-center justify-between gap-4 rounded-sm text-left font-heading leading-snug font-semibold"
+      aria-labelledby={id}
+      aria-describedby={note && `${id}-note`}
+      aria-disabled={!onChange}
+      onClick={() => onChange?.(!on)}
+      className={cn('group/switch flex min-h-11 cursor-pointer aria-disabled:cursor-default items-center justify-between gap-4 rounded-sm text-left font-heading leading-snug font-semibold', note ? '-mx-2 w-[calc(100%+1rem)] px-2 py-1.5' : 'w-full')}
     >
-      {children}
-      <span aria-hidden className={cn('w-11 shrink-0 rounded-full border p-[3px] transition-colors duration-200', on ? 'border-primary bg-primary' : 'border-input bg-background group-hover/switch:border-primary')}>
-        <motion.span initial={false} animate={{ x: on ? 20 : 0 }} transition={spring} className={cn('block size-4 rounded-full transition-colors duration-200', on ? 'bg-primary-foreground' : 'bg-muted-foreground')} />
+      <span>
+        <span id={id}>{children}</span>
+        {note && (
+          <span id={`${id}-note`} className="mt-1 block font-sans text-sm leading-normal font-normal text-pretty text-muted-foreground">
+            {note}
+          </span>
+        )}
+      </span>
+      <span aria-hidden className={cn('relative w-11 shrink-0 rounded-full border p-[3px] transition-colors duration-200', !onChange ? 'border-border bg-border' : on ? 'border-primary bg-primary' : 'border-input bg-background group-hover/switch:border-primary')}>
+        {!onChange && <Check className="absolute top-1/2 left-1.5 size-3 -translate-y-1/2 text-muted-foreground" />}
+        <motion.span initial={false} animate={{ x: on ? 20 : 0 }} transition={spring} className={cn('block size-4 rounded-full transition-colors duration-200', on && onChange ? 'bg-primary-foreground' : 'bg-muted-foreground')} />
       </span>
     </button>
   )

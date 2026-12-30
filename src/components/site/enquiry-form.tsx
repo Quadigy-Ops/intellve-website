@@ -1,10 +1,10 @@
 'use client'
 
-import { Choice, Field, Honeypot, TextArea } from '@/components/site/form-fields'
+import { Choice, ConsentBox, Field, Honeypot, TextArea } from '@/components/site/form-fields'
 import { PhoneField } from '@/components/site/phone-field'
 import { useEnquiry } from '@/components/site/use-enquiry'
-import { PrimaryCta, TextLink } from '@/components/ui/intellve-ui'
-import { partnerTypes, systemTypes } from '@/lib/enquiries'
+import { PrimaryCta } from '@/components/ui/intellve-ui'
+import { partnerTypes, systemTypes, type ConsentPurpose } from '@/lib/enquiries'
 
 // "Partner as an OEM" and its siblings link here, so the form opens with that type chosen.
 const partnerAnchors = { 'apply-oem': partnerTypes[0], 'apply-reseller': partnerTypes[1], 'apply-integrator': partnerTypes[2] }
@@ -50,7 +50,7 @@ export function EnquiryForm({ kind }: { kind: 'partner' | 'integration' }) {
         )}
 
         <Honeypot />
-        <SendRow error={state.status === 'error' ? state.message : undefined} pending={pending} className="@[31rem]:col-span-2">
+        <SendRow purpose={kind === 'partner' ? 'partner' : 'reply'} consentError={errors.consent} error={state.status === 'error' ? state.message : undefined} pending={pending} className="@[31rem]:col-span-2">
           {kind === 'partner' ? 'Apply Now' : 'Request an Integration'}
         </SendRow>
       </div>
@@ -58,10 +58,11 @@ export function EnquiryForm({ kind }: { kind: 'partner' | 'integration' }) {
   )
 }
 
-/** The end of every enquiry form: what went wrong, the button and the privacy line. */
-export function SendRow({ error, pending, className, children }: { error?: string; pending: boolean; className?: string; children: string }) {
+/** The end of every enquiry form: consent, what went wrong and the button. */
+export function SendRow({ purpose, consentError, error, pending, className, children }: { purpose: ConsentPurpose; consentError?: string; error?: string; pending: boolean; className?: string; children: string }) {
   return (
     <div className={className}>
+      <ConsentBox key={purpose} purpose={purpose} error={consentError} className="mb-5" />
       {error && (
         <p role="alert" className="mb-4 text-critical">
           {error}
@@ -70,9 +71,6 @@ export function SendRow({ error, pending, className, children }: { error?: strin
       <PrimaryCta type="submit" disabled={pending}>
         {pending ? 'Sending…' : children}
       </PrimaryCta>
-      <p className="mt-4 text-sm text-subtle-foreground">
-        We use these details to reply to you. See our <TextLink href="/privacy-policy">Privacy Policy</TextLink>.
-      </p>
     </div>
   )
 }

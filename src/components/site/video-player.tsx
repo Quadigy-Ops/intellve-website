@@ -6,6 +6,7 @@ import Image from 'next/image'
 import { useEffect, useEffectEvent, useImperativeHandle, useRef, useState, useSyncExternalStore } from 'react'
 
 import { IconButton } from '@/components/ui/intellve-ui'
+import { useConsent } from '@/lib/consent'
 import { cn } from '@/lib/utils'
 
 const HOST = 'https://www.youtube-nocookie.com'
@@ -43,6 +44,7 @@ type Info = { playerState?: number; currentTime?: number; duration?: number; siz
 
 /**
  * A YouTube video with our controls. It plays muted while it is on screen, until the visitor pauses it.
+ * Until they allow YouTube videos in the cookie settings, it loads nothing from YouTube and waits for a click.
  *
  * YouTube offers "More videos" along the player's edge whenever it is pointed at, started, moved or finished, and has no
  * setting to stop it. So the player is inert, has our controls, and is three times as tall as its frame: the video fits the
@@ -67,13 +69,14 @@ export function VideoPlayer({ video, title, poster, sizes, length = 0, onEnd, wa
   const [time, setTime] = useState(0)
   const [duration, setDuration] = useState(length)
   const [stretch, setStretch] = useState(1)
+  const held = !useConsent()?.videos
   // What the visitor last chose. Until then it plays, unless they ask for reduced motion, and it is muted: browsers insist.
   const [choice, setChoice] = useState<'play' | 'pause'>()
   const [sound, setSound] = useState<'on' | 'off'>()
   const muted = sound !== 'on'
-  const wanted = seen && (choice ? choice === 'play' : !reduced && !waits)
+  const wanted = seen && (choice ? choice === 'play' : !reduced && !waits && !held)
   const talks = !!onEnd || waits
-  const loads = near && (!waits || ready || choice === 'play')
+  const loads = near && ((!waits && !held) || ready || choice === 'play')
   // A video waiting for its next few seconds still counts as playing.
   const playing = state === PLAYING || (state === BUFFERING && wanted)
 
@@ -192,7 +195,7 @@ export function VideoPlayer({ video, title, poster, sizes, length = 0, onEnd, wa
 
   return (
     <figure ref={figure} aria-label={title} className="@container flex scroll-mt-24 flex-col bg-card">
-      <div onClick={() => (offersSound ? turnSound('on') : (ready || talks) && toggle())} className="group/frame relative aspect-video w-full cursor-pointer overflow-hidden rounded-md bg-background in-[:fullscreen]:m-auto in-[:fullscreen]:w-[min(100%,(100dvh-3.25rem)*16/9)]">
+      <div onClick={() => (offersSound ? turnSound('on') : (ready || talks || held) && toggle())} className="group/frame relative aspect-video w-full cursor-pointer overflow-hidden rounded-md bg-background in-[:fullscreen]:m-auto in-[:fullscreen]:w-[min(100%,(100dvh-3.25rem)*16/9)]">
         {loads && (
           <iframe
             ref={player}
@@ -206,7 +209,7 @@ export function VideoPlayer({ video, title, poster, sizes, length = 0, onEnd, wa
           />
         )}
         <Image key={poster} src={poster} alt="" fill sizes={sizes} className={cn('object-cover transition-opacity duration-300', started && 'opacity-0')} />
-        {talks && !started && (
+        {(talks || held) && !started && (
           // A video that waits shows this for as long as it waits, so it keeps clear of the face.
           <span aria-hidden className={cn('absolute grid size-12 place-items-center rounded-full bg-primary text-primary-foreground transition-colors duration-200 group-hover/frame:bg-primary-hover sm:size-20', waits ? 'bottom-3 left-3 sm:bottom-5 sm:left-5' : 'inset-0 m-auto')}>
             {wanted ? <LoaderCircle className="size-5 animate-spin sm:size-8" /> : <Play className="size-5 translate-x-0.5 fill-current sm:size-8" />}
@@ -221,7 +224,7 @@ export function VideoPlayer({ video, title, poster, sizes, length = 0, onEnd, wa
       </div>
       {/* In a frame under 288px the slider has a line of its own, or it would be only its thumb. */}
       <div className="flex flex-wrap items-center gap-1 pt-2">
-        <IconButton bare disabled={!talks && !ready} aria-label={playing ? 'Pause video' : 'Play video'} onClick={toggle}>
+        <IconButton bare disabled={!talks && !held && !ready} aria-label={playing ? 'Pause video' : 'Play video'} onClick={toggle}>
           <PlayIcon aria-hidden className="size-5" />
         </IconButton>
         <IconButton bare disabled={!ready} aria-label={muted ? 'Turn sound on' : 'Mute video'} onClick={() => turnSound(muted ? 'on' : 'off')}>
@@ -254,6 +257,7 @@ export function VideoPlayer({ video, title, poster, sizes, length = 0, onEnd, wa
           </IconButton>
         )}
       </div>
+      {held && <p className="px-1 pt-1 text-sm text-subtle-foreground">Plays from YouTube, which may then set cookies.</p>}
     </figure>
   )
 }

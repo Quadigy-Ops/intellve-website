@@ -61,6 +61,7 @@
     --color-line-strong: var(--line-strong);
     --color-subtle-foreground: var(--subtle-foreground);
     --color-brand: var(--brand);
+    --color-midnight: #070a1f; /* the page's own colour, where a panel changes `background` */
     --color-brand-deep: var(--brand-deep);
     --color-brand-foreground: var(--brand-foreground);
     --color-primary-hover: var(--primary-hover);
@@ -392,6 +393,17 @@
 
 /* Background glows: at most two per viewport, behind content, never stacked
    behind text. Apply to an aria-hidden, pointer-events-none element. */
+/* A panel that must be noticed on the dark page: the brand navy, a clear step brighter, with a lit cyan edge. The tokens inside it follow. */
+@utility navy-panel {
+  --background: #0a1c4b;
+  --card: #10296a;
+  --muted-foreground: #c6cef0;
+  --border: #2b4a95;
+  --input: #8ba0dc;
+  border: 1px solid var(--primary);
+  background-color: var(--card);
+}
+
 @utility glow-cyan {
   background-image: radial-gradient(closest-side, rgb(27 169 214 / 0.22), transparent);
 }
@@ -420,6 +432,10 @@
     scroll-padding-top: 6rem;
     caret-color: var(--primary);
     scrollbar-color: var(--line-strong) var(--background);
+  }
+  /* Keeps whatever has the keyboard's focus clear of the cookie question. */
+  html:has([data-cookie-consent]) {
+    scroll-padding-bottom: 20rem;
   }
   /* One line weight for every Lucide icon, whatever its size. */
   .lucide {
