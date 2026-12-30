@@ -99,7 +99,7 @@ export function CookieConsent() {
           onKeyDown={(event) => {
             if (event.key === 'Escape' && open) close()
           }}
-          className="fixed inset-x-3 bottom-3 z-30 max-h-[calc(100dvh-6.5rem)] scroll-pb-36 overflow-y-auto overscroll-contain rounded-lg navy-panel px-4 pt-4 shadow-[0_24px_60px_rgb(0_0_0/0.45)] sm:right-6 sm:bottom-6 sm:left-auto sm:w-[27rem] sm:px-6 sm:pt-6"
+          className="fixed inset-x-3 bottom-3 z-30 max-h-[calc(100dvh-6.5rem)] scroll-pb-36 overflow-y-auto overscroll-contain rounded-lg navy-panel px-4 pt-4 shadow-[0_24px_60px_rgb(0_0_0/0.45)] sm:right-6 sm:bottom-6 sm:left-auto sm:max-h-[calc(100dvh-8rem)] sm:w-[27rem] sm:px-6 sm:pt-6"
         >
           <div className="flex items-center gap-3">
             <span className="grid size-11 shrink-0 place-items-center rounded-[12px] bg-primary">
